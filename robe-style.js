@@ -14,7 +14,7 @@
     bra: 'If you wear a bra, do not lower the back neckline by more than about 6 cm, or the strap will show.',
     poc: 'Pockets', pc: 'In the side seams', pp: 'Welt pockets', nb: 'Number', n1: 'One', n2: 'Two',
     ang: 'Opening', a0: 'Horizontal', a1: 'Slanted', a2: 'Steeply slanted', a3: 'Vertical', ppHint: 'Trickier to sew: a video guides you step by step.', ppTxt: 'Welt pockets are cut and sewn with the Welt pocket pattern. This button opens it already set for your dress: single welt, 14 cm opening angled at %a°, %c, 14 cm deep. On the dress front, the pattern marks where the opening goes: place the frame template there, with both ends of its window on the two short marks.', ppBtn: 'Create the pocket pattern', ppPair: 'a pair', ppOne: 'one pocket, on the right side when worn',
-    face: 'Front', dos: 'Back', lr: ['right', 'left'], rl: ['left', 'right'], alt: 'Sketch of the dress',
+    face: 'Front', dos: 'Back', leg: 'Dynamic schematic drawing: it follows the options you choose.', alt: 'Sketch of the dress',
     rl_: 'Length', re: 'Front neckline', rb: 'Back neckline', rp: 'Pockets', cm: 'cm'
   } : {
     title: 'Votre style', lead: 'Composez une robe qui vous ressemble : le croquis intègre chacun de vos choix. Viennent ensuite les mesures.',
@@ -25,7 +25,7 @@
     bra: 'Si vous portez un soutien-gorge, ne descendez pas l’encolure dos de plus de 6 cm environ : l’attache deviendrait visible.',
     poc: 'Poches', pc: 'Dans les coutures de côté', pp: 'Passepoilées', nb: 'Nombre', n1: 'Une', n2: 'Deux',
     ang: 'Ouverture', a0: 'Horizontale', a1: 'Inclinée', a2: 'Très inclinée', a3: 'Verticale', ppHint: 'Plus délicates à coudre : une vidéo vous guide pas à pas.', ppTxt: 'Les poches passepoilées se coupent et se cousent avec le patron Poches passepoilées. Ce bouton l’ouvre déjà réglé pour votre robe : un passepoil, ouverture de 14 cm inclinée à %a°, %c, profondeur 14 cm. Sur le devant de la robe, le patron marque l’emplacement de l’ouverture : posez-y le cache du cadre, les deux bouts de sa fenêtre sur les deux petits traits.', ppBtn: 'Créer le patron des poches', ppPair: 'une paire', ppOne: 'une poche, côté droit une fois la robe portée',
-    face: 'Face', dos: 'Dos', lr: ['droite', 'gauche'], rl: ['gauche', 'droite'], alt: 'Croquis de la robe',
+    face: 'Face', dos: 'Dos', leg: 'Dessin schématique dynamique : il suit vos choix d\'options.', alt: 'Croquis de la robe',
     rl_: 'Longueur', re: 'Encolure devant', rb: 'Encolure dos', rp: 'Poches', cm: 'cm'
   };
   var K = { mini: 1, moyenne: 1.55, longue: 2.3 };
@@ -141,7 +141,7 @@
     lsSet(st);
     window.CroquisRobe.draw($('st-svg'), { vue: view, longueur: st.longueur, encolureDevant: st.ed, encolureDos: st.eb, poche: st.poche, nbPoches: st.nb, anglePoche: st.ang });
     var s = $('st-svg'); s.setAttribute('aria-label', T.alt + ' : ' + s.getAttribute('aria-label'));
-    $('st-leg').innerHTML = '<span>' + (view === 'face' ? T.lr : T.rl).join('</span><span>') + '</span>';
+    $('st-leg').innerHTML = '<small>' + T.leg + '</small>';
     if (fromUser) window.dispatchEvent(new Event('sah-style'));
   }
   document.addEventListener('input', function (ev) { var i = ev.target && ev.target.id; if (i === 'v_M_LongueurDevantTaille' || i === 'v_P_Rallonge') { if (root) { $('st-lenv').textContent = lenLabel(); rallHint(); } } });
