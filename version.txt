@@ -10,3 +10,4 @@ build 2026-11-28 15:45 (menu mobile sur une ligne, nouveautes sous les familles,
 build 2026-11-28 17:00 (accueil mobile: choix Rabats du composeur sur une seule ligne)
 build 2026-11-28 17:10 (en-tete: retour au menu d'origine, logo conserve)
 build 2026-11-28 17:20 (accueil: accroche raccourcie)
+build 2026-11-29 11:00 (credits FreeSewing: Breanna, Titan, Charlie)
