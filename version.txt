@@ -11,3 +11,4 @@ build 2026-11-28 17:00 (accueil mobile: choix Rabats du composeur sur une seule 
 build 2026-11-28 17:10 (en-tete: retour au menu d'origine, logo conserve)
 build 2026-11-28 17:20 (accueil: accroche raccourcie)
 build 2026-11-29 11:00 (credits FreeSewing: Breanna, Titan, Charlie)
+build 2026-11-29 15:20 (robe Bea: pas a pas de la poche un passepoil dans le guide de couture)
