@@ -86,7 +86,7 @@
       '<fieldset><legend>' + T.neck + '</legend>' + slider('ed', T.ed, -5, 4) + slider('eb', T.eb, -12, 8) + '<p class="hint">' + T.bra + '</p></fieldset>' +
       '<fieldset><legend>' + T.poc + '</legend>' + chips('poc', [['cote', T.pc], ['passepoil', T.pp]]) +
       '<div id="st-pp"><p class="hint">' + T.ppHint + '</p><h3>' + T.nb + '</h3>' + chips('nb', [['1', T.n1], ['2', T.n2]]) +
-      '<h3>' + T.ang + '</h3>' + chips('ang', [['0', T.a0], ['41.3', T.a1], ['65', T.a2], ['90', T.a3]]) + '<div id="st-ppbox" class="ppbox"><p id="st-pptxt"></p><p><a id="st-ppgo" class="btn" href="poches-passepoilees.html">' + T.ppBtn + '</a></p></div></div></fieldset></div>';
+      '<h3>' + T.ang + '</h3>' + chips('ang', [['0', T.a0], ['41.3', T.a1], ['65', T.a2], ['90', T.a3]]) + '</div></fieldset></div>';
     root = sec;
     sec.insertAdjacentHTML('beforeend', h);
     sec.addEventListener('change', onChange);
@@ -122,18 +122,10 @@
     var sm = document.getElementById('v_seam'), seam = sm && sm.value !== '' && !isNaN(parseFloat(sm.value)) ? parseFloat(sm.value) : 1;
     return 'poches-passepoilees.html?type=simple&L=14&ang=' + st.ang + '&cote=' + (st.nb === 2 ? 'paire' : 'droite') + '&lev=1.5&prof=14&seam=' + seam;
   }
-  function ppBox() {
-    var t = $('st-pptxt'), a = $('st-ppgo'); if (!t || !a) return;
-    t.textContent = T.ppTxt.replace('%a', String(st.ang).replace('.', EN ? '.' : ',')).replace('%c', st.nb === 2 ? T.ppPair : T.ppOne);
-    a.href = ppHref();
-  }
-  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'v_seam') ppBox(); });
-  document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('#st-ppgo'); if (a) a.href = ppHref(); });
   function render(fromUser) {
     if (!root) return;
     readDom();
     $('st-pp').hidden = st.poche !== 'passepoil';
-    ppBox();
     $('st-ed-v').textContent = neckTxt(st.ed); $('st-eb-v').textContent = neckTxt(st.eb);
     $('st-lenv').textContent = lenLabel(); rallHint();
     $('st-vf').setAttribute('aria-pressed', String(view === 'face')); $('st-vd').setAttribute('aria-pressed', String(view === 'dos'));

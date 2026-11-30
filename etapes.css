@@ -121,3 +121,12 @@ body.th .wz-aid{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;m
 body.th .wz-aid .wz-chk{margin:0;font-size:.875rem;padding:1px 8px}
 body.th .wz-aid2{display:block;margin-top:0}
 @media(min-width:761px){html[data-wz-step="m0"] body.th .fld.wz-sel,html[data-wz-step="m0"] .fld.wz-sel{grid-template-columns:minmax(0,1fr)}}
+
+body.th .wz-sizehelp{margin:.5em 0 0;font-size:.9375rem;color:var(--tx2,#3d5560)}body.th .wz-sizehelp a{color:var(--ac);font-weight:600;text-decoration:underline;display:inline-block;min-height:24px}
+
+/* liste des petites pièces resserrée */
+body.th .wz-small{margin:.2rem 0 .5rem}
+body.th .wz-small li{margin:0}
+body.th .wz-small label{min-height:30px;padding:0;margin:0;align-items:center;line-height:1.25}
+body.th .wz-small input{width:18px;height:18px;min-height:0;margin:0;transform:none}
+body.th .wz-smdl{margin:.3rem 0 0}

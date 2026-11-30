@@ -83,11 +83,17 @@ html[data-wz-step="recap"] .wz-pair svg{max-height:32vh;width:100%;height:auto}
 
 /* téléphone : « Face » et « Dos » de part et d'autre du croquis, pour laisser toute la hauteur à l'image */
 @media(max-width:760px){
-  #sketchcard .cq-views{position:absolute;top:30px;left:6px;right:6px;margin:0;justify-content:space-between;z-index:2;pointer-events:none}
-  #sketchcard .cq-views button,#sketchcard .cq-views button:first-child,#sketchcard .cq-views button:last-child{pointer-events:auto;min-width:48px;min-height:36px;padding:4px 12px;font-size:.85rem;border-radius:999px;border:1px solid var(--ac);background:var(--card,#fff)}
+  #sketchcard .cq-views{position:static;display:flex;justify-content:center;gap:10px;margin:2px 0 4px;z-index:2}
+  #sketchcard .cq-views button,#sketchcard .cq-views button:first-child,#sketchcard .cq-views button:last-child{min-width:72px;min-height:44px;padding:4px 16px;font-size:.9375rem;border-radius:999px;border:1px solid var(--ac);background:var(--card,#fff)}
   #sketchcard .cq-views button[aria-pressed="true"]{background:var(--ac);color:#fff}
   body.th .card.wz-pv .cq-svg{max-height:32vh}
   body.th .card.wz-pv.zoom .cq-svg{max-height:70vh}
   body.th .card.wz-pv.kb .cq-svg{max-height:13vh}
   body.th .card.wz-pv:not(.zoom) .cq-note{display:none}
+}
+
+/* téléphone : le croquis collé se réduit de moitié dès qu'on fait défiler, et retrouve sa taille en haut de page */
+@media(max-width:760px){
+  html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .cq-svg,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) #prev,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) svg.cq{max-height:15vh}
+  html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .wz-pvhint,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .cq-cap,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .cq-leg{display:none}
 }

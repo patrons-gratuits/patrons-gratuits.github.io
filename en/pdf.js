@@ -232,7 +232,7 @@
         tl.forEach(t => { const w = tw(t[0], t[1]); text(t[0], tx + Math.max(2, (SQ - w) / 2), ty + 12 + t[2] + sh, t[1]); });
       }
       if (pi === 0 && !pg.items.length && L.tiled.length) { // page de contrôle seule : explication de l'assemblage
-        const msg = ['Some pieces are too large for one ' + pname() + ' page: they are printed on several pages to be assembled.'].concat(L.tiled.map(t => '- ' + t.name + ' : ' + t.cols + ' colonne(s) x ' + t.rows + ' ligne(s), soit ' + (t.cols * t.rows) + ' pages.'), ['Superposez les bandes grises de recouvrement de 1,5 cm sur la page voisine :', 'les lignes de la pièce doivent se prolonger exactement d\'une page à l\'autre. Collez ou scotchez.']);
+        const msg = ['Some pieces are too large for one ' + pname() + ' page: they are printed on several pages to be assembled.'].concat(L.tiled.map(t => '- ' + t.name + ' : ' + t.cols + ' column(s) x ' + t.rows + ' row(s), i.e. ' + (t.cols * t.rows) + ' pages.'), ['Overlap the grey 1.5 cm bands onto the neighbouring page:', 'the lines of the piece must continue exactly from one page to the next. Glue or tape.']);
         msg.forEach((m, i) => text(m, 0, (L.test.y || 0) + TSQ + 40 + 12 * i, i ? 8 : 9));
       }
       for (const it of (pg.tile ? [pg.tile.it] : pg.items)) {

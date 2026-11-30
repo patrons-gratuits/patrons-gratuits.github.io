@@ -1,0 +1,25 @@
+# Patrons gratuits : réglages du serveur (Apache, hébergement OVH)
+RewriteEngine On
+# un seul domaine, en HTTPS
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://patrons-gratuits.fr%{REQUEST_URI} [L,R=301]
+# ancienne adresse du béret basque (renommée le 9 novembre 2026)
+RewriteRule ^(en/)?beret-asymetrique\.html$ https://patrons-gratuits.fr/$1beret-basque.html [L,R=301]
+# ancienne page « Poches plaquées » (remplacée par poches-plaquees.html)
+RewriteRule ^(en/)?poches\.html$ https://patrons-gratuits.fr/$1poches-plaquees.html [L,R=301]
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType text/css "access plus 1 week"
+ExpiresByType application/javascript "access plus 1 week"
+ExpiresByType text/javascript "access plus 1 week"
+ExpiresByType text/html "access plus 1 hour"
+</IfModule>

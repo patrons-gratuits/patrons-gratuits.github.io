@@ -192,6 +192,8 @@
     var p = document.createElement('p'); p.className = 'units-line'; p.style.cssText = 'margin:.4em 0 .8em';
     var id = 'units' + Math.random().toString(36).slice(2, 7);
     p.innerHTML = '<label for="' + id + '">' + T.lab + (EN ? ': ' : ' : ') + '</label><select class="units-sel" id="' + id + '"><option value="cm">' + T.cm + '</option><option value="in">' + T.inch + '</option></select>';
+    var vb = document.getElementById('vars');
+    if (vb && vb.contains(first) && vb.parentNode) { vb.parentNode.insertBefore(p, vb); p.querySelector('select').addEventListener('change', function () { setMode(this.value); }); return; }
     var h = host.querySelector('h2'); if (h && h.parentNode === host) host.insertBefore(p, h.nextSibling); else host.insertBefore(p, host.firstChild);
     p.querySelector('select').addEventListener('change', function () { setMode(this.value); });
   }
@@ -230,4 +232,11 @@
     fmt: fmtCm, parse: parseIn, set: setMode
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* clavier décimal sur téléphone : « 40,5 » ou « 40.5 » selon la langue de l'appareil */
+(function () {
+  function mark(root) { try { Array.prototype.forEach.call((root.querySelectorAll ? root : document).querySelectorAll('input[type="number"]:not([inputmode])'), function (i) { i.setAttribute('inputmode', 'decimal'); }); } catch (e) { } }
+  mark(document);
+  try { new MutationObserver(function () { mark(document); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
 })();

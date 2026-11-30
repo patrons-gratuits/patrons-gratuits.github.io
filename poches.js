@@ -69,9 +69,10 @@ function renderVars(skip){if(!skip)FIELDS.forEach(([n])=>{const e=$('v_'+n);if(e
  $('avars').innerHTML=FIELDS.filter(f=>f[0]==='A_biseau_entree'&&ok(f)).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
  const SH=['Prop_angle_coupe','Prop_angle_arrondi'],ORD=['H_poche','L_poche','H_revers','Prof_soufflet_lat','Prof_pli_central','Val_repli_poche','GenRHP'];
  $('svars').innerHTML=FIELDS.filter(f=>SH.includes(f[0])&&ok(f)).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
- $('vars').innerHTML=FIELDS.filter(f=>f[0]!=='A_biseau_entree'&&!SH.includes(f[0])&&ok(f)).sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0])).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
+ $('vars').innerHTML=FIELDS.filter(f=>f[0]!=='A_biseau_entree'&&f[0]!=='GenRHP'&&!SH.includes(f[0])&&ok(f)).sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0])).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
+ {let av=$('advvars');if(!av){av=document.createElement('div');av.id='advvars';$('vars').insertAdjacentElement('afterend',av)}const g=FIELDS.filter(f=>f[0]==='GenRHP'&&ok(f)).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');const was=av.querySelector('details')&&av.querySelector('details').open;av.innerHTML=g?'<details class="wz-adv"'+(was?' open':'')+'><summary>Avancé</summary>'+g+'<p class="advexpl"><small>Part du revers repliée vers l’intérieur en haut de la poche. Gardez la valeur proposée si vous ne savez pas.</small></p></details>':''}
  $('rvars').innerHTML=FIELDS.filter(f=>f[5]==='rab').map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
- document.querySelectorAll('#avars input,#svars input,#vars input,#rvars input').forEach(i=>i.addEventListener('input',draw))}
+ document.querySelectorAll('#avars input,#svars input,#vars input,#advvars input,#rvars input').forEach(i=>i.addEventListener('input',draw))}
 const SIDES=[['d','Poche droite'],['g','Poche gauche'],['gd','Les deux (une paire)']];
 function renderSide(){const was=sideId();$('sidebox').innerHTML='<label>Côté du biseau<small class="hint"> — côté du vêtement sur lequel la poche est cousue, vu porté</small></label><div class="pieces" id="sides">'+SIDES.map(([v,l])=>`<label><input type="radio" name="sd" class="sd" value="${v}" ${v===was?'checked':''}> ${l}</label>`).join('')+'</div>';
  document.querySelectorAll('.sd').forEach(i=>i.addEventListener('change',draw))}

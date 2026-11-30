@@ -14,7 +14,7 @@
     advSum: 'Advanced settings (optional): seam allowance, print calibration', advSumCal: 'Advanced settings (optional): print calibration',
     smTitle: 'Small parts', smBtn: 'Selected parts: %p PDF', smBtn1: 'Selected parts: one-page PDF', smNote: 'Parts to design differently (shapes, sizes): see their own pages, in the Pockets, Epaulettes, Sleeve tabs and Pen and glasses holders menus.', smErr: 'unavailable', smPdf: 'Small parts - A4 1:1 pattern', smPdf1: 'Small parts - one-page 1:1 pattern', smFile: 'small-parts.pdf', smFile1: 'small-parts-one-page.pdf',
     showMes: 'Show my measurements', dlDone: '✓ downloaded', mobSend: 'To print, send yourself this pattern and open it on your computer.',
-    b1: '1. Ready-to-wear: your standard size', sizeL: 'Your usual size (French, UK or US)', statL: 'Your height', fill: 'Fill in my measurements',
+    b1: '1. Ready-to-wear: your standard size', sizeL: 'Your usual size (French, UK or US)', helpA: 'Don\u2019t know it? Start from your ', helpC: 'chest measurement', helpH: 'hip measurement', helpZ: '.', statL: 'Your height', fill: 'Fill in my measurements',
     b2: '2. Fitted: the 4 measurements to check first', b2p: 'Pre-filled from your size: correct them if needed.', b3: '3. Made to measure: the other measurements', b3p: 'Also pre-filled: correct those you can take.',
     needSize: 'Please choose your size and height first.', chk: 'check', pick: 'Choose',
     stat: { petite: 'Petite', short: 'Short', moyenne: 'Average', grande: 'Tall' },
@@ -32,7 +32,7 @@
     advSum: 'Réglages avancés (facultatif) : marge de couture, étalonnage d’impression', advSumCal: 'Réglages avancés (facultatif) : étalonnage d’impression',
     smTitle: 'Petites pièces', smBtn: 'Pièces sélectionnées : PDF %p', smBtn1: 'Pièces sélectionnées : PDF d’une page', smNote: 'Pièces à composer autrement (formes, dimensions) : voir leurs pages, menus Poches, Épaulettes, Pattes de manches, Cartouchières.', smErr: 'indisponible', smPdf: 'Petites pièces - patron A4 1:1', smPdf1: 'Petites pièces - patron en une page 1:1', smFile: 'petites-pieces.pdf', smFile1: 'petites-pieces-une-page.pdf',
     showMes: 'Voir le détail de mes mesures', dlDone: '✓ téléchargé', mobSend: 'Pour imprimer, envoyez-vous ce patron et ouvrez-le sur votre ordinateur.',
-    b1: '1. Prêt-à-porter : votre taille standard', sizeL: 'Votre taille habituelle (française)', statL: 'Votre stature', fill: 'Préremplir mes mesures',
+    b1: '1. Prêt-à-porter : votre taille standard', sizeL: 'Votre taille habituelle (française)', helpA: 'Vous ne la connaissez pas ? Partez de votre ', helpC: 'tour de poitrine', helpH: 'tour de bassin', helpZ: '.', statL: 'Votre stature', fill: 'Préremplir mes mesures',
     b2: '2. Ajusté : les 4 mesures à vérifier en priorité', b2p: 'Préremplies d’après votre taille : corrigez-les si utile.', b3: '3. Sur-mesure : les autres mesures', b3p: 'Préremplies elles aussi : corrigez celles que vous pouvez prendre.',
     needSize: 'Choisissez d’abord votre taille et votre stature.', chk: 'à vérifier', pick: 'Choisir',
     stat: { petite: 'Petite', short: 'Petite', moyenne: 'Moyenne', grande: 'Grande' },
@@ -158,11 +158,17 @@
     var statLabel = function (k) { var nm = (EN && GK === 'homme' && k === 'petite') ? L.stat.short : L.stat[k]; return nm + ' (' + T.statures[k] + ' cm)'; };
     var h = '<section class="wz-blk wz-b1"><h3>' + L.b1 + '</h3><div class="wz-stdrow"><label for="wz-size">' + L.sizeL + '</label><select id="wz-size"><option value="">' + L.pick + '</option>' + sizes.map(function (z) { return '<option value="' + z + '">' + sizeLabel(z) + '</option>'; }).join('') + '</select>' +
       '<label for="wz-stat">' + L.statL + '</label><select id="wz-stat"><option value="">' + L.pick + '</option>' + statKeys.map(function (k) { return '<option value="' + k + '">' + statLabel(k) + '</option>'; }).join('') + '</select></div>' +
+      '<p class="wz-sizehelp">' + L.helpA + '<a href="#" class="wz-helplnk">' + (STD.prio.indexOf('M_TourPoitrine') >= 0 ? L.helpC : L.helpH) + '</a>' + L.helpZ + '</p>' +
       '<p class="wz-stdmsg" id="wz-stdmsg" role="status" aria-live="polite"></p></section>';
     s.insertAdjacentHTML('beforeend', h);
     var b2 = document.createElement('section'); b2.className = 'wz-blk'; b2.innerHTML = '<h3>' + L.b2 + '</h3><p class="wz-smintro">' + L.b2p + '</p>';
     var b3 = document.createElement('section'); b3.className = 'wz-blk'; b3.innerHTML = '<h3>' + L.b3 + '</h3><p class="wz-smintro">' + L.b3p + '</p>';
     s.appendChild(b2); s.appendChild(b3);
+    var hl = s.querySelector('.wz-helplnk'); if (hl) hl.addEventListener('click', function (e) {
+      e.preventDefault(); var id = STD.prio.indexOf('M_TourPoitrine') >= 0 ? 'M_TourPoitrine' : 'M_TourBassin', f = fldEl[id]; if (!f) return;
+      var d = f.closest('details'); if (d) d.open = true; f.scrollIntoView({ behavior: 'smooth', block: 'center' }); var i = Array.prototype.filter.call(f.querySelectorAll('input'), function (x) { return x.offsetParent !== null; })[0]; if (i) setTimeout(function () { i.focus({ preventScroll: true }); }, 350);
+    });
+
     var guideOf = {}; C.measures.forEach(function (id, k) { guideOf[id] = (C.guide && C.guide[k]) || {}; });
     var ids = STD.prio.concat(C.measures.filter(function (id) { return STD.prio.indexOf(id) < 0; })), els = {};
     ids.forEach(function (id) { els[id] = fld(id); });
@@ -378,7 +384,7 @@
     boxes.forEach(function (b, k) { b.addEventListener('change', function () { smOn[items[k].key] = b.checked; upd(); }); });
     items.forEach(function (x, k) {
       smLoad(x).then(function (r) {
-        if (my !== smSeq) return; ok[k] = true; var d = smallBox.querySelectorAll('.wz-smd')[k]; if (d) d.textContent = r.dim ? '— ' + r.dim : ''; upd();
+        if (my !== smSeq) return; ok[k] = true; var d = smallBox.querySelectorAll('.wz-smd')[k]; if (d) d.textContent = ''; upd();
       }, function () {
         if (my !== smSeq) return; ok[k] = false; boxes[k].disabled = true; boxes[k].checked = false; var d = smallBox.querySelectorAll('.wz-smd')[k]; if (d) d.textContent = '— ' + L.smErr; upd();
       });
@@ -503,6 +509,16 @@
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     place();
   }
+
+  /* téléphone : le croquis collé se réduit dès qu'on fait défiler (seuils différents pour éviter les à-coups) */
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card.wz-pv')); if (!cards.length) return;
+    function upd() {
+      var small = window.innerWidth <= 760, y = window.pageYOffset || 0;
+      cards.forEach(function (c) { var on = c.classList.contains('shrunk'); if (!small) { if (on) c.classList.remove('shrunk'); return; } if (!on && y > 140) c.classList.add('shrunk'); else if (on && y < 40) c.classList.remove('shrunk'); });
+    }
+    window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  })();
 
   /* clavier tactile : l'aperçu collé suit la partie réellement visible de l'écran et se réduit */
   var vv = window.visualViewport, pvs = Array.prototype.slice.call(document.querySelectorAll('.wz-pv'));

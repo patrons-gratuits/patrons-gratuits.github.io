@@ -161,3 +161,34 @@ body.th p.lvl.pg small,body.th .tile p.lvl small{font-size:.875rem}
 body.th .tile p.lvl{font-size:.875rem;white-space:normal;letter-spacing:.06em}
 body.th p.lvl .lvw{letter-spacing:0;font-weight:600;margin-left:.2em;font-size:.9375rem}
 body.th .tile p.lvl .lvw{font-size:.875rem}
+
+/* note 8 : lisibilité. Petits textes 14 px au minimum, texte courant 16 px, pastilles tactiles d'environ 44 px */
+body.th main p,body.th main li,body.th main td,body.th main th,body.th main summary,body.th main dd{font-size:1rem}
+body.th main small,body.th main .hint,body.th main p.hint,body.th main .vnote,body.th main .frac,body.th main figcaption,body.th main .legend,body.th main .legend span,body.th main .err,body.th main .ucm,body.th main .u,body.th main .advexpl small,body.th main .wz-aid,body.th main .wz-smnote small,body.th main .dltip small,body.th .cq-form .hint,body.th .wz-step small{font-size:.875rem}
+body.th main .legend span{font-size:.875rem}
+body.th main label,body.th main .pieces label{font-size:1rem}
+body.th main label small{font-size:.875rem}
+body.th .lvl small,body.th p.lvl.pg small{font-size:.875rem}
+body.th .cq-form .chip span{font-size:1rem;padding:6px 12px}
+body.th .cq-form .souf .chip span{font-size:.9375rem;padding:6px 10px}
+@media(max-width:760px),(pointer:coarse){
+ body.th .cq-form .chip span{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+ body.th .cq-form .chips{gap:8px}
+}
+body.th .tile p.go,body.th .tile .lvw{font-size:.875rem}
+body.th.home .mc-lab,body.th .how-t,body.th figcaption{font-size:.875rem}
+body.th #langbar,body.th #langbar a,body.th #langbar span{font-size:.875rem}
+body.th #cpset,body.th #cpuser,body.th .note button{font-size:.875rem}
+body.th .proj-tag,body.th .proj-tag span,body.th .proj-tag *{font-size:.875rem}
+body.home .gal.mosaic figcaption{font-size:.875rem!important}
+body.home .gal.mosaic figure.big figcaption{font-size:.95rem}
+body.th .how-t{font-size:.875rem}
+body.th .mc-lab{font-size:.875rem}
+body.home .hero3 .mc-row button{font-size:.875rem}
+@media(max-width:420px){body.home .hero3 .mc-row button{font-size:.875rem!important;padding:6px 6px;letter-spacing:-.02em}}
+@media(max-width:350px){body.home .hero3 .mc-row button{font-size:.875rem!important;padding:6px 4px}}
+body.th .how .steps .n{font-size:.875rem}
+@media(max-width:760px),(pointer:coarse){body.th .pieces label{min-height:44px;display:flex;align-items:center}}
+@media(max-width:380px){body.home .hero3 .mc-row{flex-wrap:wrap!important}}
+body.th #cpset,body.th #cpset.btn,body.th p.note button{font-size:.875rem!important}
+body.th p.cq-cap,body.th p.wz-count,body.th .wz-count,body.th .cq-cap{font-size:.875rem}
