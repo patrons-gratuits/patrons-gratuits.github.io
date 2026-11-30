@@ -81,19 +81,23 @@ html[data-wz-step="recap"] .wz-pair svg{max-height:32vh;width:100%;height:auto}
 @media(max-width:480px){.pv-ft button{flex:1 1 100%}}
 .wz-note{margin:.6rem 0;padding:.5rem .7rem;border-left:3px solid var(--acc,#d9480f);background:rgba(217,72,15,.07)}
 
-/* téléphone : « Face » et « Dos » de part et d'autre du croquis, pour laisser toute la hauteur à l'image */
+/* téléphone : « Face » et « Dos » en colonne sur le côté, pour laisser toute la largeur et la hauteur au croquis */
 @media(max-width:760px){
-  #sketchcard .cq-views{position:static;display:flex;justify-content:center;gap:10px;margin:2px 0 4px;z-index:2}
-  #sketchcard .cq-views button,#sketchcard .cq-views button:first-child,#sketchcard .cq-views button:last-child{min-width:72px;min-height:44px;padding:4px 16px;font-size:.9375rem;border-radius:999px;border:1px solid var(--ac);background:var(--card,#fff)}
+  #sketchcard{display:grid!important;grid-template-columns:50px minmax(0,1fr);column-gap:4px;align-items:center}
+  #sketchcard>.wz-pvhint{grid-column:1/-1;grid-row:1}
+  #sketchcard>.cq-views{grid-column:1;grid-row:2;position:static;display:flex;flex-direction:column;gap:8px;margin:0;z-index:2}
+  #sketchcard .cq-views button,#sketchcard .cq-views button:first-child,#sketchcard .cq-views button:last-child{min-width:0;width:50px;min-height:44px;padding:4px 0;font-size:.8125rem;border-radius:12px;border:1px solid var(--ac);background:var(--card,#fff)}
   #sketchcard .cq-views button[aria-pressed="true"]{background:var(--ac);color:#fff}
-  body.th .card.wz-pv .cq-svg{max-height:32vh}
+  #sketchcard>svg{grid-column:2;grid-row:2;width:100%}
+  #sketchcard>.cq-leg,#sketchcard>.cq-cap,#sketchcard>.cq-note{grid-column:1/-1}
+  body.th .card.wz-pv .cq-svg{max-height:44vh}
   body.th .card.wz-pv.zoom .cq-svg{max-height:70vh}
   body.th .card.wz-pv.kb .cq-svg{max-height:13vh}
   body.th .card.wz-pv:not(.zoom) .cq-note{display:none}
 }
 
-/* téléphone : le croquis collé se réduit de moitié dès qu'on fait défiler, et retrouve sa taille en haut de page */
+/* téléphone : le croquis collé se réduit un peu au défilement (27 % de la hauteur d'écran) et retrouve sa taille en haut de page */
 @media(max-width:760px){
-  html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .cq-svg,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) #prev,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) svg.cq{max-height:15vh}
+  html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .cq-svg,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) #prev,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) svg.cq{max-height:27vh}
   html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .wz-pvhint,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .cq-cap,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .cq-leg{display:none}
 }
