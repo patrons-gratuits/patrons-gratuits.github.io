@@ -25,7 +25,7 @@
     bra: 'Si vous portez un soutien-gorge, ne descendez pas l’encolure dos de plus de 6 cm environ : l’attache deviendrait visible.',
     poc: 'Poches', pc: 'Dans les coutures de côté', pp: 'Passepoilées', nb: 'Nombre', n1: 'Une', n2: 'Deux',
     ang: 'Ouverture', a0: 'Horizontale', a1: 'Inclinée', a2: 'Très inclinée', a3: 'Verticale', ppHint: 'Plus délicates à coudre : une vidéo vous guide pas à pas.', ppTxt: 'Les poches passepoilées se coupent et se cousent avec le patron Poches passepoilées. Ce bouton l’ouvre déjà réglé pour votre robe : un passepoil, ouverture de 14 cm inclinée à %a°, %c, profondeur 14 cm. Sur le devant de la robe, le patron marque l’emplacement de l’ouverture : posez-y le cache du cadre, les deux bouts de sa fenêtre sur les deux petits traits.', ppBtn: 'Créer le patron des poches', ppPair: 'une paire', ppOne: 'une poche, côté droit une fois la robe portée',
-    face: 'Face', dos: 'Dos', leg: 'Dessin schématique dynamique : il suit vos choix d\'options.', alt: 'Croquis de la robe',
+    face: 'Face', dos: 'Dos', leg: 'Dessin schématique dynamique : il suit vos choix d’options.', alt: 'Croquis de la robe',
     rl_: 'Longueur', re: 'Encolure devant', rb: 'Encolure dos', rp: 'Poches', cm: 'cm'
   };
   var K = { mini: 1, moyenne: 1.55, longue: 2.3 };

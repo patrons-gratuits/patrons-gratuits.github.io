@@ -97,3 +97,13 @@ body.th .wz-empty{color:#b3261e;font-weight:600}
 }
 
 .wz-cal{margin:14px 0 6px;border:1px solid var(--bd,#cbd5dc);border-radius:10px;padding:8px 12px;background:var(--card,#fff)}.wz-cal summary{cursor:pointer;font-weight:600;color:var(--ac2,inherit)}.wz-cal[open] summary{margin-bottom:8px}
+/* Récapitulatif : téléchargement en tête, détail des mesures replié, petites pièces cochées */
+body.th .wz-pdfline{margin:.2em 0 .6em;font-size:.95rem}
+body.th .wz-ok{margin-left:.6rem;color:var(--ac);font-weight:700;font-size:.9rem;white-space:nowrap}
+body.th .wz-mesd{margin:.4em 0 .8em}
+body.th .wz-mesd>summary{cursor:pointer;color:var(--ac);font-weight:600;padding:6px 0}
+body.th .wz-mobsend{margin:.4em 0 .8em;font-size:.9rem}
+body.th .wz-mobsend .wz-link{display:inline;background:none;border:0;padding:0;margin:0;width:auto;font:inherit;color:var(--ac);text-decoration:underline;text-align:left;cursor:pointer;box-shadow:none}
+@media(min-width:761px){body.th .wz-mobsend{display:none}}
+body.th .wz-back{margin:0 0 .6rem;font-size:.95rem}
+body.th .wz-smallbox h3{margin-top:1.2em}

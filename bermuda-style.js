@@ -55,6 +55,8 @@
       var txt = (window.UNITS && window.UNITS.mode() === 'in') ? (Math.round(Math.ceil(cm / 91.44 * 8) / 8 * 1000) / 1000).toString().replace('.', /^en/i.test(document.documentElement.lang || '') ? '.' : ',') + ' yd' : (cm / 100).toFixed(2).replace('.', /^en/i.test(document.documentElement.lang || '') ? '.' : ',') + ' m';
       return '<h3>' + T.yt + '</h3><table class="wz-t"><tbody><tr><th scope="row">' + T.ym + '</th><td>' + txt + '</td></tr></tbody></table><p class="wz-note">' + T.yn + '</p>';
     },
+    pdfLine: function () { return /^en/i.test(document.documentElement.lang || '') ? 'This PDF contains the shorts. The pockets and small parts are downloaded below, one by one.' : 'Ce PDF contient le bermuda. Les poches et les petites pièces se téléchargent ci-dessous, une par une.'; },
+    from: function () { return /femme/.test(location.pathname) ? 'bermuda-femme' : 'bermuda-homme'; },
     links: function () { return []; },
     cartPdf: function () { },
     smalls: function () {

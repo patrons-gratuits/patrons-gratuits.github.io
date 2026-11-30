@@ -117,3 +117,41 @@ body.th header nav>a.marque span{white-space:nowrap;font:700 1.1rem/1.05 "Titres
 
 body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding-left:8px;padding-right:8px}
 .ppbox{margin-top:12px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}.ppbox p{margin:0 0 .6em;font-size:.92rem;line-height:1.4}.ppbox p:last-child{margin:0}
+/* Menu : libellé « Impression et partage » plus long, on élargit un peu l'en-tête et on resserre les liens pour rester sur une ligne sur ordinateur */
+@media(min-width:761px){body.th header nav{max-width:1220px;gap:4px 1px}body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 8px;font-size:.96rem}}
+/* Menu sur une seule ligne sur téléphone : bouton Menu, rubriques repliées */
+.burger{display:none}
+@media(max-width:760px){
+ html.js body.th header nav{flex-wrap:wrap;gap:4px 8px}
+ html.js body.th header nav>a.marque{order:0;margin-right:auto}
+ html.js body.th .lang{order:1;margin-left:0}
+ html.js .burger{display:inline-flex;align-items:center;gap:6px;order:2;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:5px 12px;font:600 .9rem/1.2 inherit;font-family:inherit;cursor:pointer}
+ html.js .burger::before{content:"";width:14px;height:10px;background:linear-gradient(#fff 0 0) 0 0/100% 2px no-repeat,linear-gradient(#fff 0 0) 0 50%/100% 2px no-repeat,linear-gradient(#fff 0 0) 0 100%/100% 2px no-repeat}
+ html.js body.th .brk{display:none}
+ html.js body.th header nav>a:not(.marque),html.js body.th header nav>details{display:none}
+ html.js body.th header nav.open>a:not(.marque),html.js body.th header nav.open>details{display:block;flex-basis:100%;order:3}
+ html.js body.th header nav.open>a:not(.marque),html.js body.th header nav.open details.dd>summary{padding:10px 8px;font-size:1rem;border-radius:8px}
+ html.js body.th header nav.open details.dd .dm{position:static;box-shadow:none;background:rgba(255,255,255,.08);border:0;margin:0 0 4px 12px;padding:2px 0}
+ html.js body.th header nav.open details.dd .dm a{color:#fff;display:block;padding:8px 10px;font-size:.95rem}
+ html.js body.th header nav.open details.dd .dm a:hover{background:rgba(255,255,255,.14)}
+ html.js body.th header nav.open details.dd .dm a.on{color:#fff;font-weight:700;background:none}
+}
+@media(max-width:760px){
+ html.js body.th header nav{padding:8px 12px;flex-wrap:wrap}
+ html.js body.th header nav>a.marque span{font-size:1.05rem;padding:5px 2px 10px 3px}
+ html.js .marque img{width:30px;height:30px}
+ html.js body.th .lang a,html.js body.th .lang span{padding:3px 9px}
+ html.js .burger{padding:4px 10px;font-size:.85rem;gap:5px}
+}
+@media(max-width:360px){html.js body.th header nav>a.marque span{font-size:.95rem}html.js .burger{padding:4px 8px}}
+@media(max-width:345px){html.js .burger{font-size:0;gap:0;padding:6px 9px}html.js .burger::before{margin:0}}
+@media(max-width:760px){html.js body.th button.burger{width:auto;min-width:0;height:auto;min-height:0;margin:0;flex:none;font-size:.85rem;line-height:1.2;padding:4px 10px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.7)}}
+@media(max-width:345px){html.js body.th button.burger{font-size:0;padding:6px 9px}}
+@media(max-width:345px){html.js body.th button.burger{font-size:0!important;padding:6px 9px!important}html.js body.th header nav>a.marque span{font-size:.9rem}html.js body.th .lang a,html.js body.th .lang span{padding:3px 7px}}
+/* Onglets des patrons sur téléphone : une seule ligne, qui défile horizontalement si elle déborde */
+@media(max-width:760px){body.th .tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}body.th .tabs::-webkit-scrollbar{display:none}body.th .tabs a{white-space:nowrap;flex:none}}
+/* Menu sur ordinateur et tablette : on resserre par paliers pour rester sur une seule ligne */
+@media(min-width:761px) and (max-width:1240px){body.th header nav{padding:10px 10px;gap:4px 0}body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 6px;font-size:.92rem}body.th header nav>a.marque span{font-size:1.2rem}body.th header nav>a.marque{margin-right:2px}}
+@media(min-width:761px) and (max-width:1000px){body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 4px;font-size:.86rem}body.th header nav>a.marque span{display:none}body.th .lang a,body.th .lang span{padding:3px 8px}}
+@media(min-width:761px) and (max-width:900px){body.th header nav{padding:10px 6px}body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 3px;font-size:.82rem}body.th .lang a,body.th .lang span{padding:3px 6px}}
+@media(min-width:761px) and (max-width:900px){body.th .brk{display:none}body.th .lang{order:2}body.th header nav>a,body.th header nav>details{order:1}}

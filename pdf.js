@@ -198,7 +198,7 @@
       y += rh(r, sz) - sz - 3; rule(y - 1, wA);
     });
     y += 14; text('Total : ' + total + ' pièce' + (total > 1 ? 's' : '') + ' à couper.', 0, y, 9);
-    y += 16; text('Imprimez à 100 % (sans mise à l\'échelle) et vérifiez le carré de contrôle de ' + (PAPER === 'letter' ? '2 in (5,08 cm)' : '5 x 5 cm') + ', en page ' + (L.test.page + 2) + '.', 0, y, 8);
+    y += 16; text('Imprimez à 100 % (sans mise à l’échelle) et vérifiez le carré de contrôle de ' + (PAPER === 'letter' ? '2 in (5,08 cm)' : '5 x 5 cm') + ', en page ' + (L.test.page + 2) + '.', 0, y, 8);
     return c;
   }
   function build1(pieces, opts) {
@@ -230,14 +230,14 @@
       if (pi === L.test.page) {
         const tx = L.test.x, ty = L.test.y;
         c += '0.5 w\n' + `${X(tx)} ${Y(ty + TSQ)} ${f(TSQ)} ${f(TSQ)} re S\n`;
-        const SQ = TSQ, tl = [[PAPER === 'letter' ? 'Carré 2 in (5,08 cm)' : 'Carré 5 × 5 cm', 8, 0], ['Imprimer à 100 %', 8, 12], ['(sans mise à l\'échelle)', 8, 22]];
+        const SQ = TSQ, tl = [[PAPER === 'letter' ? 'Carré 2 in (5,08 cm)' : 'Carré 5 × 5 cm', 8, 0], ['Imprimer à 100 %', 8, 12], ['(sans mise à l’échelle)', 8, 22]];
         const wl = []; (opts.lines || []).forEach(s => { let cur = ''; s.split(', ').forEach(part => { const t = cur ? cur + ', ' + part : part; if (cur && tw(t, 6.5) > SQ - 6) { wl.push(cur + ','); cur = part; } else cur = t; }); if (cur) wl.push(cur); });
         wl.forEach((s, i) => tl.push([s, 6.5, 40 + 9 * i]));
         const top = 12 - 5.8, bot = 12 + tl[tl.length - 1][2] + 1.5, sh = SQ / 2 - (top + bot) / 2;
         tl.forEach(t => { const w = tw(t[0], t[1]); text(t[0], tx + Math.max(2, (SQ - w) / 2), ty + 12 + t[2] + sh, t[1]); });
       }
       if (pi === 0 && !pg.items.length && L.tiled.length) { // page de contrôle seule : explication de l'assemblage
-        const msg = ['Certaines pièces sont trop grandes pour une page ' + pname() + ' : elles sont imprimées en plusieurs pages à assembler.'].concat(L.tiled.map(t => '- ' + t.name + ' : ' + t.cols + ' colonne(s) x ' + t.rows + ' ligne(s), soit ' + (t.cols * t.rows) + ' pages.'), ['Superposez les bandes grises de recouvrement de 1,5 cm sur la page voisine :', 'les lignes de la pièce doivent se prolonger exactement d\'une page à l\'autre. Collez ou scotchez.']);
+        const msg = ['Certaines pièces sont trop grandes pour une page ' + pname() + ' : elles sont imprimées en plusieurs pages à assembler.'].concat(L.tiled.map(t => '- ' + t.name + ' : ' + t.cols + ' colonne(s) x ' + t.rows + ' ligne(s), soit ' + (t.cols * t.rows) + ' pages.'), ['Superposez les bandes grises de recouvrement de 1,5 cm sur la page voisine :', 'les lignes de la pièce doivent se prolonger exactement d’une page à l’autre. Collez ou scotchez.']);
         msg.forEach((m, i) => text(m, 0, (L.test.y || 0) + TSQ + 40 + 12 * i, i ? 8 : 9));
       }
       for (const it of (pg.tile ? [pg.tile.it] : pg.items)) {

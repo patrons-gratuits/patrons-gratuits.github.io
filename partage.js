@@ -18,7 +18,7 @@
     bo: 'Open this design', so: 'The pattern opens with the same design and options.', ct: 'Copy as text',
     ft: 'Share and keep a record', sh1: 'Send this pattern as set up, with or without your measurements, by email, WhatsApp or text message.', sh2: 'One A4 page with your sketch, measurements and a link to reopen this pattern.', sh3: 'To paste them into your notes or a message.', cutxt: 'Copy my settings as text', intro: 'Whoever receives the link opens this pattern already set up, ready to download.', nameh: 'Shown to the recipient: ‘Claire’s measurements’.', fx: 'One printable page (A4) with your sketch, measurements, options and a link to reopen this pattern: ideal to archive or to give to your tailor. In the print window choose “Save as PDF”.',
     fiche: 'Summary sheet (print / PDF)', fh: 'Summary sheet', fd: 'Date', fl: 'Link to reopen this pattern with the same settings (measurements included)', fn: 'Notes', fs: 'Free pattern – patrons-gratuits.fr', fm: 'Tip: in the print window choose “Save as PDF” to archive.',
-    saved: 'Saved measurements', mine: 'My measurements', of: '{name}’s measurements', recv: 'Received measurements', loaded: 'Settings loaded. The summary is above; the PDF download buttons and the sheet to archive are right here.',
+    chg: 'change', saved: 'Saved measurements', mine: 'My measurements', of: '{name}’s measurements', recv: 'Received measurements', loaded: 'Settings loaded. The summary is above; the PDF download buttons and the sheet to archive are right here.',
     dm: '{name}’s measurements', dm0: 'measurements', pat: 'pattern', v: { s: 'plain', d: 'lined' }, sea: ['summer', 'mid-season'], len: { mini: 'mini', midi: 'midi' }
   } : {
     share: 'Partager', inc: 'Inclure mes mesures', warn: 'Ce lien contient vos mesures : ne l’envoyez qu’à une personne de confiance.',
@@ -32,7 +32,7 @@
     bo: 'Ouvrir ce modèle', so: 'Le patron s’ouvre avec le même modèle et les mêmes options.', ct: 'Copier en texte',
     ft: 'Partager et garder une trace', sh1: 'Envoyez ce patron réglé, avec ou sans vos mesures, par e-mail, WhatsApp ou SMS.', sh2: 'Une page A4 avec votre croquis, vos mesures et un lien pour rouvrir ce patron.', sh3: 'Pour les coller dans vos notes ou un message.', cutxt: 'Copier mes réglages en texte', intro: 'La personne qui reçoit le lien ouvre ce patron déjà réglé, prêt à télécharger.', nameh: 'Affiché chez le destinataire : « Mesures de Claire ».', fx: 'Une page imprimable (A4) avec votre croquis, vos mesures, vos options et un lien pour rouvrir ce patron : idéale pour archiver, ou pour la remettre à votre couturière ou à votre tailleur. Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».',
     fiche: 'Fiche récapitulative (imprimer / PDF)', fh: 'Fiche récapitulative', fd: 'Date', fl: 'Lien pour rouvrir ce patron avec les mêmes réglages (mesures comprises)', fn: 'Notes', fs: 'Patron gratuit – patrons-gratuits.fr', fm: 'Astuce : dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour archiver.',
-    saved: 'Mesures enregistrées', mine: 'Mes mesures', of: 'Mesures de {name}', recv: 'Mesures reçues', loaded: 'Réglages chargés. Le récapitulatif est au-dessus ; les boutons de téléchargement du PDF et la fiche à archiver sont ici.',
+    chg: 'changer', saved: 'Mesures enregistrées', mine: 'Mes mesures', of: 'Mesures de {name}', recv: 'Mesures reçues', loaded: 'Réglages chargés. Le récapitulatif est au-dessus ; les boutons de téléchargement du PDF et la fiche à archiver sont ici.',
     dm: 'mesures de {name}', dm0: 'des mesures', pat: 'patron', v: { s: 'simple', d: 'doublée' }, sea: ['été', 'demi-saison'], len: { mini: 'mini', midi: 'midi' }
   };
   var $ = function (id) { return document.getElementById(id); };
@@ -106,7 +106,7 @@
     '.shx-expl{font-size:13px;color:#444}.shx-intro{margin:0 0 8px;font-size:.92rem}.shx-hint{display:block;font-size:.8rem;color:var(--mut,#56707d);margin-top:3px}' +
     '.shx-fbox h3{margin:0 0 8px;font-size:1rem}.shx-row{margin:0 0 10px}.shx-row:last-of-type{margin-bottom:0}.shx-row p{margin:4px 0 0;font-size:13px}.shx-row .cpuser{margin:0}' +
     '.shx-fbox .shx-row button{width:100%!important;background:#fff!important;color:#2f5867!important;border:2px solid #3d6f81!important;font-weight:600}.shx-fbox .shx-row button:hover{background:#e4eef1!important}.shx-fbox h3{margin-top:2px!important}' +
-    '.cpuser:empty{display:none}body #cpset,body.th #cpset{width:auto!important;display:inline!important;background:none!important;border:0!important;padding:0!important;margin:0!important;color:var(--ac,#3d6f81)!important;text-decoration:underline;font:inherit!important;font-size:13px!important;cursor:pointer;box-shadow:none!important}body.th .shx-fbox #cpuser,.shx-fbox #cpuser{width:100%!important;background:#fff!important;color:#2f5867!important;border:2px solid #3d6f81!important;font-weight:600!important}' +
+    '.shx-who{margin:0 0 .8rem;padding:6px 10px;background:var(--sand,#f3ede4);border-radius:8px;font-size:.95rem}.cpuser:empty{display:none}body #cpset,body.th #cpset{width:auto!important;display:inline!important;background:none!important;border:0!important;padding:0!important;margin:0!important;color:var(--ac,#3d6f81)!important;text-decoration:underline;font:inherit!important;font-size:13px!important;cursor:pointer;box-shadow:none!important}body.th .shx-fbox #cpuser,.shx-fbox #cpuser{width:100%!important;background:#fff!important;color:#2f5867!important;border:2px solid #3d6f81!important;font-weight:600!important}' +
     '.shx-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;background:#2b2b2b;color:#fff;padding:10px 16px;border-radius:10px;max-width:90vw;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}' +
     '@media(max-width:760px){.shx-ov{align-items:flex-end;padding:0}.shx-dlg{border-radius:14px 14px 0 0;max-width:none}}';
   var ICON = '<svg class="shx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
@@ -289,9 +289,27 @@
     var shb = $('cpshare'); if (!shb) { init(); shb = $('cpshare'); }
     if (shb) row(shb, T.sh1);
     var b = document.createElement('button'); b.type = 'button'; b.id = 'shx-fbtn'; b.textContent = T.fiche; b.addEventListener('click', fiche); row(b, T.sh2);
-    var d1 = $('dl1'), d1p = d1 && d1.closest('p'); if (d1p && d1p.parentNode === dls) dls.insertBefore(bx, d1p.nextSibling); else dls.appendChild(bx);
+    var d1 = $('dl1'), d1p = d1 && d1.closest('p'), sb = dls.querySelector('.wz-smallbox'); if (sb) dls.insertBefore(bx, sb.nextSibling); else if (d1p && d1p.parentNode === dls) dls.insertBefore(bx, d1p.nextSibling); else dls.appendChild(bx);
   }
 
+  /* patron rouvert après « Je couds pour… » : les mesures reçues reprennent la place de la sauvegarde de la page */
+  function showReceived() {
+    var o = sget(), cs = o.sets.filter(function (x) { return x.id === o.cur; })[0];
+    if (!cs || !/^r\d/.test(cs.id) || !ids().length) return;
+    setForm(cs.vals);
+    var form = $('form'); if (!form || $('shx-who')) return;
+    var p = document.createElement('p'); p.className = 'shx-who'; p.id = 'shx-who'; p.appendChild(document.createTextNode(cs.label + ' — '));
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'shx-lnk'; b.textContent = T.chg; b.addEventListener('click', open); p.appendChild(b);
+    form.insertBefore(p, form.firstChild);
+    var tm = null;
+    document.addEventListener('input', function (e) {
+      if (!e.target || !e.target.id || e.target.id.indexOf('v_') !== 0) return;
+      clearTimeout(tm); tm = setTimeout(function () {
+        var st = sget(), c = st.sets.filter(function (x) { return x.id === st.cur; })[0], f = readForm();
+        if (c && f && /^r\d/.test(c.id)) { Object.keys(f).forEach(function (k) { c.vals[k] = f[k]; }); sset(st); }
+      }, 400);
+    });
+  }
   function init() {
     if ($('cpshare')) return;
     var cs = $('cpset'); if (!cs) return;
@@ -303,7 +321,7 @@
   window.PARTAGE = { urls: URLS, decode: decode, data: data, link: link };
   function start() {
     if (!$('shx-css')) { var st = document.createElement('style'); st.id = 'shx-css'; st.textContent = css; document.head.appendChild(st); }
-    init(); addFicheBtn(); setTimeout(receive, 400); window.addEventListener('hashchange', function () { if (!$('shx-recv')) receive(); });
+    init(); addFicheBtn(); showReceived(); setTimeout(receive, 400); window.addEventListener('hashchange', function () { if (!$('shx-recv')) receive(); });
   }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
