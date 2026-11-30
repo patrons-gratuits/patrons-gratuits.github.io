@@ -52,7 +52,7 @@ function hintOf(n,ty){const s=ty!=='simple';
  case 'H_poche':return s?'from 8 to 50 cm':'from 5 to 50 cm';
  case 'L_poche':return s?'from 8 to 40 cm':'from 5 to 40 cm';
  case 'A_biseau_entree':return 'the taller the pocket, the greater the angle can be';
- case 'H_revers':return ty==='sou1'?'from 1.5 cm to half the height (10 cm maximum)':s?'at least 1.5 cm, at least 0.3 cm more than the fold-under allowance, and at most half the height (10 cm maximum)':'from 1.5 cm to half the pocket height';
+ case 'H_revers':return ty==='sou1'?'from 1.5 cm to half the height (10 cm maximum)':s?'at least 1.5 cm and at most half the height (10 cm maximum)':'from 1.5 cm to half the pocket height';
  case 'Val_repli_poche':return 'from 0 to 2 cm';
  case 'Prop_H_rabat':return '(as a proportion of pocket height, from 0.1 to 0.4)';
  case 'Add_L_rabat':return 'from 0 to 3 cm (flap width = pocket width + this extra)';
@@ -69,7 +69,7 @@ function renderVars(skip){if(!skip)FIELDS.forEach(([n])=>{const e=$('v_'+n);if(e
  $('avars').innerHTML=FIELDS.filter(f=>f[0]==='A_biseau_entree'&&ok(f)).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
  const SH=['Prop_angle_coupe','Prop_angle_arrondi'],ORD=['H_poche','L_poche','H_revers','Prof_soufflet_lat','Prof_pli_central','Val_repli_poche','GenRHP'];
  $('svars').innerHTML=FIELDS.filter(f=>SH.includes(f[0])&&ok(f)).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
- $('vars').innerHTML=FIELDS.filter(f=>f[0]!=='A_biseau_entree'&&f[0]!=='GenRHP'&&!SH.includes(f[0])&&ok(f)).sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0])).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
+ $('vars').innerHTML=FIELDS.filter(f=>f[0]!=='A_biseau_entree'&&f[0]!=='GenRHP'&&f[0]!=='Val_repli_poche'&&!SH.includes(f[0])&&ok(f)).sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0])).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
  $('rvars').innerHTML=FIELDS.filter(f=>f[5]==='rab').map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
  document.querySelectorAll('#avars input,#svars input,#vars input,#advvars input,#rvars input').forEach(i=>i.addEventListener('input',draw))}
 const SIDES=[['d','Right pocket'],['g','Left pocket'],['gd','Both (a pair)']];
@@ -117,7 +117,7 @@ function cutFeasible(ov,seam,m){const L=ov.L_poche,H=ov.H_poche;
  const ps=[];for(let p=0.5;p<=L/4+1e-9;p+=0.1){const q=Math.round(p*10)/10;if(cutOK(Object.assign({},ov,{Prof_soufflet_lat:q}),seam))ps.push(q)}
  if(ps.length){const [a,b]=span(ps);m.Prof_soufflet_lat='With these bevelled corners, the gusset depth must be between '+fm(a)+' and '+fm(b)+' cm (or reduce the bevelled corners).';return}
  const cs=[];for(let c=0.02;c<=0.4501;c+=0.01){const q=Math.round(c*100)/100;if(q*H<=L/2&&cutOK(Object.assign({},ov,{Prop_angle_coupe:q}),seam))cs.push(q)}
- m.Prop_angle_coupe=cs.length?'With this gusset depth, the bevelled corner size must be between '+fm(cs[0])+' and '+fm(cs[cs.length-1])+'.':'This combination of dimensions is not feasible: change the gusset depth, the fold-under allowance or the dimensions.'}
+ m.Prop_angle_coupe=cs.length?'With this gusset depth, the bevelled corner size must be between '+fm(cs[0])+' and '+fm(cs[cs.length-1])+'.':'This combination of dimensions is not feasible: change the gusset depth or the dimensions.'}
 function check(ov,seam,forms){const m={},H=ov.H_poche,L=ov.L_poche,ty=cur,s=ty!=='simple',ids=forms.map(f=>f.id);
  const hmin=s?8:5,lmin=s?8:5;
  if(!(H>=hmin&&H<=50))m.H_poche='Between '+hmin+' and 50 cm.';
@@ -126,9 +126,8 @@ function check(ov,seam,forms){const m={},H=ov.H_poche,L=ov.L_poche,ty=cur,s=ty!=
  else if(H>=5&&L>=5&&L*Math.tan(ov.A_biseau_entree*Math.PI/180)>0.5*H+1e-9)m.A_biseau_entree='Too steep for a pocket of '+fm(H)+' × '+fm(L)+' cm: '+fm(Math.min(25,Math.floor(Math.atan(0.5*H/L)*180/Math.PI*10)/10))+'° at most.';
  if(!m.A_biseau_entree&&ty!=='simple'&&ty!=='sou1'&&ov.A_biseau_entree>0){const okA=a=>{try{const o=Object.assign({},ov,{A_biseau_entree:a});const {list}=chosen();return ![...new Set(list.map(x=>x.blk))].some(b=>{const res=PatternEngine.computeBlock(DATA,b,o);const only=list.filter(x=>x.blk===b).map(x=>x.n);return PatternEngine.computePieces(res,{seamWidth:0,only}).filter(p=>only.includes(p.name)).some(p=>selfX(p.poly))})}catch(e){return false}};
   if(!okA(ov.A_biseau_entree)){let a=Math.floor(ov.A_biseau_entree*2)/2;while(a>0&&!okA(a))a-=0.5;m.A_biseau_entree='Trop forte pour cette poche et ce revers : '+fm(Math.max(0,a))+'° at most.'}}
- if(!(ov.Val_repli_poche>=0&&ov.Val_repli_poche<=2))m.Val_repli_poche='Between 0 and 2 cm.';
  if(s){const lo=ty==='sou1'?1.5:Math.max(1.5,(ov.Val_repli_poche||0)+0.3),hi=Math.min(H/2,10);
-  if(!(ov.H_revers>=lo-1e-9&&ov.H_revers<=hi+1e-9))m.H_revers=lo<=hi?'Between '+fm(Math.ceil(lo*10)/10)+' cm (fold-under allowance + 0.3 cm) and '+fm(hi)+' cm.':'Not possible with this fold-under allowance and height: reduce the allowance.'}
+  if(!(ov.H_revers>=lo-1e-9&&ov.H_revers<=hi+1e-9))m.H_revers=lo<=hi?'Between '+fm(Math.ceil(lo*10)/10)+' cm and '+fm(hi)+' cm.':'Not possible with this pocket height: increase the height.'}
  else if(!(ov.H_revers>=1.5&&ov.H_revers<=H/2))m.H_revers='Between 1.5 cm and half the pocket height'+(H>=5?' (i.e. '+fm(H/2)+' cm at most).':'.');
  const rmax=ty==='lat'?0.45*L:(ty==='cen'||ty==='dbl')?0.3*L:L/2;
  if(ids.includes('cut')&&!(ov.Prop_angle_coupe>=0.02&&ov.Prop_angle_coupe<=0.45&&ov.Prop_angle_coupe*H<=L/2))m.Prop_angle_coupe='Between 0.02 and 0.45 (e.g. 0.25), and bevelled corner size ≤ half the width.';

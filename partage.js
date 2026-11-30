@@ -273,7 +273,7 @@
     setTimeout(function () { window.print(); }, 150);
   }
   function addVpLink() {
-    var d1 = $('dl1'); if (!d1 || document.querySelector('.vp-how')) return;
+    var d1 = ($('dl1') || document.querySelector('.cdl1')); if (!d1 || document.querySelector('.vp-how')) return;
     var host = d1.closest('p') || d1.parentNode, en = /^en/i.test(document.documentElement.lang || '');
     var sm = document.createElement('small'); sm.className = 'vp-how'; sm.style.cssText = 'display:block;margin-top:4px';
     sm.innerHTML = '<a href="videoprojection.html">' + (en ? 'How?' : 'Comment faire ?') + '</a>';
@@ -281,15 +281,16 @@
   }
   function addFicheBtn() {
     addVpLink();
-    if ($('shx-fbtn')) return; var dls = document.querySelector('.wz-dls'); if (!dls) return;
+    if ($('shx-fbox')) return; var dls = document.querySelector('.wz-dls'); if (!dls) return;
     if (!$('shx-css')) { var st = document.createElement('style'); st.id = 'shx-css'; st.textContent = css; document.head.appendChild(st); }
-    var bx = document.createElement('div'); bx.className = 'shx-fbox';
-    bx.innerHTML = '<h3>' + esc(T.ft) + '</h3>';
+    var bx = document.createElement('div'); bx.className = 'shx-fbox'; bx.id = 'shx-fbox';
+    var smallBlk = dls.hasAttribute('data-small');   /* petites pièces : Partager seul, sans fiche récapitulative */
+    bx.innerHTML = smallBlk ? '' : '<h3>' + esc(T.ft) + '</h3>';
     function row(btn, txt, extra) { var r = document.createElement('div'); r.className = 'shx-row'; r.appendChild(btn); if (extra) r.appendChild(extra); var p = document.createElement('p'); p.textContent = txt; r.appendChild(p); bx.appendChild(r); }
     var shb = $('cpshare'); if (!shb) { init(); shb = $('cpshare'); }
     if (shb) row(shb, T.sh1);
-    var b = document.createElement('button'); b.type = 'button'; b.id = 'shx-fbtn'; b.textContent = T.fiche; b.addEventListener('click', fiche); row(b, T.sh2);
-    var d1 = $('dl1'), d1p = d1 && d1.closest('p'), sb = dls.querySelector('.wz-smallbox'); if (sb) dls.insertBefore(bx, sb.nextSibling); else if (d1p && d1p.parentNode === dls) dls.insertBefore(bx, d1p.nextSibling); else dls.appendChild(bx);
+    if (!smallBlk) { var b = document.createElement('button'); b.type = 'button'; b.id = 'shx-fbtn'; b.textContent = T.fiche; b.addEventListener('click', fiche); row(b, T.sh2); }
+    var d1 = ($('dl1') || document.querySelector('.cdl1')), d1p = d1 && d1.closest('p'), sb = dls.querySelector('.wz-smallbox'); if (sb) dls.insertBefore(bx, sb.nextSibling); else if (d1p && d1p.parentNode === dls) dls.insertBefore(bx, d1p.nextSibling); else dls.appendChild(bx);
   }
 
   /* patron rouvert après « Je couds pour… » : les mesures reçues reprennent la place de la sauvegarde de la page */

@@ -138,3 +138,6 @@ body.th .wz-rech3{margin-top:1.6em}
 
 /* photos de réalisations : une seule fois, à la première étape */
 html:not(.wz-first) body.th .below .toolph{display:none}
+
+/* bloc Impression des petites pièces : mêmes boutons pleine largeur que sur les vêtements */
+body.th .wz-print p>button#dl,body.th .wz-print p>button#dl1,body.th .wz-print p>button.cdl,body.th .wz-print p>button.cdl1{width:100%!important}

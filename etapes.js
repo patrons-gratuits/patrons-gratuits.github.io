@@ -67,6 +67,41 @@
     return out;
   }
 
+
+  /* --- petites pièces (poches, épaulettes, pattes de manches, cartouchière) : même bloc « Impression » que les vêtements --- */
+  function printBlock() {
+    if (!/(?:^|\/)(poches-simple|poches-soufflets-lateraux|poches-soufflet-central|poches-double-soufflet|poches-passepoilees|epaulettes|pattes-manches|cartouchiere)(?:\.html)?\/?$/.test(location.pathname)) return false;
+    var plain = /(poches-simple|poches-soufflets-lateraux|poches-soufflet-central|poches-double-soufflet|cartouchiere)/.test(location.pathname);   /* le rempli tient lieu de marge */
+    var dl = $('dl') || document.querySelector('.cdl'); if (!dl) return false;
+    var dl1 = $('dl1') || document.querySelector('.cdl1'), msg = $('msg') || document.querySelector('.cmsg');
+    var dlP = dl.closest('p'); if (!dlP || (dl1 && dlP.contains(dl1))) { var w = document.createElement('p'); dl.parentNode.insertBefore(w, dl); w.appendChild(dl); dlP = w; }
+    var dl1P = dl1 ? (dl1.closest('p') || dl1.parentNode) : null;
+    var tip = document.querySelector('.dltip');
+    var consult = null; Array.prototype.forEach.call(document.querySelectorAll('a[href$="imprimer.html"]'), function (a) { var p = a.closest('p'); if (p && !a.closest('nav,header,footer,.menu')) consult = p; });
+    var ml = document.querySelector('label[for="v_meas"],label[for^="ccal_"]');
+    var calN = ml ? calNodes(ml, false) : [], hs = [];
+    if (ml) { var hp = ml.previousElementSibling; if (hp && /^H[23]$/.test(hp.tagName)) hs.push(hp); }
+    var sn = seamNodes(false);
+    var sl = document.querySelector('label[for="v_seam"]');
+    if (sl && sl.parentNode.id !== 'seamwrap') { var q = sl.previousElementSibling; if (q && q.tagName === 'H2') hs.push(q); }
+    if (sl && sl.firstChild && sl.firstChild.nodeType === 3) sl.firstChild.nodeValue = sl.firstChild.nodeValue.replace(/^\s*(Marge de couture|Seam allowance)\s*/, '');
+    var anchor = tip || dlP;
+    var blk = document.createElement('div'); blk.className = 'wz-dls wz-print'; blk.setAttribute('data-small', '1');
+    blk.innerHTML = '<h2 class="wz-printh">' + L.print + '</h2>';
+    if (plain) { var hid = document.createElement('div'); hid.hidden = true; sn.forEach(function (n) { hid.appendChild(n); }); blk.appendChild(hid); }
+    else if (sn.length) { blk.insertAdjacentHTML('beforeend', '<h3>' + L.seam + '</h3>'); sn.forEach(function (n) { blk.appendChild(n); }); }
+    if (anchor.parentNode.insertBefore) anchor.parentNode.insertBefore(blk, anchor);
+    if (tip) blk.appendChild(tip);
+    blk.appendChild(dlP); if (dl1P) blk.appendChild(dl1P); if (msg) blk.appendChild(msg);
+    if (consult) blk.appendChild(consult);
+    var calBox = document.createElement('details'); calBox.className = 'wz-cal'; calBox.innerHTML = '<summary>' + L.calQ + '</summary>'; calN.forEach(function (n) { calBox.appendChild(n); });
+    blk.appendChild(calBox);
+    hs.forEach(function (h) { h.remove(); });
+    var cb = document.getElementById('cdlblk'); if (cb) { var h3 = cb.querySelector(':scope > h3'); if (h3) h3.remove(); }
+    calBox.addEventListener('input', function () { if (calBox.querySelector('.err:not(:empty)')) calBox.open = true; });
+    return true;
+  }
+
   /* --- petits patrons : réglages avancés repliés --- */
   function small() {
     var cals = Array.prototype.slice.call(document.querySelectorAll('label[for="v_meas"],label[for^="ccal_"]'));
@@ -82,7 +117,7 @@
       det.addEventListener('input', function () { if (det.querySelector('.err:not(:empty)')) det.open = true; });
     });
   }
-  if (!form || !C) { small(); return; }
+  if (!form || !C) { if (!printBlock()) small(); return; }
 
   /* --- formulaire par étapes --- */
   var KEY = C.key;
