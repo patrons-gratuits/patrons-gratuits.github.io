@@ -155,3 +155,9 @@ body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding-
 @media(min-width:761px) and (max-width:1000px){body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 4px;font-size:.86rem}body.th header nav>a.marque span{display:none}body.th .lang a,body.th .lang span{padding:3px 8px}}
 @media(min-width:761px) and (max-width:900px){body.th header nav{padding:10px 6px}body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 3px;font-size:.82rem}body.th .lang a,body.th .lang span{padding:3px 6px}}
 @media(min-width:761px) and (max-width:900px){body.th .brk{display:none}body.th .lang{order:2}body.th header nav>a,body.th header nav>details{order:1}}
+/* difficulté en mots (note 6) : texte d'au moins 14 px */
+body.th p.lvl.pg{font-size:1rem}
+body.th p.lvl.pg small,body.th .tile p.lvl small{font-size:.875rem}
+body.th .tile p.lvl{font-size:.875rem;white-space:normal;letter-spacing:.06em}
+body.th p.lvl .lvw{letter-spacing:0;font-weight:600;margin-left:.2em;font-size:.9375rem}
+body.th .tile p.lvl .lvw{font-size:.875rem}

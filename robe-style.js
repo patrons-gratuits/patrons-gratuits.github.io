@@ -88,7 +88,6 @@
       '<div id="st-pp"><p class="hint">' + T.ppHint + '</p><h3>' + T.nb + '</h3>' + chips('nb', [['1', T.n1], ['2', T.n2]]) +
       '<h3>' + T.ang + '</h3>' + chips('ang', [['0', T.a0], ['41.3', T.a1], ['65', T.a2], ['90', T.a3]]) + '<div id="st-ppbox" class="ppbox"><p id="st-pptxt"></p><p><a id="st-ppgo" class="btn" href="poches-passepoilees.html">' + T.ppBtn + '</a></p></div></div></fieldset></div>';
     root = sec;
-    var h2 = sec.querySelector('h2'); if (h2) h2.insertAdjacentHTML('beforebegin', '<p class="cq-lead">' + T.lead + '</p>'); else sec.insertAdjacentHTML('afterbegin', '<p class="cq-lead">' + T.lead + '</p>');
     sec.insertAdjacentHTML('beforeend', h);
     sec.addEventListener('change', onChange);
     sec.addEventListener('input', onInput);

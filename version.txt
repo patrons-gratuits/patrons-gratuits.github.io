@@ -21,3 +21,4 @@ build 2026-11-30 12:30 (lot 2: onglets unifies Creer/Mesures/Options/Couture/Sty
 build 2026-11-30 14:30 (lot 3: recapitulatif - telechargement en tete, phrase PDF, petites pieces cochees, lien retour, mesures recues, ligne Fentes, libelles reguliers, copier/coller dans Partager)
 build 2026-11-30 15:00 (note 3: phrase en deux etapes, robe Bea poche passepoilee en petite piece, page 404 a jour et bilingue)
 build 2026-11-30 15:45 (note 4: petites pieces en un seul PDF - cases a cocher, PDF A4 / une page, retrait des coches, from= et retour.js ; textes zone de telechargement)
+build 2026-11-30 16:15 (note 6: haut des pages titre-accroche-difficulte puis outil, description et photos sous l'outil, difficulte en mots, renvoi onglet Mesures dans Avant de commencer, croquis a droite, soutien-gorge femmes seulement, retour en haut a chaque etape, champs de meme largeur, aide pente d'epaule)

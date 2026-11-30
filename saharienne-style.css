@@ -1,7 +1,7 @@
 /* Étape « Style » de la saharienne : croquis et choix */
 #sketchcard{display:none}
-html[data-wz-step="style"] #sketchcard{display:block}
-html[data-wz-step="style"] .card.sticky:not(#sketchcard),html[data-wz-step="style"] .wz-pair .card.sticky:not(#sketchcard){display:none}
+html[data-wz-step="style"] #sketchcard,html[data-wz-step="intro"] #sketchcard{display:block}
+html[data-wz-step="style"] .card.sticky:not(#sketchcard),html[data-wz-step="style"] .wz-pair .card.sticky:not(#sketchcard),html[data-wz-step="intro"] .card.sticky:not(#sketchcard),html[data-wz-step="intro"] .wz-pair .card.sticky:not(#sketchcard){display:none}
 #sketchcard .cq-svg{display:block;width:100%;height:auto}
 @media(min-width:761px){#sketchcard .cq-svg{max-height:calc(100vh - 130px)}}
 .cq-views{display:flex;gap:0;justify-content:center;margin-bottom:10px}

@@ -32,7 +32,6 @@
     build: function (sec) {
       var a = function (href, txt, on) { return '<a href="' + href + '"' + (on ? ' aria-current="page"' : '') + ' style="display:inline-block;margin:0 .5em .4em 0;padding:.4em .8em;border:1px solid #2A7F96;border-radius:.5em;text-decoration:none;' + (on ? 'background:#2A7F96;color:#fff;font-weight:700' : 'color:#2A7F96;font-weight:600') + '">' + txt + '</a>'; };
       sec.insertAdjacentHTML('beforeend', '<div class="pieces" style="margin-bottom:1em"><h3 style="margin:.2em 0">' + T.who + '</h3>' + a('bermuda-homme.html', T.gm, T.g === 'homme') + a('bermuda-femme.html', T.gf, T.g === 'femme') + '</div>');
-      sec.insertAdjacentHTML('beforeend', '<p class="cq-lead">' + T.lead + '</p>');
       ['w_P_Coupe', 'w_P_Plis', 'w_P_AuDessusGenou', 'w_bas', 'bm-hem', 'cqcard', 'bm-consigne', 'pk'].forEach(function (id) {
         var n = $(id); if (n) sec.appendChild(n);
       });

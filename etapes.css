@@ -113,3 +113,11 @@ body.th .wz-smd{color:var(--mu,#5a6b72);margin-left:.2rem}
 body.th .wz-smerr:empty{display:none}
 body.th .wz-smnote{margin-top:.8rem}
 body.th .wz-small label{font-weight:400}
+
+/* champs de mesures de même largeur ; aides sous le champ, 14 px au minimum */
+body.th .wz-step .fld .row{display:flex;align-items:center;gap:8px}
+body.th .wz-step .fld .row input{flex:0 0 11rem;width:11rem;max-width:100%}
+body.th .wz-aid{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;margin:.25rem 0 .1rem;font-size:.875rem;color:var(--mut)}
+body.th .wz-aid .wz-chk{margin:0;font-size:.875rem;padding:1px 8px}
+body.th .wz-aid2{display:block;margin-top:0}
+@media(min-width:761px){html[data-wz-step="m0"] body.th .fld.wz-sel,html[data-wz-step="m0"] .fld.wz-sel{grid-template-columns:minmax(0,1fr)}}

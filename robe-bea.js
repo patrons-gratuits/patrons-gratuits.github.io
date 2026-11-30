@@ -120,7 +120,7 @@
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([res.bytes], { type: 'application/pdf' })); a.download = single ? CFG.t.file1 : CFG.t.file; a.click();
   }
 
-  function level() { var l = $('lvl'); if (l) l.textContent = STY().poche === 'passepoil' ? '●●●○' : '●●○○'; }
+  function level() { var l = $('lvl'), w = $('lvlw'), pp = STY().poche === 'passepoil'; if (l) l.textContent = pp ? '●●●○' : '●●○○'; if (w) w.textContent = (/^en/i.test(document.documentElement.lang || '') ? (pp ? 'Intermediate' : 'Easy') : (pp ? 'Intermédiaire' : 'Facile')); }
   window.addEventListener('sah-style', function () { level(); draw(); });
   level();
   window.addEventListener('resize', function () { draw(); });

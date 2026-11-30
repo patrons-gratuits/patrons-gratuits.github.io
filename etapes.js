@@ -139,7 +139,13 @@
   
   var mids = C.measures, nM = STD ? 1 : mids.length;
   var ul = (C.intro.list && nM > 1 && !STD) ? '<ol class="wz-list">' + mids.map(function (id) { return '<li>' + labelText(id) + '</li>'; }).join('') + '</ol>' : '';
-  s0.insertAdjacentHTML('beforeend', (STD ? '<p>' + L.stdAfter + '</p><p>' + (STD.prioText || L.introPrio(STD.prio.length, C.measures.length - STD.prio.length, /robe/.test(document.body.getAttribute('data-modele') || location.pathname))) + '</p><p>' + L.introTape + (STD.genre === 'femme' ? L.introBra : '') + (STD.tapeExtra || '') + '</p>' : C.intro.lead + ul + C.intro.after) + (UI ? '' : '<div class="wz-resume" hidden></div>'));
+  s0.insertAdjacentHTML('beforeend', (STD ? '<p>' + L.stdAfter + '</p><p>' + (STD.prioText || L.introPrio(STD.prio.length, C.measures.length - STD.prio.length, /robe/.test(document.body.getAttribute('data-modele') || location.pathname))) + '</p><p>' + L.introTape + (/femme/.test(STD.genre) ? L.introBra : '') + (STD.tapeExtra || '') + '</p>' : C.intro.lead + ul + C.intro.after) + (UI ? '' : '<div class="wz-resume" hidden></div>'));
+  /* renvoi vers l'onglet Mesures : déplacé du haut de page vers la fin du texte de cette étape */
+  (function () {
+    var mp = document.querySelector('.tabs a[href*="mesures"]'); if (!mp) return;
+    var href = mp.getAttribute('href');
+    s0.insertAdjacentHTML('beforeend', '<p class="wz-mlink">' + (EN ? 'To take your measurements correctly, see the <a href="' + href + '">Measurements</a> tab.' : 'Pour bien prendre vos mesures, consultez l’onglet <a href="' + href + '">Mesures</a>.') + '</p>');
+  })();
   if (UI) sS.insertAdjacentHTML('beforeend', '<div class="wz-resume" hidden></div>');
 
   /* mesures */
@@ -288,7 +294,10 @@
     bNext.textContent = returnTo >= 0 ? L.back : (n === i0 ? L.start : (n === iR - 1 ? L.see : (UI && n === 0 ? L.nextM : L.next)));
     var rs = UI && document.querySelector('.wz-resume'); if (rs) rs.hidden = !(n === 0 && rs.dataset.has);
     nav.classList.toggle('single', !UI && n === 0);
-    if (!opts || !opts.quiet) { try { s.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { } var f = s.querySelector('input[type="number"]'); if (f && n > i0 && n <= iM && !s.dataset.std && !(window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) { try { f.focus({ preventScroll: true }); f.select(); } catch (e) { } } }
+    if (!opts || !opts.quiet) { try {
+        var anc = prog || s, hs = 0; Array.prototype.slice.call(document.querySelectorAll('.card.wz-pv')).forEach(function (c) { var cs = getComputedStyle(c); if (cs.position === 'sticky' && c.offsetHeight) hs = Math.max(hs, c.offsetHeight + 10); });
+        var tp = anc.getBoundingClientRect().top + (window.pageYOffset || 0) - hs - 8; window.scrollTo({ top: Math.max(0, tp), behavior: 'smooth' });
+      } catch (e) { } var f = s.querySelector('input[type="number"]'); if (f && n > i0 && n <= iM && !s.dataset.std && !(window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) { try { f.focus({ preventScroll: true }); f.select(); } catch (e) { } } }
   }
   window.WZ_RECAP = function () { go(iR); };
   window.WZ_BUILD_RECAP = function () { buildRecap(); return recap; };
@@ -508,5 +517,15 @@
     vv.addEventListener('resize', adj); vv.addEventListener('scroll', adj);
   }
 
+  /* aides sous chaque champ de mesure : fourchette et « à vérifier » sur une seule ligne ; pente d'épaule : conseil */
+  Array.prototype.slice.call(document.querySelectorAll('.wz-step .fld')).forEach(function (f) {
+    var lb = f.querySelector('label'), row = f.querySelector('.row'); if (!lb || !row) return;
+    var h = lb.querySelector('small.hint'), c = lb.querySelector('small.wz-chk'); if (!h && !c) return;
+    var d = document.createElement('div'); d.className = 'wz-aid';
+    if (h) { var sp = document.createElement('span'); sp.className = 'wz-rg'; sp.textContent = h.textContent.replace(/^\s*[—–-]\s*/, ''); d.appendChild(sp); h.parentNode.removeChild(h); }
+    if (c) { d.appendChild(c); }
+    row.parentNode.insertBefore(d, row.nextSibling);
+    if (/PenteEpaule$/.test(f.id)) { var t = document.createElement('div'); t.className = 'wz-aid wz-aid2'; t.textContent = EN ? 'If you are not sure, keep the suggested value.' : 'Si vous ne savez pas, gardez la valeur proposée.'; d.parentNode.insertBefore(t, d.nextSibling); }
+  });
   go(0, { quiet: true });
 })();

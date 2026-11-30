@@ -140,7 +140,7 @@
       '<fieldset><legend>' + T.low + '</legend>' + pocketGroup('pb', '', false) + '</fieldset>' +
       '<fieldset><legend>' + T.flaps + '</legend>' + chips('rab', [['p', T.fp], ['d', T.fdr], ['a', T.fa], ['c', T.fcc]]) + '<p class="hint">' + T.flaps_h + '</p></fieldset>' +
       '<p class="cq-links" id="st-links"></p></div>';
-    root = sec; var h2 = sec.querySelector('h2'); if (h2) h2.insertAdjacentHTML('beforebegin', '<p class="cq-lead">' + T.lead + '</p>'); else sec.insertAdjacentHTML('afterbegin', '<p class="cq-lead">' + T.lead + '</p>'); sec.insertAdjacentHTML('beforeend', h);
+    root = sec; sec.insertAdjacentHTML('beforeend', h);
     sec.addEventListener('change', onChange);
     $('st-vf').onclick = function () { setView('face'); };
     $('st-vd').onclick = function () { setView('dos'); };
