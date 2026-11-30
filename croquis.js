@@ -100,6 +100,8 @@ function pocket(m,xa,ya,w,h,typ,flap,pli,sh){
     btn(m,cx,fy+fh-(sh==='p'?2.3:2.6));}}
 var VB={face:'172 48 590 664',dos:'172 48 590 664'};
 var VBF={face:'183 46 569 640',dos:'183 46 569 640'};
+/* Fentes : la bande de tissu est foncée pour qu'elle se distingue mieux, surtout sur téléphone (le petit rectangle du bas de la fente de dos garde la couleur du tissu). */
+function dkSlit(t){return t?t.replace(/stroke="var\(--fabric\)"( stroke-width="6\.4")/g,'stroke="color-mix(in srgb, var(--fabric) 50%, black)"$1'):t;}
 function draw(sv,o,rab,view){
   genre(o.genre);
   var back=view==='dos',k=(back?'b':'f')+(o.man==='c'?'c':'l'),D=L[k];
@@ -117,7 +119,7 @@ function draw(sv,o,rab,view){
   if(o.genre==='f'&&o.belt==='1')out.push(xf(beltSvg(back),pin));
   out.push(D.sleeve);if(o.pmc)out.push(D.spocket);if(o.pat)out.push(D.tabs);
   if(D.mask)out.push(D.mask);if(o.epa)out.push(D.epa);out.push(D.collar);
-  if(o.fen==='c')out.push(D.slits,D.slitsHem);else{out.push(D.hem0);if(back&&o.fen==='d')out.push(D.slitD);}
+  if(o.fen==='c')out.push(dkSlit(D.slits),dkSlit(D.slitsHem));else{out.push(D.hem0);if(back&&o.fen==='d')out.push(dkSlit(D.slitD));}
   var vb=o.genre==='f'?VBF:VB;sv.setAttribute('viewBox',vb[view]||vb.face);
   sv.innerHTML=out.join('');}
 /* Ceinture à nouer de la saharienne femme : même dessin que celui de la robe saharienne (drawDress), à la taille de la veste. */
