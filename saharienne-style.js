@@ -26,7 +26,7 @@
     chestP: 'chest pockets: ', rchest: 'right chest: ', lchest: 'left chest: ', lowP: 'lower pockets: ', none: 'none', holder: 'pen and glasses holder', wflap: ' with flap', nflap: ' without flap', rflap: 'with flap', nrflap: 'without flap', facing: ' facing ', rRight: 'Right: ', rLeft: 'left: ',
     inw: ' folded inwards', outw: ' folded outwards',
     links: 'You will be able to customise each small piece at the end.', smTitle: 'Going further: customise each piece', smIntro: 'Each piece opens on its own page, already set for your jacket. If the setting suits you, just download the PDF. Otherwise, change the dimensions and shapes, then print the pattern of your choice.', smDl: 'Customise',
-    lEpa: 'Epaulettes', lPat: 'Sleeve tabs', lPmc: 'Sleeve pockets', lCart: 'Pen and glasses holder', lCh: 'Chest pockets', lLow: 'Lower pockets',
+    lEpa: 'Epaulettes', lPat: 'Sleeve tabs', lPmc: 'Sleeve pockets', lCart: 'Pen and glasses holder', lCh: 'Chest pockets', lChR: 'Right chest pocket', lChL: 'Left chest pocket', lLow: 'Lower pockets',
     rv: 'Version', rm: 'Sleeves', rf: 'Slits', rs: 'Small pieces', rr: 'Flaps', rch: 'Chest pockets', rlo: 'Lower pockets', rc: 'Pen and glasses holder',
     sep: 'To download separately:'
   } : {
@@ -46,7 +46,7 @@
     chestP: 'poches de poitrine : ', rchest: 'poitrine droite : ', lchest: 'poitrine gauche : ', lowP: 'poches du bas : ', none: 'aucune', holder: 'cartouchière', wflap: ' à rabat', nflap: ' sans rabat', rflap: 'avec rabat', nrflap: 'sans rabat', facing: ' ', rRight: 'Droite : ', rLeft: 'gauche : ',
     inw: ' tourné vers l’intérieur', outw: ' tourné vers l’extérieur',
     links: 'Vous pourrez personnaliser chaque petite pièce à la fin.', smTitle: 'Aller plus loin : personnaliser chaque pièce', smIntro: 'Chaque pièce s’ouvre sur sa propre page, déjà réglée pour votre saharienne. Si ce réglage vous convient, il suffit de télécharger le PDF. Sinon, modifiez les dimensions et les formes, puis imprimez le patron de votre choix.', smDl: 'Personnaliser',
-    lEpa: 'Épaulettes', lPat: 'Pattes de manches', lPmc: 'Poches de manches', lCart: 'Cartouchière', lCh: 'Poches de poitrine', lLow: 'Poches du bas',
+    lEpa: 'Épaulettes', lPat: 'Pattes de manches', lPmc: 'Poches de manches', lCart: 'Cartouchière', lCh: 'Poches de poitrine', lChR: 'Poche de poitrine droite', lChL: 'Poche de poitrine gauche', lLow: 'Poches du bas',
     rv: 'Version', rm: 'Manches', rf: 'Fentes', rs: 'Petites pièces', rr: 'Rabats', rch: 'Poches de poitrine', rlo: 'Poches du bas', rc: 'Cartouchière',
     sep: 'À télécharger séparément :'
   };
@@ -256,9 +256,10 @@
     var hasCart = o.pd === 'k' || o.pg === 'k'; if (hasCart) SM.push({ href: '', label: T.lCart, kind: 'cart' });
     var seen = {};
     function pq(t, r, sn) { var q = []; if (r) { var m = { d: 'rect', a: 'round', c: 'cut' }[o.rab]; if (m) q.push('rabat=' + m); } if ((t === 'c' || t === 'd') && sn) q.push('pli=' + (sn === 'e' ? 'e' : 'i')); return PAGES[t] + (q.length ? '?' + q.join('&') : ''); }
-    function addP(t, r, sn, pre, kind) { if (!PAGES[t]) return; var label = pre + ' (' + NAMES[t].toLowerCase() + ')'; var h = pq(t, r, sn); if (seen[h + kind]) return; seen[h + kind] = 1; add(h, label, kind); }
+    function addP(t, r, sn, pre, kind) { if (!PAGES[t]) return; var label = pre; var h = pq(t, r, sn); if (seen[h + kind]) return; seen[h + kind] = 1; add(h, label, kind); }
     if (o.same) addP(o.ps, o.psr, o.pss, T.lCh, 'chest');
-    else { addP(o.pd, o.pdr, o.pds, T.lCh, 'chest'); addP(o.pg, o.pgr, o.pgs, T.lCh, 'chest'); }
+    else if (o.pd === o.pg && o.pdr === o.pgr && o.pds === o.pgs) addP(o.pd, o.pdr, o.pds, T.lCh, 'chest');
+    else { addP(o.pd, o.pdr, o.pds, T.lChR, 'chest'); addP(o.pg, o.pgr, o.pgs, T.lChL, 'chest'); }
     addP(o.pb, o.pbr, o.pbs, T.lLow, 'low');
     lastLinks = []; lastSmall = SM;
     $('st-links').innerHTML = SM.length ? T.links : '';
@@ -267,6 +268,22 @@
   var last = null, lastLinks = [], lastSmall = [];
   /* cartouchière : modèle affiché, PDF A4 1:1 direct (même étalonnage d'impression que le patron de la veste) */
   var CART_CF = {"fr":{"title":"Cartouchière","names":{"Principale":"Principale","Poche":"Poche","Ruban":"Ruban","Thermocollant pièce principale":"Thermocollant"},"ann":{"Principale":"Tissu principal ou fantaisie - 8 boutonnières (traits rouges) pour le passage du ruban","Poche":"Tissu principal ou fantaisie","Ruban":"Tissu principal ou fantaisie - à passer dans les boutonnières de la Principale","Thermocollant pièce principale":"Thermocollant (à repasser sur l’envers de la Principale)"},"info":"Dimensions fixes : 12 x 12 cm, rempli 1,5 cm, sans marge (rempli)","pdf":"Cartouchière avec poche - patron A4 1:1","file":"cartouchiere-avec-poche.pdf"},"en":{"title":"Pen and glasses holder","names":{"Principale":"Main piece","Poche":"Pocket","Ruban":"Ribbon strip","Thermocollant pièce principale":"Fusible interfacing"},"ann":{"Principale":"Main or fancy fabric - 8 buttonholes (red lines) for the ribbon to pass through","Poche":"Main or fancy fabric","Ruban":"Main or fancy fabric - thread through the buttonholes of the Main piece","Thermocollant pièce principale":"Fusible interfacing (iron onto the wrong side of the Main piece)"},"info":"Fixed dimensions: 12 x 12 cm, fold-under allowance 1.5 cm, no seam allowance","pdf":"Pen and glasses holder with pocket - A4 pattern 1:1","file":"pen-and-glasses-holder-with-pocket.pdf"}};
+  /* cartouchière : pièces calculées (même calcul que son PDF), sans mise en page */
+  function cartExport(cb) {
+    var cf = CART_CF[EN ? 'en' : 'fr'];
+    function go() {
+      try {
+        var D = window.CART_DATA, E = window.PatternEngine, res = E.computeBlock(D, 0), all = E.computePieces(res, {});
+        var pcs = ['Principale', 'Poche', 'Ruban', 'Thermocollant pièce principale'].map(function (n) { return all.find(function (p) { return p.name === n; }); }).filter(Boolean);
+        var named = pcs.map(function (p) { return Object.assign({}, p, { name: cf.title + ' - ' + (cf.names[p.name] || p.name), note: cf.info, ann: cf.ann[p.name] || '', rlabel: cf.names[p.name] || p.name, fold: false }); });
+        cb(null, { named: named, dim: cf.info.replace(/^[^:]*: /, '').replace(/,.*$/, ''), info: cf.info });
+      } catch (e) { cb(e); }
+    }
+    if (window.CART_DATA) { go(); return; }
+    var sc2 = document.createElement('script'); sc2.src = (EN ? '../' : '') + 'cart_data.js?v=202611172200'; sc2.onload = go;
+    sc2.onerror = function () { cb(new Error('cart_data.js')); };
+    document.head.appendChild(sc2);
+  }
   function cartPdf() {
     var cf = CART_CF[EN ? 'en' : 'fr'], msg = $('msg');
     function go() {
@@ -387,10 +404,9 @@
       rows.push([T.flaps, ({ p: T.fp, d: T.fdr, a: T.fa, c: T.fcc })[o.rab]]);
       return rows;
     },
-    from: function () { return ROBE ? 'robe' : (FEM ? 'femme' : (PV === 'd' ? 'doublee' : 'saharienne')); },
-    pdfLine: function () { return EN ? 'This PDF contains the ' + (ROBE ? 'dress' : 'jacket') + '. The pockets and small parts are downloaded below, one by one.' : 'Ce PDF contient ' + (ROBE ? 'la robe' : 'la veste') + '. Les poches et les petites pièces se téléchargent ci-dessous, une par une.'; },
+    pdfLine: function () { return EN ? 'This PDF contains the ' + (ROBE ? 'dress' : 'jacket') + '. Small parts: below.' : 'Ce PDF contient ' + (ROBE ? 'la robe' : 'la veste') + '. Petites pièces : ci-dessous.'; },
     links: function () { return lastLinks.slice(); },
-    cartPdf: function () { cartPdf(); },
+    cartPdf: function () { cartPdf(); }, cartExport: cartExport,
     share: function () { return { v: lsGet() || {}, d: DEF, ver: PV }; },
     setShare: function (s, ver) {
       s = s || {};

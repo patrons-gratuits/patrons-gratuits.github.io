@@ -55,13 +55,12 @@
       var txt = (window.UNITS && window.UNITS.mode() === 'in') ? (Math.round(Math.ceil(cm / 91.44 * 8) / 8 * 1000) / 1000).toString().replace('.', /^en/i.test(document.documentElement.lang || '') ? '.' : ',') + ' yd' : (cm / 100).toFixed(2).replace('.', /^en/i.test(document.documentElement.lang || '') ? '.' : ',') + ' m';
       return '<h3>' + T.yt + '</h3><table class="wz-t"><tbody><tr><th scope="row">' + T.ym + '</th><td>' + txt + '</td></tr></tbody></table><p class="wz-note">' + T.yn + '</p>';
     },
-    pdfLine: function () { return /^en/i.test(document.documentElement.lang || '') ? 'This PDF contains the shorts. The pockets and small parts are downloaded below, one by one.' : 'Ce PDF contient le bermuda. Les poches et les petites pièces se téléchargent ci-dessous, une par une.'; },
-    from: function () { return /femme/.test(location.pathname) ? 'bermuda-femme' : 'bermuda-homme'; },
+    pdfLine: function () { return /^en/i.test(document.documentElement.lang || '') ? 'This PDF contains the shorts. Small parts: below.' : 'Ce PDF contient le bermuda. Petites pièces : ci-dessous.'; },
     links: function () { return []; },
     cartPdf: function () { },
     smalls: function () {
       var items = [];
-      [['pk1'], ['pk2']].forEach(function (p) { var a = $(p[0]); if (a && !a.hidden && a.getAttribute('href')) items.push({ href: a.getAttribute('href'), label: a.textContent.trim() }); });
+      [['pk1'], ['pk2']].forEach(function (p) { var a = $(p[0]); if (a && !a.hidden && a.getAttribute('href')) items.push({ href: a.getAttribute('href'), label: a.textContent.trim().replace(/\s*:.*$/, '') }); });
       return { title: T.smt, intro: T.smi, dl: '', items: items };
     },
     sepLabel: ''

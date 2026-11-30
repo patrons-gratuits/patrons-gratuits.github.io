@@ -164,15 +164,10 @@
     cartPdf: function () { },
     smalls: function () {
       if (st.poche !== 'passepoil') return { title: '', intro: '', dl: '', items: [] };
-      return EN ? { title: 'Going further: customise each piece', intro: 'Each piece opens on its own page, already set for your dress. If the setting suits you, just download the PDF. Otherwise, change the dimensions and shapes, then print the pattern of your choice.', dl: 'Customise', items: [{ href: ppHref(), label: 'Welt pockets' }] }
-        : { title: 'Aller plus loin : personnaliser chaque pièce', intro: 'Chaque pièce s’ouvre sur sa propre page, déjà réglée pour votre robe. Si ce réglage vous convient, il suffit de télécharger le PDF. Sinon, modifiez les dimensions et les formes, puis imprimez le patron de votre choix.', dl: 'Personnaliser', items: [{ href: ppHref(), label: 'Poches passepoilées' }] };
+      return EN ? { title: 'Small parts', intro: 'Each piece opens on its own page, already set for your dress. If the setting suits you, just download the PDF. Otherwise, change the dimensions and shapes, then print the pattern of your choice.', dl: 'Customise', items: [{ href: ppHref(), label: 'Welt pockets' }] }
+        : { title: 'Petites pièces', intro: 'Chaque pièce s’ouvre sur sa propre page, déjà réglée pour votre robe. Si ce réglage vous convient, il suffit de télécharger le PDF. Sinon, modifiez les dimensions et les formes, puis imprimez le patron de votre choix.', dl: 'Personnaliser', items: [{ href: ppHref(), label: 'Poches passepoilées' }] };
     },
-    from: function () { return 'robe-bea'; },
-    pdfLine: function () {
-      if (st.poche !== 'passepoil') return '';
-      var two = st.nb === 2;
-      return EN ? 'This PDF contains the dress. ' + (two ? 'The welt pockets are' : 'The welt pocket is') + ' downloaded below.' : 'Ce PDF contient la robe. ' + (two ? 'Les poches passepoilées se téléchargent' : 'La poche passepoilée se télécharge') + ' ci-dessous.';
-    },
+    pdfLine: function () { return st.poche !== 'passepoil' ? '' : (EN ? 'This PDF contains the dress. Small part: below.' : 'Ce PDF contient la robe. Petite pièce : ci-dessous.'); },
     sepLabel: ''
   };
 })();

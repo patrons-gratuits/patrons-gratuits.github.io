@@ -208,7 +208,7 @@ function draw(){syncFields();updateFracs();let r;try{r=compute()}catch(e){$('msg
   out+=`<text x="${off}" y="${(rowTop-.4*K).toFixed(3)}" font-size="${FS.toFixed(2)}" fill="currentColor">${lab}</text>`;
   off+=w+GAP});rowTop+=Math.max(...rw.map(x=>x.b.h))+ROWG});VW=best.mw;VH=best.th;
  $('lg_s').style.display=r.pcs.some(p=>p.sa)?'':'none';$('lg_d').style.display=r.pcs.some(p=>p.dot)?'':'none';$('lg_f').style.display=r.pcs.some(p=>(p.internal||[]).length)?'':'none';svg.setAttribute('viewBox',`-1 ${-1-FS*1.2} ${Math.max(VW,5)+2} ${Math.max(VH,5)+2+FS*1.2}`);svg.innerHTML=out}
-function download(single){let r;try{r=compute()}catch(e){$('msg').textContent=e.fieldErrors?'Corrigez les valeurs signalées en rouge.':cmx(e.message);return}if(!r.pcs.length){$('msg').textContent='Choisissez au moins une forme.';return}
+function exportPieces(single){let r=compute();if(!r.pcs.length){const e=new Error('Choisissez au moins une forme.');throw e}
  const fu=v=>(U==='cm'?fm(v):r2(v/K))+' '+U;const exl={Prof_soufflet_lat:'soufflet latéral',Prof_pli_central:'pli central'};const ex=(r.T.extra||[]).map(k=>', '+exl[k]+' '+fu(r.ov[k])).join('');
  const info=['H '+fu(r.ov.H_poche)+' x L '+fu(r.ov.L_poche)+ex+(r.pcs.some(p=>p.sa)?', marge '+fu(r.seam):', sans marge (rempli)')];
  let m=parseFloat($('v_meas').value);if(U==='in')m*=25.4;if(Math.abs(m-50)<0.2)m=50;const sc=(!single&&m>=40&&m<=60)?50/m:1;
@@ -219,9 +219,12 @@ function download(single){let r;try{r=compute()}catch(e){$('msg').textContent=e.
  if(A_>0){prm.push(['Entrée','biseautée, '+A_+' degrés']);prm.push(['Côté du biseau',{d:'poche droite',g:'poche gauche',gd:'les deux (une paire) : (a) poche gauche, (b) poche droite'}[sideId()]])}else prm.push(['Entrée','droite']);
  if(cur==='cen'||cur==='dbl'||cur==='sou2'){if(A_>0)prm.push(['Pli central',pliId()==='i'?'intérieur (pièces du devant coupées envers du tissu visible)':'extérieur'])}
  const fl=r.list.filter(x=>x.form&&x.form!=='Rabat').map(x=>x.form).filter((v,i,a)=>a.indexOf(v)===i);if(fl.length)prm.push(['Formes choisies',fl.join(', ')]);
+ return {named,info,prm,sc,dt,title:r.T.title,dim:'H '+fu(r.ov.H_poche).replace(/ \S+$/,'')+' × L '+fu(r.ov.L_poche)}}
+function download(single){let X;try{X=exportPieces(single)}catch(e){$('msg').textContent=e.fieldErrors?'Corrigez les valeurs signalées en rouge.':cmx(e.message);return}const {named,info,prm,sc,dt,title}=X;const r={T:{title}};
  const o=PatternPDF.build(named,{title:single?'Poche - patron en une page 1:1':'Poche - patron A4 1:1',lines:info,scale:sc,date:dt,single:!!single,recap:{title:r.T.title,params:prm}});
  $('msg').textContent=o.warnings.join(' ');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.bytes],{type:'application/pdf'}));a.download=single?'patron-poche-une-page.pdf':'patron-poche.pdf';a.click()}
+window.PG_EXPORT=function(o){if(o&&o.seam!=null&&$('v_seam')){$('v_seam').value=o.seam;}const X=exportPieces(false);return {named:X.named,dim:X.dim,info:X.info[0]}};
 document.querySelectorAll('#v_seam,#v_meas').forEach(i=>i.addEventListener('input',draw));$('dl').onclick=()=>download(false);$('dl1').onclick=()=>download(true);const MEAS0=$('meashint').textContent,CAL0=$('calnote').textContent;
 function updateUnitUi(init){const inch=U==='in';document.querySelectorAll('.ucm').forEach(e=>e.textContent=U);
  const sv=$('v_seam');sv.step=inch?'0.05':'0.1';sv.max=inch?'1.97':'5';if(init&&inch)sv.value=r2(fromCm(parseFloat(sv.value)));
