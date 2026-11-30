@@ -8,6 +8,7 @@
     doublee: ['saharienne-doublee.html', 'la saharienne doublée', 'the lined safari jacket'],
     femme: ['saharienne-femme.html', 'la saharienne femme', 'the women’s safari jacket'],
     robe: ['robe-saharienne.html', 'la robe saharienne', 'the safari dress'],
+    'robe-bea': ['robe-bea.html', 'la robe Béa', 'the Béa dress'],
     'bermuda-homme': ['bermuda-homme.html', 'le bermuda homme', 'the men’s Bermuda shorts'],
     'bermuda-femme': ['bermuda-femme.html', 'le bermuda femme', 'the women’s Bermuda shorts']
   };

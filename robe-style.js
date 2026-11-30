@@ -6,7 +6,7 @@
   var EN = /^en/i.test(document.documentElement.lang || '');
   var KEY = 'robe_bea_style_v1';
   var T = EN ? {
-    title: 'Your style', lead: 'Design a dress that suits you: the sketch shows each of your choices. The measurements come next.',
+    title: 'Your style', lead: 'Design your dress in two steps: 1. the style, 2. the measurements.',
     len: 'Length', mini: 'Mini', moy: 'Midi', lon: 'Maxi',
     rall: 'Starting length (no adjustment): %b, from the top of the shoulder to the hem. With your setting: %t.', rall0: 'no adjustment',
     lenInfo: '%n: %d, from the top of the shoulder to the hem', lenHint: 'To check, measure a dress you like, or measure on yourself from the top of the shoulder, next to the neck, down to where you want the hem, then adjust with the length setting.',
@@ -17,7 +17,7 @@
     face: 'Front', dos: 'Back', leg: 'Dynamic schematic drawing: it follows the options you choose.', alt: 'Sketch of the dress',
     rl_: 'Length', re: 'Front neckline', rb: 'Back neckline', rp: 'Pockets', cm: 'cm'
   } : {
-    title: 'Votre style', lead: 'Composez une robe qui vous ressemble : le croquis intègre chacun de vos choix. Viennent ensuite les mesures.',
+    title: 'Votre style', lead: 'Composez votre robe en deux étapes : 1. le style, 2. les mesures.',
     len: 'Longueur', mini: 'Mini', moy: 'Moyenne', lon: 'Longue',
     rall: 'Longueur de départ (sans rallonge) : %b, du haut de l’épaule au bas de la robe. Avec votre réglage : %t.', rall0: 'sans rallonge',
     lenInfo: '%n : %d, du haut de l’épaule au bas de la robe', lenHint: 'Pour vérifier, mesurez une robe que vous aimez, ou mesurez sur vous du haut de l’épaule, au ras du cou, jusqu’à l’endroit voulu, puis corrigez avec la rallonge.',
@@ -162,7 +162,17 @@
     },
     links: function () { return []; },
     cartPdf: function () { },
-    smalls: function () { return { title: '', intro: '', dl: '', items: [] }; },
+    smalls: function () {
+      if (st.poche !== 'passepoil') return { title: '', intro: '', dl: '', items: [] };
+      return EN ? { title: 'Going further: customise each piece', intro: 'Each piece opens on its own page, already set for your dress. If the setting suits you, just download the PDF. Otherwise, change the dimensions and shapes, then print the pattern of your choice.', dl: 'Customise', items: [{ href: ppHref(), label: 'Welt pockets' }] }
+        : { title: 'Aller plus loin : personnaliser chaque pièce', intro: 'Chaque pièce s’ouvre sur sa propre page, déjà réglée pour votre robe. Si ce réglage vous convient, il suffit de télécharger le PDF. Sinon, modifiez les dimensions et les formes, puis imprimez le patron de votre choix.', dl: 'Personnaliser', items: [{ href: ppHref(), label: 'Poches passepoilées' }] };
+    },
+    from: function () { return 'robe-bea'; },
+    pdfLine: function () {
+      if (st.poche !== 'passepoil') return '';
+      var two = st.nb === 2;
+      return EN ? 'This PDF contains the dress. ' + (two ? 'The welt pockets are' : 'The welt pocket is') + ' downloaded below.' : 'Ce PDF contient la robe. ' + (two ? 'Les poches passepoilées se téléchargent' : 'La poche passepoilée se télécharge') + ' ci-dessous.';
+    },
     sepLabel: ''
   };
 })();

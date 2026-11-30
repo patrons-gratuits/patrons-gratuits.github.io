@@ -10,7 +10,7 @@
   var VKEY = ROBE ? 'robesah_ver' : 'sahariennes_femme_ver';
   if (FEM) { try { if (localStorage.getItem(VKEY) === 'd') PV = 'd'; } catch (e) { } }
   var T = EN ? {
-    title: 'Your style', lead: 'Design a safari jacket that suits you: the sketch shows each of your choices. The measurements come next.',
+    title: 'Your style', lead: 'Design your safari jacket in two steps: 1. the style, 2. the measurements.',
     ver: 'Version', sea: 'Season', se: 'Summer', sd: 'Mid-season', seah: 'Summer: worn over a T-shirt or shirt.<br>Mid-season: a little more room for a shirt and a light sweater.', s: 'Simple', d: 'Lined', hs: 'One layer, the quickest to sew.', hd: '',
     sleeves: 'Sleeves and slits', ml: 'Long sleeves', mc: 'Short sleeves', mcn: 'Short sleeves are available on the simple jacket only.',
     slits: 'Slits', f0: 'None', fc: 'Side', fd: 'Back', soon: 'soon', pvTitle: 'Before downloading', pvSup: 'Stacked pieces', pvSupD: 'Linings, facings and interfacings are drawn on the piece they derive from. Fewer pages, slightly more to read.', pvSep: 'Separate pieces', pvSepD: 'Each piece has its own outline, including linings and interfacings. More pages, easier to read.', pvPlan: 'Assembly plan (page 1 of the PDF)', pvSepCap: 'Each piece is printed on its own pages.', pvCancel: 'Cancel', pvGo: 'Download the PDF', pvWait: 'Calculating…', modeH: 'Pieces on the printed sheets', modeSup: 'Stacked pieces', modeSupD: 'fewer pages; linings, facings and interfacings are traced onto the piece they come from (recommended)', modeSep: 'Separate pieces', modeSepD: 'every piece is cut out directly, nothing to trace', pgw: 'pages',
@@ -30,7 +30,7 @@
     rv: 'Version', rm: 'Sleeves', rf: 'Slits', rs: 'Small pieces', rr: 'Flaps', rch: 'Chest pockets', rlo: 'Lower pockets', rc: 'Pen and glasses holder',
     sep: 'To download separately:'
   } : {
-    title: 'Votre style', lead: 'Composez une saharienne qui vous ressemble : le croquis intègre chacun de vos choix. Viennent ensuite les mesures.',
+    title: 'Votre style', lead: 'Composez votre saharienne en deux étapes : 1. le style, 2. les mesures.',
     ver: 'Version', sea: 'Saison', se: 'Été', sd: 'Demi-saison', seah: 'Été : se porte sur un T-shirt ou une chemise.<br>Demi-saison : un peu plus d’ampleur pour une chemise et un pull léger.', s: 'Simple', d: 'Doublée', hs: 'Une épaisseur, la plus rapide à coudre.', hd: '',
     sleeves: 'Manches et fentes', ml: 'Manches longues', mc: 'Manches courtes', mcn: 'Les manches courtes sont proposées pour la saharienne simple.',
     slits: 'Fentes', f0: 'Aucune', fc: 'De côté', fd: 'De dos', soon: 'bientôt', pvTitle: 'Avant de télécharger', pvSup: 'Pièces superposées', pvSupD: 'Les doublures et entoilages sont tracés sur la pièce dont ils dérivent. Moins de pages, un peu plus de lecture.', pvSep: 'Pièces séparées', pvSepD: 'Chaque pièce a son propre tracé, y compris doublures et entoilages. Plus de pages, lecture simple.', pvPlan: 'Plan d’assemblage (page 1 du PDF)', pvSepCap: 'Chaque pièce est imprimée sur ses propres pages.', pvCancel: 'Annuler', pvGo: 'Télécharger le PDF', pvWait: 'Calcul en cours…', modeH: 'Pièces sur les pages imprimées', modeSup: 'Pièces superposées', modeSupD: 'moins de pages ; doublures, parementures et entoilages sont à décalquer sur la pièce dont elles dérivent (conseillé)', modeSep: 'Pièces séparées', modeSepD: 'chaque pièce est à découper directement, rien à décalquer', pgw: 'pages',
@@ -57,14 +57,14 @@
   Object.assign(T, EN ? { belt: 'Belt', b0: 'Without', b1: 'Tie belt', beltTxt: 'tie belt' } : { belt: 'Ceinture', b0: 'Sans', b1: 'À nouer', beltTxt: 'ceinture à nouer' });
   if (ROBE) {
     Object.assign(T, EN ? {
-      lead: 'Design a safari dress that suits you: the sketch reflects each of your choices. Measurements come next.',
+      lead: 'Design your dress in two steps: 1. the style, 2. the measurements.',
       len: 'Length', mini: 'Mini', midi: 'Midi', hs: 'One layer, the quickest to sew.', hd: 'The top is lined down to the hips.',
       seah: 'Summer: worn on its own, in a light fabric.<br>Mid-season: a little more room for a long-sleeved T-shirt or a thin jumper underneath.',
       empn: 'The shoulder yoke belongs to the lined dress.', belt: 'Belt', b0: 'Without', b1: 'Tie belt', hfen: 'For the midi, a slit makes walking easier.',
       alt: 'Sketch of the safari dress', sum: 'Your dress:', beltTxt: 'tie belt', rlen: 'Length',
       smTitle: 'Going further: customise each piece', smIntro: T.smIntro.replace(/your jacket/g, 'your dress')
     } : {
-      lead: 'Composez une robe saharienne qui vous ressemble : le croquis intègre chacun de vos choix. Viennent ensuite les mesures.',
+      lead: 'Composez votre robe en deux étapes : 1. le style, 2. les mesures.',
       len: 'Longueur', mini: 'Mini', midi: 'Midi', hs: 'Une épaisseur, la plus rapide à coudre.', hd: 'Le haut est doublé jusqu’aux hanches.',
       seah: 'Été : se porte seule, en tissu léger.<br>Demi-saison : un peu plus d’ampleur pour un T-shirt à manches longues ou un pull fin dessous.',
       empn: 'La pièce d’épaule est propre à la robe doublée.', belt: 'Ceinture', b0: 'Sans', b1: 'À nouer', hfen: 'Pour la midi, une fente aide à marcher.',
