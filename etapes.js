@@ -382,8 +382,9 @@
       '<p class="wz-smerr" role="alert"></p>';
     var boxes = [].slice.call(smallBox.querySelectorAll('input[type=checkbox]')), btns = [].slice.call(smallBox.querySelectorAll('.wz-smdl'));
     var errP = smallBox.querySelector('.wz-smerr'), ok = items.map(function () { return null; });
-    var lab = function () { btns[0].textContent = L.smBtn.replace('%p', paperName()); };
+    var lab = function () { btns[0].textContent = dl.textContent.trim() || L.smBtn.replace('%p', paperName()); btns[1].textContent = dl1.textContent.trim() || L.smBtn1; };   /* mêmes boutons que pour les grandes pièces */
     lab(); document.addEventListener('paperchange', function () { if (my === smSeq) lab(); });
+    setTimeout(function () { if (my === smSeq) lab(); }, 700);
     var upd = function () { var any = boxes.some(function (b, k) { return b.checked && ok[k] !== false; }); btns.forEach(function (b) { b.disabled = !any; }); };
     boxes.forEach(function (b, k) { b.addEventListener('change', function () { smOn[items[k].key] = b.checked; upd(); }); });
     items.forEach(function (x, k) {

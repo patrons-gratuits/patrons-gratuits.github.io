@@ -135,3 +135,6 @@ body.th .wz-smdl{margin:.3rem 0 0}
 html:not(.wz-first) body.th .below>p.sub,html:not(.wz-first) body.th main>p.lvl.pg{display:none}
 body.th .wz-small .wz-smn,body.th .wz-small label{font-weight:400}
 body.th .wz-rech3{margin-top:1.6em}
+
+/* photos de réalisations : une seule fois, à la première étape */
+html:not(.wz-first) body.th .below .toolph{display:none}
