@@ -70,7 +70,6 @@ function renderVars(skip){if(!skip)FIELDS.forEach(([n])=>{const e=$('v_'+n);if(e
  const SH=['Prop_angle_coupe','Prop_angle_arrondi'],ORD=['H_poche','L_poche','H_revers','Prof_soufflet_lat','Prof_pli_central','Val_repli_poche','GenRHP'];
  $('svars').innerHTML=FIELDS.filter(f=>SH.includes(f[0])&&ok(f)).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
  $('vars').innerHTML=FIELDS.filter(f=>f[0]!=='A_biseau_entree'&&f[0]!=='GenRHP'&&!SH.includes(f[0])&&ok(f)).sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0])).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
- {let av=$('advvars');if(!av){av=document.createElement('div');av.id='advvars';$('vars').insertAdjacentElement('afterend',av)}const g=FIELDS.filter(f=>f[0]==='GenRHP'&&ok(f)).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');const was=av.querySelector('details')&&av.querySelector('details').open;av.innerHTML=g?'<details class="wz-adv"'+(was?' open':'')+'><summary>Avancé</summary>'+g+'<p class="advexpl"><small>Part du revers repliée vers l’intérieur en haut de la poche. Gardez la valeur proposée si vous ne savez pas.</small></p></details>':''}
  $('rvars').innerHTML=FIELDS.filter(f=>f[5]==='rab').map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
  document.querySelectorAll('#avars input,#svars input,#vars input,#advvars input,#rvars input').forEach(i=>i.addEventListener('input',draw))}
 const SIDES=[['d','Poche droite'],['g','Poche gauche'],['gd','Les deux (une paire)']];
@@ -128,7 +127,6 @@ function check(ov,seam,forms){const m={},H=ov.H_poche,L=ov.L_poche,ty=cur,s=ty!=
  if(!m.A_biseau_entree&&ty!=='simple'&&ty!=='sou1'&&ov.A_biseau_entree>0){const okA=a=>{try{const o=Object.assign({},ov,{A_biseau_entree:a});const {list}=chosen();return ![...new Set(list.map(x=>x.blk))].some(b=>{const res=PatternEngine.computeBlock(DATA,b,o);const only=list.filter(x=>x.blk===b).map(x=>x.n);return PatternEngine.computePieces(res,{seamWidth:0,only}).filter(p=>only.includes(p.name)).some(p=>selfX(p.poly))})}catch(e){return false}};
   if(!okA(ov.A_biseau_entree)){let a=Math.floor(ov.A_biseau_entree*2)/2;while(a>0&&!okA(a))a-=0.5;m.A_biseau_entree='Trop forte pour cette poche et ce revers : '+fm(Math.max(0,a))+'° au maximum.'}}
  if(!(ov.Val_repli_poche>=0&&ov.Val_repli_poche<=2))m.Val_repli_poche='Entre 0 et 2 cm.';
- if(!(ov.GenRHP>=0&&ov.GenRHP<=2))m.GenRHP='Entre 0 et 2.';
  if(s){const lo=ty==='sou1'?1.5:Math.max(1.5,(ov.Val_repli_poche||0)+0.3),hi=Math.min(H/2,10);
   if(!(ov.H_revers>=lo-1e-9&&ov.H_revers<=hi+1e-9))m.H_revers=lo<=hi?'Entre '+fm(Math.ceil(lo*10)/10)+' cm (rempli + 0,3 cm) et '+fm(hi)+' cm.':'Impossible avec ce rempli et cette hauteur : diminuez le rempli.'}
  else if(!(ov.H_revers>=1.5&&ov.H_revers<=H/2))m.H_revers='Entre 1,5 cm et la moitié de la hauteur de poche'+(H>=5?' (soit '+fm(H/2)+' cm au maximum).':'.');

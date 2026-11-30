@@ -7,12 +7,12 @@
   var L = EN ? {
     prev: 'Previous', next: 'Next', start: 'Start', see: 'See the summary', back: 'Back to the summary',
     intro: 'Before you start', recap: 'Summary', adv: 'Advanced settings (optional)', advLead: 'Rarely changed: you can skip straight to the next step.',
-    ais: 'Ease allowances', pcs: 'Pieces to download', seam: 'Seam allowance', cal: 'Print calibration', calQ: 'Is the printed check square the wrong size? Adjust the calibration', mes: 'Measurements', edit: 'Edit', fill: 'To fill in', none: 'none', yes: 'yes', no: 'no',
+    ais: 'Ease allowances', pcs: 'Main pieces', print: 'Print', seam: 'Seam allowance', cal: 'Print calibration', calQ: 'Is the printed check square the wrong size? Adjust the calibration', mes: 'Measurements', edit: 'Edit', fill: 'To fill in', none: 'none', yes: 'yes', no: 'no',
     priv: 'Your measurements are kept only in this browser, on this device. Nothing is sent to the site.', clear: 'Clear my measurements',
     resume: 'Continue with your measurements from ', restart: 'Start over', nextM: 'Next: measurements', resumeS: 'Resume your measurements from ', hint: 'Tap the preview to enlarge or shrink it.', showPcs: 'Show the pattern pieces', hidePcs: 'Hide the pattern pieces',
     one: 'Your measurement', kofn: function (k, n) { return 'Measurement ' + k + ' of ' + n; },
     advSum: 'Advanced settings (optional): seam allowance, print calibration', advSumCal: 'Advanced settings (optional): print calibration',
-    smTitle: 'Small parts', smBtn: 'Selected parts: %p PDF', smBtn1: 'Selected parts: one-page PDF', smNote: 'Parts to design differently (shapes, sizes): see their own pages, in the Pockets, Epaulettes, Sleeve tabs and Pen and glasses holders menus.', smErr: 'unavailable', smPdf: 'Small parts - A4 1:1 pattern', smPdf1: 'Small parts - one-page 1:1 pattern', smFile: 'small-parts.pdf', smFile1: 'small-parts-one-page.pdf',
+    smTitle: 'Small pieces', smBtn: 'Selected parts: %p PDF', smBtn1: 'Selected parts: one-page PDF', smNote: 'Parts to design differently (shapes, sizes): see their own pages, in the Pockets, Epaulettes, Sleeve tabs and Pen and glasses holders menus.', smErr: 'unavailable', smPdf: 'Small parts - A4 1:1 pattern', smPdf1: 'Small parts - one-page 1:1 pattern', smFile: 'small-parts.pdf', smFile1: 'small-parts-one-page.pdf',
     showMes: 'Show my measurements', dlDone: '✓ downloaded', mobSend: 'To print, send yourself this pattern and open it on your computer.',
     b1: '1. Ready-to-wear: your standard size', sizeL: 'Your usual size (French, UK or US)', helpA: 'Don\u2019t know it? Start from your ', helpC: 'chest measurement', helpH: 'hip measurement', helpZ: '.', statL: 'Your height', fill: 'Fill in my measurements',
     b2: '2. Fitted: the 4 measurements to check first', b2p: 'Pre-filled from your size: correct them if needed.', b3: '3. Made to measure: the other measurements', b3p: 'Also pre-filled: correct those you can take.',
@@ -25,7 +25,7 @@
   } : {
     prev: 'Précédent', next: 'Suivant', start: 'Commencer', see: 'Voir le récapitulatif', back: 'Retour au récapitulatif',
     intro: 'Avant de commencer', recap: 'Récapitulatif', adv: 'Réglages avancés (facultatif)', advLead: 'Rarement modifiés : vous pouvez passer directement à la suite.',
-    ais: 'Aisances', pcs: 'Pièces à télécharger', seam: 'Marge de couture', cal: 'Étalonnage d’impression', calQ: 'Le carré de contrôle imprimé n’a pas la bonne taille ? Régler l’étalonnage', mes: 'Mesures', edit: 'Modifier', fill: 'À renseigner', none: 'aucune', yes: 'oui', no: 'non',
+    ais: 'Aisances', pcs: 'Grandes pièces', print: 'Impression', seam: 'Marge de couture', cal: 'Étalonnage d’impression', calQ: 'Le carré de contrôle imprimé n’a pas la bonne taille ? Régler l’étalonnage', mes: 'Mesures', edit: 'Modifier', fill: 'À renseigner', none: 'aucune', yes: 'oui', no: 'non',
     priv: 'Vos mesures sont gardées uniquement dans ce navigateur, sur cet appareil. Rien n’est envoyé au site.', clear: 'Effacer mes mesures',
     resume: 'Reprendre avec vos mesures du ', restart: 'Recommencer', nextM: 'Suivant : les mesures', resumeS: 'Reprendre vos mesures du ', hint: 'Touchez l’aperçu pour l’agrandir ou le réduire.', showPcs: 'Voir les pièces du patron', hidePcs: 'Masquer les pièces du patron',
     one: 'Votre mesure', kofn: function (k, n) { return 'Mesure ' + k + ' sur ' + n; },
@@ -105,6 +105,7 @@
   var lastP = msg.nextElementSibling;
   var piecesDiv = $('pieces') && $('pieces').querySelector('.grp') ? $('pieces') : null;
   var seamN = seamNodes(false), calN = calNodes(document.querySelector('label[for="v_meas"]'), false);
+  (function () { var sl = document.querySelector('label[for="v_seam"]'); if (sl && sl.firstChild && sl.firstChild.nodeType === 3) sl.firstChild.nodeValue = sl.firstChild.nodeValue.replace(/^\s*(Marge de couture|Seam allowance)\s*/, ''); })();   /* le titre de section suffit */
 
   var LBC = {};
   function labelText(id) { var l = form.querySelector('label[for="v_' + id + '"]'); if (!l) return LBC[id] || id; var c = l.cloneNode(true); c.querySelectorAll('small').forEach(function (s) { s.remove(); }); return c.textContent.replace(/\s+/g, ' ').trim(); }
@@ -140,11 +141,12 @@
   var mids = C.measures, nM = STD ? 1 : mids.length;
   var ul = (C.intro.list && nM > 1 && !STD) ? '<ol class="wz-list">' + mids.map(function (id) { return '<li>' + labelText(id) + '</li>'; }).join('') + '</ol>' : '';
   s0.insertAdjacentHTML('beforeend', (STD ? '<p>' + L.stdAfter + '</p><p>' + (STD.prioText || L.introPrio(STD.prio.length, C.measures.length - STD.prio.length, /robe/.test(document.body.getAttribute('data-modele') || location.pathname))) + '</p><p>' + L.introTape + (/femme/.test(STD.genre) ? L.introBra : '') + (STD.tapeExtra || '') + '</p>' : C.intro.lead + ul + C.intro.after) + (UI ? '' : '<div class="wz-resume" hidden></div>'));
-  /* renvoi vers l'onglet Mesures : déplacé du haut de page vers la fin du texte de cette étape */
+  /* renvoi vers l'onglet Mesures : affiché seulement à l'étape Mesures, au-dessus des champs */
+  var mlinkHTML = '';
   (function () {
     var mp = document.querySelector('.tabs a[href*="mesures"]'); if (!mp) return;
     var href = mp.getAttribute('href');
-    s0.insertAdjacentHTML('beforeend', '<p class="wz-mlink">' + (EN ? 'To take your measurements correctly, see the <a href="' + href + '">Measurements</a> tab.' : 'Pour bien prendre vos mesures, consultez l’onglet <a href="' + href + '">Mesures</a>.') + '</p>');
+    mlinkHTML = ('<p class="wz-mlink">' + (EN ? 'To take your measurements correctly, see the <a href="' + href + '">Measurements</a> tab.' : 'Pour bien prendre vos mesures, consultez l’onglet <a href="' + href + '">Mesures</a>.') + '</p>');
   })();
   if (UI) sS.insertAdjacentHTML('beforeend', '<div class="wz-resume" hidden></div>');
 
@@ -249,12 +251,12 @@
   var calBox = document.createElement('details'); calBox.className = 'wz-cal'; calBox.innerHTML = '<summary>' + L.calQ + '</summary>'; calN.forEach(function (n) { calBox.appendChild(n); });
 
   /* récapitulatif */
-  var sR = step('recap', L.recap, L.recap, 'recap');
+  var sR = step('recap', L.print, L.print, 'recap');
   var recap = document.createElement('div'); recap.className = 'wz-recap'; sR.appendChild(recap);
   var dls = document.createElement('div'); dls.className = 'wz-dls';
-  var pdfLine = document.createElement('p'); pdfLine.className = 'wz-pdfline'; pdfLine.hidden = true; dls.appendChild(pdfLine);
-  if (piecesDiv) { dls.insertAdjacentHTML('beforeend', '<h3>' + L.pcs + '</h3>'); dls.appendChild(piecesDiv); }
-  dls.insertAdjacentHTML('beforeend', '<h3>' + L.seam + '</h3>'); seamN.forEach(function (n) { dls.appendChild(n); });
+  var pdfLine = document.createElement('p'); pdfLine.className = 'wz-pdfline'; pdfLine.hidden = true;   /* phrase « Ce PDF contient… » supprimée : les sous-titres la remplacent */
+  dls.insertAdjacentHTML('beforeend', '<h3>' + L.seam + '</h3>'); seamN.forEach(function (n) { dls.appendChild(n); });   /* marge de couture : juste sous « Impression », elle vaut pour les grandes et les petites pièces */
+  dls.insertAdjacentHTML('beforeend', '<h3>' + L.pcs + '</h3>'); if (piecesDiv) dls.appendChild(piecesDiv);
   var tipP = dlP.previousElementSibling; if (tipP && tipP.classList.contains('dltip')) dls.appendChild(tipP); dls.appendChild(dlP); if (npgP) dls.appendChild(npgP); dls.appendChild(dl1P); dls.appendChild(msg);
   var mobSend = document.createElement('p'); mobSend.className = 'wz-mobsend'; mobSend.innerHTML = '<button type="button" class="wz-link">' + L.mobSend + '</button>'; mobSend.hidden = true; dls.appendChild(mobSend);
   var smallBox = document.createElement('div'); smallBox.className = 'wz-smallbox'; dls.appendChild(smallBox);
@@ -268,6 +270,7 @@
   form.appendChild(top); form.appendChild(stage); form.appendChild(nav); form.appendChild(priv);
   if (cbx && !document.body.contains(cbx)) form.appendChild(cbx);   /* case cachée « pièce d’épaule » (pages femme et robe) : elle était retirée avec le reste du formulaire */
 
+  if (mlinkHTML) { var sMes = steps.filter(function (x) { return x.dataset.kind === 'mes'; })[0]; if (sMes && sMes.firstElementChild) sMes.firstElementChild.insertAdjacentHTML('afterend', mlinkHTML); }
   var iR = steps.length - 1, iA = iR - 1, iM = C.model ? (sA ? iR - 2 : iR - 1) : iR - 3;
 
   /* --- navigation --- */
@@ -289,12 +292,13 @@
     cur = n;
     steps.forEach(function (s, i) { s.classList.toggle('on', i === n); });
     document.documentElement.setAttribute('data-wz-step', steps[n].dataset.k);
-    priv.hidden = steps[n].dataset.k !== 'intro';
+    priv.hidden = n !== 0;
+    document.documentElement.classList.toggle('wz-first', n === 0);
     if (n === iR) buildRecap();
     var pct = Math.round(100 * n / iR);
     bar.style.width = pct + '%'; prog.setAttribute('aria-valuenow', pct);
     var s = steps[n];
-    count.textContent = (n === i0 || n === 0) ? '' : (s.dataset.kind === 'mes' && nM > 1 ? s.dataset.count + ' · ' + s.dataset.title : s.dataset.count);
+    count.textContent = (n === i0 || n === 0 || n === iR) ? '' : (s.dataset.kind === 'mes' && nM > 1 ? s.dataset.count + ' · ' + s.dataset.title : s.dataset.count);
     bPrev.hidden = n === 0;
     bNext.hidden = n === iR;
     bNext.textContent = returnTo >= 0 ? L.back : (n === i0 ? L.start : (n === iR - 1 ? L.see : (UI && n === 0 ? L.nextM : L.next)));
@@ -375,7 +379,7 @@
       return '<li><label><input type="checkbox" data-k="' + k + '"' + (smOn[x.key] === false ? '' : ' checked') + '> <span class="wz-smn">' + esc(x.label) + '</span> <small class="wz-smd"></small></label></li>';
     }).join('') + '</ul>' +
       '<p><button type="button" class="wz-smdl" data-s="0"></button></p><p><button type="button" class="wz-smdl" data-s="1">' + L.smBtn1 + '</button></p>' +
-      '<p class="wz-smerr" role="alert"></p><p class="wz-smnote"><small>' + L.smNote + '</small></p>';
+      '<p class="wz-smerr" role="alert"></p>';
     var boxes = [].slice.call(smallBox.querySelectorAll('input[type=checkbox]')), btns = [].slice.call(smallBox.querySelectorAll('.wz-smdl'));
     var errP = smallBox.querySelector('.wz-smerr'), ok = items.map(function () { return null; });
     var lab = function () { btns[0].textContent = L.smBtn.replace('%p', paperName()); };
@@ -419,7 +423,7 @@
     return '<p class="wz-stdline">' + L.recapStd(stdState.size, nm.toLowerCase(), n, lv) + '</p>';
   }
   function buildRecap() {
-    var html = (UI ? styleRecap() : '') + stdLine() + '<details class="wz-mesd"><summary>' + L.showMes + '</summary><table class="wz-t"><tbody>' + steps.slice(i0 + 1, i0 + 1 + nM).map(function (s, k) { return rowsOf(s, i0 + 1 + k); }).join('') + '</tbody></table></details>' +
+    var html = '<h3 class="wz-rech3">' + L.recap + '</h3>' + (UI ? styleRecap() : '') + stdLine() + '<details class="wz-mesd"><summary>' + L.showMes + '</summary><table class="wz-t"><tbody>' + steps.slice(i0 + 1, i0 + 1 + nM).map(function (s, k) { return rowsOf(s, i0 + 1 + k); }).join('') + '</tbody></table></details>' +
       (C.model ? '<h3>' + C.model.title + '</h3><table class="wz-t"><tbody>' + rowsOf(sM, iM) + '</tbody></table>' : '') +
       (sA ? '<h3>' + L.adv.replace(/ \(.*\)$/, '') + '</h3><table class="wz-t"><tbody>' + rowsOf(sA, iA) + '</tbody></table>' : '') + (UI && UI.extra ? UI.extra() : '');
     var wasOpen = recap.querySelector('.wz-mesd[open]');

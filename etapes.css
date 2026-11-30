@@ -130,3 +130,8 @@ body.th .wz-small li{margin:0}
 body.th .wz-small label{min-height:30px;padding:0;margin:0;align-items:center;line-height:1.25}
 body.th .wz-small input{width:18px;height:18px;min-height:0;margin:0;transform:none}
 body.th .wz-smdl{margin:.3rem 0 0}
+
+/* note 9 : bloc de présentation et difficulté seulement à la première étape ; petites pièces sans gras */
+html:not(.wz-first) body.th .below>p.sub,html:not(.wz-first) body.th main>p.lvl.pg{display:none}
+body.th .wz-small .wz-smn,body.th .wz-small label{font-weight:400}
+body.th .wz-rech3{margin-top:1.6em}

@@ -72,6 +72,7 @@
       var id = 'paper' + Math.random().toString(36).slice(2, 7);
       p.innerHTML = '<label for="' + id + '">' + T.lab + (EN ? ':' : ' :') + ' </label><select class="paper-sel" id="' + id + '"><option value="a4">' + T.a4 + '</option><option value="letter">' + T.letter + '</option></select>';
       host.parentNode.insertBefore(p, host);
+      var tp = p.previousElementSibling; if (tp && tp.classList.contains('dltip')) host.parentNode.insertBefore(tp, host);   /* conseil d'essai : juste au-dessus des boutons */
       p.querySelector('select').addEventListener('change', function () { change(this.value); });
     });
     collect(document.querySelector('main') || document.body);

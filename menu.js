@@ -10,3 +10,29 @@
   });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
 })();
+
+/* Pattern Projector : chaque mention devient un lien (nouvel onglet), y compris dans les messages créés par script */
+(function () {
+  var RE = /Pattern Projector/, URL = 'https://www.patternprojector.com', SKIP = /^(A|SCRIPT|STYLE|TITLE|TEXTAREA|IFRAME|NOSCRIPT|OPTION|BUTTON)$/;
+  function walk(root) {
+    if (!root || root.nodeType !== 1 || SKIP.test(root.nodeName)) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) { if (RE.test(n.nodeValue) && !(n.parentNode.closest && n.parentNode.closest('a,script,style,title,textarea,button,option'))) list.push(n); }
+    list.forEach(function (t) {
+      var parts = t.nodeValue.split('Pattern Projector'), f = document.createDocumentFragment();
+      parts.forEach(function (p, i) {
+        if (i) { var a = document.createElement('a'); a.href = URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Pattern Projector'; f.appendChild(a); }
+        if (p) f.appendChild(document.createTextNode(p));
+      });
+      t.parentNode.replaceChild(f, t);
+    });
+  }
+  function go() { walk(document.body); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  var busy = false;
+  new MutationObserver(function (ms) {
+    if (busy) return; busy = true;
+    ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (x) { if (x.nodeType === 1) walk(x); else if (x.nodeType === 3 && x.parentNode) walk(x.parentNode); }); });
+    busy = false;
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
