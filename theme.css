@@ -192,3 +192,12 @@ body.th .how .steps .n{font-size:.875rem}
 @media(max-width:380px){body.home .hero3 .mc-row{flex-wrap:wrap!important}}
 body.th #cpset,body.th #cpset.btn,body.th p.note button{font-size:.875rem!important}
 body.th p.cq-cap,body.th p.wz-count,body.th .wz-count,body.th .cq-cap{font-size:.875rem}
+.real-note{font-size:.82rem;color:var(--mut);margin:.6em 0 0}
+.photo-fb{margin:.8em 0;padding:.8em 1em;border:1px solid var(--ac);border-radius:10px;background:var(--sand,#f6f1ea)}
+.photo-fb p{margin:.3em 0}
+.photo-hint{font-weight:600}
+.photo-sel{user-select:all;-webkit-user-select:all}
+.photo-msg{width:100%;box-sizing:border-box;font:inherit;font-size:.88rem;padding:.5em;border:1px solid var(--mut);border-radius:6px;background:transparent;color:inherit}
+.photo-row{display:flex;gap:.6em;flex-wrap:wrap}
+.photo-row button{font:inherit;padding:.45em 1em;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--bg,#fff);cursor:pointer}
+.photo-row .photo-close{background:transparent;color:var(--ac)}

@@ -9,6 +9,7 @@ RewriteRule ^(en/)?beret-asymetrique\.html$ https://patrons-gratuits.fr/$1beret-
 # ancienne page « Poches plaquées » (remplacée par poches-plaquees.html)
 RewriteRule ^(en/)?poches\.html$ https://patrons-gratuits.fr/$1poches-plaquees.html [L,R=301]
 ErrorDocument 404 /404.html
+# pour les adresses en /en/, la page 404 en anglais est déclarée dans en/.htaccess
 DirectoryIndex index.html
 AddDefaultCharset UTF-8
 <IfModule mod_deflate.c>

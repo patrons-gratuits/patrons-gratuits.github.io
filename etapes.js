@@ -71,7 +71,7 @@
   /* --- petites pièces (poches, épaulettes, pattes de manches, cartouchière) : même bloc « Impression » que les vêtements --- */
   function printBlock() {
     if (!/(?:^|\/)(poches-simple|poches-soufflets-lateraux|poches-soufflet-central|poches-double-soufflet|poches-passepoilees|epaulettes|pattes-manches|cartouchiere)(?:\.html)?\/?$/.test(location.pathname)) return false;
-    var plain = /(poches-simple|poches-soufflets-lateraux|poches-soufflet-central|poches-double-soufflet|cartouchiere)/.test(location.pathname);   /* le rempli tient lieu de marge */
+    var plain = /cartouchiere/.test(location.pathname);   /* le rempli tient lieu de marge ; poches plaquées : la ligne suit hasSeam() (voir poches.js) */
     var dl = $('dl') || document.querySelector('.cdl'); if (!dl) return false;
     var dl1 = $('dl1') || document.querySelector('.cdl1'), msg = $('msg') || document.querySelector('.cmsg');
     var dlP = dl.closest('p'); if (!dlP || (dl1 && dlP.contains(dl1))) { var w = document.createElement('p'); dl.parentNode.insertBefore(w, dl); w.appendChild(dl); dlP = w; }
@@ -89,6 +89,7 @@
     var blk = document.createElement('div'); blk.className = 'wz-dls wz-print'; blk.setAttribute('data-small', '1');
     blk.innerHTML = '<h2 class="wz-printh">' + L.print + '</h2>';
     if (plain) { var hid = document.createElement('div'); hid.hidden = true; sn.forEach(function (n) { hid.appendChild(n); }); blk.appendChild(hid); }
+    else if (sn.length === 1 && sn[0].id === 'seamwrap') { sn[0].insertAdjacentHTML('afterbegin', '<h3>' + L.seam + '</h3>'); blk.appendChild(sn[0]); }   /* titre dans le conteneur : il apparaît et disparaît avec la ligne */
     else if (sn.length) { blk.insertAdjacentHTML('beforeend', '<h3>' + L.seam + '</h3>'); sn.forEach(function (n) { blk.appendChild(n); }); }
     if (anchor.parentNode.insertBefore) anchor.parentNode.insertBefore(blk, anchor);
     if (tip) blk.appendChild(tip);
@@ -299,7 +300,6 @@
   dls.appendChild(calBox); sR.insertBefore(dls, recap);
   /* « Un problème ? » et « Vous avez réalisé ce modèle ? » : seulement à l’étape de téléchargement */
   var pbN = document.querySelector('p.note'); var cuN = document.getElementById('cpuserP'); if (cuN) sR.appendChild(cuN); if (pbN && pbN.querySelector('#cpset')) sR.appendChild(pbN);
-  var apN = document.getElementById('appel-photo'); if (apN) sR.appendChild(apN);
 
   Array.prototype.slice.call(form.children).forEach(function (n) { n.remove(); });
   form.appendChild(top); form.appendChild(stage); form.appendChild(nav); form.appendChild(priv);

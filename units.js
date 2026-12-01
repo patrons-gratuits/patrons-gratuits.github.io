@@ -240,3 +240,17 @@
   mark(document);
   try { new MutationObserver(function () { mark(document); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
 })();
+
+/* virgule décimale : dans un champ numérique, « 40,5 » est lu « 40.5 » même quand le navigateur ignore la virgule (sinon « 405 ») */
+(function () {
+  function isNum(t) { return t && t.tagName === 'INPUT' && t.type === 'number'; }
+  function put(txt) { try { return document.execCommand('insertText', false, txt); } catch (e) { return false; } }
+  document.addEventListener('beforeinput', function (e) {
+    if (!isNum(e.target) || e.data !== ',') return;
+    e.preventDefault(); if (!put('.')) { var t = e.target; var v = t.value; t.value = v ? v + '.' : '0.'; t.dispatchEvent(new Event('input', { bubbles: true })); }
+  }, true);
+  document.addEventListener('paste', function (e) {
+    if (!isNum(e.target)) return; var d = e.clipboardData && e.clipboardData.getData('text'); if (!d || d.indexOf(',') < 0) return;
+    e.preventDefault(); put(d.replace(/\s/g, '').replace(',', '.'));
+  }, true);
+})();

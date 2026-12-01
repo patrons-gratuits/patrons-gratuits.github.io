@@ -1,0 +1,2 @@
+# page 404 en anglais pour les adresses en /en/ (le reste des réglages est dans le .htaccess de la racine)
+ErrorDocument 404 /en/404.html
