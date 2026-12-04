@@ -34,7 +34,7 @@ const FIELDS=[
  ['Prop_angle_arrondi','Corner radius','',0.01,null],
  ['Prop_H_rabat','Flap height','',0.01,null,'rab'],['Add_L_rabat','Extra flap width','cm',0.1,null,'rab'],
  ['Prop_rabat_angle_coupe','Flap bevelled corner size','',0.01,null,'rab'],['Prop_rabat_angle_arrondi','Flap corner radius','',0.01,null,'rab']];
-const RAB={rect:['Rabat rectangulaire','Rectangular'],cut:['Rabat chanfrein','Bevelled corners'],round:['Rabat arrondi','Rounded corners']};
+const RAB={cut:['Rabat angles coupés','Cut corners'],round:['Rabat arrondi','Rounded'],rect:['Rabat droit','Straight']};
 const fm=v=>String(Math.round(v*10)/10);
 const UNIT_SELECT=true;let U='cm';const K=2.54;
 const r2=x=>String(Math.round(x*100)/100);

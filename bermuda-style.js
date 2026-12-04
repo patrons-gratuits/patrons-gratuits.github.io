@@ -30,8 +30,7 @@
   window.SAH_STYLE_UI = {
     title: T.title, fromUrl: false,
     build: function (sec) {
-      var a = function (href, txt, on) { return '<a href="' + href + '"' + (on ? ' aria-current="page"' : '') + ' style="display:inline-block;margin:0 .5em .4em 0;padding:.4em .8em;border:1px solid #2A7F96;border-radius:.5em;text-decoration:none;' + (on ? 'background:#2A7F96;color:#fff;font-weight:700' : 'color:#2A7F96;font-weight:600') + '">' + txt + '</a>'; };
-      sec.insertAdjacentHTML('beforeend', '<div class="pieces" style="margin-bottom:1em"><h3 style="margin:.2em 0">' + T.who + '</h3>' + a('bermuda-homme.html', T.gm, T.g === 'homme') + a('bermuda-femme.html', T.gf, T.g === 'femme') + '</div>');
+      /* le choix homme / femme est supprimé : les pages homme et femme sont distinctes (menu, composeur de l'accueil) */
       ['w_P_Coupe', 'w_P_Plis', 'w_P_AuDessusGenou', 'w_bas', 'bm-hem', 'cqcard', 'bm-consigne', 'pk'].forEach(function (id) {
         var n = $(id); if (n) sec.appendChild(n);
       });
@@ -59,8 +58,8 @@
     cartPdf: function () { },
     smalls: function () {
       var items = [];
-      [['pk1'], ['pk2']].forEach(function (p) { var a = $(p[0]); if (a && !a.hidden && a.getAttribute('href')) items.push({ href: a.getAttribute('href'), label: a.textContent.trim().replace(/\s*:.*$/, '') }); });
-      return { title: T.smt, intro: T.smi, dl: '', items: items };
+      [['pk1', 'c', T.pc], ['pk2', 'a', T.pa]].forEach(function (p) { var a = $(p[0]); if (a && !a.hidden && a.getAttribute('href')) { var d = pocket(p[1]); items.push({ href: a.getAttribute('href'), label: p[2] || a.textContent.trim().replace(/\s*:.*$/, ''), grp: 'p', desc: d.charAt(0).toLowerCase() + d.slice(1) }); } });
+      return { title: T.smt, intro: T.smi, dl: '', groups: { p: /^en/i.test(document.documentElement.lang || '') ? 'Pockets' : 'Poches' }, items: items };
     },
     sepLabel: ''
   };

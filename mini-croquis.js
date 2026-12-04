@@ -5,7 +5,7 @@
 (function(){
 const NS='http://www.w3.org/2000/svg';
 let svg=null;                       // svg en cours de dessin
-const ST={rab:'p'};                 // forme des rabats en cours
+const ST={rab:'c'};                 // forme des rabats en cours
 const val=()=>null;                 // non utilisé ici
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e}
 const mx=x=>400-x;
@@ -25,16 +25,16 @@ function inset(pts,d){ // décalage simple vers le centre pour les surpiqûres
 // ---------- composant ----------
 const TXT={
  fr:{genre:'Coupe',homme:'Homme',femme:'Femme',man:'Manches',longues:'Longues',courtes:'Courtes',cart:'Cartouchi\u00e8re',sans:'Sans',avec:'Avec',rab:'Rabats',
-     p:'En pointe',d:'Droits',a:'Arrondis',c:'Angles coup\u00e9s',aide:'Essayez : chaque choix modifie la saharienne.',
+     d:'Droit',a:'Arrondi',c:'Angles coup\u00e9s',aide:'Essayez : chaque choix modifie la saharienne.',
      cta:'Composer ma saharienne',alt:'Croquis de la saharienne'},
  en:{genre:'Cut',homme:'Men\u2019s',femme:'Women\u2019s',man:'Sleeves',longues:'Long',courtes:'Short',cart:'Pen and glasses holder',sans:'None',avec:'Yes',rab:'Flaps',
-     p:'Pointed',d:'Straight',a:'Rounded',c:'Cut corners',aide:'Try it: every choice changes the jacket.',
+     d:'Straight',a:'Rounded',c:'Cut corners',aide:'Try it: every choice changes the jacket.',
      cta:'Design my safari jacket',alt:'Sketch of the safari jacket'}};
 // valeurs passées \u00e0 la page de la saharienne (choix de style uniquement, aucune mesure)
-const QP={genre:{h:'homme',f:'femme'},man:{l:'longues',c:'courtes'},cart:{0:'aucune',1:'gauche'},rab:{p:'pointe',d:'droit',a:'arrondi',c:'coupe'}};
+const QP={genre:{h:'homme',f:'femme'},man:{l:'longues',c:'courtes'},cart:{0:'aucune',1:'gauche'},rab:{d:'droit',a:'arrondi',c:'coupe'}};
 function mount(root){
   const L=TXT[root.dataset.lang==='en'?'en':'fr'], href=root.dataset.href||'saharienne.html';
-  const s={genre:root.dataset.genre==='f'?'f':'h',man:'l',cart:0,rab:'p'};
+  const s={genre:root.dataset.genre==='f'?'f':'h',man:'l',cart:0,rab:'c'};
   root.innerHTML='';
   const fig=document.createElement('div');fig.className='mc-fig';
   const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','172 48 590 664');sv.setAttribute('role','img');sv.setAttribute('aria-label',L.alt);
@@ -52,7 +52,7 @@ function mount(root){
   const rows={genre:seg('genre',L.genre,[['h',L.homme],['f',L.femme]]),
               man:seg('man',L.man,[['l',L.longues],['c',L.courtes]]),
               cart:seg('cart',L.cart,[['0',L.sans],['1',L.avec]]),
-              rab:seg('rab',L.rab,[['p',L.p],['d',L.d],['a',L.a],['c',L.c]])};
+              rab:seg('rab',L.rab,[['c',L.c],['a',L.a],['d',L.d]])};
 
   // bouton principal : soit un lien placé ailleurs dans la page (data-cta="id"), soit créé ici
   let cta=root.dataset.cta?document.getElementById(root.dataset.cta):null;

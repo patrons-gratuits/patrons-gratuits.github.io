@@ -1,15 +1,14 @@
-/* Choix du papier (A4 / Letter) : ajoute un sélecteur près des boutons de téléchargement et transmet le format aux générateurs PDF.
-   Le PDF d'une page pour vidéoprojection n'est pas concerné. Les calculs restent en cm. */
+/* Choix d'impression (note 15) : « 1 page (vidéoprojection ou grand format) » ou « Pages à assembler » (+ format A4 / Letter, sans présélection).
+   Le bloc est fabriqué ici (PRINT.build) et placé par etapes.js sous la marge de couture ; il pilote les boutons de téléchargement et transmet le format aux
+   générateurs PDF. Choix et format sont mémorisés (stockage local). Le PDF d'une page n'est pas concerné par le format. Les calculs restent en cm. */
 (function () {
   'use strict';
   var EN = (document.documentElement.lang || 'fr').toLowerCase().indexOf('en') === 0, KEY = 'paper_size';
-  function get() {
-    try { var v = localStorage.getItem(KEY); if (v === 'a4' || v === 'letter') return v; } catch (e) {}
-    var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-    return /^(en-us|en-ca|fr-ca|es-us|es-mx)$/.test(l) ? 'letter' : 'a4';
-  }
-  var cur = get();
-  window.PAPER_CHOICE = cur;
+  var MKEY = 'print_mode';
+  function get() { try { var v = localStorage.getItem(KEY); if (v === 'a4' || v === 'letter') return v; } catch (e) {} return ''; }   /* pas de valeur présélectionnée */
+  function getMode() { try { var v = localStorage.getItem(MKEY); if (v === 'one' || v === 'tile') return v; } catch (e) {} return 'tile'; }
+  var cur = get(), mode = getMode();
+  window.PAPER_CHOICE = cur; window.PRINT_MODE = mode;
   var FACT = 50.8 / 50; // le carré de contrôle de la page Letter fait 2 in = 50,8 mm
   /* injecte le format dans les appels aux générateurs */
   function wrap(obj, name) {
@@ -19,6 +18,8 @@
       var opts = (name === 'layout') ? null : Object.assign({}, b || {});
       if (name === 'layout') { if (obj.setPaper) obj.setPaper(window.PAPER_CHOICE); return o.apply(this, arguments); }
       if (!opts.paper) opts.paper = window.PAPER_CHOICE;
+      /* PDF 1 page des grandes pièces : le récapitulatif (page 2) ajoute les petites pièces choisies, avec leurs dimensions */
+      if (name === 'build' && opts.single && opts.recap && !opts.recap.noSm && window.WZ_SMALLS_NOW) { try { var sr = window.WZ_SMALLS_NOW(); if (sr.length) opts.recap = Object.assign({}, opts.recap, { params: (opts.recap.params || []).concat(sr) }); } catch (e) { } }
       if (opts.paper === 'letter' && opts.title && !opts.single) opts.title = String(opts.title).replace(/\bA4\b/g, 'Letter');
       if (opts.paper === 'letter' && !opts.single && !opts.proj && opts.scale && opts.scale > 0.5 && opts.scale < 2) { opts.scale = opts.scale * FACT; if (Math.abs(opts.scale - 1) < 1e-6) opts.scale = 1; }
       return o.call(this, a, opts, c);
@@ -34,8 +35,11 @@
   window.addEventListener('load', install);
 
   var T = EN
-    ? { lab: 'Paper size', a4: 'A4', letter: 'Letter (US, Canada)', dl: 'Download the %p PDF', sheets: '%p sheets', hint: '(leave %v if exact)' }
-    : { lab: 'Papier', a4: 'A4', letter: 'Letter (États-Unis, Canada)', dl: 'Télécharger le PDF %p', sheets: 'feuilles %p', hint: '(laisser %v si exact)' };
+    ? { lab: 'Format', a4: 'A4', letter: 'Letter (US, Canada)', none: '— choose A4 or Letter —', hint: '(leave %v if exact)', title: 'Print option', one: '1 page (projector or large format)', tile: 'Pages to assemble', need: 'Choose the paper size first (A4 or Letter).',
+        how: '<a href="videoprojection.html"><u>How to project?</u></a> This PDF can also be printed as is in <b>large format</b> (A0, plotter) by a <a href="imprimer.html#large-format"><u>print service</u></a>.' }
+    : { lab: 'Format', a4: 'A4', letter: 'Letter (États-Unis, Canada)', none: '— choisissez A4 ou Letter —', hint: '(laisser %v si exact)', title: 'Choix d’impression', one: '1 page (vidéoprojection ou grand format)', tile: 'Pages à assembler', need: 'Choisissez d’abord le format (A4 ou Letter).',
+        how: '<a href="videoprojection.html"><u>Comment projeter ?</u></a> Ce PDF peut aussi être imprimé tel quel en <b>grand format</b> (A0, traceur) par un <a href="imprimer.html#grand-format"><u>service d’impression</u></a>.' };
+  window.PRINT_T = T;
   var nodes = []; // {n: nœud texte, t: texte d'origine}
   function pn() { return cur === 'letter' ? 'Letter' : 'A4'; }
   function collect(el) {
@@ -52,31 +56,59 @@
     var lab = document.querySelector('label[for=v_meas] small');
     if (lab && !inch) lab.textContent = T.hint.replace('%v', cur === 'letter' ? (EN ? '50.8' : '50,8') : '50');
   }
+  function gated() { return mode === 'tile' && !cur; }   /* « Pages à assembler » sans format : téléchargements inactifs */
   function render() {
     nodes.forEach(function (x) { x.n.nodeValue = x.t.replace(/\bA4\b/g, pn()); });
     document.querySelectorAll('select.paper-sel').forEach(function (s) { s.value = cur; });
   }
+  /* boutons de téléchargement : « pages à assembler » (#dl, .cdl) ou « 1 page » (#dl1, .cdl1) ; un seul est visible */
+  function showBtn(b, on) { b.hidden = !on; var p = b.closest('p'); if (p) p.hidden = !on && p.querySelectorAll('button:not([hidden])').length === 0; }
+  function need(b) {
+    var p = b.closest('p') || b, n = p.nextElementSibling;
+    if (!n || !n.classList.contains('pc-need')) { n = document.createElement('p'); n.className = 'pc-need'; n.setAttribute('role', 'status'); n.textContent = T.need; p.parentNode.insertBefore(n, p.nextSibling); }
+    return n;
+  }
+  function apply() {
+    document.querySelectorAll('.print-choice').forEach(function (bx) {
+      [].forEach.call(bx.querySelectorAll('input[name="pc-mode"]'), function (r) { r.checked = r.value === mode; });
+      bx.querySelector('.pc-fmt').hidden = mode !== 'tile'; bx.querySelector('.pc-one').hidden = mode !== 'one';
+    });
+    document.querySelectorAll('#dl, .cdl').forEach(function (b) {
+      if (!b.__gate) {   /* les pages (dés)activent le bouton à chaque calcul : on garde leur état et on y ajoute le blocage « sans format » */
+        b.__gate = true; b.__own = b.disabled;
+        Object.defineProperty(b, 'disabled', { configurable: true, get: function () { return this.hasAttribute('disabled'); }, set: function (v) { this.__own = !!v; this.toggleAttribute('disabled', !!v || gated()); } });
+      }
+      b.toggleAttribute('disabled', !!b.__own || gated());
+      showBtn(b, mode === 'tile'); var n = need(b); n.hidden = !(mode === 'tile' && gated()); });
+    document.querySelectorAll('#dl1, .cdl1').forEach(function (b) { showBtn(b, mode === 'one'); });
+    document.querySelectorAll('select.paper-sel').forEach(function (s) { s.value = cur; });
+    document.dispatchEvent(new CustomEvent('printchange', { detail: { mode: mode, paper: cur } }));
+  }
   function change(v) {
     var prev = cur; cur = v; window.PAPER_CHOICE = v;
-    try { localStorage.setItem(KEY, v); } catch (e) {}
-    render(); applyMeas(prev);
+    try { if (v) localStorage.setItem(KEY, v); } catch (e) {}
+    render(); if (v) applyMeas(prev || 'a4'); apply();
     document.dispatchEvent(new CustomEvent('paperchange', { detail: v }));
   }
+  function setMode(m) { mode = m; window.PRINT_MODE = m; try { localStorage.setItem(MKEY, m); } catch (e) {} apply(); }
+  var seq = 0;
+  /* le bloc « Choix d'impression » (placé par etapes.js) */
+  function build() {
+    var id = 'pc' + (++seq) + Math.random().toString(36).slice(2, 6), bx = document.createElement('div'); bx.className = 'print-choice';
+    bx.innerHTML = '<h3>' + T.title + '</h3>' +
+      '<div class="pc-opt"><label><input type="radio" name="pc-mode' + id + '" value="one"> <span>' + T.one + '</span></label><p class="pc-one vp-how" hidden>' + T.how + '</p></div>' +
+      '<div class="pc-opt"><label><input type="radio" name="pc-mode' + id + '" value="tile"> <span>' + T.tile + '</span></label>' +
+      '<p class="paper-line pc-fmt"><label for="' + id + '">' + T.lab + (EN ? ':' : ' :') + ' </label><select class="paper-sel" id="' + id + '"><option value="">' + T.none + '</option><option value="a4">' + T.a4 + '</option><option value="letter">' + T.letter + '</option></select></p></div>';
+    [].forEach.call(bx.querySelectorAll('input[type=radio]'), function (r) { r.name = 'pc-mode'; r.addEventListener('change', function () { if (r.checked) setMode(r.value); }); });
+    bx.querySelector('select').addEventListener('change', function () { change(this.value); });
+    collect(bx);
+    setTimeout(function () { apply(); }, 0);
+    return bx;
+  }
+  window.PRINT = { build: build, apply: apply, gated: gated, mode: function () { return mode; }, paper: function () { return cur; } };
   function ui() {
-    var anchors = document.querySelectorAll('#dl, .cdl');
-    if (!anchors.length) return;
-    anchors.forEach(function (b) {
-      var host = b.closest('p') || b;
-      collect(b);
-      var p = document.createElement('p'); p.className = 'paper-line'; p.style.cssText = 'margin:.8em 0 .4em';
-      var id = 'paper' + Math.random().toString(36).slice(2, 7);
-      p.innerHTML = '<label for="' + id + '">' + T.lab + (EN ? ':' : ' :') + ' </label><select class="paper-sel" id="' + id + '"><option value="a4">' + T.a4 + '</option><option value="letter">' + T.letter + '</option></select>';
-      host.parentNode.insertBefore(p, host);
-      var tp = p.previousElementSibling; if (tp && tp.classList.contains('dltip')) host.parentNode.insertBefore(tp, host);   /* conseil d'essai : juste au-dessus des boutons */
-      p.querySelector('select').addEventListener('change', function () { change(this.value); });
-    });
     collect(document.querySelector('main') || document.body);
-    render(); applyMeas(cur, 'norm'); setTimeout(function () { applyMeas(cur, 'norm'); }, 600); window.addEventListener('load', function () { applyMeas(cur, 'norm'); });
+    render(); apply(); applyMeas(cur || 'a4', 'norm'); setTimeout(function () { applyMeas(cur || 'a4', 'norm'); apply(); }, 600); window.addEventListener('load', function () { applyMeas(cur || 'a4', 'norm'); apply(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ui); else ui();
 })();

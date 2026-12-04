@@ -6,7 +6,7 @@
   var EN = /^en/i.test(document.documentElement.lang || '');
   var KEY = 'robe_bea_style_v1';
   var T = EN ? {
-    title: 'Your style', lead: 'Design your dress in two steps: 1. the style, 2. the measurements.',
+    title: 'Your style', lead: 'Build your dress in 3 steps: 1. Style, 2. Measurements, 3. Print.',
     len: 'Length', mini: 'Mini', moy: 'Midi', lon: 'Maxi',
     rall: 'Starting length (no adjustment): %b, from the top of the shoulder to the hem. With your setting: %t.', rall0: 'no adjustment',
     lenInfo: '%n: %d, from the top of the shoulder to the hem', lenHint: 'To check, measure a dress you like, or measure on yourself from the top of the shoulder, next to the neck, down to where you want the hem, then adjust with the length setting.',
@@ -17,7 +17,7 @@
     face: 'Front', dos: 'Back', leg: 'Dynamic schematic drawing: it follows the options you choose.', alt: 'Sketch of the dress',
     rl_: 'Length', re: 'Front neckline', rb: 'Back neckline', rp: 'Pockets', cm: 'cm'
   } : {
-    title: 'Votre style', lead: 'Composez votre robe en deux étapes : 1. le style, 2. les mesures.',
+    title: 'Votre style', lead: 'Composez votre robe en 3 étapes : 1. Style, 2. Mesures, 3. Impression.',
     len: 'Longueur', mini: 'Mini', moy: 'Moyenne', lon: 'Longue',
     rall: 'Longueur de départ (sans rallonge) : %b, du haut de l’épaule au bas de la robe. Avec votre réglage : %t.', rall0: 'sans rallonge',
     lenInfo: '%n : %d, du haut de l’épaule au bas de la robe', lenHint: 'Pour vérifier, mesurez une robe que vous aimez, ou mesurez sur vous du haut de l’épaule, au ras du cou, jusqu’à l’endroit voulu, puis corrigez avec la rallonge.',
@@ -31,9 +31,9 @@
   var K = { mini: 1, moyenne: 1.55, longue: 2.3 };
   var ANG = { 0: T.a0, 41.3: T.a1, 65: T.a2, 90: T.a3 };
   var DEF = { longueur: 'mini', ed: 0, eb: 0, poche: 'cote', nb: 1, ang: 41.3 };
-  function lsGet() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
-  function lsSet(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } }
-  function lsDel() { try { localStorage.removeItem(KEY); } catch (e) { } }
+  function lsGet() { try { var s = window.ALIAS ? window.ALIAS.get(KEY) : localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }   /* mémoire propre à l'alias en cours (alias.js) */
+  function lsSet(o) { try { if (window.ALIAS) window.ALIAS.set(KEY, JSON.stringify(o)); else localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } }
+  function lsDel() { try { if (window.ALIAS) window.ALIAS.del(KEY); else localStorage.removeItem(KEY); } catch (e) { } }
   var st = {}; Object.keys(DEF).forEach(function (k) { st[k] = DEF[k]; });
   var saved = lsGet(); if (saved) Object.keys(DEF).forEach(function (k) { if (saved[k] !== undefined) st[k] = saved[k]; });
   window.ROBE_STYLE = st; window.ROBE_K = K;
@@ -58,20 +58,14 @@
   function lenLabel() {
     var e = document.getElementById('v_M_LongueurDevantTaille'), m = e ? parseFloat(e.value) : NaN; if (!(m > 0)) m = 40;
     var r = document.getElementById('v_P_Rallonge'), ra = r ? parseFloat(r.value) : 0; if (!isFinite(ra)) ra = 0;
-    var tot = Math.round(m * (1 + K[st.longueur]) + ra);
+    var tot = Math.round((m * (1 + K[st.longueur]) + ra) * 10) / 10;   /* une décimale */
     var nm = ({ mini: T.mini, moyenne: T.moy, longue: T.lon })[st.longueur];
-    var d = (window.UNITS && window.UNITS.mode() === 'in') ? window.UNITS.fmtCm(tot) : tot + ' ' + T.cm;
+    var d = (window.UNITS && window.UNITS.mode() === 'in') ? window.UNITS.fmtCm(tot) : (EN ? String(tot.toFixed(1)) : tot.toFixed(1).replace('.', ',')) + ' ' + T.cm;
     return T.lenInfo.replace('%n', nm).replace('%d', d);
   }
 
-  function rallHint() {
-    var e = document.getElementById('v_M_LongueurDevantTaille'), m = e ? parseFloat(e.value) : NaN; if (!(m > 0)) m = 40;
-    var r = document.getElementById('v_P_Rallonge'), ra = r ? parseFloat(r.value) : 0; if (!isFinite(ra)) ra = 0;
-    var b = Math.round(m * (1 + K[st.longueur])), f = function (v) { return (window.UNITS && window.UNITS.mode() === 'in') ? window.UNITS.fmtCm(v) : v + ' ' + T.cm; };
-    var h = document.getElementById('st-rallhint'), w = document.getElementById('w_P_Rallonge');
-    if (!w) return;
-    if (!h) { h = document.createElement('p'); h.className = 'hint'; h.id = 'st-rallhint'; h.style.margin = '2px 0 6px'; h.style.fontWeight = 'normal'; var lb = w.querySelector('label'); if (lb && lb.nextSibling) w.insertBefore(h, lb.nextSibling); else w.appendChild(h); }
-    h.textContent = T.rall.replace('%b', f(b)).replace('%t', f(Math.round(b + ra)));
+  function rallHint() {   /* l'ancienne phrase « Longueur de départ… » est remplacée par le bloc « Longueur » commun des réglages avancés (etapes.js) */
+    var o = document.getElementById('st-rallhint'); if (o) o.remove();
   }
   var sk = document.createElement('div');
   sk.className = 'card sticky cq'; sk.id = 'sketchcard';

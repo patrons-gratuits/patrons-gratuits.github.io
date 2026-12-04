@@ -101,3 +101,17 @@ html[data-wz-step="recap"] .wz-pair svg{max-height:32vh;width:100%;height:auto}
   html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .cq-svg,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) #prev,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) svg.cq{max-height:27vh}
   html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .wz-pvhint,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .cq-cap,html:not([data-wz-step="recap"]) body.th .card.wz-pv.shrunk:not(.zoom) .cq-leg{display:none}
 }
+
+/* note 20 : sous-options en retrait (fin trait vertical à gauche), titres plus petits, gris, en italique */
+.cq-form .sopt{margin:8px 0 4px 10px;padding:2px 0 2px 12px;border-left:2px solid var(--ac)}
+.cq-form .sopt[hidden]{display:none!important}
+.cq-form .sopt h3{font-size:.82rem;font-weight:600;color:var(--mut);font-style:italic;margin:4px 0 6px}
+.cq-form .sopt .chip span{font-size:.82rem;padding:5px 10px}
+.cq-form .sopt .hint{margin:4px 0 2px}
+.cq-form .cartline{margin:2px 0 0;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,.06);color:var(--mut);font-size:.95rem}
+.cq-form .cartline[hidden]{display:none!important}
+.cq-form .check input:disabled{opacity:.5;cursor:not-allowed}
+.cq-form .cq-pk .sub:first-of-type{margin-top:0}
+.cq-form .cq-pk>.sub>h3{font-size:.95rem;color:var(--ac2)}
+body.th .cq-form .sopt h3{font-size:.82rem;font-weight:600}
+body.th .cq-form .sopt .chip span{font-size:.9rem;padding:5px 10px}

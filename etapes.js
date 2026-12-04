@@ -5,36 +5,36 @@
   'use strict';
   var EN = /^en/i.test(document.documentElement.lang || '');
   var L = EN ? {
-    prev: 'Previous', next: 'Next', start: 'Start', see: 'See the summary', back: 'Back to the summary',
-    intro: 'Before you start', recap: 'Summary', adv: 'Advanced settings (optional)', advLead: 'Rarely changed: you can skip straight to the next step.',
+    prev: 'Previous', next: 'Next', start: 'Start', see: 'See the summary', toPrint: 'Next: print', back: 'Back to the summary',
+    intro: 'Before you start', recap: 'Summary', adv: 'Advanced settings (optional)', advLead: 'Rarely changed: you can skip straight to the next step.', advIntro: 'Values calculated from your measurements. You can change them below.', lenCalc: 'Calculated from your measurements', lenAdj: 'Adjustment (+ / −)', lenFinal: 'Final length', lenAdjSuffix: ' – adjustment', prop: 'Suggested', yours: 'Your value',
     ais: 'Ease allowances', pcs: 'Main pieces', print: 'Print', seam: 'Seam allowance', cal: 'Print calibration', calQ: 'Is the printed check square the wrong size? Adjust the calibration', mes: 'Measurements', edit: 'Edit', fill: 'To fill in', none: 'none', yes: 'yes', no: 'no',
     priv: 'Your measurements are kept only in this browser, on this device. Nothing is sent to the site.', clear: 'Clear my measurements',
     resume: 'Continue with your measurements from ', restart: 'Start over', nextM: 'Next: measurements', resumeS: 'Resume your measurements from ', hint: 'Tap the preview to enlarge or shrink it.', showPcs: 'Show the pattern pieces', hidePcs: 'Hide the pattern pieces',
     one: 'Your measurement', kofn: function (k, n) { return 'Measurement ' + k + ' of ' + n; },
     advSum: 'Advanced settings (optional): seam allowance, print calibration', advSumCal: 'Advanced settings (optional): print calibration',
-    smTitle: 'Small pieces', smBtn: 'Selected parts: %p PDF', smBtn1: 'Selected parts: one-page PDF', smNote: 'Parts to design differently (shapes, sizes): see their own pages, in the Pockets, Epaulettes, Sleeve tabs and Pen and glasses holders menus.', smErr: 'unavailable', smPdf: 'Small parts - A4 1:1 pattern', smPdf1: 'Small parts - one-page 1:1 pattern', smFile: 'small-parts.pdf', smFile1: 'small-parts-one-page.pdf',
+    smTitle: 'Small pieces', smMod: '(edit)', smBtn: 'Small pieces', smBtn1: 'Small pieces', bigBtn: 'Main pieces', bigBtn1: 'Main pieces', dlPat: 'Download the pattern', smNote: 'Parts to design differently (shapes, sizes): see their own pages, in the Pockets, Epaulettes, Sleeve tabs and Pen and glasses holders menus.', smErr: 'unavailable', smPdf: 'Small parts - A4 1:1 pattern', smPdf1: 'Small parts - one-page 1:1 pattern', smFile: 'small-parts.pdf', smFile1: 'small-parts-one-page.pdf',
     showMes: 'Show my measurements', dlDone: '✓ downloaded', mobSend: 'To print, send yourself this pattern and open it on your computer.',
-    b1: '1. Ready-to-wear: your standard size', sizeL: 'Your usual size (French, UK or US)', helpA: 'Don\u2019t know it? Start from your ', helpC: 'chest measurement', helpH: 'hip measurement', helpZ: '.', statL: 'Your height', fill: 'Fill in my measurements',
+    b1: '1. Ready-to-wear: your standard size', sizeL: 'Your usual size (French, UK or US)', statL: 'Your height', fill: 'Fill in my measurements',
     b2: '2. Fitted: the 4 measurements to check first', b2p: 'Pre-filled from your size: correct them if needed.', b3: '3. Made to measure: the other measurements', b3p: 'Also pre-filled: correct those you can take.',
-    needSize: 'Please choose your size and height first.', chk: 'check', pick: 'Choose',
+    needSize: 'Please choose your size and height first.', autoAsk: 'Size %s worked out from your %m. Now choose your height: the other measurements will be pre-filled.', autoDone: 'Size %s worked out from your %m: the other measurements are pre-filled, correct them if needed.', chk: 'check', pick: 'Choose',
     stat: { petite: 'Petite', short: 'Short', moyenne: 'Average', grande: 'Tall' },
     recapStd: function (sz, st, n, lv) { return 'Pattern based on size ' + sz + ', ' + st + ' height, with ' + (n ? n + ' personal measurement' + (n > 1 ? 's' : '') : 'no personal measurement') + ': ' + ['ready-to-wear', 'fitted', 'made to measure'][lv] + '.'; },
     stdAfter: 'Choose your size and height to pre-fill your measurements, then correct any you wish. The pattern updates with every change.',
     introPrio: function (a, b, d) { var w = d ? 'dress' : 'jacket'; return 'You can go from ready-to-wear to made to measure. ' + a + ' measurements to check first, which fit the ' + w + ' to your figure; the other ' + b + ' make it a truly made-to-measure ' + w + '.'; },
     introTape: 'A tape measure and about 10 minutes; help from another person is a plus. Take your measurements in underwear or very thin clothing, with the tape flat against the body, not tight.', introBra: ' For the bust measurements, wear a bra.'
   } : {
-    prev: 'Précédent', next: 'Suivant', start: 'Commencer', see: 'Voir le récapitulatif', back: 'Retour au récapitulatif',
-    intro: 'Avant de commencer', recap: 'Récapitulatif', adv: 'Réglages avancés (facultatif)', advLead: 'Rarement modifiés : vous pouvez passer directement à la suite.',
+    prev: 'Précédent', next: 'Suivant', start: 'Commencer', see: 'Voir le récapitulatif', toPrint: 'Suivant : l’impression', back: 'Retour au récapitulatif',
+    intro: 'Avant de commencer', recap: 'Récapitulatif', adv: 'Réglages avancés (facultatif)', advLead: 'Rarement modifiés : vous pouvez passer directement à la suite.', advIntro: 'Valeurs calculées d’après vos mesures. Vous pouvez les modifier ci-dessous.', lenCalc: 'Calculée d’après vos mesures', lenAdj: 'Ajustement (+ / −)', lenFinal: 'Longueur finale', lenAdjSuffix: ' : ajustement', prop: 'Proposée', yours: 'Votre valeur',
     ais: 'Aisances', pcs: 'Grandes pièces', print: 'Impression', seam: 'Marge de couture', cal: 'Étalonnage d’impression', calQ: 'Le carré de contrôle imprimé n’a pas la bonne taille ? Régler l’étalonnage', mes: 'Mesures', edit: 'Modifier', fill: 'À renseigner', none: 'aucune', yes: 'oui', no: 'non',
     priv: 'Vos mesures sont gardées uniquement dans ce navigateur, sur cet appareil. Rien n’est envoyé au site.', clear: 'Effacer mes mesures',
     resume: 'Reprendre avec vos mesures du ', restart: 'Recommencer', nextM: 'Suivant : les mesures', resumeS: 'Reprendre vos mesures du ', hint: 'Touchez l’aperçu pour l’agrandir ou le réduire.', showPcs: 'Voir les pièces du patron', hidePcs: 'Masquer les pièces du patron',
     one: 'Votre mesure', kofn: function (k, n) { return 'Mesure ' + k + ' sur ' + n; },
     advSum: 'Réglages avancés (facultatif) : marge de couture, étalonnage d’impression', advSumCal: 'Réglages avancés (facultatif) : étalonnage d’impression',
-    smTitle: 'Petites pièces', smBtn: 'Pièces sélectionnées : PDF %p', smBtn1: 'Pièces sélectionnées : PDF d’une page', smNote: 'Pièces à composer autrement (formes, dimensions) : voir leurs pages, menus Poches, Épaulettes, Pattes de manches, Cartouchières.', smErr: 'indisponible', smPdf: 'Petites pièces - patron A4 1:1', smPdf1: 'Petites pièces - patron en une page 1:1', smFile: 'petites-pieces.pdf', smFile1: 'petites-pieces-une-page.pdf',
+    smTitle: 'Petites pièces', smMod: '(modifier)', smBtn: 'Petites pièces', smBtn1: 'Petites pièces', bigBtn: 'Grandes pièces', bigBtn1: 'Grandes pièces', dlPat: 'Télécharger le patron', smNote: 'Pièces à composer autrement (formes, dimensions) : voir leurs pages, menus Poches, Épaulettes, Pattes de manches, Cartouchières.', smErr: 'indisponible', smPdf: 'Petites pièces - patron A4 1:1', smPdf1: 'Petites pièces - patron en une page 1:1', smFile: 'petites-pieces.pdf', smFile1: 'petites-pieces-une-page.pdf',
     showMes: 'Voir le détail de mes mesures', dlDone: '✓ téléchargé', mobSend: 'Pour imprimer, envoyez-vous ce patron et ouvrez-le sur votre ordinateur.',
-    b1: '1. Prêt-à-porter : votre taille standard', sizeL: 'Votre taille habituelle (française)', helpA: 'Vous ne la connaissez pas ? Partez de votre ', helpC: 'tour de poitrine', helpH: 'tour de bassin', helpZ: '.', statL: 'Votre stature', fill: 'Préremplir mes mesures',
+    b1: '1. Prêt-à-porter : votre taille standard', sizeL: 'Votre taille habituelle (française)', statL: 'Votre stature', fill: 'Préremplir mes mesures',
     b2: '2. Ajusté : les 4 mesures à vérifier en priorité', b2p: 'Préremplies d’après votre taille : corrigez-les si utile.', b3: '3. Sur-mesure : les autres mesures', b3p: 'Préremplies elles aussi : corrigez celles que vous pouvez prendre.',
-    needSize: 'Choisissez d’abord votre taille et votre stature.', chk: 'à vérifier', pick: 'Choisir',
+    needSize: 'Choisissez d’abord votre taille et votre stature.', autoAsk: 'Taille %s déduite de votre %m. Choisissez maintenant votre stature : les autres mesures seront préremplies.', autoDone: 'Taille %s déduite de votre %m : les autres mesures sont préremplies, corrigez-les si utile.', chk: 'à vérifier', pick: 'Choisir',
     stat: { petite: 'Petite', short: 'Petite', moyenne: 'Moyenne', grande: 'Grande' },
     recapStd: function (sz, st, n, lv) { return 'Patron établi à partir de la taille ' + sz + ', stature ' + st + ', ' + (n ? 'avec ' + n + ' mesure' + (n > 1 ? 's' : '') + ' personnalisée' + (n > 1 ? 's' : '') : 'sans mesure personnalisée') + ' : ' + ['prêt-à-porter', 'ajusté', 'sur-mesure'][lv] + '.'; },
     stdAfter: 'Choisissez votre taille et votre stature pour préremplir vos mesures, puis corrigez celles que vous souhaitez. Le patron se modifie à chaque réglage.',
@@ -91,6 +91,8 @@
     if (plain) { var hid = document.createElement('div'); hid.hidden = true; sn.forEach(function (n) { hid.appendChild(n); }); blk.appendChild(hid); }
     else if (sn.length === 1 && sn[0].id === 'seamwrap') { sn[0].insertAdjacentHTML('afterbegin', '<h3>' + L.seam + '</h3>'); blk.appendChild(sn[0]); }   /* titre dans le conteneur : il apparaît et disparaît avec la ligne */
     else if (sn.length) { blk.insertAdjacentHTML('beforeend', '<h3>' + L.seam + '</h3>'); sn.forEach(function (n) { blk.appendChild(n); }); }
+    if (window.PRINT) blk.appendChild(window.PRINT.build());   /* choix d'impression : sous la marge de couture (ou en tête s'il n'y en a pas) */
+    dl.textContent = L.dlPat; if (dl1) dl1.textContent = L.dlPat;
     if (anchor.parentNode.insertBefore) anchor.parentNode.insertBefore(blk, anchor);
     if (tip) blk.appendChild(tip);
     blk.appendChild(dlP); if (dl1P) blk.appendChild(dl1P); if (msg) blk.appendChild(msg);
@@ -123,9 +125,10 @@
   /* --- formulaire par étapes --- */
   var KEY = C.key;
   form.classList.add('wz');
-  function lsGet() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
-  function lsSet(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } }
-  function lsDel() { try { localStorage.removeItem(KEY); } catch (e) { } }
+  var AL = window.ALIAS || null;   /* alias « Pour qui ? » : la mémoire de ce patron est propre à l'alias en cours (alias.js) */
+  function lsGet() { try { var s = AL ? AL.get(KEY) : localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  function lsSet(o) { try { if (AL) AL.set(KEY, JSON.stringify(o)); else localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } }
+  function lsDel() { try { if (AL) AL.del(KEY); else localStorage.removeItem(KEY); } catch (e) { } }
 
   var fld = function (id) { return $('w_' + id); };
   var inputs = function () { return Array.prototype.slice.call(form.querySelectorAll('input[id^="v_"],select[id^="v_"]')); };
@@ -196,16 +199,11 @@
     var statLabel = function (k) { var nm = (EN && GK === 'homme' && k === 'petite') ? L.stat.short : L.stat[k]; return nm + ' (' + T.statures[k] + ' cm)'; };
     var h = '<section class="wz-blk wz-b1"><h3>' + L.b1 + '</h3><div class="wz-stdrow"><label for="wz-size">' + L.sizeL + '</label><select id="wz-size"><option value="">' + L.pick + '</option>' + sizes.map(function (z) { return '<option value="' + z + '">' + sizeLabel(z) + '</option>'; }).join('') + '</select>' +
       '<label for="wz-stat">' + L.statL + '</label><select id="wz-stat"><option value="">' + L.pick + '</option>' + statKeys.map(function (k) { return '<option value="' + k + '">' + statLabel(k) + '</option>'; }).join('') + '</select></div>' +
-      '<p class="wz-sizehelp">' + L.helpA + '<a href="#" class="wz-helplnk">' + (STD.prio.indexOf('M_TourPoitrine') >= 0 ? L.helpC : L.helpH) + '</a>' + L.helpZ + '</p>' +
       '<p class="wz-stdmsg" id="wz-stdmsg" role="status" aria-live="polite"></p></section>';
     s.insertAdjacentHTML('beforeend', h);
     var b2 = document.createElement('section'); b2.className = 'wz-blk'; b2.innerHTML = '<h3>' + L.b2 + '</h3><p class="wz-smintro">' + L.b2p + '</p>';
     var b3 = document.createElement('section'); b3.className = 'wz-blk'; b3.innerHTML = '<h3>' + L.b3 + '</h3><p class="wz-smintro">' + L.b3p + '</p>';
     s.appendChild(b2); s.appendChild(b3);
-    var hl = s.querySelector('.wz-helplnk'); if (hl) hl.addEventListener('click', function (e) {
-      e.preventDefault(); var id = STD.prio.indexOf('M_TourPoitrine') >= 0 ? 'M_TourPoitrine' : 'M_TourBassin', f = fldEl[id]; if (!f) return;
-      var d = f.closest('details'); if (d) d.open = true; f.scrollIntoView({ behavior: 'smooth', block: 'center' }); var i = Array.prototype.filter.call(f.querySelectorAll('input'), function (x) { return x.offsetParent !== null; })[0]; if (i) setTimeout(function () { i.focus({ preventScroll: true }); }, 350);
-    });
 
     var guideOf = {}; C.measures.forEach(function (id, k) { guideOf[id] = (C.guide && C.guide[k]) || {}; });
     var ids = STD.prio.concat(C.measures.filter(function (id) { return STD.prio.indexOf(id) < 0; })), els = {};
@@ -249,10 +247,29 @@
       var vals = T.tailles[T.statures[zt.value]][zs.value], base = {};
       Object.keys(vals).forEach(function (id) { var e = $('v_' + id); if (e) { e.value = vals[id]; base[id] = String(vals[id]); } });
       stdState = { size: zs.value, stat: zt.value, base: base };
+      armed = true;   /* choisir une taille est une saisie : l'état de cet alias doit être enregistré */
+      if (autoSel && autoKey && autoVal !== '') { var ke = $('v_' + autoKey); if (ke) ke.value = autoVal; }   /* la mesure saisie reste la vôtre */
       C.measures.forEach(function (id) { var e = $('v_' + id); if (e) e.dispatchEvent(new Event('input', { bubbles: true })); });
       save();
     }
-    [zs, zt].forEach(function (e) { e.addEventListener('change', function () { msg.textContent = (zs.value && zt.value) ? '' : L.needSize; fill(); }); });
+    /* Taille déduite du tour de poitrine (ou de bassin) saisi, si aucune taille n'a été choisie à la main */
+    var autoSel = false, autoKey = ['M_TourPoitrine', 'M_TourPoitrineHaut', 'M_TourBassin'].filter(function (id) { return STD.prio.indexOf(id) >= 0; })[0] || STD.prio[0], autoVal = '';
+    document.addEventListener('change', function (ev) {
+      var autoIn = ev.target; if (!autoIn || autoIn.id !== 'v_' + autoKey) return;
+      if (zs.value && !autoSel) return;
+      var v = parseFloat(String(autoIn.value).replace(',', '.'));
+      if (!(v > 0)) { if (autoSel) { autoSel = false; autoVal = ''; zs.value = ''; msg.textContent = ''; } return; }
+      var st = T.statures[zt.value] ? zt.value : 'moyenne', tb = T.tailles[T.statures[st]] || T.tailles[T.statures.moyenne];
+      if (!autoSel && C.measures.some(function (id) { var e = $('v_' + id); return id !== autoKey && e && String(e.value).trim() !== ''; })) return;   /* d'autres mesures déjà saisies : on n'y touche pas */
+      var best = null, bd = 1e9;
+      Object.keys(tb).forEach(function (z) { var x = tb[z][autoKey]; if (typeof x === 'number' && Math.abs(x - v) < bd) { bd = Math.abs(x - v); best = z; } });
+      if (best === null) return;
+      autoSel = true; autoVal = autoIn.value; zs.value = best;
+      var txt = (zt.value ? L.autoDone : L.autoAsk).replace('%s', best).replace('%m', labelText(autoKey).toLowerCase().replace(/poitrine haut$/, 'poitrine haute'));
+      fill(); msg.textContent = txt;
+    });
+    [zs, zt].forEach(function (e) { e.addEventListener('change', function (ev) { if (ev.target === zs) { autoSel = false; autoVal = ''; } msg.textContent = (zs.value && zt.value) ? '' : L.needSize; fill(); }); });
+    zt.addEventListener('change', function () { if (autoSel && zs.value && zt.value) msg.textContent = L.autoDone.replace('%s', zs.value).replace('%m', labelText(autoKey).toLowerCase().replace(/poitrine haut$/, 'poitrine haute')); });
     s.dataset.std = '1';
     return s;
   }
@@ -282,7 +299,71 @@
 
   /* avancé : seulement les aisances ; pièces à télécharger et marge de couture vont avec les boutons de téléchargement */
   var sA = null;
-  if (C.aisances && C.aisances.length) { sA = step('avance', L.adv, L.adv, 'adv'); C.aisances.forEach(function (id) { sA.appendChild(fld(id)); }); }
+  /* modèle commun des réglages avancés : longueur (calculée, ajustement, finale) puis les autres réglages (proposée, votre valeur) */
+  var advUpd = [];
+  function numV(id) { var e = $('v_' + id), v = e ? parseFloat(String(e.value).replace(',', '.')) : NaN; return v; }
+  var LENF = {
+    'sah-h': function () { var a = numV('M_LongueurDevantTaille'), b = numV('M_TailleHanche'); return (a > 0 && b > 0) ? (a + b) * 1.46078 : NaN; },
+    'sah-f': function () { var a = numV('M_LongueurDevantTaille'), b = numV('M_TailleHautCuisse'); return (a > 0 && b > 0) ? a + b : NaN; },
+    'robe-sah': function () { var a = numV('M_LongueurDevantTaille'); return a > 0 ? a * (1 + ((window.SAH_STYLE && window.SAH_STYLE.len === 'midi') ? 1.55 : 1)) : NaN; },
+    'bea': function () { var a = numV('M_LongueurDevantTaille'), k = (window.ROBE_K || {})[(window.ROBE_STYLE || {}).longueur || 'mini']; return (a > 0 && k > 0) ? a * (1 + k) : NaN; },
+    'berm': function () { var g = numV('M_TailleGenou'), h = numV('P_AuDessusGenou'); return (g > 0 && h >= 0) ? g - h : NaN; }
+  };
+  function fmtCm1(v) { if (!isFinite(v)) return '—'; if (window.UNITS && window.UNITS.mode && window.UNITS.mode() === 'in') return window.UNITS.fmtCm(v); var t = (Math.round(v * 10) / 10).toFixed(1); return (EN ? t : t.replace('.', ',')) + ' cm'; }
+  function advField(id) {
+    var f = fld(id); if (!f) return null;
+    var lab = f.querySelector('label'), hint = lab ? lab.querySelector('.hint') : null, row = f.querySelector('.row'), err = f.querySelector('.err');
+    var isLen = !!(C.len && id === 'P_Rallonge');
+    var nm = isLen ? C.len.name : labelText(id);
+    if (hint) hint.remove();
+    if (lab) { lab.textContent = isLen ? nm + L.lenAdjSuffix : nm; lab.className = 'wz-sr'; }   /* nom lisible par les lecteurs d'écran et repris dans le récapitulatif */
+    f.classList.add('wz-adv'); if (isLen) f.classList.add('wz-adv-len');
+    var h = document.createElement('h3'); h.className = 'wz-advn'; h.textContent = nm;
+    var mk = function (cls, html) { var p = document.createElement('p'); p.className = cls; p.innerHTML = html; return p; };
+    var frag = document.createDocumentFragment(); frag.appendChild(h);
+    var calc = null, fin = null;
+    if (isLen) {
+      calc = mk('wz-advl', L.lenCalc + ' : <b class="wz-lenb"></b>'); frag.appendChild(calc);
+      frag.appendChild(mk('wz-advh', '(' + C.len.what + ')'));
+      frag.appendChild(mk('wz-advl wz-advq', L.lenAdj));
+    } else {
+      calc = mk('wz-advl', L.prop + ' : <b class="wz-lenb"></b>'); frag.appendChild(calc);
+      frag.appendChild(mk('wz-advl wz-advq', L.yours));
+    }
+    f.insertBefore(frag, f.firstChild);
+    if (lab) f.appendChild(lab);
+    if (row) f.appendChild(row);
+    if (hint) { hint.classList.add('wz-advh'); hint.textContent = hint.textContent.replace(/^\s*—\s*/, ''); f.appendChild(hint); }
+    if (err) f.appendChild(err);
+    if (isLen) { fin = mk('wz-advl wz-advf', L.lenFinal + ' : <b class="wz-lenf"></b>'); f.appendChild(fin); }
+    var prop = defaults['v_' + id];
+    advUpd.push(function () {
+      var b = calc.querySelector('.wz-lenb');
+      if (isLen) {
+        var base = (LENF[C.len.kind] || function () { return NaN; })(), adj = numV('P_Rallonge'); if (!isFinite(adj)) adj = 0;
+        b.textContent = fmtCm1(base); fin.querySelector('.wz-lenf').textContent = fmtCm1(base + adj);
+      } else {
+        var pv = parseFloat(String(prop).replace(',', '.')), e = $('v_' + id), u = unitOf(id);
+        b.textContent = !isFinite(pv) ? '—' : ((window.UNITS && e && window.UNITS.active(e)) ? window.UNITS.fmtCm(pv) : ((EN ? pv.toFixed(1) : pv.toFixed(1).replace('.', ',')) + (u ? (u === '°' || u === '%' ? '' : ' ') + u : '')));
+      }
+    });
+    return f;
+  }
+  if (C.aisances && C.aisances.length) {
+    sA = step('avance', L.adv, L.adv, 'adv');
+    sA.insertAdjacentHTML('beforeend', '<p class="wz-advintro">' + L.advIntro + '</p>');
+    C.aisances.forEach(function (id) { var a = advField(id); if (a) sA.appendChild(a); });
+  }
+  /* pour la fiche récapitulative : longueur calculée / ajustement / longueur finale (null si la page n'a pas ce réglage) */
+  window.WZ_LENROWS = function () {
+    if (!C.len || !$('v_P_Rallonge')) return null;
+    var base = (LENF[C.len.kind] || function () { return NaN; })(), adj = numV('P_Rallonge'); if (!isFinite(adj)) adj = 0;
+    var fa = (window.UNITS && window.UNITS.mode && window.UNITS.mode() === 'in') ? window.UNITS.fmtCm(adj) : (adj > 0 ? '+' : '') + fmtCm1(adj).replace(/^(-?)/, function (m) { return m ? '−' : ''; });
+    return { suffix: L.lenAdjSuffix, modelTitle: C.model ? C.model.title : '', rows: [[EN ? 'Length calculated from your measurements' : 'Longueur calculée d’après vos mesures', fmtCm1(base)], [L.lenAdj, fa], [L.lenFinal, fmtCm1(base + adj)]] };
+  };
+  function updAdv() { advUpd.forEach(function (fn) { fn(); }); }
+  ['input', 'change'].forEach(function (t) { document.addEventListener(t, updAdv); });
+  ['unitschange', 'sah-style'].forEach(function (t) { document.addEventListener(t, updAdv); window.addEventListener(t, updAdv); });
   /* étalonnage : on ne connaît la valeur qu'après une première impression, donc il vient avec le téléchargement (étape finale) */
   var calBox = document.createElement('details'); calBox.className = 'wz-cal'; calBox.innerHTML = '<summary>' + L.calQ + '</summary>'; calN.forEach(function (n) { calBox.appendChild(n); });
 
@@ -292,7 +373,9 @@
   var dls = document.createElement('div'); dls.className = 'wz-dls';
   var pdfLine = document.createElement('p'); pdfLine.className = 'wz-pdfline'; pdfLine.hidden = true;   /* phrase « Ce PDF contient… » supprimée : les sous-titres la remplacent */
   dls.insertAdjacentHTML('beforeend', '<h3>' + L.seam + '</h3>'); seamN.forEach(function (n) { dls.appendChild(n); });   /* marge de couture : juste sous « Impression », elle vaut pour les grandes et les petites pièces */
-  dls.insertAdjacentHTML('beforeend', '<h3>' + L.pcs + '</h3>'); if (piecesDiv) dls.appendChild(piecesDiv);
+  var hasSm = !!(piecesDiv || (UI && UI.smalls)), bigLab = hasSm ? L.bigBtn : L.dlPat; dl.textContent = bigLab; dl1.textContent = bigLab;   /* libellés courts ; « A4 » devient « Letter » selon le papier (paper.js) */
+  if (window.PRINT) dls.appendChild(window.PRINT.build());   /* choix d'impression : juste sous la marge de couture, vaut pour les grandes et les petites pièces */
+  var pcsH = document.createElement('h3'); pcsH.textContent = L.pcs; dls.appendChild(pcsH); if (piecesDiv) dls.appendChild(piecesDiv); if (!hasSm) pcsH.hidden = true;   /* chapeaux : pas de petites pièces, donc pas de titre « Grandes pièces » */
   var tipP = dlP.previousElementSibling; if (tipP && tipP.classList.contains('dltip')) dls.appendChild(tipP); dls.appendChild(dlP); if (npgP) dls.appendChild(npgP); dls.appendChild(dl1P); dls.appendChild(msg);
   var mobSend = document.createElement('p'); mobSend.className = 'wz-mobsend'; mobSend.innerHTML = '<button type="button" class="wz-link">' + L.mobSend + '</button>'; mobSend.hidden = true; dls.appendChild(mobSend);
   var smallBox = document.createElement('div'); smallBox.className = 'wz-smallbox'; dls.appendChild(smallBox);
@@ -323,6 +406,7 @@
   }
   function go(n, opts) {
     if (n < 0 || n >= steps.length) return;
+    if (n !== 0 && AL && !AL.has()) return;   /* aucun alias : on ne peut pas commencer */
     returnTo = opts && opts.from !== undefined ? opts.from : -1;
     cur = n;
     steps.forEach(function (s, i) { s.classList.toggle('on', i === n); });
@@ -330,13 +414,14 @@
     priv.hidden = n !== 0;
     document.documentElement.classList.toggle('wz-first', n === 0);
     if (n === iR) buildRecap();
+    if (sA && steps[n] === sA) updAdv();
     var pct = Math.round(100 * n / iR);
     bar.style.width = pct + '%'; prog.setAttribute('aria-valuenow', pct);
     var s = steps[n];
-    count.textContent = (n === i0 || n === 0 || n === iR) ? '' : (s.dataset.kind === 'mes' && nM > 1 ? s.dataset.count + ' · ' + s.dataset.title : s.dataset.count);
+    count.textContent = (s.dataset.kind === 'mes' && nM > 1) ? s.dataset.count : '';   /* le nom de l'étape n'est plus répété : seul le titre reste ; on garde « Mesure 3 sur 12 » */
     bPrev.hidden = n === 0;
     bNext.hidden = n === iR;
-    bNext.textContent = returnTo >= 0 ? L.back : (n === i0 ? L.start : (n === iR - 1 ? L.see : (UI && n === 0 ? L.nextM : L.next)));
+    bNext.textContent = returnTo >= 0 ? L.back : (n === i0 ? L.start : (n === iR - 1 ? L.toPrint : (UI && n === 0 ? L.nextM : L.next)));
     var rs = UI && document.querySelector('.wz-resume'); if (rs) rs.hidden = !(n === 0 && rs.dataset.has);
     nav.classList.toggle('single', !UI && n === 0);
     if (!opts || !opts.quiet) { try {
@@ -378,8 +463,27 @@
   function smSeam() { var e = $('v_seam'); return e && e.value !== '' ? e.value : null; }
   function smUnit() { try { return window.UNITS && UNITS.mode ? UNITS.mode() : 'cm'; } catch (e) { return 'cm'; } }
   /* calcule les pièces d'une petite pièce : page de la pièce chargée en cadre invisible (ses réglages, son calcul), sans mise en page */
+  /* pourquoi une petite pièce est refusée : champ(s) en erreur de la page de la pièce, valeur et limite (« longueur d’épaule 17,9 cm, au-delà de la limite de 20 cm ») */
+  function smWhy(w) {
+    var d = w.document, out = [];
+    [].forEach.call(d.querySelectorAll('input.bad, select.bad'), function (i) {
+      var n = (i.id || '').replace(/^v_/, ''), fld = i.closest('.fld'), lb = fld && fld.querySelector('label'), em = d.getElementById('e_' + n), un = fld && fld.querySelector('.ucm');
+      var lab = lb && lb.firstChild ? lb.firstChild.textContent.replace(/\s+/g, ' ').trim().toLowerCase() : n, u = un ? un.textContent.trim() : '', msg = em ? em.textContent.replace(/\s+/g, ' ').trim() : '';
+      var v = parseFloat(String(i.value).replace(',', '.')), vt = isFinite(v) ? String(Math.round(v * 10) / 10) : i.value, rg = /(-?\d+(?:[.,]\d+)?)\D+?(-?\d+(?:[.,]\d+)?)/.exec(msg), t;
+      if (EN === false) vt = vt.replace('.', ',');
+      if (rg && isFinite(v)) {
+        var a = parseFloat(rg[1].replace(',', '.')), b = parseFloat(rg[2].replace(',', '.')), sp = function (x) { return String(x).replace('.', EN ? '.' : ',') + (u ? ' ' + u : ''); };
+        if (v > b) t = EN ? 'beyond the ' + sp(b) + ' limit' : 'au-delà de la limite de ' + sp(b);
+        else if (v < a) t = EN ? 'below the ' + sp(a) + ' limit' : 'en deçà de la limite de ' + sp(a);
+      }
+      out.push(lab + ' ' + vt + (u ? ' ' + u : '') + ', ' + (t || msg.replace(/\.$/, '').toLowerCase() || L.smErr));
+    });
+    return out.join(' ; ');
+  }
+  var smRes = {}, smLast = [];
+  function smKey(x) { return (x.act || x.href) + '|' + smSeam() + '|' + smUnit(); }
   function smLoad(x) {
-    var key = (x.act || x.href) + '|' + smSeam() + '|' + smUnit();
+    var key = smKey(x);
     if (smCache[key]) return smCache[key];
     var pr = new Promise(function (ok, ko) {
       if (x.act === 'cart') { UI.cartExport(function (e, r) { if (e) ko(e); else ok(r); }); return; }
@@ -390,17 +494,41 @@
         var w = f.contentWindow; n++;
         try {
           if (w && w.PG_EXPORT) { end(null, w.PG_EXPORT({ seam: smSeam() })); return; }
-        } catch (e) { end(e); return; }
+        } catch (e) { try { e.reason = smWhy(w); } catch (z) { } end(e); return; }
         if (n < 40) setTimeout(tryGet, 150); else end(new Error('export'));
       };
       f.onload = function () { setTimeout(tryGet, 50); };
       f.onerror = function () { end(new Error('load')); };
       f.src = x.href; document.body.appendChild(f);
     });
-    smCache[key] = pr; pr.catch(function () { delete smCache[key]; });
+    smCache[key] = pr; pr.then(function (r) { smRes[key] = r; }, function () { delete smCache[key]; });
     return pr;
   }
   function paperName() { return window.PAPER_CHOICE === 'letter' ? 'Letter' : 'A4'; }
+  document.addEventListener('visibilitychange', function () {   /* retour d'une petite pièce modifiée dans un autre onglet : on recalcule la liste */
+    if (document.visibilityState === 'visible' && cur === iR && Object.keys(smCache).length) { smCache = {}; buildSmalls(); }
+  });
+  function smMap(sm) {
+    var fromKey = location.pathname.replace(/^.*\//, '').replace(/\.html$/, '');
+    var withFrom = function (h) { return h ? h + (h.indexOf('?') < 0 ? '?' : '&') + 'from=' + encodeURIComponent(fromKey) : h; };   /* la pièce sait de quel patron elle vient : lien de retour et réglages repris */
+    return sm.items.map(function (x) { return { key: x.act ? 'act:' + x.act : x.href, act: x.act, href: withFrom(x.href), label: x.label, grp: x.grp, desc: x.desc }; });
+  }
+  /* réglages « (modifier) » des petites pièces, gardés par retour.js sous « pgr:page?options » : clés de la liste actuelle (pour le lien de partage) */
+  window.WZ_SMKEYS = function () {
+    var o = []; if (!UI || !UI.smalls) return o;
+    try { smMap(UI.smalls()).forEach(function (x) { if (!x.href) return; var u = new URL(x.href, location.href), q = new URLSearchParams(u.search); q.delete('from'); q.sort(); o.push(u.pathname.replace(/^.*\//, '') + '?' + q.toString()); }); } catch (e) { }
+    return o;
+  };
+  /* dimensions réellement transmises aux modules de petites pièces : lignes [nom, description ; dimensions] (fiche et page 2 du PDF 1 page) */
+  function smRows(get) {
+    var out = [];
+    smLast.forEach(function (x) { if (smOn[x.key] === false) return; var r = get(x); if (!r) return; var t = r.err ? L.smErr + ' : ' + r.err : [x.desc, r.info || r.dim || ''].filter(Boolean).join(' ; '); if (t) out.push([x.label, t]); });
+    return out;
+  }
+  window.WZ_SMALLS_NOW = function () { return smRows(function (x) { return smRes[smKey(x)]; }); };
+  window.WZ_SMALLS = function () {
+    return Promise.all(smLast.map(function (x) { return smOn[x.key] === false ? null : smLoad(x).then(function (r) { return r; }, function (e) { return { err: (e && e.reason) || L.smErr }; }); })).then(function (rs) { return smRows(function (x) { return rs[smLast.indexOf(x)]; }); });
+  };
   function buildSmalls() {
     var sm = UI && UI.smalls ? UI.smalls() : null;
     var line = UI && UI.pdfLine ? UI.pdfLine() : '';
@@ -408,31 +536,33 @@
     mobSend.hidden = false;
     var my = ++smSeq;
     if (!sm || !sm.items.length) { smallBox.innerHTML = ''; return; }
-    var items = sm.items.map(function (x) { return { key: x.act ? 'act:' + x.act : x.href, act: x.act, href: x.href, label: x.label }; });
+    var items = smMap(sm); smLast = items;
     var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+    var lastGrp = null;
     smallBox.innerHTML = '<h3>' + L.smTitle + '</h3><ul class="wz-small">' + items.map(function (x, k) {
-      return '<li><label><input type="checkbox" data-k="' + k + '"' + (smOn[x.key] === false ? '' : ' checked') + '> <span class="wz-smn">' + esc(x.label) + '</span> <small class="wz-smd"></small></label></li>';
+      var head = ''; if (sm.groups && x.grp && x.grp !== lastGrp) { lastGrp = x.grp; head = '<li class="wz-smh"><b>' + esc(sm.groups[x.grp] || '') + '</b></li>'; }
+      return head + '<li><label><input type="checkbox" data-k="' + k + '"' + (smOn[x.key] === false ? '' : ' checked') + '> <span class="wz-smn">' + esc(x.label) + '</span>' + (x.desc ? ' <span class="wz-smx">— ' + esc(x.desc) + '</span>' : '') + ' <small class="wz-smd"></small></label>' + (x.href ? ' <a class="wz-smmod" href="' + esc(x.href) + '" target="_blank">' + L.smMod + '</a>' : '') + '</li>';
     }).join('') + '</ul>' +
-      '<p><button type="button" class="wz-smdl" data-s="0"></button></p><p><button type="button" class="wz-smdl" data-s="1">' + L.smBtn1 + '</button></p>' +
+      '<p><button type="button" class="wz-smdl"></button></p><p class="pc-need" role="status" hidden></p>' +
       '<p class="wz-smerr" role="alert"></p>';
     var boxes = [].slice.call(smallBox.querySelectorAll('input[type=checkbox]')), btns = [].slice.call(smallBox.querySelectorAll('.wz-smdl'));
     var errP = smallBox.querySelector('.wz-smerr'), ok = items.map(function () { return null; });
-    var lab = function () { btns[0].textContent = dl.textContent.trim() || L.smBtn.replace('%p', paperName()); btns[1].textContent = dl1.textContent.trim() || L.smBtn1; };   /* mêmes boutons que pour les grandes pièces */
-    lab(); document.addEventListener('paperchange', function () { if (my === smSeq) lab(); });
-    setTimeout(function () { if (my === smSeq) lab(); }, 700);
-    var upd = function () { var any = boxes.some(function (b, k) { return b.checked && ok[k] !== false; }); btns.forEach(function (b) { b.disabled = !any; }); };
+    var gate = function () { return !!(window.PRINT && window.PRINT.gated()); }, needP = smallBox.querySelector('.pc-need');
+    btns[0].textContent = L.smBtn; if (window.PRINT_T) needP.textContent = window.PRINT_T.need;
+    document.addEventListener('printchange', function () { if (my === smSeq) upd(); });
+    var upd = function () { var any = boxes.some(function (b, k) { return b.checked && ok[k] !== false; }); btns.forEach(function (b) { b.disabled = !any || gate(); }); needP.hidden = !gate(); };
     boxes.forEach(function (b, k) { b.addEventListener('change', function () { smOn[items[k].key] = b.checked; upd(); }); });
     items.forEach(function (x, k) {
       smLoad(x).then(function (r) {
         if (my !== smSeq) return; ok[k] = true; var d = smallBox.querySelectorAll('.wz-smd')[k]; if (d) d.textContent = ''; upd();
-      }, function () {
-        if (my !== smSeq) return; ok[k] = false; boxes[k].disabled = true; boxes[k].checked = false; var d = smallBox.querySelectorAll('.wz-smd')[k]; if (d) d.textContent = '— ' + L.smErr; upd();
+      }, function (e) {
+        if (my !== smSeq) return; ok[k] = false; boxes[k].disabled = true; boxes[k].checked = false; var d = smallBox.querySelectorAll('.wz-smd')[k]; if (d) d.textContent = '— ' + ((e && e.reason) || L.smErr) + '.'; upd();
       });
     });
     upd();
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
-        var single = b.getAttribute('data-s') === '1', sel = items.filter(function (x, k) { return boxes[k].checked && ok[k] !== false; });
+        var single = !!(window.PRINT && window.PRINT.mode() === 'one'), sel = items.filter(function (x, k) { return boxes[k].checked && ok[k] !== false; });
         if (!sel.length) return; errP.textContent = ''; b.disabled = true;
         Promise.all(sel.map(smLoad)).then(function (rs) {
           var named = [], prm = [], dims = [];
@@ -440,7 +570,7 @@
           var m = parseFloat(window.SAH_MEAS); if (Math.abs(m - 50) < 0.2) m = 50;
           var sc = (!single && m >= 40 && m <= 60) ? 50 / m : 1, d = new Date();
           var dt = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
-          var o = window.PatternPDF.build(named, { title: single ? L.smPdf1 : L.smPdf, lines: [dims.join(', ')], scale: sc, date: dt, single: single, recap: { title: L.smTitle, params: prm, mode: 'auto' } });
+          var o = window.PatternPDF.build(named, { title: single ? L.smPdf1 : L.smPdf, lines: [dims.join(', ')], scale: sc, date: dt, single: single, recap: { title: L.smTitle, params: prm, mode: 'auto', noSm: true } });
           if (o.warnings && o.warnings.length) errP.textContent = o.warnings.join(' ');
           var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([o.bytes], { type: 'application/pdf' })); a.download = single ? L.smFile1 : L.smFile; a.click();
           b.disabled = false; upd();
@@ -469,16 +599,26 @@
   }
 
   /* --- mémorisation --- */
-  var tm = null;
-  function save() {
-    clearTimeout(tm); tm = setTimeout(function () {
+  var tm = null, armed = false, touched = false;   /* armed : rien n'est enregistré avant une saisie, une reprise ou un lien reçu (le chargement ne doit pas écraser la mémoire) */
+  form.addEventListener('input', function (e) { if (e.isTrusted) { armed = true; touched = true; } }, true);
+  form.addEventListener('change', function (e) { if (e.isTrusted) { armed = true; touched = true; } }, true);
+  window.WZ_ARM = function () { armed = true; };
+  function save() { clearTimeout(tm); tm = setTimeout(doSave, 300); }
+  window.WZ_FLUSH = function () { if (tm) { clearTimeout(tm); tm = null; doSave(); } };
+  function doSave() {
+    tm = null; if (!armed) return;
+    {
       var v = {}; inputs().forEach(function (i) { v[i.id] = i.value; });
       var g = {}; form.querySelectorAll('.grp').forEach(function (c) { g[c.value] = c.checked; });
       var o = { t: Date.now(), v: v, g: g };
       if (stdState) o.std = stdState;
       if (cbx) o.c = cbx.checked; if (rad) { var r = form.querySelector('input[name="np"]:checked'); if (r) o.r = r.value; }
       lsSet(o);
-    }, 300);
+      if (AL && !AL.nosave()) {   /* mesures communes à tous les patrons de l'alias (celles issues d'une taille standard et inchangées n'en font pas partie) */
+        var mm = {}; (C.measures || []).forEach(function (id) { var e = $('v_' + id); if (!e) return; var x = e.value; if (stdState && stdState.base && stdState.base[id] !== undefined && x === stdState.base[id]) return; if (x === '' && !touched) return; mm[id] = x; });
+        AL.setMeasures(mm);
+      }
+    }
   }
   form.addEventListener('input', save); form.addEventListener('change', save);
   function fire() {
@@ -489,11 +629,18 @@
   }
   function apply(o) {
     if (STD) { stdState = o.std || null; var zs = $('wz-size'), zt = $('wz-stat'); if (zs && stdState) { zs.value = stdState.size; zt.value = stdState.stat; } }
-    Object.keys(o.v || {}).forEach(function (id) { var i = $(id); if (i && id !== 'v_meas') i.value = o.v[id]; });
+    Object.keys(o.v || {}).forEach(function (id) { var i = $(id); if (i && id !== 'v_meas') i.value = (/^v_cq_[ca]f$/.test(id) && o.v[id] === 'p') ? 'c' : o.v[id]; });   /* ancienne forme de rabat « en pointe » -> « angles coupés » */
     Object.keys(o.g || {}).forEach(function (k) { var c = form.querySelector('.grp[value="' + k + '"]'); if (c) c.checked = !!o.g[k]; });
     if (cbx && typeof o.c === 'boolean') cbx.checked = o.c;
     if (rad && o.r) { var r = form.querySelector('input[name="np"][value="' + o.r + '"]'); if (r) r.checked = true; }
+    overlayMeasures(); armed = true;
     fire();
+  }
+  /* mesures de l'alias en cours : elles passent d'un patron à l'autre (même nom de mesure = même valeur) ; une mesure absente garde la valeur du patron */
+  function overlayMeasures() {
+    var m = AL ? AL.measures() : {}, any = false;
+    (C.measures || []).forEach(function (id) { var e = $('v_' + id); if (e && m[id] !== undefined && m[id] !== '') { e.value = m[id]; any = true; } });
+    return any;
   }
   function reset() {
     if (STD) { stdState = null; var zs = $('wz-size'), zt = $('wz-stat'), sm = $('wz-stdmsg'); if (zs) { zs.value = ''; zt.value = ''; sm.textContent = ''; } }
@@ -506,7 +653,9 @@
   $('wz-clear').addEventListener('click', function (e) { e.preventDefault(); lsDel(); reset(); if (UI) UI.reset(); go(0); var r = document.querySelector('.wz-resume'); r.hidden = true; r.dataset.has = ''; });
   if (STD) { reset(); }
   var saved = lsGet();
-  if (saved && saved.v) {
+  var aliasOn = !!(AL && !AL.nosave() && AL.has());   /* avec un alias : ses mesures, réglages et options pour ce vêtement sont repris tels quels, sans bouton « Reprendre… » */
+  if (overlayMeasures()) fire();
+  if (saved && saved.v && !aliasOn) {
     var d = new Date(saved.t), ds = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
     var r0 = document.querySelector('.wz-resume'); r0.hidden = false;
     if (UI) {
@@ -518,6 +667,14 @@
       $('wz-resume').addEventListener('click', function () { apply(saved); go(iR); });
     }
   }
+
+  if (aliasOn && saved && saved.v) apply(saved);   /* l'alias choisi recharge toutes ses mesures, ses réglages avancés et ses options pour ce vêtement */
+  /* « Pour qui ? » : en tête de la première étape ; tant qu'aucun alias n'existe, le reste de la page reste verrouillé */
+  if (AL && !AL.nosave()) {
+    var alp = AL.panel(function () { armed = true; save(); AL.refreshTitle(); });
+    steps[0].insertBefore(alp, steps[0].firstChild);
+  }
+  if (AL) AL.refreshTitle();
 
   /* --- aperçu mobile : réduit en haut, s'agrandit au toucher --- */
   var pv = document.querySelector('.card.sticky');

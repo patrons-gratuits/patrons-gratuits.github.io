@@ -2,12 +2,12 @@
 (function () {
   const PT = 72 / 2.54, MARGIN = 10 / 25.4 * 72;
   const PAPERS = { a4: [595.276, 841.89], letter: [612, 792] };
-  let PW = 595.276, PH = 841.89, NOVC = false, PAPER = 'a4', TSQ = 5 * PT;
+  let PW = 595.276, PH = 841.89, NOVC = false, PAPER = 'a4', TSQ = 5 * PT, TS = 1;   /* TS : échelle des textes (3 pour le PDF 1 page, 1 pour le PDF A4) */
   function setPaper(p) { PAPER = p === 'letter' ? 'letter' : 'a4'; PW = PAPERS[PAPER][0]; PH = PAPERS[PAPER][1]; TSQ = PAPER === 'letter' ? 144 : 5 * PT; }
   const pname = () => PAPER === 'letter' ? 'Letter' : 'A4';
   const f = n => (+n).toFixed(2);
   const HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
-  function tw(s, size) { let w = 0; for (const ch of String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')) { const k = ch.charCodeAt(0); w += (k >= 32 && k <= 126 ? HW[k - 32] : 556); } return w * size / 1000; }
+  function tw(s, size) { let w = 0; for (const ch of String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')) { const k = ch.charCodeAt(0); w += (k >= 32 && k <= 126 ? HW[k - 32] : 556); } return w * size / 1000 * TS; }
   function esc(s) { return String(s).replace(/[\u2013\u2014]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\\()]/g, '\\$&').replace(/[^\x20-\x7e\xa0-\xff]/g, '?'); }
   function latin1(str) { const a = new Uint8Array(str.length); for (let i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 255; return a; }
 
@@ -18,12 +18,12 @@
     const wrap = (str, sz, maxw) => { const out = []; let cur = ''; String(str || '').split(' ').forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (cur && tw(t, sz) > maxw) { out.push(cur); cur = wd; } else cur = t; }); if (cur) out.push(cur); return out; };
     const mw = bw - 8, lines = [];
     let sz = 10, nl = wrap(p.name, sz, mw);
-    while (nl.length > 3 && sz > 6) { sz -= 1; nl = wrap(p.name, sz, mw); }
+    while (nl.length > 3 && sz > 6 && TS === 1) { sz -= 1; nl = wrap(p.name, sz, mw); }
     nl.forEach(t => lines.push([t, sz]));
     const l2 = (date ? 'Créé le ' + date : '') + (p.note ? '  -  ' + p.note : '');
     wrap(l2, 6, mw).forEach(t => lines.push([t, 6]));
     if (p.ann) wrap(p.ann, 6, mw).forEach(t => lines.push([t, 6]));
-    return { lines, h: lines.reduce((a, l) => a + l[1] * 1.2, 0) + 6 };
+    return { lines, h: lines.reduce((a, l) => a + l[1] * 1.2 * TS, 0) + 6 };
   }
   /* nom court de la pièce, écrit dans la pièce : taille minimale LBL_MIN ; sinon placé sous la pièce */
   const LBL_MIN = 10, LBL_SIZES = [14, 12, 11, 10];
@@ -33,7 +33,7 @@
   /* (cx, cy) : point du fil droit en cm ; le nom commence 5 pt à droite et au-dessus du fil droit */
   function lblBest(p, cx, cy) {
     if (!p.lbl) return null; const words = lblWords(p);
-    const fits = (ls, s, side) => ls.every((l, i) => { const w = tw(l, s) / PT, y = -7 - (ls.length - 1 - i) * (s + 1.5), x0 = side > 0 ? cx + 5 / PT : cx - 5 / PT - w; return [-0.1, w / 2, w + 0.15].every(dx => [0, -s * 0.7].every(dy => inPolyF(p.poly, x0 + dx, cy + (y + dy) / PT))); });
+    const fits = (ls, s, side) => ls.every((l, i) => { const w = tw(l, s) / PT, y = (-7 - (ls.length - 1 - i) * (s + 1.5)) * TS, x0 = side > 0 ? cx + 5 / PT : cx - 5 / PT - w; return [-0.1, w / 2, w + 0.15].every(dx => [0, -s * 0.7 * TS].every(dy => inPolyF(p.poly, x0 + dx, cy + (y + dy) / PT))); });
     for (const s of LBL_SIZES) for (const n of [1, 2, 3]) for (const side of [1, -1]) { const ls = lblSplit(words, n); if (fits(ls, s, side)) return { ls, s, side }; }
     return null;
   }
@@ -44,7 +44,7 @@
     return [cx, cy];
   }
   function lblOutside(p, w) { // lignes du nom placé sous la pièce, largeur max w (pt)
-    const words = lblWords(p); for (let n = 1; n <= 3; n++) { const ls = lblSplit(words, n); if (ls.every(l => tw(l, LBL_MIN) <= w)) return ls; } return lblSplit(words, 3);
+    const words = lblWords(p); const nmax = TS > 1 ? 6 : 3; for (let n = 1; n <= nmax; n++) { const ls = lblSplit(words, n); if (ls.every(l => tw(l, LBL_MIN) <= w)) return ls; } return lblSplit(words, Math.min(nmax, words.length));
   }
   function layout(pieces, sc, band) {
     sc = sc || 1; band = band || 0;
@@ -58,10 +58,10 @@
       for (const q of p.poly) { x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); }
       const pw = (x1 - x0) * PT;
       const it = { p, x0, y0, pw, w: Math.max(pw, HMIN), h: (y1 - y0) * PT, ex: 0 };
-      if (p.lbl) { const g = grainCtr(p); if (!lblBest(p, g[0], g[1])) { it.out = lblOutside(p, it.w); it.ex = it.out.length * (LBL_MIN * 1.2) + 4; } }
+      if (p.lbl) { const g = grainCtr(p); if (!lblBest(p, g[0], g[1])) { it.out = lblOutside(p, it.w); it.ex = it.out.length * (LBL_MIN * 1.2) * TS + 4; } }
       return it;
     });
-    const head = items.reduce((m, it) => Math.max(m, hdr(it.p, Math.min(it.w, 15 * PT), '00/00/0000').h), 30);
+    const head = items.reduce((m, it) => Math.max(m, hdr(it.p, Math.min(it.w, 15 * PT * TS), '00/00/0000').h), 30);
     items.sort((a, b) => b.h - a.h);
     const pages = [], warnings = [];
     let page = null, x = 0, y = 0, rowH = 0;
@@ -114,6 +114,7 @@
     opts = opts || {};
     if (opts.paper) setPaper(opts.paper);
     if (!opts.single) return build1(pieces, opts);
+    TS = 3;
     const A = PAPERS[PAPER][0], B = PAPERS[PAPER][1];
     try {
       let area = 0, wmax = 0;
@@ -129,9 +130,11 @@
       let bestW = W0, bestY = hOf(W0), bestA = score(bestW, bestY);
       for (let W = floorW; W <= W0 * 2.2; W += 12) { const y = hOf(W), a = score(W, y); if (a < bestA - 1) { bestA = a; bestW = W; bestY = y; } }
       PW = bestW; const ymax = bestY;
-      NOVC = false; PH = ymax + 2 * MARGIN + 24;
-      return build1(pieces, Object.assign({}, opts, { single: false, scale: 1, proj: true }));
-    } finally { PW = A; PH = B; NOVC = false; }
+      const wA0 = PW - 2 * MARGIN, rows0 = legendRows(legendE(pieces, opts), wA0, wA0 - tw((opts.title || 'Patron de poche') + ' - page 1/2', 7) - 20, 22, 10), ml0 = measWrap(opts.lines, 6.5, wA0);
+      const extra = (rows0.length - 1) * 6 * TS * 1.4 + (ml0.length ? ml0.length * 6.5 * TS * 1.3 + 10 * TS : 0);   /* place pour la légende sur plusieurs lignes et la liste des mesures */
+      NOVC = false; PH = ymax + 2 * MARGIN + 24 + 14 * TS + extra;
+      return build1(pieces, Object.assign({}, opts, { single: false, scale: 1, proj: true, recapEnd: true, recapDims: [A, B] }));
+    } finally { PW = A; PH = B; NOVC = false; TS = 1; }
   }
   /* Tissu d'une pièce, déduit de sa consigne (« Couper 2 : tissu principal et doublure », « Tissu principal ou fantaisie - … »), sinon de ses lignes. */
   function fabOf(q) {
@@ -164,6 +167,11 @@
   }
   /* Page de récapitulatif : paramètres choisis + tableau des pièces (quantité, tissu, consigne, page). rc = {title, params:[[libellé, valeur]]} ; chaque pièce porte rlabel, rqty. */
   function recapPage(rc, pieces, L, title, opts) {
+    if (!opts.recapEnd) return recapPage0(rc, pieces, L, title, opts);
+    const sPW = PW, sPH = PH, sTS = TS;   /* PDF 1 page : le récapitulatif est mis en page au format A4 / Letter, texte à l'échelle normale */
+    try { PW = opts.recapDims[0]; PH = opts.recapDims[1]; TS = 1; return recapPage0(rc, pieces, L, title, opts); } finally { PW = sPW; PH = sPH; TS = sTS; }
+  }
+  function recapPage0(rc, pieces, L, title, opts) {
     const VH = PH, wA = PW - 2 * MARGIN;
     let c = '0 G 0 g\n', y = 0;
     const X = v => f(MARGIN + v), Y = v => f(VH - MARGIN - v);
@@ -177,7 +185,7 @@
     y += 4; rule(y, wA); y += 6;
     // pages de chaque pièce
     const pg = new Map();
-    L.pages.forEach((pgx, i) => { const ps = pgx.tile ? [pgx.tile.it.p] : pgx.items.map(it => it.p); ps.forEach(q => { if (!pg.has(q)) pg.set(q, []); pg.get(q).push(i + 2); }); });
+    L.pages.forEach((pgx, i) => { const ps = pgx.tile ? [pgx.tile.it.p] : pgx.items.map(it => it.p); ps.forEach(q => { if (!pg.has(q)) pg.set(q, []); pg.get(q).push(i + (opts.recapEnd ? 1 : 2)); }); });
     const rng = a => { const u = [...new Set(a)].sort((x, z) => x - z), o = []; for (let i = 0; i < u.length;) { let j = i; while (j + 1 < u.length && u[j + 1] === u[j] + 1) j++; o.push(j > i ? u[i] + '-' + u[j] : String(u[i])); i = j + 1; } return o.join(', '); };
     const rows = pieces.map(q => ({ name: q.rlabel || q.name, qty: q.rqty || q.quantity || 1, fab: fabOf(q), ann: (q.ann || '').replace(/^[^-]*? - /, (m) => fabOf(q) + ' - ' === m ? '' : m), pg: rng(pg.get(q) || []) }));
     if (rc.nofab) rows.forEach((r, i) => { r.fab = ''; r.ann = pieces[i].ann || ''; });
@@ -198,8 +206,36 @@
       y += rh(r, sz) - sz - 3; rule(y - 1, wA);
     });
     y += 14; text('Total : ' + total + ' pièce' + (total > 1 ? 's' : '') + ' à couper.', 0, y, 9);
-    y += 16; text('Imprimez à 100 % (sans mise à l’échelle) et vérifiez le carré de contrôle de ' + (PAPER === 'letter' ? '2 in (5,08 cm)' : '5 x 5 cm') + ', en page ' + (L.test.page + 2) + '.', 0, y, 8);
+    y += 16; text('Imprimez à 100 % (sans mise à l’échelle) et vérifiez le carré de contrôle de ' + (PAPER === 'letter' ? '2 in (5,08 cm)' : '5 x 5 cm') + ', en page ' + (L.test.page + (opts.recapEnd ? 1 : 2)) + '.', 0, y, 8);
+    if (opts.recapEnd) { wrap('Page 1 : patron à l’échelle 1:1 (impression grand format ou vidéoprojection). Page 2 : ce récapitulatif, à imprimer chez vous si vous le souhaitez.', 8, wA).forEach(l => { y += 11; text(l, 0, y, 8); }); y += 3; }
     return c;
+  }
+  /* entrées de la légende des lignes (pied de page) */
+  function legendE(ps, opts) {
+    const E = [['Ligne de couture', 0]];
+    if (ps.some(p => p.sa)) E.push(['Marge de couture', 1]);
+    if (ps.some(p => (p.internal || []).some((l, k) => !((p.internalKind || [])[k] && (p.internalKind[k].color === 'darkRed' || p.internalKind[k].color === 'green' || p.internalKind[k].place || p.internalKind[k].pp))))) E.push(['Repli', 2]);
+    if (ps.some(p => (p.internal || []).some((l, k) => (p.internalKind || [])[k] && p.internalKind[k].color === 'green'))) E.push(['Repere', 5]);
+    if (ps.some(p => p.dot)) E.push(['Fin de la ligne de coupe', 4]);
+    if (ps.some(p => (p.internalKind || []).some(kd => kd && kd.pp === 'win'))) E.push(['Fenêtre du cache à évider', 7]);
+    if (ps.some(p => (p.internalKind || []).some(kd => kd && kd.pp === 'cut'))) E.push(['Ligne de coupe et coupes en Y', 8]);
+    if (ps.some(p => (p.internalKind || []).some(kd => kd && kd.pp === 'fold'))) E.push(['Pli du passepoil', 9]);
+    if (ps.some(p => (p.internalKind || []).some(kd => kd && kd.place === 'poche'))) E.push(['Emplacement poche', 3]);
+    if (ps.some(p => (p.internalKind || []).some(kd => kd && kd.place === 'patte'))) E.push(['Emplacement patte', 3]);
+    if (ps.some(p => (p.internal || []).some((l, k) => (p.internalKind || [])[k] && p.internalKind[k].color === 'darkRed'))) E.push([opts.redLabel||'Boutonniere', 6]);
+    return E;
+  }
+  /* légende en une ligne (PDF A4) ; PDF 1 page : elle passe à la ligne plutôt que de réduire les textes */
+  function legendRows(E, wA, firstW, LW, GAP) {
+    if (TS === 1) return [E];
+    const rows = []; let cur = [], used = 0, lim = firstW;
+    E.forEach(e => { const w = LW + 3 + tw(e[0], 6) + GAP; if (cur.length && used + w - GAP > lim) { rows.push(cur); cur = []; used = 0; lim = wA; } cur.push(e); used += w; });
+    if (cur.length) rows.push(cur); return rows;
+  }
+  /* liste des mesures / des pièces : lignes coupées aux virgules dans la largeur maxw */
+  function measWrap(lines, sz, maxw) {
+    const wl = []; (lines || []).forEach(s => { let cur = ''; String(s).split(', ').forEach(part => { const t = cur ? cur + ', ' + part : part; if (cur && tw(t, sz) > maxw) { wl.push(cur + ','); cur = part; } else cur = t; }); if (cur) wl.push(cur); });
+    return wl;
   }
   function build1(pieces, opts) {
     /* Vidéoprojection : traits plus épais et pointillés plus longs, pour rester visibles à distance. */
@@ -214,13 +250,13 @@
       const vg = vigModel(RC, pieces, PW / sc - 2 * MARGIN);
       if (vg.rows.length <= 6) { const L1 = layout(pieces, sc, vg.h); if (L1.pages.length === L.pages.length && L1.test.page === L.test.page && !(L1.test.host && !L.test.host)) { L = L1; VIG = vg; } }
     }
-    const OFF = RC && !VIG && !opts.proj ? 1 : 0;
+    const END = !!opts.recapEnd, OFF = RC && !VIG && (!opts.proj || END) ? 1 : 0, OFFP = END ? 0 : OFF;   /* END : PDF 1 page, récapitulatif A4/Letter en page 2 */
     const objs = [];            // chaînes de contenu des pages
     const title = opts.title || 'Patron de poche';
     L.pages.forEach((pg, pi) => {
       let c = sc !== 1 ? `${f(sc)} 0 0 ${f(sc)} 0 0 cm\n` : '';
       const X = v => f(MARGIN + v), Y = v => f(VH - MARGIN - v);
-      const text = (s, x, y, size) => { c += `BT /F1 ${size} Tf ${X(x)} ${Y(y)} Td (${esc(s)}) Tj ET\n`; };
+      const text = (s, x, y, size) => { c += `BT /F1 ${f(size * TS)} Tf ${X(x)} ${Y(y)} Td (${esc(s)}) Tj ET\n`; };
       const path = (pts, close, ox, oy, x0, y0) => {
         pts.forEach((q, i) => { c += `${X(ox + (q.x - x0) * PT)} ${Y(oy + (q.y - y0) * PT)} ${i ? 'l' : 'm'}\n`; });
         if (close) c += 'h\n';
@@ -231,10 +267,16 @@
         const tx = L.test.x, ty = L.test.y;
         c += '0.5 w\n' + `${X(tx)} ${Y(ty + TSQ)} ${f(TSQ)} ${f(TSQ)} re S\n`;
         const SQ = TSQ, tl = [[PAPER === 'letter' ? 'Carré 2 in (5,08 cm)' : 'Carré 5 × 5 cm', 8, 0], ['Imprimer à 100 %', 8, 12], ['(sans mise à l’échelle)', 8, 22]];
-        const wl = []; (opts.lines || []).forEach(s => { let cur = ''; s.split(', ').forEach(part => { const t = cur ? cur + ', ' + part : part; if (cur && tw(t, 6.5) > SQ - 6) { wl.push(cur + ','); cur = part; } else cur = t; }); if (cur) wl.push(cur); });
+        if (TS > 1) {   /* PDF 1 page : légende du carré à 18 pt, coupée en lignes dans le carré (la liste des mesures est sous les pièces) */
+          const ls = []; tl.forEach(t => { let cur = ''; t[0].replace(/ %/g, '\u00a0%').replace(/5 × 5 cm/, '5\u00a0×\u00a05\u00a0cm').replace(/2 in /, '2\u00a0in ').split(' ').forEach(w => { const x = cur ? cur + ' ' + w : w; if (cur && tw(x, 6) > SQ - 8) { ls.push(cur); cur = w; } else cur = x; }); if (cur) ls.push(cur); });
+          const lh = 6 * TS * 1.25, y0 = ty + (SQ - ls.length * lh) / 2 + 6 * TS * 0.95;
+          ls.forEach((l, i) => text(l, tx + Math.max(2, (SQ - tw(l, 6)) / 2), y0 + i * lh, 6));
+        } else {
+        const wl = measWrap(opts.lines, 6.5, SQ - 6);
         wl.forEach((s, i) => tl.push([s, 6.5, 40 + 9 * i]));
-        const top = 12 - 5.8, bot = 12 + tl[tl.length - 1][2] + 1.5, sh = SQ / 2 - (top + bot) / 2;
-        tl.forEach(t => { const w = tw(t[0], t[1]); text(t[0], tx + Math.max(2, (SQ - w) / 2), ty + 12 + t[2] + sh, t[1]); });
+        const top = 6.2, bot = 12 + tl[tl.length - 1][2] + 1.5, sh = SQ / 2 - (top + bot) / 2;
+        tl.forEach(t => { const w = tw(t[0], t[1]); text(t[0], tx + Math.max(2, (SQ - w) / 2), ty + (12 + t[2]) + sh, t[1]); });
+        }
       }
       if (pi === 0 && !pg.items.length && L.tiled.length) { // page de contrôle seule : explication de l'assemblage
         const msg = ['Certaines pièces sont trop grandes pour une page ' + pname() + ' : elles sont imprimées en plusieurs pages à assembler.'].concat(L.tiled.map(t => '- ' + t.name + ' : ' + t.cols + ' colonne(s) x ' + t.rows + ' ligne(s), soit ' + (t.cols * t.rows) + ' pages.'), ['Superposez les bandes grises de recouvrement de 1,5 cm sur la page voisine :', 'les lignes de la pièce doivent se prolonger exactement d’une page à l’autre. Collez ou scotchez.']);
@@ -245,7 +287,7 @@
         const ox = T_ ? -T_.tx : it.px, oy = T_ ? T_.TH - T_.ty : it.py + L.head;
         if (T_) {
           const idn = 'L' + (T_.r + 1) + '-C' + (T_.c + 1), wl2 = (opts.date ? 'Créé le ' + opts.date : '') + (p.note ? '  -  ' + p.note : '');
-          text(p.name + ' - page ' + (pi + 1 + OFF) + ' - colonne ' + (T_.c + 1) + ', ligne ' + (T_.r + 1), 0, 10, 9);
+          text(p.name + ' - page ' + (pi + 1 + OFFP) + ' - colonne ' + (T_.c + 1) + ', ligne ' + (T_.r + 1), 0, 10, 9);
           text(wl2, 0, 21, 7);
           const cs = Math.max(2, Math.min(7, 24 / T_.rows, 110 / T_.cols)), mx = T_.winW - T_.cols * cs - 2;
           for (let rr = 0; rr < T_.rows; rr++) for (let cc = 0; cc < T_.cols; cc++) { c += '0.3 w ' + (rr === T_.r && cc === T_.c ? '0.6 g ' : '1 g ') + `${X(mx + cc * cs)} ${Y(4 + (rr + 1) * cs)} ${f(cs)} ${f(cs)} re B\n`; }
@@ -261,9 +303,9 @@
           c += `q ${X(0)} ${Y(y1)} ${f(x1)} ${f(T_.winH)} re W n\n`;
         } else {
         // étiquette : nom de la pièce + date de création + paramètres, sur plusieurs lignes si besoin
-        const bw = Math.min(it.w, 15 * PT), H = hdr(p, bw, opts.date);
+        const bw = Math.min(it.w, 15 * PT * TS), H = hdr(p, bw, opts.date);
         c += '0.4 w [] 0 d\n' + `${X(ox)} ${Y(oy - 2)} ${f(bw)} ${f(H.h)} re S\n`;
-        { let yy = oy - 2 - H.h + 3; H.lines.forEach(([t, sz]) => { yy += sz * 1.2; text(t, ox + Math.max(2, (bw - tw(t, sz)) / 2), yy - sz * 0.25, sz); }); }
+        { let yy = oy - 2 - H.h + 3; H.lines.forEach(([t, sz]) => { yy += sz * 1.2 * TS; text(t, ox + Math.max(2, (bw - tw(t, sz)) / 2), yy - sz * 0.25 * TS, sz); }); }
         }
         // ligne de coupe
         if (p.sa) { c += '0.62 0.106 0.07 RG 1.2 w [] 0 d\n'; path(p.sa, true, ox, oy, it.x0, it.y0); c += 'S\n0 G\n'; }
@@ -297,7 +339,7 @@
             path([P(inset, depth), P(el - inset, depth)], false, ox, oy, it.x0, it.y0); c += 'S\n';
             [inset, el - inset].forEach(t => { path([P(t - hd * 0.5, hd * 1.4), P(t, 0), P(t + hd * 0.5, hd * 1.4)], true, ox, oy, it.x0, it.y0); c += 'f\n'; });
             const mid = P(el / 2, depth - 0.3), tx = ox + (mid.x - it.x0) * PT, ty = oy + (mid.y - it.y0) * PT, lbl = 'Placer sur le pli du tissu';
-            text(lbl, tx - tw(lbl, 7) / 2, ty, 7);
+            text(lbl, TS > 1 ? Math.max(2, tx - tw(lbl, 7) / 2) : tx - tw(lbl, 7) / 2, ty, 7);
           }
         }
         // lignes internes
@@ -348,50 +390,45 @@
         if (!p.nograin) {
         c += `0.6 w ${X(gx)} ${Y(gy - gl / 2)} m ${X(gx)} ${Y(gy + gl / 2)} l S\n`;
         c += `${X(gx)} ${Y(gy - gl / 2)} m ${X(gx - 3)} ${Y(gy - gl / 2 + 7)} l ${X(gx + 3)} ${Y(gy - gl / 2 + 7)} l h f\n`;
-        text('Droit fil', gx + 5, gy + 3, 7);
+        text('Droit fil', gx + 5, gy + 3 * TS, 7);
         }
         if (p.lbl) { // nom court de la pièce : dans la pièce à 10 pt minimum, sinon juste sous la pièce
           const xa = gx + 5, tiledPc = T_ && T_.tmode !== 0;
           let best = it.out ? null : lblBest(p, it.x0 + (gx - ox) / PT, it.y0 + (gy - oy) / PT);
-          if (best) best.ls.forEach((l, i) => text(l, best.side > 0 ? xa : gx - 5 - tw(l, best.s), gy - 7 - (best.ls.length - 1 - i) * (best.s + 1.5), best.s));
+          if (best) best.ls.forEach((l, i) => text(l, best.side > 0 ? xa : gx - 5 - tw(l, best.s), gy - (7 + (best.ls.length - 1 - i) * (best.s + 1.5)) * TS, best.s));
           else if (tiledPc) { // pièce étroite découpée en pages : on cherche, le long de la pièce, un endroit où le nom tient à 10 pt, dans la page
             const words = lblWords(p), cyE = it.y0 + (gy - oy) / PT, cxE = it.x0 + (gx - ox) / PT; let hit = null;
-            const fitsAt = (ls, s, xs) => ls.every((l, i) => { const w = tw(l, s) / PT, y = -7 - (ls.length - 1 - i) * (s + 1.5); return [-0.1, w / 2, w + 0.15].every(dx => [0, -s * 0.7].every(dy => inPolyF(p.poly, xs + dx, cyE + (y + dy) / PT))); });
+            const fitsAt = (ls, s, xs) => ls.every((l, i) => { const w = tw(l, s) / PT, y = (-7 - (ls.length - 1 - i) * (s + 1.5)) * TS; return [-0.1, w / 2, w + 0.15].every(dx => [0, -s * 0.7 * TS].every(dy => inPolyF(p.poly, xs + dx, cyE + (y + dy) / PT))); });
             outer3: for (const s of LBL_SIZES) for (const n of [1, 2, 3]) { const ls = lblSplit(words, n), wmax = Math.max(...ls.map(l => tw(l, s))); let cand = [];
               for (let xs = it.x0; xs <= it.x0 + it.pw / PT; xs += 0.25) { const gxx = ox + (xs - it.x0) * PT; if (gxx >= 6 && gxx + wmax <= T_.winW - 6 && fitsAt(ls, s, xs)) cand.push([Math.abs(xs - cxE), xs, ls, s]); }
               if (cand.length) { cand.sort((a, b) => a[0] - b[0]); hit = cand[0]; break outer3; } }
-            if (hit) hit[2].forEach((l, i) => text(l, ox + (hit[1] - it.x0) * PT, gy - 7 - (hit[2].length - 1 - i) * (hit[3] + 1.5), hit[3]));
-            else { const ls = lblSplit(words, Math.min(3, words.length)); ls.forEach((l, i) => text(l, xa, gy - 7 - (ls.length - 1 - i) * (LBL_MIN + 1.5), LBL_MIN)); }
+            if (hit) hit[2].forEach((l, i) => text(l, ox + (hit[1] - it.x0) * PT, gy - (7 + (hit[2].length - 1 - i) * (hit[3] + 1.5)) * TS, hit[3]));
+            else { const ls = lblSplit(words, Math.min(3, words.length)); ls.forEach((l, i) => text(l, xa, gy - (7 + (ls.length - 1 - i) * (LBL_MIN + 1.5)) * TS, LBL_MIN)); }
           }
-          else { const ls = it.out || lblOutside(p, it.w); ls.forEach((l, i) => text(l, ox + Math.max(0, (it.pw - tw(l, LBL_MIN)) / 2), oy + it.h + 4 + LBL_MIN + i * LBL_MIN * 1.2, LBL_MIN)); }
+          else { const ls = it.out || lblOutside(p, it.w); ls.forEach((l, i) => text(l, ox + Math.max(0, (it.pw - tw(l, LBL_MIN)) / 2), oy + it.h + 4 + (LBL_MIN + i * LBL_MIN * 1.2) * TS, LBL_MIN)); }
         }
         }
-        (p.marks || []).forEach(m => { const t = '(' + m.t + ')', s = 9; text(t, ox + (m.x - it.x0) * PT - tw(t, s) / 2, oy + (m.y - it.y0) * PT + s * 0.35, s); });
+        (p.marks || []).forEach(m => { const t = '(' + m.t + ')', s = 9; text(t, ox + (m.x - it.x0) * PT - tw(t, s) / 2, oy + (m.y - it.y0) * PT + s * 0.35 * TS, s); });
         if (T_) c += 'Q\n';
       }
       { // légende des lignes, en pied de page, alignée à droite
-        const ps = (pg.tile ? [pg.tile.it] : pg.items).map(i => i.p), E = [['Ligne de couture', 0]];
-        if (ps.some(p => p.sa)) E.push(['Marge de couture', 1]);
-        if (ps.some(p => (p.internal || []).some((l, k) => !((p.internalKind || [])[k] && (p.internalKind[k].color === 'darkRed' || p.internalKind[k].color === 'green' || p.internalKind[k].place || p.internalKind[k].pp))))) E.push(['Repli', 2]);
-        if (ps.some(p => (p.internal || []).some((l, k) => (p.internalKind || [])[k] && p.internalKind[k].color === 'green'))) E.push(['Repere', 5]);
-        if (ps.some(p => p.dot)) E.push(['Fin de la ligne de coupe', 4]);
-        if (ps.some(p => (p.internalKind || []).some(kd => kd && kd.pp === 'win'))) E.push(['Fenêtre du cache à évider', 7]);
-        if (ps.some(p => (p.internalKind || []).some(kd => kd && kd.pp === 'cut'))) E.push(['Ligne de coupe et coupes en Y', 8]);
-        if (ps.some(p => (p.internalKind || []).some(kd => kd && kd.pp === 'fold'))) E.push(['Pli du passepoil', 9]);
-        if (ps.some(p => (p.internalKind || []).some(kd => kd && kd.place === 'poche'))) E.push(['Emplacement poche', 3]);
-        if (ps.some(p => (p.internalKind || []).some(kd => kd && kd.place === 'patte'))) E.push(['Emplacement patte', 3]);
-        if (ps.some(p => (p.internal || []).some((l, k) => (p.internalKind || [])[k] && p.internalKind[k].color === 'darkRed'))) E.push([opts.redLabel||'Boutonniere', 6]);
-        const ly = VH - 2 * MARGIN + 2, wA = Math.min(PW / sc, PW) - 2 * MARGIN, LW = 22, GAP = 10;
-        let lx = wA - E.reduce((t, e) => t + LW + 3 + tw(e[0], 6) + GAP, -GAP);
-        E.forEach(e => {
+        const ps = (pg.tile ? [pg.tile.it] : pg.items).map(i => i.p), E = legendE(ps, opts);
+        const lyb = VH - 2 * MARGIN + 2, wA = Math.min(PW / sc, PW) - 2 * MARGIN, LW = 22, GAP = 10;
+        const ttl = title + ' - page ' + (pi + 1 + OFFP) + '/' + (L.pages.length + OFF) + (sc !== 1 ? ' - compensation x' + sc.toFixed(3) : '');
+        const rows = legendRows(E, wA, wA - tw(ttl, 7) - 20, LW, GAP), rowH = 6 * TS * 1.4;
+        rows.forEach((row, ri) => {
+        const ly = lyb - ri * rowH; let lx = wA - row.reduce((t, e) => t + LW + 3 + tw(e[0], 6) + GAP, -GAP);
+        row.forEach(e => {
           c += ['0 G 0.4 w [] 0 d', '0.62 0.106 0.07 RG 1.2 w [] 0 d', '0.165 0.365 0.69 RG 0.4 w [3 2] 0 d', '0.85 0.45 0.02 RG 1.1 w [5 2.5] 0 d', '0.62 0.106 0.07 RG 1.1 w [] 0 d', '0 0.56 0.345 RG 1.2 w [] 0 d', '0.85 0.45 0.02 RG 1.6 w [] 0 d', '0 G 1.9 w [] 0 d', '0 G 0.6 w [4 2.5] 0 d', '0 G 0.6 w [7 2 1 2] 0 d'][e[1]] + (e[1] === 4 ? (() => { const r = 3, cx = lx + LW / 2, cy = ly - 2, U = (x, y) => `${X(x)} ${Y(y)}`; return `\n1 J ${U(cx - r, cy - r)} m ${U(cx + r, cy + r)} l S ${U(cx - r, cy + r)} m ${U(cx + r, cy - r)} l S\n0 G 0 J\n`; })() : `\n${X(lx)} ${Y(ly - 2)} m ${X(lx + LW)} ${Y(ly - 2)} l S\n0 G [] 0 d\n`);
           text(e[0], lx + LW + 3, ly, 6); lx += LW + 3 + tw(e[0], 6) + GAP;
         });
+        });
+        if (TS > 1 && pi === 0) { const ml = measWrap(opts.lines, 6.5, wA), lh = 6.5 * TS * 1.3; ml.forEach((l, i) => text(l, 0, lyb - (rows.length - 1) * rowH - 10 * TS - (ml.length - 1 - i) * lh, 6.5)); }   /* liste des mesures / pièces : sous les pièces, texte ×3 */
       }
-      text(title + ' - page ' + (pi + 1 + OFF) + '/' + (L.pages.length + OFF) + (sc !== 1 ? ' - compensation x' + sc.toFixed(3) : ''), 0, VH - 2 * MARGIN + 2, 7);
+      text(title + ' - page ' + (pi + 1 + OFFP) + '/' + (L.pages.length + OFF) + (sc !== 1 ? ' - compensation x' + sc.toFixed(3) : ''), 0, VH - 2 * MARGIN + 2, 7);
       objs.push(opts.proj ? thick(c) : c);
     });
-    if (RC && !VIG && !opts.proj) objs.unshift(recapPage(RC, pieces, L, title, opts));
+    if (RC && !VIG && (!opts.proj || END)) { const rp = recapPage(RC, pieces, L, title, opts); if (END) objs.push(rp); else objs.unshift(rp); }
     // assemblage PDF
     const parts = []; const offs = []; let len = 0;
     const emit = s => { const b = latin1(s); parts.push(b); len += b.length; };
@@ -402,7 +439,7 @@
     obj(2, `<< /Type /Pages /Count ${n} /Kids [${objs.map((_, i) => (4 + 2 * i) + ' 0 R').join(' ')}] >>`);
     obj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
     objs.forEach((c, i) => {
-      obj(4 + 2 * i, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${OFF && i === 0 ? f(PAPERS[PAPER][0]) + ' ' + f(PAPERS[PAPER][1]) : f(PW) + ' ' + f(PH)}] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + 2 * i} 0 R >>`);
+      obj(4 + 2 * i, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${OFF && i === (END ? objs.length - 1 : 0) ? f(PAPERS[PAPER][0]) + ' ' + f(PAPERS[PAPER][1]) : f(PW) + ' ' + f(PH)}] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + 2 * i} 0 R >>`);
       obj(5 + 2 * i, `<< /Length ${c.length} >>\nstream\n${c}endstream`);
     });
     const total = 4 + 2 * n, xr = len;

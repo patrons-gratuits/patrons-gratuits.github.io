@@ -102,11 +102,35 @@ var VB={face:'172 48 590 664',dos:'172 48 590 664'};
 var VBF={face:'183 46 569 640',dos:'183 46 569 640'};
 /* Fentes : la bande de tissu est foncée pour qu'elle se distingue mieux, surtout sur téléphone (le petit rectangle du bas de la fente de dos garde la couleur du tissu). */
 function dkSlit(t){return t?t.replace(/stroke="var\(--fabric\)"( stroke-width="6\.4")/g,'stroke="color-mix(in srgb, var(--fabric) 50%, black)"$1'):t;}
+/* Rabat de la poche de manche : la poche est un polygone déjà mis en perspective ; on retrouve ses quatre coins, puis on pose le même rabat que
+   les autres poches (flapP) dans le repère « bord supérieur / bord gauche » de la poche. */
+function sleeveFlap(sp,sh){
+  var m=/points="([^"]*)"/.exec(sp);if(!m)return '';
+  var P=m[1].trim().split(/\s+/).map(function(q){var a=q.split(',');return [+a[0],+a[1]];}),n=P.length;if(n<8)return '';
+  var turn=[],i,k=2;
+  for(i=0;i<n;i++){var a=P[(i-k+n)%n],b=P[i],c=P[(i+k)%n],u=[b[0]-a[0],b[1]-a[1]],v=[c[0]-b[0],c[1]-b[1]];
+    var an=Math.abs(Math.atan2(u[0]*v[1]-u[1]*v[0],u[0]*v[0]+u[1]*v[1]));turn.push(an);}
+  var cs=[];for(i=0;i<n;i++){if(turn[i]>=turn[(i-1+n)%n]&&turn[i]>turn[(i+1)%n]&&turn[i]>0.5)cs.push(i);}
+  cs.sort(function(x,y){return turn[y]-turn[x];});cs=cs.slice(0,4).sort(function(x,y){return x-y;});if(cs.length<4)return '';
+  var C4=cs.map(function(j){return P[j];}),best=-1,my=1e9;
+  for(i=0;i<4;i++){var A=C4[i],B=C4[(i+1)%4],y=(A[1]+B[1])/2;if(y<my){my=y;best=i;}}
+  var E1=C4[best],E2=C4[(best+1)%4],pr=C4[(best+3)%4],nx=C4[(best+2)%4];
+  var TL,TR,BL;if(E1[0]<=E2[0]){TL=E1;TR=E2;BL=pr;}else{TL=E2;TR=E1;BL=nx;}
+  var W=Math.hypot(TR[0]-TL[0],TR[1]-TL[1]),dv=[BL[0]-TL[0],BL[1]-TL[1]],dl=Math.hypot(dv[0],dv[1]);if(!(W>0)||!(dl>0))return '';
+  dv=[dv[0]/dl,dv[1]/dl];
+  var fo=.05,top=.19,fh=.46;
+  function map(pl,ins){return pl.map(function(p){var x=p[0]*(1+2*fo)-fo,y=p[1]-top;return [TL[0]+(TR[0]-TL[0])*x+dv[0]*W*y,TL[1]+(TR[1]-TL[1])*x+dv[1]*W*y];});}
+  function pp(pl){return pl.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');}
+  var o1=densl(flapP(0,1,0,fh,sh),.02,true),ins=.035,o2=densl(flapP(ins,1-ins,ins*1.2,fh-ins*2.2,sh),.02,true);
+  var b0=map([[.5,fh-(sh==='p'?.15:.17)]])[0];
+  return '<polygon points="'+pp(map(o1))+'" fill="'+FAB+'" stroke="'+INK+'" stroke-width="1.8" stroke-linejoin="round"/>'
+   +'<polygon points="'+pp(map(o2))+'" fill="none" stroke="'+STC+'" stroke-width="1" '+DD+' stroke-linejoin="round"/>'
+   +'<circle cx="'+b0[0].toFixed(1)+'" cy="'+b0[1].toFixed(1)+'" r="'+(.78*S*.8).toFixed(1)+'" fill="'+FAB2+'" stroke="'+INK+'" stroke-width="1.3"/>';}
 function draw(sv,o,rab,view){
   genre(o.genre);
   var back=view==='dos',k=(back?'b':'f')+(o.man==='c'?'c':'l'),D=L[k];
   if(o.genre==='f'&&o.belt==='1'){var cx0=Xp(a3x),D3={};for(var q in D)D3[q]=D[q];var pin=function(x,y){var yc2=(y-60)/S+OY,kk=1-0.06*Math.exp(-Math.pow((yc2-41)/9,2));return [cx0+(x-cx0)*kk,y];};['body0','body1','mask'].forEach(function(q){if(D[q])D3[q]=xf(D[q],pin);});D=D3;}
-  var _unused=0,out=[],sh=rab||'p',Wp=C.Wp,Hp=C.Hp;
+  var _unused=0,out=[],sh=(rab==='p'?'c':rab)||'c',Wp=C.Wp,Hp=C.Hp;
   if(!back){
     [1,0].forEach(function(mi){var m=!!mi;
       out.push(D['body'+mi]);if(o.emp)out.push(D['yoke'+mi]);
@@ -117,7 +141,7 @@ function draw(sv,o,rab,view){
       out.push(buf.join(''));});
   }else{out.push(D.body0);if(o.emp)out.push(D.yoke0);}
   if(o.genre==='f'&&o.belt==='1')out.push(xf(beltSvg(back),pin));
-  out.push(D.sleeve);if(o.pmc)out.push(D.spocket);if(o.pat)out.push(D.tabs);
+  out.push(D.sleeve);if(o.pmc){out.push(D.spocket);if(o.pmr&&D.spocket)out.push(sleeveFlap(D.spocket,sh));}if(o.pat)out.push(D.tabs);
   if(D.mask)out.push(D.mask);if(o.epa)out.push(D.epa);out.push(D.collar);
   if(o.fen==='c')out.push(dkSlit(D.slits),dkSlit(D.slitsHem));else{out.push(D.hem0);if(back&&o.fen==='d')out.push(dkSlit(D.slitD));}
   var vb=o.genre==='f'?VBF:VB;sv.setAttribute('viewBox',vb[view]||vb.face);

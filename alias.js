@@ -1,0 +1,221 @@
+/* Alias « Pour qui ? » (note 16) : les mesures et les options appartiennent à un alias (prénom ou pseudonyme), obligatoire.
+   Tout reste dans le stockage local de l'appareil. Un alias garde :
+   - ses mesures, communes à tous les patrons (même nom de mesure = même valeur) : alias.m
+   - ses options et réglages, pour chaque vêtement : les clés de mémoire de chaque patron, suffixées par « @id de l'alias ».
+   Ce fichier est chargé avant les scripts des patrons : il gère aussi, dès le chargement, l'arrivée par un lien reçu (lien 1 / lien 2). */
+(function () {
+  'use strict';
+  var EN = /^en/i.test(document.documentElement.lang || ''), K = 'pg_alias_v1', MIG = 'pg_alias_mig1';
+  var T = EN ? {
+    who: 'Who for?', introFirst: 'Who are you composing this pattern for? Their measurements and options will be kept under this name.', introMany: 'Choose the person: their measurements and options are picked up.',
+    first: 'Your first name or an alias', me: 'Me', go: 'Continue', newP: 'Or a new person (on this device)', ph: 'First name or alias', create: 'Create',
+    note: 'Stays on this device, nothing is sent. Used to find your measurements again and to share them.', del: 'Delete', needName: 'Please enter a first name or an alias.',
+    confDel: 'Delete {n} and their measurements from this device?', confRepl: 'Replace {n}’s measurements with the ones received?', mine: 'My measurements', recv: 'Received measurements',
+    curL: 'You are making this for {n}. Choose another person or carry on below.', forP: ' — for ', locked: 'Choose who this pattern is for to begin.'
+  } : {
+    who: 'Pour qui ?', introFirst: 'Pour qui composez-vous ce patron ? Ses mesures et ses options seront gardées sous ce nom.', introMany: 'Choisissez la personne : ses mesures et ses options sont reprises.',
+    first: 'Votre prénom ou un alias', me: 'Moi', go: 'Continuer', newP: 'Ou nouvelle personne (sur cet appareil)', ph: 'Prénom ou alias', create: 'Créer',
+    note: 'Reste sur cet appareil, rien n’est envoyé. Sert à retrouver ses mesures et à les partager.', del: 'Supprimer', needName: 'Indiquez un prénom ou un alias.',
+    confDel: 'Supprimer {n} et ses mesures de cet appareil ?', confRepl: 'Remplacer les mesures {de} par celles reçues ?', mine: 'Mes mesures', recv: 'Mesures reçues',
+    curL: 'Vous composez pour {n}. Choisissez une autre personne ou continuez ci-dessous.', forP: ' — pour ', locked: 'Choisissez d’abord pour qui est ce patron.'
+  };
+  /* mémoires de chaque patron (l'ancien stockage, une seule mémoire par vêtement) : repris à la première ouverture */
+  var PAT = ['beret_basque_mesures_v1', 'beret_mesures_v1', 'bermuda_femme_mesures_v1', 'bermuda_homme_mesures_v1', 'bob_mesures_v1', 'robe_bea_v1', 'robesah_v1', 'sahariennes_mesures_v1', 'sahariennes_femme_v1'];
+  var OTH = ['robe_bea_style_v1', 'robesah_style_v1', 'sahariennes_style_femme_v1', 'sahariennes_style_v1', 'sahariennes_femme_ver', 'robesah_ver'];
+
+  function lg(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ls(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  function ld(k) { try { localStorage.removeItem(k); } catch (e) { } }
+  function rd() { try { var o = JSON.parse(lg(K)); if (o && o.list) return o; } catch (e) { } return { cur: '', list: [] }; }
+  function wr(o) { ls(K, JSON.stringify(o)); }
+  function uid() { return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  function byName(S, n) { n = String(n).trim().toLowerCase(); for (var i = 0; i < S.list.length; i++) if (S.list[i].name.trim().toLowerCase() === n) return S.list[i]; return null; }
+  function pageName() { var m = location.pathname.match(/([^\/]+?)(?:\.html)?$/); return m ? m[1] : 'index'; }
+  function uniq(S, n) { if (!byName(S, n)) return n; for (var i = 2; i < 100; i++) { var c = n + ' (' + i + ')'; if (!byName(S, c)) return c; } return n + ' (' + Date.now() + ')'; }
+  function cleanName(l) {
+    l = String(l || '').trim();
+    var m = /^Mesures de (.+)$/.exec(l) || /^(.+?)[’']s measurements$/.exec(l); if (m) return m[1].trim();
+    if (l === 'My measurements') return T.mine;
+    return l || T.recv;
+  }
+
+  /* ---------- reprise de l'existant (une seule fois par appareil) ---------- */
+  function migrate() {
+    if (lg(MIG)) return;
+    var S = rd(), legacy = null, curName = '';
+    try { legacy = JSON.parse(lg('pg_mesures_v1')); } catch (e) { }
+    if (legacy && legacy.sets) legacy.sets.forEach(function (x) {
+      var nm = cleanName(x.label), a = byName(S, nm);
+      if (!a) { a = { id: uid(), name: nm, m: {} }; S.list.push(a); }
+      Object.keys(x.vals || {}).forEach(function (k) { if (x.vals[k] !== '' && x.vals[k] != null) a.m[k] = x.vals[k]; });
+      if (x.id === legacy.cur) curName = nm;
+    });
+    var have = PAT.concat(OTH).filter(function (k) { return lg(k) !== null; });
+    if (have.length) {
+      var mine = byName(S, T.mine) || byName(S, 'Mes mesures') || byName(S, 'My measurements');
+      if (!mine) { mine = { id: uid(), name: T.mine, m: {} }; S.list.push(mine); }
+      var stamp = {};
+      have.forEach(function (k) {
+        if (lg(k + '@' + mine.id) === null) ls(k + '@' + mine.id, lg(k));
+        var st = null; try { st = JSON.parse(lg(k)); } catch (e) { }
+        if (st && st.v) Object.keys(st.v).forEach(function (id) {
+          if (id.indexOf('v_M_') !== 0 || st.v[id] === '' || st.v[id] == null) return;
+          if (!(stamp[id] > (st.t || 0))) { stamp[id] = st.t || 0; mine.m[id.slice(2)] = st.v[id]; }
+        });
+      });
+      if (!curName) curName = mine.name;
+    }
+    if (S.list.length && !S.cur) { var c = byName(S, curName) || S.list[0]; S.cur = c.id; }
+    wr(S); ls(MIG, '1');   /* les anciennes clés restent en place : rien n'est perdu */
+  }
+  migrate();
+
+  var S = rd(), nosave = false, recvName = '', RECV = null;
+
+  /* ---------- arrivée par un lien reçu ---------- */
+  function parseHash() {
+    return window.PGLINK ? window.PGLINK.dec(location.hash) : null;
+  }
+  (function () {
+    var H = parseHash(); if (!H) return;
+    if (H.o.pg && H.o.pg !== pageName()) return;   /* partage.js renvoie vers la bonne page, on traitera le lien à l'arrivée */
+    var nm = H.o.n ? String(H.o.n).slice(0, 30).trim() : '';
+    if (H.fiche) { nosave = true; recvName = nm; RECV = { fiche: true, name: nm }; window.ALIAS_RECV = RECV; return; }
+    var name = nm || T.recv, a = byName(S, name), replaced = false;
+    if (a) {
+      var yes = true; try { yes = window.confirm(T.confRepl.replace('{n}', a.name).replace('{de}', deN(a.name))); } catch (e) { }
+      if (yes) { a.m = {}; replaced = true; } else { a = null; name = uniq(S, name); }
+    }
+    if (!a) { a = { id: uid(), name: name, m: {} }; S.list.push(a); }
+    S.cur = a.id; wr(S);
+    RECV = { fiche: false, name: a.name, replaced: replaced }; window.ALIAS_RECV = RECV;
+  })();
+  window.addEventListener('hashchange', function () { if (parseHash()) location.reload(); });
+
+  /* ---------- API ---------- */
+  function cur() { for (var i = 0; i < S.list.length; i++) if (S.list[i].id === S.cur) return S.list[i]; return null; }
+  function name() { if (nosave) return recvName; var c = cur(); return c ? c.name : ''; }
+  /* « de Claire » / « d’Alain » (élision devant une voyelle ou un h muet) ; en anglais le nom seul */
+  var HASP = /^(hugo|hubert|hans|harry|hassan|hamid|hamza|hakim|haroun|hari)\b/;
+  function deN(n) {
+    n = String(n || '').trim(); if (EN) return n;
+    var f = n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return (/^[aeiouy]/.test(f) || (/^h/.test(f) && !HASP.test(f)) ? 'd’' : 'de ') + n;
+  }
+  var A = window.ALIAS = {
+    de: deN,
+    nosave: function () { return nosave; },
+    list: function () { return S.list.slice(); },
+    id: function () { var c = cur(); return c ? c.id : ''; },
+    name: name,
+    has: function () { return nosave || !!cur(); },
+    /* clé de mémoire propre à l'alias en cours ; null = ne rien enregistrer (lien 2) */
+    key: function (k) { if (nosave) return null; var c = cur(); return c ? k + '@' + c.id : null; },
+    get: function (k) { var kk = A.key(k); return kk ? lg(kk) : null; },
+    set: function (k, v) { var kk = A.key(k); if (kk) ls(kk, v); },
+    del: function (k) { var kk = A.key(k); if (kk) ld(kk); },
+    measures: function () { var c = cur(); return c && !nosave ? c.m : {}; },
+    /* met à jour les mesures de l'alias (id sans « v_ ») : une valeur vide retire la mesure */
+    setMeasures: function (vals) {
+      var c = cur(); if (!c || nosave) return; var ch = false;
+      Object.keys(vals).forEach(function (id) { var v = vals[id]; if (v === '' || v == null) { if (c.m[id] !== undefined) { delete c.m[id]; ch = true; } } else if (c.m[id] !== v) { c.m[id] = v; ch = true; } });
+      if (ch) wr(S);
+    },
+    create: function (n) {
+      n = String(n || '').trim().slice(0, 30); if (!n) return null;
+      var a = byName(S, n); if (!a) { a = { id: uid(), name: n, m: {} }; S.list.push(a); }
+      S.cur = a.id; wr(S); A.refreshTitle(); return a;
+    },
+    choose: function (id) { S.cur = id; wr(S); },
+    remove: function (id) {
+      var i = -1; S.list.forEach(function (a, k) { if (a.id === id) i = k; }); if (i < 0) return;
+      S.list.splice(i, 1);
+      PAT.concat(OTH).forEach(function (k) { ld(k + '@' + id); });
+      if (S.cur === id) S.cur = S.list.length ? S.list[0].id : '';
+      wr(S);
+    },
+    /* nom complet du vêtement, avec la version (« Saharienne femme doublée ») */
+    fullName: function () {
+      var h = document.querySelector('h1'), base = h ? (h.dataset.base || h.textContent.replace(/\s+/g, ' ').trim()) : document.title, pg = pageName();
+      var UI = window.SAH_STYLE_UI, ver = null; try { if (UI && UI.share) ver = UI.share().ver || null; } catch (e) { }
+      if (/^saharienne(-doublee|-femme)?$/.test(pg)) {
+        var lined = pg === 'saharienne-doublee' || ver === 'd', fem = pg === 'saharienne-femme';
+        return EN ? (fem ? 'Women’s ' : 'Men’s ') + (lined ? 'lined ' : '') + 'safari jacket' : 'Saharienne ' + (fem ? 'femme' : 'homme') + (lined ? ' doublée' : '');
+      }
+      if (pg === 'robe-saharienne' && ver === 'd') return EN ? 'Lined ' + base.charAt(0).toLowerCase() + base.slice(1) : base + ' doublée';
+      return base;
+    },
+    refreshTitle: function () {
+      var h = document.querySelector('h1'); if (!h || !h.closest('main')) return;
+      if (!h.dataset.base) h.dataset.base = h.textContent.replace(/\s+/g, ' ').trim();
+      var n = name(); h.textContent = A.fullName() + (n ? T.forP + n : '');
+    },
+    recv: function () { return RECV; },
+    panel: panel
+  };
+
+  /* ---------- l'écran « Pour qui ? » ---------- */
+  function mk(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  /* onFirst() : appelé quand le premier alias est enregistré (la page se déverrouille) */
+  function panel(onFirst) {
+    var box = mk('section', 'al-panel'); box.setAttribute('aria-labelledby', 'al-h');
+    var many = S.list.length > 0;
+    box.innerHTML = '<h2 id="al-h" class="al-h">' + T.who + '</h2>';
+    if (!many) {
+      box.insertAdjacentHTML('beforeend', '<p class="al-intro">' + T.introFirst + '</p><label class="al-l" for="al-first">' + T.first + '</label><input type="text" id="al-first" maxlength="30" autocomplete="off" value="' + esc(T.me) + '">' +
+        '<p class="al-err" role="alert"></p><button type="button" class="al-go">' + T.go + '</button><p class="al-note">' + T.note + '</p>');
+      var inp = box.querySelector('#al-first'), err = box.querySelector('.al-err');
+      var go = function () {
+        var v = inp.value.trim(); if (!v) { err.textContent = T.needName; inp.focus(); return; }
+        A.create(v); document.documentElement.classList.remove('al-lock');
+        box.innerHTML = ''; box.hidden = true; if (onFirst) onFirst();
+      };
+      box.querySelector('.al-go').addEventListener('click', go);
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+      return box;
+    }
+    box.insertAdjacentHTML('beforeend', '<p class="al-intro">' + T.introMany + '</p><div class="al-chips" role="group"></div><p class="al-cur" aria-live="polite"></p><h3 class="al-h3">' + T.newP + '</h3>' +
+      '<input type="text" id="al-new" maxlength="30" autocomplete="off" placeholder="' + esc(T.ph) + '" aria-label="' + esc(T.ph) + '"><p class="al-err" role="alert"></p><button type="button" class="al-go">' + T.create + '</button>');
+    var chips = box.querySelector('.al-chips');
+    S.list.forEach(function (a) {
+      var w = mk('span', 'al-chip' + (a.id === S.cur ? ' on' : '')), b = mk('button', 'al-pick'); b.type = 'button'; b.textContent = (a.id === S.cur ? '✓ ' : '') + a.name; b.setAttribute('aria-pressed', String(a.id === S.cur));
+      var x = mk('button', 'al-x'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', T.del + ' ' + a.name);
+      b.addEventListener('click', function () { switchTo(a.id); });
+      x.addEventListener('click', function () {
+        var yes = true; try { yes = window.confirm(T.confDel.replace('{n}', a.name)); } catch (e) { }
+        if (!yes) return; if (window.WZ_FLUSH) window.WZ_FLUSH();
+        var wasCur = S.cur === a.id; A.remove(a.id);
+        try { sessionStorage.setItem('pg_al_apply', wasCur && S.cur ? '1' : ''); } catch (e) { }
+        location.reload();
+      });
+      w.appendChild(b); w.appendChild(x); chips.appendChild(w);
+    });
+    var cu = cur(), cl = box.querySelector('.al-cur'); if (cu) cl.textContent = T.curL.replace('{n}', cu.name); else cl.hidden = true;
+    var nw = box.querySelector('#al-new'), er = box.querySelector('.al-err');
+    var mkNew = function () {
+      var v = nw.value.trim(); if (!v) { er.textContent = nw.value ? T.needName : ''; nw.focus(); return; }
+      if (window.WZ_FLUSH) window.WZ_FLUSH();
+      var had = byName(S, v); A.create(v);
+      try { sessionStorage.setItem('pg_al_apply', had ? '1' : ''); } catch (e) { }
+      location.reload();
+    };
+    box.querySelector('.al-go').addEventListener('click', mkNew);
+    nw.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); mkNew(); } });
+    return box;
+  }
+  function switchTo(id) {
+    if (id === S.cur) return;
+    if (window.WZ_FLUSH) window.WZ_FLUSH();   /* enregistre d'abord l'état de l'alias qu'on quitte */
+    A.choose(id);
+    try { sessionStorage.setItem('pg_al_apply', '1'); } catch (e) { }
+    location.reload();
+  }
+  /* page verrouillée tant qu'aucun alias n'existe (sauf lien 2 : la fiche ne crée rien) */
+  if (!nosave && !cur()) document.documentElement.classList.add('al-lock');
+  window.ALIAS_APPLY = (function () { try { var v = sessionStorage.getItem('pg_al_apply'); sessionStorage.removeItem('pg_al_apply'); return v === '1'; } catch (e) { return false; } })();
+  function title() { A.refreshTitle(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', title); else title();
+  window.addEventListener('load', title);
+  ['sah-style', 'change'].forEach(function (t) { document.addEventListener(t, function () { setTimeout(title, 0); }); window.addEventListener(t, function () { setTimeout(title, 0); }); });
+})();

@@ -34,7 +34,7 @@ const FIELDS=[
  ['Prop_angle_arrondi','Rayon de l’arrondi','',0.01,null],
  ['Prop_H_rabat','Hauteur du rabat','',0.01,null,'rab'],['Add_L_rabat','Supplément de largeur du rabat','cm',0.1,null,'rab'],
  ['Prop_rabat_angle_coupe','Taille des angles coupés du rabat','',0.01,null,'rab'],['Prop_rabat_angle_arrondi','Rayon de l’arrondi du rabat','',0.01,null,'rab']];
-const RAB={rect:['Rabat rectangulaire','Rectangulaire'],cut:['Rabat chanfrein','Angles coupés'],round:['Rabat arrondi','Angles arrondis']};
+const RAB={cut:['Rabat angles coupés','Angles coupés'],round:['Rabat arrondi','Arrondi'],rect:['Rabat droit','Droit']};
 const fm=v=>String(Math.round(v*10)/10).replace('.',',');
 const UNIT_SELECT=false;let U='cm';const K=2.54;
 const r2=x=>String(Math.round(x*100)/100);

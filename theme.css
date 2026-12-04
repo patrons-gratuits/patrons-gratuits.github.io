@@ -201,3 +201,5 @@ body.th p.cq-cap,body.th p.wz-count,body.th .wz-count,body.th .cq-cap{font-size:
 .photo-row{display:flex;gap:.6em;flex-wrap:wrap}
 .photo-row button{font:inherit;padding:.45em 1em;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--bg,#fff);cursor:pointer}
 .photo-row .photo-close{background:transparent;color:var(--ac)}
+.wz-back{margin:.2em 0 .8em;font-size:.95rem}
+.wz-smmod{margin-left:.5em;font-size:.88rem;white-space:nowrap}

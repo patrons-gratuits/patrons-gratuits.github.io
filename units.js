@@ -51,17 +51,18 @@
   function fmtMmIn(mm) { var x = parseFloat(String(mm).replace(',', '.')); if (isNaN(x)) return ''; var t = String(Math.round(x / MM * 100) / 100); return EN ? t : t.replace('.', ','); }
 
   /* ---------- textes (aide, messages) ---------- */
-  var NUM = '((?:(?<!\\d)-)?\\d+(?:[.,]\\d+)?)';
-  function n(x) { return parseFloat(String(x).replace(',', '.')); }
+  var NUM = '((?:(?<!\\d)[-\u2212+])?\\d+(?:[.,]\\d+)?)';   /* signe : trait d'union, moins typographique (\u2212) ou plus */
+  function n(x) { return parseFloat(String(x).replace('\u2212', '-').replace('+', '').replace(',', '.')); }
+  function sg(orig, conv) { orig = String(orig); conv = String(conv); if (orig.charAt(0) === '+' && conv.charAt(0) !== '-') return '+' + conv; if (orig.charAt(0) === '\u2212') return conv.replace(/^-/, '\u2212'); return conv; }
   function convertHint(str) { // plages : arrondi vers l'intérieur ; autres valeurs : arrondi au pas d'affichage
     var re = new RegExp(NUM + '\\s*(to|à|and|et)\\s*' + NUM + '\\s*cm\\b', 'g');
-    str = str.replace(re, function (_, a, w, b) { return inwardLo(n(a)) + ' ' + w + ' ' + inwardHi(n(b)) + ' in'; });
+    str = str.replace(re, function (_, a, w, b) { return sg(a, inwardLo(n(a))) + ' ' + w + ' ' + sg(b, inwardHi(n(b))) + ' in'; });
     str = str.replace(new RegExp('(' + NUM + '(?:\\s*[×x]\\s*' + NUM + ')+)\\s*cm\\b', 'g'), function (_, list) { return list.split(/\s*[×x]\s*/).map(function (v) { return fmtCm(n(v)); }).join(' × ') + ' in'; });
     return str.replace(new RegExp(NUM + '\\s*cm\\b', 'g'), function (_, a) { return fmtCm(n(a)) + ' in'; });
   }
   function convertMsg(str) {
     var re = new RegExp(NUM + '\\s*(to|à|and|et)\\s*' + NUM + '\\s*cm\\b', 'g');
-    str = str.replace(re, function (_, a, w, b) { return inwardLo(n(a)) + ' ' + w + ' ' + inwardHi(n(b)) + ' in'; });
+    str = str.replace(re, function (_, a, w, b) { return sg(a, inwardLo(n(a))) + ' ' + w + ' ' + sg(b, inwardHi(n(b))) + ' in'; });
     str = str.replace(new RegExp('(' + NUM + '(?:\\s*[×x]\\s*' + NUM + ')+)\\s*cm\\b', 'g'), function (_, list) { return list.split(/\s*[×x]\s*/).map(function (v) { return fmtCm(n(v)); }).join(' × ') + ' in'; });
     return str.replace(new RegExp(NUM + '\\s*cm\\b', 'g'), function (_, a) { return fmtCm(n(a)) + ' in'; });
   }
