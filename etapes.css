@@ -190,3 +190,23 @@ html.al-lock .wz-step.on>*:not(.al-panel),html.al-lock .wz-nav,html.al-lock .wz-
 
 .wz-small .wz-smh{list-style:none;margin:.6rem 0 .1rem}.wz-small .wz-smh b{font-size:.95em}.wz-small .wz-smx{color:inherit}
 html.al-lock .wz-priv{display:none}
+body.th .wz-fab{margin:.2em 0 .4em}
+body.th .wz-fab h3{margin:.4em 0 .2em;font-size:1.05rem}
+body.th .wz-fab .wz-note{margin:.3em 0 0;font-size:.9rem}
+/* boutons – et + (stepper.js) */
+.stp-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.stp-b{flex:0 0 auto;width:42px;height:42px;min-width:40px;min-height:40px;margin:0;padding:0;border:2px solid var(--fu,#3d6f81);border-radius:10px;background:var(--fu-soft,#eef6f8);color:var(--fu,#2f5867);font-size:1.5rem;line-height:1;font-weight:700;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center}
+.stp-b:hover{filter:brightness(.96)}.stp-b:active{transform:scale(.94)}
+.stp-row input[type=number],.stp-row input.uin{min-width:0}
+input[type=number],input.uin{scroll-margin-top:72px}
+.stp-row .stp-m{order:1}.stp-row input[type=number],.stp-row input.uin{order:2;-moz-appearance:textfield;appearance:textfield}.stp-row .u{order:3}.stp-row .stp-p{order:4}   /* [–] [champ] unité [+] */
+.stp-row input[type=number]::-webkit-inner-spin-button,.stp-row input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* mesures en accordéons : le bandeau « 2. Ajusté » attire l'œil (rose tant que les 4 mesures ne sont pas vérifiées) */
+body.th details.wz-acc.wz-b2:not(.wz-ok){background:#f7e1ea;border:2px solid #a8456f}
+body.th details.wz-acc.wz-b2:not(.wz-ok)>summary{color:#8e3560;font-weight:700}
+body.th details.wz-acc.wz-b2 .wz-tick{color:var(--ac,#3d6f81);font-weight:700}
+body.th details.wz-acc>.wz-stdrow{margin-top:.2em}
+body.th .stp-row input[type=number],body.th .stp-row input.uin{flex:1 1 auto;width:auto!important;max-width:150px;min-width:4em}
+body.th .stp-row .u{flex:0 0 auto}
+body.th .wz-step .fld .row.stp-row input{flex:1 1 0;width:auto!important;min-width:4em;max-width:11rem}
+body.th .wz-step .fld .row.stp-row .u{flex:0 0 auto}

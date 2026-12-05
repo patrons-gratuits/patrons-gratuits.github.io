@@ -15,7 +15,7 @@
     sleeves: 'Sleeves and slits', ml: 'Long sleeves', mc: 'Short sleeves', mcn: 'Short sleeves are available on the simple jacket only.',
     slits: 'Slits', f0: 'None', fc: 'Side', fd: 'Back', soon: 'soon', pvTitle: 'Before downloading', pvSup: 'Stacked pieces', pvSupD: 'Linings, facings and interfacings are drawn on the piece they derive from. Fewer pages, slightly more to read.', pvSep: 'Separate pieces', pvSepD: 'Each piece has its own outline, including linings and interfacings. More pages, easier to read.', pvPlan: 'Assembly plan (page 1 of the PDF)', pvSepCap: 'Each piece is printed on its own pages.', pvCancel: 'Cancel', pvGo: 'Download the PDF', pvWait: 'Calculating…', modeH: 'Pieces on the printed sheets', modeSup: 'Stacked pieces', modeSupD: 'fewer pages; linings, facings and interfacings are traced onto the piece they come from (recommended)', modeSep: 'Separate pieces', modeSepD: 'every piece is cut out directly, nothing to trace', pgw: 'pages',
     small: 'Small pieces', emp: 'Shoulder yoke', epa: 'Epaulettes', pat: 'Sleeve tabs', pmc: 'Sleeve pockets', empn: 'The shoulder yoke belongs to the lined jacket.',
-    cart: 'Pen and glasses holder', cart_h: 'Replaces the chest pocket on that side.', cdg: 'for right-handers', cdd: 'for left-handers', pk: 'Pockets', cartline: 'Pen and glasses holder (chosen in Small pieces)', c0: 'None', cg: 'For right-handers (left side)', cd: 'For left-handers (right side)',
+    cart: 'Pen and glasses holder', cart_h: 'Replaces the chest pocket on that side.', cdg: 'left side', cdd: 'right side', pk: 'Pockets', cartline: 'Pen and glasses holder (chosen in Small pieces)', c0: 'None', cg: 'For right-handers (left side)', cd: 'For left-handers (right side)',
     chest: 'Chest pockets', same: 'Same choice on both sides', right: 'Right side, as worn', left: 'Left side, as worn', low: 'Lower pockets',
     t0: 'None', tp: 'No gusset', tc: 'Centre gusset', tl: 'Side gussets', td: 'Double gusset', tk: 'Pen and glasses holder', flap: 'With flap',
     gus: 'Centre gusset', gi: 'inwards', ge: 'outwards',
@@ -28,14 +28,15 @@
     links: 'You will be able to customise each small piece at the end.', smTitle: 'Going further: customise each piece', smIntro: 'Each piece opens on its own page, already set for your jacket. If the setting suits you, just download the PDF. Otherwise, change the dimensions and shapes, then print the pattern of your choice.', smDl: 'Customise',
     lEpa: 'Epaulettes', lPat: 'Sleeve tabs', lPmc: 'Sleeve pockets', lCart: 'Pen and glasses holder', lCh: 'Chest pockets', lChR: 'Right chest pocket', lChL: 'Left chest pocket', lLow: 'Lower pockets',
     rv: 'Version', rm: 'Sleeves', rf: 'Slits', rs: 'Small pieces', rr: 'Flaps', rch: 'Chest pockets', rlo: 'Lower pockets', rc: 'Pen and glasses holder',
-    sep: 'To download separately:'
+    sep: 'To download separately:',
+    nu: { sleevesT: 'Sleeves', yes: 'Yes', no: 'No', pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', ps0: 'No gusset', pl: 'Side gussets', pd: 'Double gusset', pc: 'Centre gusset', fi: 'Inner fold', fe: 'Outer fold', hold: 'Pen and glasses holder', none: 'None', rside: 'Right side', lside: 'Left side', chest: 'Chest pockets', low: 'Lower pockets', sleeve: 'Sleeve pockets', slB: 'Back', slS: 'Sides', cm: 'Short', cl: 'Long', ch: 'chest', lo: 'lower', sl: 'sleeves', wf: 'flap', nf: 'no flap' }
   } : {
     title: 'Votre style', lead: 'Composez votre saharienne en 3 étapes : 1. Style, 2. Mesures, 3. Impression.',
     ver: 'Version', sea: 'Saison', se: 'Été', sd: 'Demi-saison', seah: 'Été : se porte sur un T-shirt ou une chemise.<br>Demi-saison : un peu plus d’ampleur pour une chemise et un pull léger.', s: 'Simple', d: 'Doublée', hs: 'Une épaisseur, la plus rapide à coudre.', hd: '',
     sleeves: 'Manches et fentes', ml: 'Manches longues', mc: 'Manches courtes', mcn: 'Les manches courtes sont proposées pour la saharienne simple.',
     slits: 'Fentes', f0: 'Aucune', fc: 'De côté', fd: 'De dos', soon: 'bientôt', pvTitle: 'Avant de télécharger', pvSup: 'Pièces superposées', pvSupD: 'Les doublures et entoilages sont tracés sur la pièce dont ils dérivent. Moins de pages, un peu plus de lecture.', pvSep: 'Pièces séparées', pvSepD: 'Chaque pièce a son propre tracé, y compris doublures et entoilages. Plus de pages, lecture simple.', pvPlan: 'Plan d’assemblage (page 1 du PDF)', pvSepCap: 'Chaque pièce est imprimée sur ses propres pages.', pvCancel: 'Annuler', pvGo: 'Télécharger le PDF', pvWait: 'Calcul en cours…', modeH: 'Pièces sur les pages imprimées', modeSup: 'Pièces superposées', modeSupD: 'moins de pages ; doublures, parementures et entoilages sont à décalquer sur la pièce dont elles dérivent (conseillé)', modeSep: 'Pièces séparées', modeSepD: 'chaque pièce est à découper directement, rien à décalquer', pgw: 'pages',
     small: 'Petites pièces', emp: 'Pièce d’épaule', epa: 'Épaulettes', pat: 'Pattes de manches', pmc: 'Poches de manches', empn: 'La pièce d’épaule est propre à la saharienne doublée.',
-    cart: 'Cartouchière', cart_h: 'Remplace la poche de poitrine de ce côté.', cdg: 'pour droitier', cdd: 'pour gaucher', pk: 'Poches', cartline: 'Cartouchière (choisie dans Petites pièces)', c0: 'Aucune', cg: 'Pour droitier (à gauche)', cd: 'Pour gaucher (à droite)',
+    cart: 'Cartouchière', cart_h: 'Remplace la poche de poitrine de ce côté.', cdg: 'côté gauche', cdd: 'côté droit', pk: 'Poches', cartline: 'Cartouchière (choisie dans Petites pièces)', c0: 'Aucune', cg: 'Pour droitier (à gauche)', cd: 'Pour gaucher (à droite)',
     chest: 'Poches de poitrine', same: 'Même choix des deux côtés', right: 'Côté droit, une fois la veste portée', left: 'Côté gauche, une fois la veste portée', low: 'Poches du bas',
     t0: 'Aucune', tp: 'Sans soufflet', tc: 'Soufflet central', tl: 'Soufflets latéraux', td: 'Double soufflet', tk: 'Cartouchière', flap: 'Avec rabat',
     gus: 'Soufflet central', gi: 'vers l’intérieur', ge: 'vers l’extérieur',
@@ -48,7 +49,8 @@
     links: 'Vous pourrez personnaliser chaque petite pièce à la fin.', smTitle: 'Aller plus loin : personnaliser chaque pièce', smIntro: 'Chaque pièce s’ouvre sur sa propre page, déjà réglée pour votre saharienne. Si ce réglage vous convient, il suffit de télécharger le PDF. Sinon, modifiez les dimensions et les formes, puis imprimez le patron de votre choix.', smDl: 'Personnaliser',
     lEpa: 'Épaulettes', lPat: 'Pattes de manches', lPmc: 'Poches de manches', lCart: 'Cartouchière', lCh: 'Poches de poitrine', lChR: 'Poche de poitrine droite', lChL: 'Poche de poitrine gauche', lLow: 'Poches du bas',
     rv: 'Version', rm: 'Manches', rf: 'Fentes', rs: 'Petites pièces', rr: 'Rabats', rch: 'Poches de poitrine', rlo: 'Poches du bas', rc: 'Cartouchière',
-    sep: 'À télécharger séparément :'
+    sep: 'À télécharger séparément :',
+    nu: { sleevesT: 'Manches', yes: 'Oui', no: 'Non', pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', ps0: 'Pas de soufflet', pl: 'Soufflets latéraux', pd: 'Double soufflet', pc: 'Soufflet central', fi: 'Pli interne', fe: 'Pli externe', hold: 'Cartouchière', none: 'Aucune', rside: 'Côté droit', lside: 'Côté gauche', chest: 'Poches de poitrine', low: 'Poches basses', sleeve: 'Poches de manches', slB: 'Dos', slS: 'Côtés', cm: 'Courtes', cl: 'Longues', ch: 'poitrine', lo: 'basses', sl: 'manches', wf: 'rabat', nf: 'sans rabat' }
   };
 
   /* textes propres à la robe (les autres intitulés sont ceux de la saharienne) */
@@ -95,7 +97,15 @@
     o.cart = c; if (c === 'g') { o.pg = 'k'; if (o.pd === 'k') o.pd = o.ps || 'c'; } else if (c === 'd') { o.pd = 'k'; if (o.pg === 'k') o.pg = o.ps || 'c'; }
     if (c !== '0') o.same = false; return o;
   }
-  normCart(st);
+  /* poches de poitrine toujours identiques des deux côtés (note 27) : un ancien réglage « droite / gauche différentes » s'ouvre avec les choix de la
+     droite pour les deux ; avec une cartouchière, le côté libre garde son choix, qui devient celui de la ligne « Poches de poitrine » */
+  function unify(o) {
+    if (o.cart === '0') { if (!o.same) { o.ps = (o.pd && o.pd !== 'k') ? o.pd : o.ps; o.psr = o.pdr; o.pss = o.pds; } o.same = true; }
+    else { var f = o.cart === 'g' ? 'pd' : 'pg'; if (o[f] && o[f] !== 'k') { o.ps = o[f]; o.psr = o[f + 'r']; o.pss = o[f + 's']; } o.same = false; }
+    if (o.pb === '0') o.pb = 'l';
+    return o;
+  }
+  normCart(st); unify(st);
   /* adresse : ?manches=courtes&cartouchiere=gauche&rabats=arrondi (des choix de style, jamais des mesures) */
   var fromUrl = false;
   try {
@@ -105,6 +115,7 @@
     if (c === 'aucune') { st.cart = '0'; if (st.pg === 'k') st.pg = '0'; if (st.pd === 'k') st.pd = '0'; fromUrl = true; }
     var RB = { pointe: 'c', droit: 'd', arrondi: 'a', coupe: 'c' }; if (RB[r]) { st.rab = RB[r]; fromUrl = true; }
   } catch (e) { }
+  unify(st);
   if (FEM) { if (PV !== 'd') st.emp = false; } else if (PV === 'd') st.man = 'l'; else st.emp = false;
   function seaVal() { return (st.sea === '0' || st.sea === '1') ? st.sea : (PV === 'd' ? '1' : '0'); }
   window.SAH_STYLE = { man: 'l', fen: '0', belt: st.belt };
@@ -153,12 +164,119 @@
       '<div class="sub"><h3>' + T.pmc + '</h3>' + chips('pm', [['0', T.t0], ['p', T.tp]]) + '<div class="chips" style="margin-top:6px">' + chk('pmr', T.flap) + '</div></div></fieldset>' +
       '<p class="cq-links" id="st-links"></p></div>';
     root = sec; sec.insertAdjacentHTML('beforeend', h);
+    buildNui(sec.querySelector('.cq-form'));
     sec.addEventListener('change', onChange);
     $('st-vf').onclick = function () { setView('face'); };
     $('st-vd').onclick = function () { setView('dos'); };
     var ob = $('opt_epaule'); if (ob) ob.addEventListener('change', function () { if (I('emp').checked !== ob.checked) { I('emp').checked = ob.checked; render(); } });
     applyDom(); render();
   }
+
+  /* ---------- écran Style en pastilles (note 27) ----------
+     Une question par ligne, choix en pastilles ; les sections se referment (une seule ouverte à la fois).
+     L'écran s'appuie sur les champs d'origine (masqués, voir le CSS) : un clic sur une pastille clique le vrai bouton radio ou la vraie case,
+     donc le croquis, le patron, les alias et le partage suivent sans autre changement. */
+  var NR = [], NS = [], nuiOn = false;
+  var lc = function (x) { return String(x).charAt(0).toLowerCase() + String(x).slice(1); };
+  function clickIn(id) { var i = I(id); if (i && !i.checked) i.click(); }
+  function setCb(id, v) { var i = I(id); if (i && i.checked !== v) i.click(); }
+  function pill(txt, k, cls) { var b = document.createElement('button'); b.type = 'button'; b.className = 'p' + (cls ? ' ' + cls : ''); b.dataset.k = k; b.textContent = txt; b.setAttribute('aria-pressed', 'false'); return b; }
+  /* opts : [[clé, libellé, masquée()?]] ; cls : 'h' (côte à côte) ou 'v' (l'une sous l'autre) ; sub : sous-pastilles juste sous l'option sub.after */
+  function nq(parent, label, opts, cls, pick, cur, showIf, sub, solo) {
+    var r = document.createElement('div'); r.className = 'q' + (solo ? ' solo' : '');
+    r.innerHTML = '<div class="ql">' + (solo ? '' : label) + '</div>';
+    var o = document.createElement('div'); o.className = 'opts ' + cls; o.setAttribute('role', 'group'); o.setAttribute('aria-label', label);
+    opts.forEach(function (op) {
+      var b = pill(op[1], op[0]); b.onclick = function () { pick(op[0]); nuiRefresh(); if (solo) nuiAdvance(r); }; o.appendChild(b);
+      if (sub && sub.after === op[0]) {
+        var sp = document.createElement('div'); sp.className = 'sub2';
+        sub.opts.forEach(function (so) { var sb = pill(so[1], so[0]); sb.onclick = function () { sub.pick(so[0]); nuiRefresh(); }; sp.appendChild(sb); });
+        o.appendChild(sp);
+        NR.push(function () { sp.style.display = sub.show() ? '' : 'none'; [].forEach.call(sp.querySelectorAll('button'), function (x) { var on = x.dataset.k === sub.cur(); x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); });
+      }
+    });
+    r.appendChild(o); parent.appendChild(r);
+    NR.push(function () {
+      r.style.display = (!showIf || showIf()) ? '' : 'none'; var c = cur();
+      [].forEach.call(o.querySelectorAll(':scope>button'), function (x, i) { var on = x.dataset.k === c, hid = opts[i][2] && opts[i][2](); x.style.display = hid ? 'none' : ''; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+    });
+    return r;
+  }
+  function nsec(title, solo, sumFn, showIf) {
+    var d = document.createElement('details'); d.className = 'wz-blk wz-adv wz-acc cq-sec';
+    d.innerHTML = '<summary></summary>'; var body = document.createElement('div'); body.className = 'cq-body'; d.appendChild(body);
+    var rec = { d: d, body: body, title: title, solo: solo, sum: sumFn, show: showIf };
+    NS.push(rec);
+    d.addEventListener('toggle', function () { if (d.open) NS.forEach(function (x) { if (x !== rec && x.d.open) x.d.open = false; }); nuiSum(rec); });   /* une seule section ouverte à la fois */
+    return rec;
+  }
+  /* section à une seule question : elle se referme dès qu'on a cliqué et la suivante (visible) s'ouvre */
+  function nuiAdvance(qEl) {
+    var i = -1; NS.forEach(function (x, k) { if (x.body.contains(qEl)) i = k; }); if (i < 0) return;
+    var nx = null; for (var k = i + 1; k < NS.length; k++) { if (!NS[k].show || NS[k].show()) { nx = NS[k]; break; } }
+    NS[i].d.open = false; if (nx) { nx.d.open = true; try { nx.d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { } }
+  }
+  function buildNui(form) {
+    var N = T.nu, ON = [['o', N.yes], ['n', N.no]];
+    var SOUF = [['p', N.ps0], ['l', N.pl], ['d', N.pd], ['c', N.pc]], PLI = [['i', N.fi], ['e', N.fe]];
+    var ui = document.createElement('div'); ui.id = 'nui'; form.insertBefore(ui, form.firstChild);
+    function add(rec) { ui.appendChild(rec.d); return rec.body; }
+    var hint = function (body, id, txt) { var p = document.createElement('p'); p.className = 'hint'; p.id = id; p.textContent = txt || ''; body.appendChild(p); return p; };
+    var one = function (title, opts, pick, cur, extra) { var rec = nsec(title, true, function () { return title + ' : ' + lc((opts.filter(function (x) { return x[0] === cur(); })[0] || ['', ''])[1]); }, extra && extra.show);
+      var b = add(rec); nq(b, title, opts, extra && extra.cls || 'h', pick, cur, null, null, true); if (extra && extra.hint) extra.hint(b); return rec; };
+    if (ROBE) one(T.len, [['mini', T.mini], ['midi', T.midi]], function (k) { clickIn('len-' + k); }, function () { return val('len'); });
+    one(T.ver, [['s', T.s], ['d', T.d]], function (k) { clickIn('ver-' + k); }, function () { return PV; }, { hint: function (b) { hint(b, 'nu-verhint'); } });
+    one(T.sea, [['0', T.se], ['1', T.sd]], function (k) { clickIn('sea-' + k); }, function () { return seaVal(); }, { hint: function (b) { var p = hint(b, 'nu-seahint'); p.innerHTML = T.seah; } });
+    one(N.sleevesT, [['c', N.cm, function () { return PV === 'd' && !FEM; }], ['l', N.cl]], function (k) { clickIn('man-' + k); }, function () { return val('man'); }, { hint: function (b) { hint(b, 'nu-manhint'); } });
+    one(T.slits, [['0', N.none], ['d', N.slB], ['c', N.slS]], function (k) { clickIn('fen-' + k); }, function () { return val('fen'); }, { cls: 'v', hint: function (b) { if (ROBE) hint(b, 'nu-fenhint'); } });
+    /* petites pièces */
+    var sm = nsec(T.small, false, function () {
+      var o = readDom(), l = [o.epa ? T.epa : '', o.pat ? T.pat : '', (o.emp && PV === 'd') ? T.emp : '', o.cart !== '0' ? T.cart + ' ' + (o.cart === 'g' ? T.cdg : T.cdd) : ''].filter(Boolean);
+      return T.small + ' : ' + (l.length ? l.map(lc).join(', ') : lc(N.none));
+    });
+    var b = add(sm);
+    nq(b, T.epa, ON, 'h', function (k) { setCb('epa', k === 'o'); }, function () { return I('epa').checked ? 'o' : 'n'; });
+    nq(b, T.pat, ON, 'h', function (k) { setCb('pat', k === 'o'); }, function () { return I('pat').checked ? 'o' : 'n'; });
+    nq(b, T.emp, ON, 'h', function (k) { setCb('emp', k === 'o'); }, function () { return I('emp').checked ? 'o' : 'n'; }, function () { return PV === 'd'; });
+    nq(b, T.cart, [['0', N.none], ['d', N.rside], ['g', N.lside]], 'v',
+      function (k) { if (k === '0') setCb('cartc', false); else { setCb('cartc', true); clickIn('cart-' + k); } },
+      function () { return I('cartc').checked ? (val('cart') || 'g') : '0'; });
+    if (FEM) one(T.belt, [['0', T.b0], ['1', T.b1]], function (k) { clickIn('belt-' + k); }, function () { return val('belt'); });
+    one(T.flaps, [['c', T.fcc], ['a', T.fa], ['d', T.fdr]], function (k) { clickIn('rab-' + k); }, function () { return val('rab'); }, { cls: 'v' });
+    /* poches */
+    var pkRec = nsec(T.pk, false, function () {
+      var o = readDom(), nm = function (t, r) { return t === '0' ? lc(N.none) : lc(NAMES[t]) + (r ? ', ' + N.wf : ''); };
+      return T.pk + ' : ' + N.ch + ' ' + nm(o.ps, o.psr) + ' ; ' + N.lo + ' ' + nm(o.pb, o.pbr) + ' ; ' + N.sl + ' ' + (o.pmc ? (o.pmr ? N.wf : N.nf) : lc(N.none));
+    });
+    b = add(pkRec);
+    var h5 = function (t) { var h = document.createElement('h5'); h.textContent = t; b.appendChild(h); };
+    var lastPs = 'c';
+    NR.push(function () { if (val('ps') !== '0') lastPs = val('ps'); });   /* « Oui » après « Non » retrouve le dernier type choisi */
+    h5(N.chest);
+    nq(b, N.pocket, ON, 'h', function (k) { clickIn('ps-' + (k === 'n' ? '0' : lastPs)); }, function () { return val('ps') === '0' ? 'n' : 'o'; });
+    nq(b, N.flap, ON, 'h', function (k) { setCb('ps-rab', k === 'o'); }, function () { return I('ps-rab').checked ? 'o' : 'n'; }, function () { return val('ps') !== '0'; });
+    nq(b, N.gusset, SOUF, 'v', function (k) { lastPs = k; clickIn('ps-' + k); }, function () { return val('ps'); }, function () { return val('ps') !== '0'; },
+      { after: 'c', opts: PLI, pick: function (k) { clickIn('ps-souf-' + k); }, cur: function () { return val('ps-souf'); }, show: function () { return ['c', 'd'].indexOf(val('ps')) >= 0; } });
+    h5(N.low);   /* toujours présentes : pas de Oui / Non */
+    nq(b, N.flap, ON, 'h', function (k) { setCb('pb-rab', k === 'o'); }, function () { return I('pb-rab').checked ? 'o' : 'n'; });
+    nq(b, N.gusset, SOUF, 'v', function (k) { clickIn('pb-' + k); }, function () { return val('pb'); }, null,
+      { after: 'c', opts: PLI, pick: function (k) { clickIn('pb-souf-' + k); }, cur: function () { return val('pb-souf'); }, show: function () { return ['c', 'd'].indexOf(val('pb')) >= 0; } });
+    h5(N.sleeve);
+    nq(b, N.pocket, ON, 'h', function (k) { clickIn('pm-' + (k === 'o' ? 'p' : '0')); }, function () { return val('pm') === '0' ? 'n' : 'o'; });
+    nq(b, N.flap, ON, 'h', function (k) { setCb('pmr', k === 'o'); }, function () { return I('pmr').checked ? 'o' : 'n'; }, function () { return val('pm') !== '0'; });
+    NS[0].d.open = true;   /* à l'arrivée : la première section est ouverte, les autres fermées avec leur résumé */
+    nuiOn = true; nuiRefresh();
+  }
+  function nuiRefresh() {
+    if (!nuiOn) return;
+    NR.forEach(function (f) { f(); });
+    var vh = $('nu-verhint'); if (vh) vh.textContent = PV === 's' ? T.hs : T.hd;
+    var mh = $('nu-manhint'); if (mh) { mh.textContent = T.mcn; mh.hidden = FEM || PV !== 'd'; }
+    var fh = $('nu-fenhint'); if (fh) { fh.textContent = T.hfen || ''; fh.hidden = val('len') !== 'midi'; }
+    NS.forEach(function (x) { nuiSum(x); x.d.style.display = (!x.show || x.show()) ? '' : 'none'; });
+  }
+  /* bandeau : ouvert = le titre seul ; fermé = le titre et le choix en cours */
+  function nuiSum(x) { x.d.querySelector('summary').textContent = x.d.open ? x.title : x.sum(); }
   function setView(v) { view = v; $('st-vf').setAttribute('aria-pressed', String(v === 'face')); $('st-vd').setAttribute('aria-pressed', String(v === 'dos')); render(); }
 
   function applyDom() {
@@ -214,8 +332,15 @@
     return n + ', ' + (r ? (T.rfl[curRab] || T.rflap) : T.nrflap);
   }
   var shortRead = null;
+  /* cartouchière choisie : la seule poche de poitrine restante, du côté opposé, reprend les choix de la ligne « Poches de poitrine » */
+  function mirrorFree() {
+    if (!I('cartc').checked) { I('same').checked = true; return; }
+    var free = (val('cart') || 'g') === 'd' ? 'pg' : 'pd', t = val('ps') || '0', sf = val('ps-souf') || 'i';
+    I(free + '-' + t).checked = true; I(free + '-souf-' + sf).checked = true; I(free + '-rab').checked = I('ps-rab').checked;
+  }
   function render() {
     if (val('pb') === '0') I('pb-l').checked = true;
+    mirrorFree();
     var o = readDom(); curRab = o.rab;
     /* cohérence cartouchière / poches de poitrine */
     var cs = o.cart !== '0';
@@ -248,6 +373,7 @@
     var g = document.querySelector('.grp[value="manches"]');
     if (g) { var lab = g.parentNode, txt = o.man === 'c' ? window.SAH_LBL_SHORT : window.SAH_LBL_LONG; if (txt && lab.lastChild && lab.lastChild.nodeType === 3) lab.lastChild.textContent = ' ' + txt; if (changed) g.dispatchEvent(new Event('change', { bubbles: true })); }
     persist(o);
+    nuiRefresh(o);
     if (FEM) o.genre = 'f';
     if (ROBE) window.SahCroquis.drawDress($('st-svg'), o, o.rab, view, Object.assign({}, RLEN[o.len], { belt: +o.belt, legs: 1, floor: 137, knee: 93 }));
     else window.SahCroquis.draw($('st-svg'), o, o.rab, view);
@@ -430,7 +556,7 @@
       if (FEM && (ver === 's' || ver === 'd')) { PV = ver; try { if (window.ALIAS) window.ALIAS.set(VKEY, PV); else localStorage.setItem(VKEY, PV); } catch (e) { } }
       Object.keys(DEF).forEach(function (k) { st[k] = s[k] !== undefined ? s[k] : DEF[k]; });
       if (st.rab === 'p') st.rab = 'c';
-      normCart(st); lastCart = st.cart;
+      normCart(st); unify(st); lastCart = st.cart;
       if (s.emp === undefined) st.emp = PV === 'd' && !ROBE;
       if (PV !== 'd') st.emp = false;
       if (root) { applyDom(); render(); }

@@ -5,7 +5,16 @@
   'use strict';
   var EN = (document.documentElement.lang || 'fr').toLowerCase().indexOf('en') === 0, KEY = 'paper_size';
   var MKEY = 'print_mode';
-  function get() { try { var v = localStorage.getItem(KEY); if (v === 'a4' || v === 'letter') return v; } catch (e) {} return ''; }   /* pas de valeur présélectionnée */
+  /* Format présélectionné (note 23) : 1. choix mémorisé ; 2. fuseau horaire ; 3. langue du navigateur. L'utilisateur peut toujours changer ; seul son choix est mémorisé. */
+  var A4_AMERICA = /^America\/(Argentina\/|Buenos_Aires|Cordoba|Catamarca|Jujuy|Mendoza|Rosario|Sao_Paulo|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Velho|Recife|Rio_Branco|Santarem|Araguaina|Montevideo|Asuncion|La_Paz|Lima|Guayaquil|Guyana|Paramaribo|Cayenne|Martinique|Guadeloupe|St_Barthelemy|Marigot|Miquelon|Nuuk|Godthab|Danmarkshavn|Scoresbysund|Thule|Havana)/;
+  var LETTER_LANG = /^(en-us|en-ca|en-ph|fr-ca|es-us|es-mx|es-co|es-cl|es-ve|es-cr|es-gt|es-pa|es-do|es-pr|es-sv|es-hn|es-ni|fil)(-|$)/;
+  function detect() {
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (tz) { if (/^America\//.test(tz)) return A4_AMERICA.test(tz) ? 'a4' : 'letter'; if (tz === 'Pacific/Honolulu' || tz === 'Asia/Manila') return 'letter'; return 'a4'; }
+    var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    return LETTER_LANG.test(l) ? 'letter' : 'a4';
+  }
+  function get() { try { var v = localStorage.getItem(KEY); if (v === 'a4' || v === 'letter') return v; } catch (e) {} return detect(); }
   function getMode() { try { var v = localStorage.getItem(MKEY); if (v === 'one' || v === 'tile') return v; } catch (e) {} return 'tile'; }
   var cur = get(), mode = getMode();
   window.PAPER_CHOICE = cur; window.PRINT_MODE = mode;

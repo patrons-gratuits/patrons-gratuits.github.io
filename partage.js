@@ -332,7 +332,7 @@
     var shb = $('cpshare'); if (!shb) { init(); shb = $('cpshare'); }
     if (shb) row(shb, T.sh1);
     if (!smallBlk) { var b = document.createElement('button'); b.type = 'button'; b.id = 'shx-fbtn'; b.textContent = T.fiche; b.addEventListener('click', fiche); row(b, T.sh2); }
-    var d1 = ($('dl1') || document.querySelector('.cdl1')), d1p = d1 && d1.closest('p'), sb = dls.querySelector('.wz-smallbox'); if (sb) dls.insertBefore(bx, sb.nextSibling); else if (d1p && d1p.parentNode === dls) dls.insertBefore(bx, d1p.nextSibling); else dls.appendChild(bx);
+    dls.appendChild(bx);   /* Partager et garder une trace : après le téléchargement, l’étalonnage et l’aide à l’impression */
   }
 
   function init() {

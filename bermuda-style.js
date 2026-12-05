@@ -44,15 +44,6 @@
       rows.push([T.pc, c]); rows.push([T.pa, a]);
       return rows;
     },
-    extra: function () {
-      if (!window.BERM_COMPUTE || !window.BermMetrage) return '';
-      var ps; try { ps = window.BERM_COMPUTE(); } catch (e) { return ''; }
-      var v = window.BERM_VARS || {}, pk = function (p) { var t = $('v_cq_' + p + 't'), r = $('v_cq_' + p + 'r'); return { t: t ? t.value : '0', r: !!r && r.value === '1' }; };
-      var cm = window.BermMetrage.estimate(ps, window.BermMetrage.pockets(v, { c: pk('c'), a: pk('a') }));
-      if (!cm) return '';
-      var txt = (window.UNITS && window.UNITS.mode() === 'in') ? (Math.round(Math.ceil(cm / 91.44 * 8) / 8 * 1000) / 1000).toString().replace('.', /^en/i.test(document.documentElement.lang || '') ? '.' : ',') + ' yd' : (cm / 100).toFixed(2).replace('.', /^en/i.test(document.documentElement.lang || '') ? '.' : ',') + ' m';
-      return '<h3>' + T.yt + '</h3><table class="wz-t"><tbody><tr><th scope="row">' + T.ym + '</th><td>' + txt + '</td></tr></tbody></table><p class="wz-note">' + T.yn + '</p>';
-    },
     pdfLine: function () { return /^en/i.test(document.documentElement.lang || '') ? 'This PDF contains the shorts. Small parts: below.' : 'Ce PDF contient le bermuda. Petites pièces : ci-dessous.'; },
     links: function () { return []; },
     cartPdf: function () { },
@@ -62,5 +53,11 @@
       return { title: T.smt, intro: T.smi, dl: '', groups: { p: /^en/i.test(document.documentElement.lang || '') ? 'Pockets' : 'Poches' }, items: items };
     },
     sepLabel: ''
+  };
+  /* métrage : pièces du bermuda + poches plaquées (rectangles marges comprises), voir metrage.js */
+  window.FAB_COMPUTE = function () {
+    if (!window.BERM_COMPUTE || !window.BermMetrage) return null;
+    var ps = window.BERM_COMPUTE(), v = window.BERM_VARS || {}, pk = function (p) { var t = $('v_cq_' + p + 't'), r = $('v_cq_' + p + 'r'); return { t: t ? t.value : '0', r: !!r && r.value === '1' }; };
+    return { pieces: ps, extras: window.BermMetrage.pockets(v, { c: pk('c'), a: pk('a') }) };
   };
 })();

@@ -101,7 +101,7 @@
     return r.pieces.map(function (p) {
       var eng = ENG[p.name] || p.name, th = /thermocollant/.test(p.name), dbl = /Doublure/.test(p.name), q = p.quantity || 1;
       return Object.assign({}, p, {
-        eng: eng, grainTop: eng === 'Devant', internalKind: (p.internalKind || []).map(kindOf),
+        key: p.name,        eng: eng, grainTop: eng === 'Devant', internalKind: (p.internalKind || []).map(kindOf),
         name: CFG.pn[p.name] || p.name, lbl: CFG.pn[p.name] || p.name, fold: p.onFold, foldEdge: p.onFold ? foldEdge(p) : 0,
         ann: (th ? CFG.t.thermo : dbl ? CFG.t.lining : CFG.t.main) + ' - ' + (p.onFold ? CFG.t.qtyf : CFG.t.qty).replace('%n', q), note: ''
       });
@@ -109,6 +109,7 @@
   }
 
   /* ---------- aperçu à l'écran ---------- */
+  window.FAB_COMPUTE = function () { return { pieces: prepare(compute()) }; };
   function draw() {
     var r; try { r = compute(); } catch (e) { $('msg').textContent = e.fieldErrors ? CFG.t.err_fix : e.message; $('dl').disabled = $('dl1').disabled = true; $('prev').innerHTML = ''; return; }
     var ps = prepare(r); $('dl').disabled = $('dl1').disabled = !ps.length; $('msg').textContent = ps.length ? '' : CFG.t.err_none;

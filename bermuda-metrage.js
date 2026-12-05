@@ -54,27 +54,46 @@
     }
     return H;
   }
-  function estimate(pieces, extras) {
+  /* items : pièces -> éléments du placement. flat = tissu à plat (une épaisseur) : une pièce sur le pli est dépliée (symétrique) ;
+     sinon tissu plié en deux : n paires, les pièces sur le pli restent contre le pli. */
+  function toItems(pieces, extras, flat) {
     var g = [];
     pieces.forEach(function (p) {
-      if (/^Entoilage/.test(p.eng || p.name)) return;
-      var q = p.quantity || 1;
-      g.push({ polys: [p.sa || p.poly], fold: p.onFold ? 1 : 0, fx: p.onFold ? foldX(p) : null, n: p.onFold ? 1 : Math.ceil(q / 2) });
+      var q = p.quantity || 1, base = p.sa || p.poly, fx = p.onFold ? foldX(p) : null;
+      if (flat) {
+        var polys = [base]; if (fx !== null) polys.push(base.map(function (c) { return { x: 2 * fx - c.x, y: c.y }; }));
+        g.push({ polys: polys, fold: 0, fx: null, n: q });
+      } else g.push({ polys: [base], fold: p.onFold ? 1 : 0, fx: fx, n: p.onFold ? 1 : Math.ceil(q / 2) });
     });
     (extras || []).forEach(function (e) {   /* rectangles : {w, h, n} en cm, marges comprises */
       var r = [{ x: 0, y: 0 }, { x: e.w, y: 0 }, { x: e.w, y: e.h }, { x: 0, y: e.h }];
-      g.push({ polys: [r], fold: 0, fx: null, n: Math.ceil(e.n / 2) });
+      g.push({ polys: [r], fold: 0, fx: null, n: flat ? e.n : Math.ceil(e.n / 2) });
     });
-    /* plusieurs ordres de placement ; on garde la plus courte longueur (l'ordre par surface seul varie de ± 30 cm) */
-    var best = packLen(g, FOLDW), seed = 12345, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    var flat = []; g.forEach(function (it) { for (var k = 0; k < it.n; k++) flat.push({ polys: it.polys, fold: it.fold, fx: it.fx, n: 1 }); });
-    for (var t = 0; t < 40; t++) {
-      var L = flat.slice(), i, j, tmp;
-      for (i = L.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); tmp = L[i]; L[i] = L[j]; L[j] = tmp; }
-      L.sort(function (a, b) { return b.fold - a.fold; });   /* les pièces sur le pli d'abord */
-      var h = packLen(L, FOLDW, true);
-      if (h !== null && (best === null || h < best)) best = h;
+    return g;
+  }
+  /* longueur brute (cm, sans marge de sécurité) sur un tissu de largeur utile W (cm) : plié en deux (W/2 de large) et/ou à plat.
+     o.fold (défaut vrai), o.flat (défaut faux). */
+  function raw(pieces, extras, W, o) {
+    o = o || {}; var best = null, t, h;
+    if (o.fold !== false) {
+      var g = toItems(pieces, extras, false);
+      best = packLen(g, W / 2);
+      /* plusieurs ordres de placement ; on garde la plus courte longueur (l'ordre par surface seul varie de ± 30 cm) */
+      var seed = 12345, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      var one = []; g.forEach(function (it) { for (var k = 0; k < it.n; k++) one.push({ polys: it.polys, fold: it.fold, fx: it.fx, n: 1 }); });
+      for (t = 0; t < 40; t++) {
+        var L = one.slice(), i, j, tmp;
+        for (i = L.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); tmp = L[i]; L[i] = L[j]; L[j] = tmp; }
+        L.sort(function (a, b) { return b.fold - a.fold; });   /* les pièces sur le pli d'abord */
+        h = packLen(L, W / 2, true);
+        if (h !== null && (best === null || h < best)) best = h;
+      }
     }
+    if (o.flat) { h = packLen(toItems(pieces, extras, true), W); if (h !== null && (best === null || h < best)) best = h; }
+    return best;
+  }
+  function estimate(pieces, extras) {
+    var pcs = pieces.filter(function (p) { return !/^Entoilage/.test(p.eng || p.name); }), best = raw(pcs, extras, FOLDW * 2);
     return best === null ? null : Math.ceil((best + 5) / 10) * 10;
   }
   /* poches plaquées (module Poches) : pièces estimées en rectangles, marges comprises (ourlet de 3 cm, soufflets de 4 cm de profondeur) */
@@ -94,5 +113,5 @@
     if (sel.a) l = l.concat(pocketRects(13, 14, sel.a.t, sel.a.r, 2));
     return l;
   }
-  root.BermMetrage = { estimate: estimate, pockets: pockets };
+  root.BermMetrage = { estimate: estimate, pockets: pockets, raw: raw };
 })(typeof window !== 'undefined' ? window : globalThis);

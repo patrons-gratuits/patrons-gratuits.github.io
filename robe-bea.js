@@ -77,13 +77,14 @@
       var fab = CFG.fab[p.name] || CFG.fab._;
       var note = (p.name === N.devant && s.poche === 'passepoil' && s.nb === 1) ? CFG.t.oneSide : '';
       return Object.assign({}, p, {
-        eng: ENG[p.name] || p.name, grainTop: p.name === N.devant, internalKind: (p.internalKind || []).map(kindOf),
+        key: p.name, eng: ENG[p.name] || p.name, grainTop: p.name === N.devant, internalKind: (p.internalKind || []).map(kindOf),
         name: CFG.pn[p.name] || p.name, lbl: CFG.pn[p.name] || p.name, fold: p.onFold, foldEdge: p.onFold ? foldEdge(p) : 0, quantity: q,
         ann: fab + ' - ' + (p.onFold ? CFG.t.qtyf : CFG.t.qty).replace('%n', q), note: note
       });
     });
   }
 
+  window.FAB_COMPUTE = function () { return { pieces: prepare(compute()) }; };
   function draw() {
     var r; try { r = compute(); } catch (e) { $('msg').textContent = e.fieldErrors ? CFG.t.err_fix : e.message; $('dl').disabled = $('dl1').disabled = true; $('prev').innerHTML = ''; return; }
     var ps = prepare(r); $('dl').disabled = $('dl1').disabled = !ps.length; $('msg').textContent = '';
@@ -131,91 +132,6 @@
     window.SAH_PREVIEW({ sep: function () { return PatternPDF.layout(ps, 1).pages.length + 1; }, sup: function () { return PatternSheet.plan(ps, { lang: L }); }, go: function () { build(false); } });
   }
 
-  /* ---------- métrage estimé : pièces placées sur le tissu plié en deux (140 cm de large utile 136), fil droit, fil inversé (tête-bêche) permis ---------- */
-  var FOLDW = 68, FLATW = 136, GAPC = 1;
-  function profile(polys) {   /* par ligne de 1 cm : [xmin, xmax] occupés (plusieurs polygones fusionnés) */
-    var all = [].concat.apply([], polys), y0 = Math.min.apply(null, all.map(function (q) { return q.y; })), y1 = Math.max.apply(null, all.map(function (q) { return q.y; })), n = Math.ceil(y1 - y0), rows = [], i, k;
-    for (i = 0; i < n; i++) {
-      var yc = y0 + i + 0.5, lo = Infinity, hi = -Infinity;
-      polys.forEach(function (poly) {
-        for (k = 0; k < poly.length; k++) {
-          var a = poly[k], b = poly[(k + 1) % poly.length];
-          if ((a.y > yc) !== (b.y > yc)) { var x = a.x + (yc - a.y) * (b.x - a.x) / (b.y - a.y); if (x < lo) lo = x; if (x > hi) hi = x; }
-        }
-      });
-      rows.push(lo === Infinity ? null : [lo, hi]);
-    }
-    return rows;
-  }
-  function foldX(p) { var n = p.poly.length, best = -1, bl = 0; for (var i = 0; i < n; i++) { var a = p.poly[i], b = p.poly[(i + 1) % n]; if (a.wa === 0 && b.wb === 0) { var l = Math.hypot(b.x - a.x, b.y - a.y); if (l > bl) { bl = l; best = i; } } } return best >= 0 ? (p.poly[best].x + p.poly[(best + 1) % n].x) / 2 : null; }
-  function variants(it) {
-    var base = it.polys, out = [], tf = function (fx, fy) { return base.map(function (pl) { return pl.map(function (q) { return { x: fx * q.x, y: fy * q.y }; }); }); };
-    var pts = [].concat.apply([], base), cx = pts.reduce(function (s, q) { return s + q.x; }, 0) / pts.length;
-    var fxs = it.fold ? [(it.fx !== null && it.fx > cx) ? -1 : 1] : [1, -1];
-    fxs.forEach(function (fx) { [1, -1].forEach(function (fy) { out.push(tf(fx, fy)); }); });
-    return out;
-  }
-  function packLen(items, W) {   /* items : [{polys,fold,fx,n}] -> longueur (cm) sur la largeur W, ou null */
-    var occ = [], H = 0, list = [];
-    items.forEach(function (it) { for (var k = 0; k < it.n; k++) list.push(it); });
-    var area = function (it) { var pts = [].concat.apply([], it.polys), xs = pts.map(function (q) { return q.x; }), ys = pts.map(function (q) { return q.y; }); return (Math.max.apply(null, xs) - Math.min.apply(null, xs)) * (Math.max.apply(null, ys) - Math.min.apply(null, ys)); };
-    list.sort(function (a, b) { return (b.fold - a.fold) || (area(b) - area(a)); });
-    for (var li = 0; li < list.length; li++) {
-      var it = list[li], best = null, vs = variants(it);
-      for (var vi = 0; vi < vs.length; vi++) {
-        var polys = vs[vi], pts = [].concat.apply([], polys), x0m = Math.min.apply(null, pts.map(function (q) { return q.x; })), x1m = Math.max.apply(null, pts.map(function (q) { return q.x; })), y0m = Math.min.apply(null, pts.map(function (q) { return q.y; }));
-        var w = x1m - x0m; if (w + GAPC > W + 1e-6) continue;
-        var rows = profile(polys.map(function (pl) { return pl.map(function (q) { return { x: q.x - x0m, y: q.y - y0m }; }); })), maxx = Math.floor(W - w);
-        for (var y = 0; y < 900; y++) {
-          if (best && y >= best.y) break;
-          for (var x0 = 0; x0 <= (it.fold ? 0 : maxx); x0++) {
-            var ok = true;
-            for (var r = 0; r < rows.length && ok; r++) {
-              var rw = rows[r]; if (!rw) continue; var o = occ[y + r]; if (!o) continue;
-              for (var q = 0; q < o.length; q++) { if (rw[0] + x0 < o[q][1] + GAPC && rw[1] + x0 > o[q][0] - GAPC) { ok = false; break; } }
-            }
-            if (ok) { if (!best || y < best.y || (y === best.y && x0 < best.x)) best = { y: y, x: x0, rows: rows }; break; }
-          }
-        }
-      }
-      if (!best) return null;
-      best.rows.forEach(function (rw, r) { if (!rw) return; (occ[best.y + r] = occ[best.y + r] || []).push([rw[0] + best.x, rw[1] + best.x]); });
-      H = Math.max(H, best.y + best.rows.length);
-    }
-    return H;
-  }
-  var SEC = { 'Parementure devant': 1, 'Parementure dos': 1 }, DEC = { 'Deco Devant': 1, 'Deco dos': 1 };
-  function yardage(r) {
-    var g = { main: [], sec: [], dec: [] };
-    r.pieces.forEach(function (p) {
-      if (p.name === N.entoilage) return;
-      var q = p.quantity || 1;
-      g[SEC[p.name] ? 'sec' : DEC[p.name] ? 'dec' : 'main'].push({ p: p, q: q });
-    });
-    var res = {};
-    ['main', 'sec', 'dec'].forEach(function (k) {
-      if (!g[k].length) return;
-      var folded = g[k].map(function (x) { return { polys: [x.p.sa || x.p.poly], fold: x.p.onFold ? 1 : 0, fx: x.p.onFold ? foldX(x.p) : null, n: x.p.onFold ? 1 : Math.ceil(x.q / 2) }; });
-      var h = packLen(folded, FOLDW);
-      if (k !== 'main') {   /* petite quantité : le tissu peut aussi être coupé à plat, en une épaisseur */
-        var flat = g[k].map(function (x) { var base = x.p.sa || x.p.poly, polys = [base], fx = x.p.onFold ? foldX(x.p) : null; if (fx !== null) polys.push(base.map(function (q) { return { x: 2 * fx - q.x, y: q.y }; })); return { polys: polys, fold: 0, fx: null, n: x.p.onFold ? 1 : x.q }; });
-        var h2 = packLen(flat, FLATW); if (h2 !== null && (h === null || h2 < h)) h = h2;
-      }
-      if (h !== null) res[k] = Math.ceil((h + 5) / 10) * 10;
-    });
-    return res;
-  }
-  function metTxt(cm) {
-    if (window.UNITS && window.UNITS.mode() === 'in') { var yd = Math.ceil(cm / 91.44 * 8) / 8; return (Math.round(yd * 1000) / 1000).toString().replace('.', L === 'en' ? '.' : ',') + ' yd'; }
-    return (cm / 100).toFixed(2).replace('.', L === 'en' ? '.' : ',') + ' m';
-  }
-  if (window.SAH_STYLE_UI) window.SAH_STYLE_UI.extra = function () {
-    var r; try { r = compute(); } catch (e) { return ''; }
-    var y = yardage(r), t = CFG.t, rows = '';
-    [['main', t.yMain], ['sec', t.ySec], ['dec', t.yDec]].forEach(function (x) { if (y[x[0]]) rows += '<tr><th scope="row">' + x[1] + '</th><td>' + metTxt(y[x[0]]) + '</td></tr>'; });
-    if (!rows) return '';
-    return '<h3>' + t.yTitle + '</h3><table class="wz-t"><tbody>' + rows + '</tbody></table><p class="wz-note">' + t.yNote + '</p>';
-  };
   $('dl').onclick = openPrev; $('dl1').onclick = function () { build(true); };
   window.addEventListener('load', function () { draw(); });
 })();

@@ -86,14 +86,17 @@ function pocket(m,xa,ya,w,h,typ,flap,pli,sh){
   if(typ==='0'||!typ)return;
   var x1=xa,x2=xa+w,y1=ya,y2=ya+h,cx=xa+w/2;
   if(typ==='k'){cart(m,xa,ya);return;}
+  var RV=flap?0:Math.min(3.5,h*0.22),yr=y1+RV;   // revers imposé quand il n'y a pas de rabat
   emit(m,[[x1,y1],[x2,y1],[x2,y2],[x1,y2]]);
   dash(m,[[x1+.6,y1+.6],[x2-.6,y1+.6],[x2-.6,y2-.6],[x1+.6,y2-.6]],false);
-  if(typ==='c'||typ==='d'){var ty=y1+(flap?5:1.6);
+  if(typ==='c'||typ==='d'){var ty=y1+(flap?5:RV+0.2);
     if(pli==='e'){[-1.6,1.6].forEach(function(dx){emit(m,[[cx+dx,ty],[cx+dx,y2]],{sw:1.2,closed:false});});
       dash(m,[[cx,ty],[cx,y2]],false);}
-    else{emit(m,[[cx,y1],[cx,y2]],{sw:1.2,closed:false});
-      [-1,1].forEach(function(dx){dash(m,[[cx+dx,y1+.6],[cx+dx,y2-.65]],false);});}}
-  if(typ==='l'||typ==='d'){[x1+1.3,x2-1.3].forEach(function(xe){emit(m,[[xe,y1+1.8],[xe,y2-.6]],{sw:.9,closed:false});});}
+    else{emit(m,[[cx,yr],[cx,y2]],{sw:1.2,closed:false});
+      [-1,1].forEach(function(dx){dash(m,[[cx+dx,yr+.6],[cx+dx,y2-.65]],false);});}}
+  if(typ==='l'||typ==='d'){[x1+1.3,x2-1.3].forEach(function(xe){emit(m,[[xe,Math.max(y1+1.8,yr+.2)],[xe,y2-.6]],{sw:.9,closed:false});});}
+  if(!flap){emit(m,[[x1,y1],[x2,y1],[x2,yr],[x1,yr]]);
+    dash(m,[[x1+.6,yr-.6],[x2-.6,yr-.6]],false);}
   if(flap){var fh=w>15.7?7.8:(w<10.5?5.4:6.5),fy=y1-2.6;
     emit(m,flapP(x1-FO,x2+FO,fy,fh,sh));
     emit(m,flapP(x1+.2,x2-.2,fy+.85,fh-1.7,sh),{fill:'none',sw:1,stroke:STC,da:DD});
@@ -117,7 +120,7 @@ function draw(sv,o,rab,view){
       out.push(buf.join(''));});
   }else{out.push(D.body0);if(o.emp)out.push(D.yoke0);}
   if(o.genre==='f'&&o.belt==='1')out.push(xf(beltSvg(back),pin));
-  out.push(D.sleeve);if(o.pmc)out.push(D.spocket);if(o.pat)out.push(D.tabs);
+  out.push(D.sleeve);if(o.pmc)out.push(window.SahPocheManche?SahPocheManche(D.spocket,o.pmr?sh:'0'):D.spocket);if(o.pat)out.push(D.tabs);
   if(D.mask)out.push(D.mask);if(o.epa)out.push(D.epa);out.push(D.collar);
   if(o.fen==='c')out.push(dkSlit(D.slits),dkSlit(D.slitsHem));else{out.push(D.hem0);if(back&&o.fen==='d')out.push(dkSlit(D.slitD));}
   var vb=o.genre==='f'?VBF:VB;sv.setAttribute('viewBox',vb[view]||vb.face);

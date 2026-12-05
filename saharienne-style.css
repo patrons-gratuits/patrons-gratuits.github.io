@@ -115,3 +115,24 @@ html[data-wz-step="recap"] .wz-pair svg{max-height:32vh;width:100%;height:auto}
 .cq-form .cq-pk>.sub>h3{font-size:.95rem;color:var(--ac2)}
 body.th .cq-form .sopt h3{font-size:.82rem;font-weight:600}
 body.th .cq-form .sopt .chip span{font-size:.9rem;padding:5px 10px}
+
+/* écran Style en pastilles (note 27) : les champs d'origine restent dans la page, masqués */
+.cq-form>fieldset{display:none}
+#nui{margin:0}
+#nui details.cq-sec{margin:0 0 10px}
+#nui .cq-body{padding:2px 0 8px}
+#nui h5{margin:10px 0 6px;font-size:.88rem;color:var(--ac2,#2f5867)}
+#nui .q{display:grid;grid-template-columns:92px 1fr;gap:6px;align-items:start;margin:0 0 9px}
+#nui .q.solo{grid-template-columns:1fr}#nui .q.solo .ql{display:none}
+#nui .ql{font-size:.82rem;font-weight:700;color:var(--ac2,#2f5867);padding-top:6px}
+#nui .opts{display:grid;gap:5px}
+#nui .opts.h{grid-template-columns:1fr 1fr}
+#nui .opts.v{grid-template-columns:max-content}
+#nui button.p{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border:1.5px solid #b9cdd4;border-radius:999px;background:#fff;color:#2f5867;font-weight:600;font-size:.8rem;padding:6px 12px;min-width:9.5em;white-space:nowrap;min-height:30px;-webkit-tap-highlight-color:transparent}
+#nui .opts.h button.p{min-width:0}
+#nui button.p:focus-visible{outline:2px solid var(--fu,#3d6f81);outline-offset:2px}
+#nui button.p.on{background:#3d6f81;border-color:#3d6f81;color:#fff}
+#nui .sub2{display:grid;grid-template-columns:max-content max-content;gap:5px;margin-top:1px}
+#nui .sub2 button.p{min-width:0;font-size:.74rem;padding:4px 9px;border-width:1px}
+#nui .sub2 button.p.on{background:#6f9aab;border-color:#6f9aab}
+#nui .hint{font-size:.8rem;color:var(--mut);margin:6px 0 0}
