@@ -249,21 +249,22 @@
       return T.pk + ' : ' + N.ch + ' ' + nm(o.ps, o.psr) + ' ; ' + N.lo + ' ' + nm(o.pb, o.pbr) + ' ; ' + N.sl + ' ' + (o.pmc ? (o.pmr ? N.wf : N.nf) : lc(N.none));
     });
     b = add(pkRec);
-    var h5 = function (t) { var h = document.createElement('h5'); h.textContent = t; b.appendChild(h); };
+    var g = b;
+    var h5 = function (t) { g = document.createElement('div'); g.className = 'grp'; var h = document.createElement('h5'); h.textContent = t; g.appendChild(h); b.appendChild(g); };   /* un cadre par groupe (note 29) */
     var lastPs = 'c';
     NR.push(function () { if (val('ps') !== '0') lastPs = val('ps'); });   /* « Oui » après « Non » retrouve le dernier type choisi */
     h5(N.chest);
-    nq(b, N.pocket, ON, 'h', function (k) { clickIn('ps-' + (k === 'n' ? '0' : lastPs)); }, function () { return val('ps') === '0' ? 'n' : 'o'; });
-    nq(b, N.flap, ON, 'h', function (k) { setCb('ps-rab', k === 'o'); }, function () { return I('ps-rab').checked ? 'o' : 'n'; }, function () { return val('ps') !== '0'; });
-    nq(b, N.gusset, SOUF, 'v', function (k) { lastPs = k; clickIn('ps-' + k); }, function () { return val('ps'); }, function () { return val('ps') !== '0'; },
+    nq(g, N.pocket, ON, 'h', function (k) { clickIn('ps-' + (k === 'n' ? '0' : lastPs)); }, function () { return val('ps') === '0' ? 'n' : 'o'; });
+    nq(g, N.flap, ON, 'h', function (k) { setCb('ps-rab', k === 'o'); }, function () { return I('ps-rab').checked ? 'o' : 'n'; }, function () { return val('ps') !== '0'; });
+    nq(g, N.gusset, SOUF, 'v', function (k) { lastPs = k; clickIn('ps-' + k); }, function () { return val('ps'); }, function () { return val('ps') !== '0'; },
       { after: 'c', opts: PLI, pick: function (k) { clickIn('ps-souf-' + k); }, cur: function () { return val('ps-souf'); }, show: function () { return ['c', 'd'].indexOf(val('ps')) >= 0; } });
     h5(N.low);   /* toujours présentes : pas de Oui / Non */
-    nq(b, N.flap, ON, 'h', function (k) { setCb('pb-rab', k === 'o'); }, function () { return I('pb-rab').checked ? 'o' : 'n'; });
-    nq(b, N.gusset, SOUF, 'v', function (k) { clickIn('pb-' + k); }, function () { return val('pb'); }, null,
+    nq(g, N.flap, ON, 'h', function (k) { setCb('pb-rab', k === 'o'); }, function () { return I('pb-rab').checked ? 'o' : 'n'; });
+    nq(g, N.gusset, SOUF, 'v', function (k) { clickIn('pb-' + k); }, function () { return val('pb'); }, null,
       { after: 'c', opts: PLI, pick: function (k) { clickIn('pb-souf-' + k); }, cur: function () { return val('pb-souf'); }, show: function () { return ['c', 'd'].indexOf(val('pb')) >= 0; } });
     h5(N.sleeve);
-    nq(b, N.pocket, ON, 'h', function (k) { clickIn('pm-' + (k === 'o' ? 'p' : '0')); }, function () { return val('pm') === '0' ? 'n' : 'o'; });
-    nq(b, N.flap, ON, 'h', function (k) { setCb('pmr', k === 'o'); }, function () { return I('pmr').checked ? 'o' : 'n'; }, function () { return val('pm') !== '0'; });
+    nq(g, N.pocket, ON, 'h', function (k) { clickIn('pm-' + (k === 'o' ? 'p' : '0')); }, function () { return val('pm') === '0' ? 'n' : 'o'; });
+    nq(g, N.flap, ON, 'h', function (k) { setCb('pmr', k === 'o'); }, function () { return I('pmr').checked ? 'o' : 'n'; }, function () { return val('pm') !== '0'; });
     NS[0].d.open = true;   /* à l'arrivée : la première section est ouverte, les autres fermées avec leur résumé */
     nuiOn = true; nuiRefresh();
   }
