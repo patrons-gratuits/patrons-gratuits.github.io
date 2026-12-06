@@ -15,7 +15,7 @@
     poc: 'Pockets', pc: 'In the side seams', pp: 'Welt pockets', nb: 'Number', n1: 'One', n2: 'Two',
     ang: 'Opening', a0: 'Horizontal', a1: 'Slanted', a2: 'Steeply slanted', a3: 'Vertical', ppHint: 'Trickier to sew: a video guides you step by step.', ppTxt: 'Welt pockets are cut and sewn with the Welt pocket pattern. This button opens it already set for your dress: single welt, 14 cm opening angled at %a°, %c, 14 cm deep. On the dress front, the pattern marks where the opening goes: place the frame template there, with both ends of its window on the two short marks.', ppBtn: 'Create the pocket pattern', ppPair: 'a pair', ppOne: 'one pocket, on the right side when worn',
     face: 'Front', dos: 'Back', leg: 'Dynamic schematic drawing: it follows the options you choose.', alt: 'Sketch of the dress',
-    rl_: 'Length', re: 'Front neckline', rb: 'Back neckline', rp: 'Pockets', cm: 'cm'
+    nf: 'Front', nbk: 'Back', dec: 'Decrease', inc: 'Increase', rl_: 'Length', re: 'Front neckline', rb: 'Back neckline', rp: 'Pockets', cm: 'cm'
   } : {
     title: 'Votre style', lead: 'Composez votre robe en 3 étapes : 1. Style, 2. Mesures, 3. Impression.',
     len: 'Longueur', mini: 'Mini', moy: 'Moyenne', lon: 'Longue',
@@ -26,7 +26,7 @@
     poc: 'Poches', pc: 'Dans les coutures de côté', pp: 'Passepoilées', nb: 'Nombre', n1: 'Une', n2: 'Deux',
     ang: 'Ouverture', a0: 'Horizontale', a1: 'Inclinée', a2: 'Très inclinée', a3: 'Verticale', ppHint: 'Plus délicates à coudre : une vidéo vous guide pas à pas.', ppTxt: 'Les poches passepoilées se coupent et se cousent avec le patron Poches passepoilées. Ce bouton l’ouvre déjà réglé pour votre robe : un passepoil, ouverture de 14 cm inclinée à %a°, %c, profondeur 14 cm. Sur le devant de la robe, le patron marque l’emplacement de l’ouverture : posez-y le cache du cadre, les deux bouts de sa fenêtre sur les deux petits traits.', ppBtn: 'Créer le patron des poches', ppPair: 'une paire', ppOne: 'une poche, côté droit une fois la robe portée',
     face: 'Face', dos: 'Dos', leg: 'Dessin schématique dynamique : il suit vos choix d’options.', alt: 'Croquis de la robe',
-    rl_: 'Longueur', re: 'Encolure devant', rb: 'Encolure dos', rp: 'Poches', cm: 'cm'
+    nf: 'Devant', nbk: 'Dos', dec: 'Diminuer', inc: 'Augmenter', rl_: 'Longueur', re: 'Encolure devant', rb: 'Encolure dos', rp: 'Poches', cm: 'cm'
   };
   var K = { mini: 1, moyenne: 1.55, longue: 2.3 };
   var ANG = { 0: T.a0, 41.3: T.a1, 65: T.a2, 90: T.a3 };
@@ -87,8 +87,85 @@
     sec.addEventListener('input', onInput);
     $('st-vf').onclick = function () { setView('face'); };
     $('st-vd').onclick = function () { setView('dos'); };
+    buildNui(sec.querySelector('.cq-form'));
     applyDom(); render();
   }
+
+  /* ---------- écran Style en pastilles (note 35B), même modèle que les autres vêtements ----------
+     S'appuie sur les champs d'origine (masqués par le CSS) : une pastille clique le vrai bouton radio, un bouton – / + déplace le vrai curseur,
+     donc le croquis, le patron, les alias et les liens de partage suivent sans autre changement. */
+  var NR = [], NS = [], nuiOn = false;
+  var lc = function (x) { return String(x).charAt(0).toLowerCase() + String(x).slice(1); };
+  function pill(txt, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'p'; b.dataset.k = k; b.textContent = txt; b.setAttribute('aria-pressed', 'false'); return b; }
+  function nsec(title, solo, sumFn) {
+    var d = document.createElement('details'); d.className = 'wz-blk wz-adv wz-acc cq-sec';
+    d.innerHTML = '<summary></summary>'; var body = document.createElement('div'); body.className = 'cq-body'; d.appendChild(body);
+    var rec = { d: d, body: body, title: title, solo: solo, sum: sumFn };
+    NS.push(rec);
+    d.addEventListener('toggle', function () { if (d.open) NS.forEach(function (x) { if (x !== rec && x.d.open) x.d.open = false; }); nuiSum(rec); });
+    return rec;
+  }
+  function nuiAdvance(rec) {
+    var i = NS.indexOf(rec), nx = NS[i + 1]; rec.d.open = false;
+    if (nx) { nx.d.open = true; try { nx.d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { } }
+  }
+  function nq(parent, label, opts, cls, pick, cur, showIf, solo, rec, after) {
+    var r = document.createElement('div'); var noLbl = solo || (after && after.noLbl); r.className = 'q' + (noLbl ? ' solo' : '');
+    r.innerHTML = '<div class="ql">' + (noLbl ? '' : label) + '</div>';
+    var o = document.createElement('div'); o.className = 'opts ' + cls; o.setAttribute('role', 'group'); o.setAttribute('aria-label', label);
+    opts.forEach(function (op) {
+      var b = pill(op[1], op[0]); b.onclick = function () { pick(op[0]); if (solo) nuiAdvance(rec); }; o.appendChild(b);
+      if (after && after.k === op[0]) { o.appendChild(after.el); }
+    });
+    r.appendChild(o); parent.appendChild(r);
+    NR.push(function () {
+      r.style.display = (!showIf || showIf()) ? '' : 'none'; var c = String(cur());
+      [].forEach.call(o.querySelectorAll(':scope>button'), function (x) { var on = x.dataset.k === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+    });
+    return r;
+  }
+  function sgn(v) { v = +v; return v === 0 ? T.orig : (v > 0 ? '+' : '−') + dist(v); }
+  function stepper(parent, label, id, mn, mx) {
+    var r = document.createElement('div'); r.className = 'q';
+    r.innerHTML = '<div class="ql">' + label + '</div><div class="stp-row nu-stp"><button type="button" class="stp-b stp-m" aria-label="' + T.dec + '">−</button><output class="nu-val"></output><button type="button" class="stp-b stp-p" aria-label="' + T.inc + '">+</button></div>';
+    var m = r.querySelector('.stp-m'), p = r.querySelector('.stp-p'), out = r.querySelector('output');
+    function go(d) { var inp = $('st-' + id), v = Math.max(mn, Math.min(mx, (+inp.value || 0) + d)); if (v === +inp.value) return; inp.value = String(v); inp.dispatchEvent(new Event('input', { bubbles: true })); }
+    m.onclick = function () { go(-1); }; p.onclick = function () { go(1); };
+    parent.appendChild(r);
+    NR.push(function () { var v = +$('st-' + id).value; out.textContent = sgn(v); m.disabled = v <= mn; p.disabled = v >= mx; });
+  }
+  function hintEl(id, txt) { var p = document.createElement('p'); p.className = 'hint'; if (id) p.id = id; if (txt !== undefined) p.textContent = txt; return p; }
+  function buildNui(form) {
+    var ui = document.createElement('div'); ui.id = 'nui'; form.insertBefore(ui, form.firstChild);
+    var click = function (id) { var i = $(id); if (i && !i.checked) i.click(); };
+    var LON = [['mini', T.mini], ['moyenne', T.moy], ['longue', T.lon]];
+    var r1 = nsec(T.len, true, function () { return T.len + ' : ' + lc(({ mini: T.mini, moyenne: T.moy, longue: T.lon })[st.longueur]); });
+    ui.appendChild(r1.d);
+    nq(r1.body, T.len, LON, 'v', function (k) { click('st-long-' + k); }, function () { return st.longueur; }, null, true, r1);
+    r1.body.appendChild(hintEl('nu-lenv')); r1.body.appendChild(hintEl('', T.lenHint));
+    var r2 = nsec(T.neck, false, function () { return T.neck + ' : ' + lc(T.nf) + ' ' + sgn(st.ed) + ', ' + lc(T.nbk) + ' ' + sgn(st.eb); });
+    ui.appendChild(r2.d);
+    stepper(r2.body, T.nf, 'ed', -5, 4); stepper(r2.body, T.nbk, 'eb', -12, 8);
+    r2.body.appendChild(hintEl('', T.bra));
+    var r3 = nsec(T.poc, false, function () {
+      return T.poc + ' : ' + (st.poche === 'cote' ? lc(T.pc) : lc(T.pp) + ', ' + lc(st.nb === 2 ? T.n2 : T.n1) + ', ' + lc(ANG[st.ang] || ''));
+    });
+    ui.appendChild(r3.d);
+    var pph = hintEl('nu-pph', T.ppHint); pph.style.gridColumn = '1 / -1';
+    nq(r3.body, T.poc, [['cote', T.pc], ['passepoil', T.pp]], 'v', function (k) { click('st-poc-' + k); }, function () { return st.poche; }, null, false, r3, { k: 'passepoil', el: pph, noLbl: true });
+    NR.push(function () { pph.hidden = st.poche !== 'passepoil'; });
+    var isPP = function () { return st.poche === 'passepoil'; };
+    nq(r3.body, T.nb, [['1', T.n1], ['2', T.n2]], 'h', function (k) { click('st-nb-' + k); }, function () { return st.nb; }, isPP);
+    nq(r3.body, T.ang, [['0', T.a0], ['41.3', T.a1], ['65', T.a2], ['90', T.a3]], 'v', function (k) { click('st-ang-' + k); }, function () { return st.ang; }, isPP);
+    r1.d.open = true; nuiOn = true; nuiRefresh();
+  }
+  function nuiRefresh() {
+    if (!nuiOn) return;
+    NR.forEach(function (f) { f(); });
+    var lv = $('nu-lenv'); if (lv) lv.textContent = lenLabel();
+    NS.forEach(nuiSum);
+  }
+  function nuiSum(x) { x.d.querySelector('summary').textContent = x.d.open ? x.title : x.sum(); }
   function setView(v) { view = v; $('st-vf').setAttribute('aria-pressed', String(v === 'face')); $('st-vd').setAttribute('aria-pressed', String(v === 'dos')); render(); }
   function rad(n, v) { var e = $('st-' + n + '-' + v); if (e) e.checked = true; }
   function applyDom() {
@@ -122,7 +199,7 @@
     readDom();
     $('st-pp').hidden = st.poche !== 'passepoil';
     $('st-ed-v').textContent = neckTxt(st.ed); $('st-eb-v').textContent = neckTxt(st.eb);
-    $('st-lenv').textContent = lenLabel(); rallHint();
+    $('st-lenv').textContent = lenLabel(); rallHint(); nuiRefresh();
     $('st-vf').setAttribute('aria-pressed', String(view === 'face')); $('st-vd').setAttribute('aria-pressed', String(view === 'dos'));
     lsSet(st);
     window.CroquisRobe.draw($('st-svg'), { vue: view, longueur: st.longueur, encolureDevant: st.ed, encolureDos: st.eb, poche: st.poche, nbPoches: st.nb, anglePoche: st.ang });
@@ -130,7 +207,7 @@
     $('st-leg').innerHTML = '<small>' + T.leg + '</small>';
     if (fromUser) window.dispatchEvent(new Event('sah-style'));
   }
-  document.addEventListener('input', function (ev) { var i = ev.target && ev.target.id; if (i === 'v_M_LongueurDevantTaille' || i === 'v_P_Rallonge') { if (root) { $('st-lenv').textContent = lenLabel(); rallHint(); } } });
+  document.addEventListener('input', function (ev) { var i = ev.target && ev.target.id; if (i === 'v_M_LongueurDevantTaille' || i === 'v_P_Rallonge') { if (root) { $('st-lenv').textContent = lenLabel(); rallHint(); nuiRefresh(); } } });
   document.addEventListener('unitschange', function () { if (root) render(); });
 
   window.SAH_STYLE_UI = {

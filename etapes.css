@@ -172,7 +172,7 @@ p.pc-need[hidden]{display:none}
 /* note 16 : « Pour qui ? » */
 .al-panel{margin:0 0 16px;padding:12px 14px 14px;border:2px solid #3d6f81;border-radius:12px;background:#f1fafc}
 .al-panel[hidden]{display:none}
-.al-wrap>.al-for{margin:0 0 12px;font-size:15px;color:#2f5867}.al-for[hidden]{display:none}.al-for b{font-weight:700}.al-chg{border:0;background:none;color:#2f5867;font:inherit;text-decoration:underline;cursor:pointer;padding:4px 2px}
+.al-wrap>.al-for{display:block;margin:0 0 12px;font-size:15px;color:#2f5867}.al-for[hidden]{display:none}.al-for b{font-weight:700}.al-chg{display:inline;width:auto;margin:0;border:0;background:none;color:#2f5867;font:inherit;text-decoration:underline;cursor:pointer;padding:4px 2px}
 html.al-lock .al-wrap>.al-for{display:none}
 body.th #form .al-panel h2.al-h{font-size:20px;margin:0 0 6px;padding:0 0 4px;border-bottom:2px solid #3d6f81}
 .al-intro{margin:6px 0 10px;font-size:14px;color:var(--mut,#445)}

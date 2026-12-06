@@ -117,7 +117,7 @@ body.th .cq-form .sopt h3{font-size:.82rem;font-weight:600}
 body.th .cq-form .sopt .chip span{font-size:.9rem;padding:5px 10px}
 
 /* écran Style en pastilles (note 27) : les champs d'origine restent dans la page, masqués */
-.cq-form>fieldset{display:none}
+.cq-form:has(#nui)>fieldset{display:none}
 #nui{margin:0}
 #nui details.cq-sec{margin:0 0 10px}
 #nui .cq-body{padding:2px 0 8px}
@@ -148,3 +148,8 @@ body.th .cq-form .sopt .chip span{font-size:.9rem;padding:5px 10px}
 #nui .grp .sub2 button.p{min-width:0;padding:4px 9px}
 @media (max-width:380px){#nui .grp .q{grid-template-columns:56px minmax(0,1fr)}#nui .grp button.p{min-width:0;padding-left:7px;padding-right:7px}#nui .grp{padding-left:7px;padding-right:7px}}
 @media (max-width:340px){#nui .grp .sub2{grid-template-columns:max-content}}
+#nui .nu-stp{display:flex;align-items:center;gap:6px}
+#nui .nu-stp .stp-b{width:34px;height:34px;min-width:34px;min-height:34px;font-size:18px;line-height:1}
+#nui .nu-stp .stp-b:disabled{opacity:.4;cursor:default}
+#nui .nu-val{order:2;min-width:6.5em;text-align:center;font-weight:700;font-size:.85rem;color:#2f5867}
+#nui .q>.opts{min-width:0}#nui .opts.v{grid-template-columns:minmax(0,max-content)}#nui .opts.v button.p{white-space:normal}
