@@ -90,8 +90,8 @@
   function up() {
     var svg = document.getElementById('vue'); if (!svg) return;
     var r = document.querySelector('input[name=pc]:checked');
-    EpauletteVue.draw(svg, { forme: r ? r.value : 'biseautee', en: /^en/.test(document.documentElement.lang || ''), LE: g('LongEp', 16.65), L: g('PropLon', 0.6) * g('LongEp', 16.65), lE: g('LargCE', 4.5), lC: g('LargCC', 4.5),
-      arrondi: g('Prop_angle_arrondi', 0.2), biseau: g('Propanglecoup', 0.3), pointe: g('AngB', 0), pal: 'bleu' });
+    EpauletteVue.draw(svg, { forme: r ? r.value : 'biseautee', en: /^en/.test(document.documentElement.lang || ''), LE: g('LongEp', 16.65), L: g('PropLon', 60) / 100 * g('LongEp', 16.65), lE: g('LargCE', 4.5), lC: g('LargCC', 4.5),
+      arrondi: g('Prop_angle_arrondi', 2) / (g('PropLon', 60) / 100 * g('LongEp', 16.65)), biseau: g('Propanglecoup', 3) / (g('PropLon', 60) / 100 * g('LongEp', 16.65)), pointe: g('AngB', 0), pal: 'bleu' });
   }
   document.addEventListener('input', up); document.addEventListener('change', up);
   window.addEventListener('load', function () { setTimeout(up, 50); });

@@ -185,19 +185,20 @@
     const rows = pieces.map(q => ({ name: q.rlabel || q.name, qty: q.rqty || q.quantity || 1, fab: fabOf(q), ann: (q.ann || '').replace(/^[^-]*? - /, (m) => fabOf(q) + ' - ' === m ? '' : m), pg: rng(pg.get(q) || []) }));
     if (rc.nofab) rows.forEach((r, i) => { r.fab = ''; r.ann = pieces[i].ann || ''; });
     const total = rows.reduce((t, r) => t + r.qty, 0);
-    const cx = rc.nofab ? [0, 190, 225, 225, wA - 52] : [0, 190, 225, 305, wA - 52], cw = [186, 30, rc.nofab ? 0 : 76, cx[4] - cx[3] - 6, 52];
+    const NOPG = !!opts.recapEnd;   /* 1-page PDF: all pieces on the same page, no "Page" column */
+    const cx = rc.nofab ? [0, 190, 225, 225, wA - (NOPG ? 0 : 52)] : [0, 190, 225, 305, wA - (NOPG ? 0 : 52)], cw = [186, 30, rc.nofab ? 0 : 76, cx[4] - cx[3] - (NOPG ? 0 : 6), 52];
     let sz = 8.5;
     const rh = (r, s) => Math.max(wrap(r.name, s, cw[0]).length, wrap(r.fab, s, cw[2]).length, wrap(r.ann, s, cw[3]).length) * (s + 2.5) + 5;
     const avail = (VH - 2 * MARGIN) - y - 60;
     while (sz > 6 && rows.reduce((t, r) => t + rh(r, sz), 18) > avail) sz -= 0.5;
-    y += 12; ['Piece', 'Qty', rc.nofab ? '' : 'Fabric', 'Instructions', 'Page'].forEach((h, i) => text(h, cx[i], y, 8)); y += 4; rule(y, wA);
+    y += 12; ['Piece', 'Qty', rc.nofab ? '' : 'Fabric', 'Instructions', 'Page'].filter((h, i) => !(NOPG && i === 4)).forEach((h, i) => text(h, cx[i], y, 8)); y += 4; rule(y, wA);
     rows.forEach(r => {
       y += sz + 3;
       wrap(r.name, sz, cw[0]).forEach((l, i) => text(l, cx[0], y + i * (sz + 2.5), sz));
       text(String(r.qty), cx[1] + 8, y, sz);
       wrap(r.fab, sz, cw[2]).forEach((l, i) => text(l, cx[2], y + i * (sz + 2.5), sz));
       wrap(r.ann, sz, cw[3]).forEach((l, i) => text(l, cx[3], y + i * (sz + 2.5), sz));
-      text(r.pg, cx[4], y, sz);
+      if (!NOPG) text(r.pg, cx[4], y, sz);
       y += rh(r, sz) - sz - 3; rule(y - 1, wA);
     });
     y += 14; text('Total: ' + total + ' piece' + (total > 1 ? 's' : '') + ' to cut.', 0, y, 9);

@@ -116,6 +116,7 @@
     var sm = document.getElementById('v_seam'), seam = sm && sm.value !== '' && !isNaN(parseFloat(sm.value)) ? parseFloat(sm.value) : 1;
     return 'poches-passepoilees.html?type=simple&L=14&ang=' + st.ang + '&cote=' + (st.nb === 2 ? 'paire' : 'droite') + '&lev=1.5&prof=14&seam=' + seam;
   }
+  document.addEventListener('pinces-supp', function () { if (root) render(); });   /* pince supprimée ou rétablie par un changement de mesure : le croquis est redessiné (note 32) */
   function render(fromUser) {
     if (!root) return;
     readDom();

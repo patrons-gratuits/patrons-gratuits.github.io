@@ -339,6 +339,7 @@
     var free = (val('cart') || 'g') === 'd' ? 'pg' : 'pd', t = val('ps') || '0', sf = val('ps-souf') || 'i';
     I(free + '-' + t).checked = true; I(free + '-souf-' + sf).checked = true; I(free + '-rab').checked = I('ps-rab').checked;
   }
+  document.addEventListener('pinces-supp', function () { if (root) render(); });   /* pince supprimée ou rétablie par un changement de mesure : le croquis est redessiné (note 32) */
   function render() {
     if (val('pb') === '0') I('pb-l').checked = true;
     mirrorFree();

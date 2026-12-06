@@ -30,10 +30,10 @@ const FIELDS=[
  ['GenRHP','Fold-under allowance at pocket top (proportion of cuff facing)','',0.05,'from 0 to 2','simple lat cen dbl sou2'],
  ['Prof_soufflet_lat','Side gusset depth','cm',0.1,null,'lat dbl sou1 sou2'],
  ['Prof_pli_central','Centre pleat depth','cm',0.1,null,'cen dbl sou2'],
- ['Prop_angle_coupe','Bevelled corner size','',0.01,null],
- ['Prop_angle_arrondi','Corner radius','',0.01,null],
- ['Prop_H_rabat','Flap height','',0.01,null,'rab'],['Add_L_rabat','Extra flap width','cm',0.1,null,'rab'],
- ['Prop_rabat_angle_coupe','Flap bevelled corner size','',0.01,null,'rab'],['Prop_rabat_angle_arrondi','Flap corner radius','',0.01,null,'rab']];
+ ['Prop_angle_coupe','Bevelled corner size','cm',0.1,null],
+ ['Prop_angle_arrondi','Corner radius','cm',0.1,null],
+ ['Prop_H_rabat','Flap height','cm',0.1,null,'rab'],['Add_L_rabat','Extra flap width','cm',0.1,null,'rab'],
+ ['Prop_rabat_angle_coupe','Flap bevelled corner size','cm',0.1,null,'rab'],['Prop_rabat_angle_arrondi','Flap corner radius','cm',0.1,null,'rab']];
 const RAB={cut:['Rabat chanfrein','Cut corners'],round:['Rabat arrondi','Rounded'],rect:['Rabat rectangulaire','Straight']};
 const fm=v=>String(Math.round(v*10)/10);
 const UNIT_SELECT=true;let U='cm';const K=2.54;
@@ -45,26 +45,36 @@ function cmx(s){if(U==='cm'||s==null)return s;const f=n=>r2(parseFloat(n)/K);
  return String(s).replace(/(\d+(?:\.\d+)?)(\s*(?:and|to|×|x)\s*)(\d+(?:\.\d+)?)(\s*)cm\b/g,(m,a,sep,b)=>f(a)+sep+f(b)+' in').replace(/(\d+(?:\.\d+)?)(\s*)cm\b/g,(m,a)=>f(a)+' in')}
 const def={};DATA.variables.forEach(v=>def[v.name]=parseFloat(v.formula));
 def.Prof_soufflet_lat=2;const dv=n=>{const T=TYPES[cur];return T&&T.defs&&T.defs[n]!==undefined?T.defs[n]:def[n]};/* default value valid for the three shapes */
+const PROPCM={Prop_angle_coupe:1,Prop_angle_arrondi:1,Prop_H_rabat:1,Prop_rabat_angle_coupe:2,Prop_rabat_angle_arrondi:2};/* réglages saisis en cm (note 31) ; le calcul interne garde la proportion */
+const curH=()=>{const e=$('v_H_poche'),v=e&&e.value!==''?parseFloat(e.value):(keep.H_poche!==undefined?parseFloat(keep.H_poche):NaN);return v>0?toCm(v):def.H_poche};
+const r05=x=>Math.round(x*2)/2,r01=x=>Math.round(x*10)/10,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const flapDef=H=>cl(r05(def.Prop_H_rabat*H),2,7);/* rabat : 25 % de la hauteur de poche, au demi-centimètre (note 32) */
+const dvc=n=>{const H=curH();if(n==='Prop_H_rabat')return flapDef(H);
+ if(n==='Prop_angle_coupe'||n==='Prop_angle_arrondi')return cl(r01(def[n]*H),1,4);
+ if(n==='Prop_rabat_angle_coupe'||n==='Prop_rabat_angle_arrondi'){const e=$('v_Prop_H_rabat'),t=touched.Prop_H_rabat&&e?toCm(parseFloat(e.value)):flapDef(H);return cl(r01(def[n]*(t>0?t:flapDef(H))),0.5,3)}
+ return dv(n)};
+const touched={};
+const CLAMP={H_poche:[7,30],L_poche:[7,28]};/* plages des valeurs envoyées par les vêtements : plafonnées plutôt que refusées */
 const $=id=>document.getElementById(id);
 let cur='simple';const keep={};
 function hintOf(n,ty){const s=ty!=='simple';
  switch(n){
- case 'H_poche':return s?'from 8 to 50 cm':'from 5 to 50 cm';
- case 'L_poche':return s?'from 8 to 40 cm':'from 5 to 40 cm';
+ case 'H_poche':return 'from 7 to 30 cm'
+ case 'L_poche':return 'from 7 to 28 cm'
  case 'A_biseau_entree':return 'the taller the pocket, the greater the angle can be';
- case 'H_revers':return ty==='sou1'?'from 1.5 cm to half the height (10 cm maximum)':s?'at least 1.5 cm and at most half the height (10 cm maximum)':'from 1.5 cm to half the pocket height';
+ case 'H_revers':return 'from 1.5 to 5 cm (at most half the height)'
  case 'Val_repli_poche':return 'from 0 to 2 cm';
- case 'Prop_H_rabat':return '(as a proportion of pocket height, from 0.1 to 0.4)';
- case 'Add_L_rabat':return 'from 0 to 3 cm (flap width = pocket width + this extra)';
- case 'Prop_rabat_angle_coupe':return '(as a proportion of flap height, from 0.05 to 0.6, up to a maximum of half the flap width)';
- case 'Prop_rabat_angle_arrondi':return '(as a proportion of flap height, from 0.05 to 0.6, up to a maximum of half the flap width)';
- case 'Prof_soufflet_lat':return (ty==='sou1'||ty==='sou2')?'from 0.5 cm to half the width':'from 0.5 cm to a quarter of the width, and at most 80 % of the radius (rounded corners)';
- case 'Prof_pli_central':return 'from 0.5 cm to a third of the width';
- case 'Prop_angle_coupe':return '(as a proportion of pocket height, from 0.02 to 0.45, up to a maximum of half the width)';
- case 'Prop_angle_arrondi':return ty==='lat'?'(as a proportion of pocket height, from 0.02 to 0.45, and radius ≤ 45 % of the width)':(ty==='cen'||ty==='dbl')?'(as a proportion of pocket height, from 0.02 to 0.45, and radius ≤ 30 % of the width)':'(as a proportion of pocket height, from 0.02 to 0.45, and radius ≤ half the width)';
+ case 'Prop_H_rabat':return 'from 2 to 7 cm'
+ case 'Add_L_rabat':return 'from 0 to 1.5 cm (flap width = pocket width + this extra)'
+ case 'Prop_rabat_angle_coupe':return 'from 0.5 to 3 cm'
+ case 'Prop_rabat_angle_arrondi':return 'from 0.5 to 3 cm'
+ case 'Prof_soufflet_lat':return 'from 1 to 4 cm'
+ case 'Prof_pli_central':return 'from 1 to 4 cm'
+ case 'Prop_angle_coupe':return 'from 1 to 4 cm'
+ case 'Prop_angle_arrondi':return 'from 1 to 4 cm'
  }return null}
-function fieldHtml(n,l,u,s){const h0=hintOf(n,cur),h=h0&&cmx(h0),cm=u==='cm';return `<div class="fld" id="w_${n}"><label for="v_${n}">${l}${h?(h[0]==='('?`<small class="hint"> ${h}</small>`:`<small class="hint"> — ${h}</small>`):''}</label><div class="row"><input type="number" id="v_${n}" value="${keep[n]!==undefined?keep[n]:(cm?r2(fromCm(dv(n))):dv(n))}" step="${cm?stepOf(s):s}" min="0"><span class="u${cm?' ucm':''}">${cm?U:u}</span></div>${cm?`<div class="frac" id="f_${n}"></div>`:''}<div class="err" id="e_${n}"></div></div>`}
-function renderVars(skip){if(!skip)FIELDS.forEach(([n])=>{const e=$('v_'+n);if(e)keep[n]=e.value});
+function fieldHtml(n,l,u,s){const h0=hintOf(n,cur),h=h0&&cmx(h0),cm=u==='cm';return `<div class="fld" id="w_${n}"><label for="v_${n}">${l}${h?(h[0]==='('?`<small class="hint"> ${h}</small>`:`<small class="hint"> — ${h}</small>`):''}</label><div class="row"><input type="number" id="v_${n}" value="${keep[n]!==undefined?keep[n]:(cm?r2(fromCm(dvc(n))):dv(n))}" step="${cm?stepOf(s):s}" min="0"><span class="u${cm?' ucm':''}">${cm?U:u}</span></div>${cm?`<div class="frac" id="f_${n}"></div>`:''}<div class="err" id="e_${n}"></div></div>`}
+function renderVars(skip){if(!skip)FIELDS.forEach(([n])=>{const e=$('v_'+n);if(e&&(!PROPCM[n]||touched[n]))keep[n]=e.value});
  const ok=f=>f[5]!=='rab'&&(!f[5]||f[5].split(' ').includes(cur));
  $('avars').innerHTML=FIELDS.filter(f=>f[0]==='A_biseau_entree'&&ok(f)).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
  const SH=['Prop_angle_coupe','Prop_angle_arrondi'],ORD=['H_poche','L_poche','H_revers','Prof_soufflet_lat','Prof_pli_central','Val_repli_poche','GenRHP'];
@@ -101,12 +111,13 @@ const f=document.querySelector('.pc:checked'),id=f?f.value:'rect';
  [['Prop_angle_coupe','cut'],['Prop_angle_arrondi','round']].forEach(([n,want])=>{const i=$('v_'+n);if(!i)return;const off=id!==want;i.disabled=off;show($('w_'+n),!off);if(off){const e=$('e_'+n);if(e)e.textContent='';i.classList.remove('bad')}})}
 function renderVariants(){const V=window.POCHE_VARIANTS;if(!V)return;$('varbox').innerHTML='<h2>'+V.title+'</h2><div class="pieces">'+V.opts.map(([v,l])=>`<label><input type="radio" name="vr" class="vr" value="${v}" ${v===cur?'checked':''}> ${l}</label>`).join('')+'</div>';
  document.querySelectorAll('.vr').forEach(i=>i.addEventListener('change',()=>{setType(i.value);$('type').value=i.value}))}
-function setType(t){const prev=cur;FIELDS.forEach(([n])=>{const e=$('v_'+n);if(e)keep[n]=e.value});cur=t;
+function setType(t){const prev=cur;FIELDS.forEach(([n])=>{const e=$('v_'+n);if(e&&(!PROPCM[n]||touched[n]))keep[n]=e.value});cur=t;
  FIELDS.forEach(([n])=>{const a=(TYPES[prev].defs||{})[n],b=(TYPES[t].defs||{})[n];if((a!==undefined||b!==undefined)&&keep[n]!==undefined&&Math.abs(parseFloat(keep[n])-fromCm(a!==undefined?a:def[n]))<1e-6)keep[n]=r2(fromCm(b!==undefined?b:def[n]))});
  renderVars(true);renderSide();renderPli();renderForms();$('typenote').textContent='';draw()}
 $('type').innerHTML=Object.keys(TYPES).map(k=>`<option value="${k}">${TYPES[k].label}</option>`).join('');
 $('type').addEventListener('change',()=>setType($('type').value));
-function inputs(){const o={};FIELDS.forEach(([n,,u])=>{const e=$('v_'+n);const v=e?parseFloat(e.value):NaN;o[n]=isNaN(v)?def[n]:(u==='cm'?toCm(v):v)});
+function inputs(){const o={};FIELDS.forEach(([n,,u])=>{const e=$('v_'+n);const v=e?parseFloat(e.value):NaN;o[n]=isNaN(v)?(PROPCM[n]?dvc(n):def[n]):(u==='cm'?toCm(v):v)});
+ {const H=o.H_poche,fh=o.Prop_H_rabat;o.Prop_H_rabat=H>0?fh/H:def.Prop_H_rabat;o.Prop_angle_coupe=H>0?o.Prop_angle_coupe/H:def.Prop_angle_coupe;o.Prop_angle_arrondi=H>0?o.Prop_angle_arrondi/H:def.Prop_angle_arrondi;o.Prop_rabat_angle_coupe=fh>0?o.Prop_rabat_angle_coupe/fh:def.Prop_rabat_angle_coupe;o.Prop_rabat_angle_arrondi=fh>0?o.Prop_rabat_angle_arrondi/fh:def.Prop_rabat_angle_arrondi}
  const s=parseFloat($('v_seam').value);return{ov:o,seam:isNaN(s)?1:toCm(s)}}
 function segX(a,b,c,d){const o=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x);return o(a,b,c)*o(a,b,d)<-1e-9&&o(c,d,a)*o(c,d,b)<-1e-9}
 function selfX(P){const n=P.length;for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;if(segX(P[i],P[(i+1)%n],P[j],P[(j+1)%n]))return true}return false}
@@ -114,33 +125,33 @@ function cutOK(ov,seam){try{const bl=cur==='dbl'?[[1,['II.2.b','II.2.c']],[2,['I
 function span(a){if(!a.length)return null;return[a[0],a[a.length-1]]}
 function cutFeasible(ov,seam,m){const L=ov.L_poche,H=ov.H_poche;
  if(cutOK(ov,seam))return;
- const ps=[];for(let p=0.5;p<=L/4+1e-9;p+=0.1){const q=Math.round(p*10)/10;if(cutOK(Object.assign({},ov,{Prof_soufflet_lat:q}),seam))ps.push(q)}
+ const ps=[];for(let p=1;p<=Math.min(4,L/4)+1e-9;p+=0.1){const q=Math.round(p*10)/10;if(cutOK(Object.assign({},ov,{Prof_soufflet_lat:q}),seam))ps.push(q)}
  if(ps.length){const [a,b]=span(ps);m.Prof_soufflet_lat='With these bevelled corners, the gusset depth must be between '+fm(a)+' and '+fm(b)+' cm (or reduce the bevelled corners).';return}
- const cs=[];for(let c=0.02;c<=0.4501;c+=0.01){const q=Math.round(c*100)/100;if(q*H<=L/2&&cutOK(Object.assign({},ov,{Prop_angle_coupe:q}),seam))cs.push(q)}
- m.Prop_angle_coupe=cs.length?'With this gusset depth, the bevelled corner size must be between '+fm(cs[0])+' and '+fm(cs[cs.length-1])+'.':'This combination of dimensions is not feasible: change the gusset depth or the dimensions.'}
+ const cs=[];for(let c=1/H;c<=Math.min(4/H,0.4501)+1e-9;c+=0.1/H){const q=Math.round(c*1000)/1000;if(q*H<=L/2&&cutOK(Object.assign({},ov,{Prop_angle_coupe:q}),seam))cs.push(q)}
+ m.Prop_angle_coupe=cs.length?'With this gusset depth, the bevelled corner size must be between '+fm(cs[0]*H)+' and '+fm(cs[cs.length-1]*H)+' cm.':'This combination of dimensions is not feasible: change the gusset depth or the dimensions.'}
 function check(ov,seam,forms){const m={},H=ov.H_poche,L=ov.L_poche,ty=cur,s=ty!=='simple',ids=forms.map(f=>f.id);
- const hmin=s?8:5,lmin=s?8:5;
- if(!(H>=hmin&&H<=50))m.H_poche='Between '+hmin+' and 50 cm.';
- if(!(L>=lmin&&L<=40))m.L_poche='Between '+lmin+' and 40 cm.';
+ const hmin=7,lmin=7;
+ if(!(H>=hmin&&H<=30))m.H_poche='Between '+hmin+' and 30 cm.';
+ if(!(L>=lmin&&L<=28))m.L_poche='Between '+lmin+' and 28 cm.';
  if(!(ov.A_biseau_entree>=0&&ov.A_biseau_entree<=25))m.A_biseau_entree='Between 0 and 25°.';
  else if(H>=5&&L>=5&&L*Math.tan(ov.A_biseau_entree*Math.PI/180)>0.5*H+1e-9)m.A_biseau_entree='Too steep for a pocket of '+fm(H)+' × '+fm(L)+' cm: '+fm(Math.min(25,Math.floor(Math.atan(0.5*H/L)*180/Math.PI*10)/10))+'° at most.';
  if(!m.A_biseau_entree&&ty!=='simple'&&ty!=='sou1'&&ov.A_biseau_entree>0){const okA=a=>{try{const o=Object.assign({},ov,{A_biseau_entree:a});const {list}=chosen();return ![...new Set(list.map(x=>x.blk))].some(b=>{const res=PatternEngine.computeBlock(DATA,b,o);const only=list.filter(x=>x.blk===b).map(x=>x.n);return PatternEngine.computePieces(res,{seamWidth:0,only}).filter(p=>only.includes(p.name)).some(p=>selfX(p.poly))})}catch(e){return false}};
   if(!okA(ov.A_biseau_entree)){let a=Math.floor(ov.A_biseau_entree*2)/2;while(a>0&&!okA(a))a-=0.5;m.A_biseau_entree='Trop forte pour cette poche et ce revers : '+fm(Math.max(0,a))+'° at most.'}}
- if(s){const lo=ty==='sou1'?1.5:Math.max(1.5,(ov.Val_repli_poche||0)+0.3),hi=Math.min(H/2,10);
+ if(s){const lo=ty==='sou1'?1.5:Math.max(1.5,(ov.Val_repli_poche||0)+0.3),hi=Math.min(H/2,5);
   if(!(ov.H_revers>=lo-1e-9&&ov.H_revers<=hi+1e-9))m.H_revers=lo<=hi?'Between '+fm(Math.ceil(lo*10)/10)+' cm and '+fm(hi)+' cm.':'Not possible with this pocket height: increase the height.'}
- else if(!(ov.H_revers>=1.5&&ov.H_revers<=H/2))m.H_revers='Between 1.5 cm and half the pocket height'+(H>=5?' (i.e. '+fm(H/2)+' cm at most).':'.');
+ else if(!(ov.H_revers>=1.5&&ov.H_revers<=Math.min(5,H/2)))m.H_revers='Between 1.5 cm and '+fm(Math.min(5,H/2))+' cm.';
  const rmax=ty==='lat'?0.45*L:(ty==='cen'||ty==='dbl')?0.3*L:L/2;
- if(ids.includes('cut')&&!(ov.Prop_angle_coupe>=0.02&&ov.Prop_angle_coupe<=0.45&&ov.Prop_angle_coupe*H<=L/2))m.Prop_angle_coupe='Between 0.02 and 0.45 (e.g. 0.25), and bevelled corner size ≤ half the width.';
- if(ids.includes('round')&&!(ov.Prop_angle_arrondi>=0.02&&ov.Prop_angle_arrondi<=0.45&&ov.Prop_angle_arrondi*H<=rmax+1e-9))m.Prop_angle_arrondi='Between 0.02 and 0.45 (e.g. 0.2), and radius ≤ '+fm(rmax)+' cm ('+(ty==='lat'?'45 %':ty!=='simple'?'30 %':'50 %')+' of the width).';
- if(ty==='lat'||ty==='dbl'){const pm=L/4;let lim=pm;if(ids.includes('round'))lim=Math.min(lim,0.8*ov.Prop_angle_arrondi*H);
-  if(!(ov.Prof_soufflet_lat>=0.5&&ov.Prof_soufflet_lat<=lim+1e-9))m.Prof_soufflet_lat=lim>=0.5?'Between 0.5 and '+fm(Math.floor(lim*10)/10)+' cm for this pocket.':'Not possible with this radius: increase the radius or the height.'}
- if((ty==='sou1'||ty==='sou2')&&!(ov.Prof_soufflet_lat>=0.5&&ov.Prof_soufflet_lat<=L/2+1e-9))m.Prof_soufflet_lat='Between 0.5 and '+fm(Math.floor(L/2*10)/10)+' cm for this pocket.';
- if((ty==='cen'||ty==='dbl'||ty==='sou2')&&!(ov.Prof_pli_central>=0.5&&ov.Prof_pli_central<=L/3+1e-9))m.Prof_pli_central='Between 0.5 and '+fm(Math.floor(L/3*10)/10)+' cm for this width.';
+ {const cc=ov.Prop_angle_coupe*H,mx=Math.min(4,0.45*H,L/2);if(ids.includes('cut')&&!(cc>=1-1e-9&&cc<=mx+1e-9))m.Prop_angle_coupe='Between 1 and '+fm(Math.floor(mx*10)/10)+' cm for this pocket.'}
+ {const cr=ov.Prop_angle_arrondi*H,mx=Math.min(4,0.45*H,rmax);if(ids.includes('round')&&!(cr>=1-1e-9&&cr<=mx+1e-9))m.Prop_angle_arrondi='Between 1 and '+fm(Math.floor(mx*10)/10)+' cm for this pocket.'}
+ if(ty==='lat'||ty==='dbl'){const pm=Math.min(4,L/4);let lim=pm;if(ids.includes('round'))lim=Math.min(lim,0.8*ov.Prop_angle_arrondi*H);
+  if(!(ov.Prof_soufflet_lat>=1-1e-9&&ov.Prof_soufflet_lat<=lim+1e-9))m.Prof_soufflet_lat=lim>=1?'Between 1 and '+fm(Math.floor(lim*10)/10)+' cm for this pocket.':'Not possible with this radius: increase the radius or the height.'}
+ if((ty==='sou1'||ty==='sou2')&&!(ov.Prof_soufflet_lat>=1-1e-9&&ov.Prof_soufflet_lat<=Math.min(4,L/2)+1e-9))m.Prof_soufflet_lat='Between 1 and '+fm(Math.floor(Math.min(4,L/2)*10)/10)+' cm for this pocket.';
+ if((ty==='cen'||ty==='dbl'||ty==='sou2')&&!(ov.Prof_pli_central>=1-1e-9&&ov.Prof_pli_central<=Math.min(4,L/3)+1e-9))m.Prof_pli_central='Between 1 and '+fm(Math.floor(Math.min(4,L/3)*10)/10)+' cm for this width.';
  {const rb=rabId();if(rb){const fh=H*ov.Prop_H_rabat,fw=L+ov.Add_L_rabat;
-  if(!(ov.Prop_H_rabat>=0.1&&ov.Prop_H_rabat<=0.4))m.Prop_H_rabat='Between 0.1 and 0.4.';
-  if(!(ov.Add_L_rabat>=0&&ov.Add_L_rabat<=3))m.Add_L_rabat='Between 0 and 3 cm.';
+  if(!(fh>=2-1e-9&&fh<=7+1e-9))m.Prop_H_rabat='Between 2 and 7 cm.';
+  if(!(ov.Add_L_rabat>=0&&ov.Add_L_rabat<=1.5))m.Add_L_rabat='Between 0 and 1.5 cm.';
   const pk=rb==='cut'?'Prop_rabat_angle_coupe':rb==='round'?'Prop_rabat_angle_arrondi':null;
-  if(pk&&!(ov[pk]>=0.05&&ov[pk]<=0.6&&ov[pk]*fh<=fw/2+1e-9))m[pk]='Between 0.05 and 0.6, and at most half the flap width ('+fm(fw/2)+' cm here).'}}
+  if(pk&&!(ov[pk]*fh>=0.5-1e-9&&ov[pk]*fh<=Math.min(3,fw/2)+1e-9))m[pk]='Between 0.5 and '+fm(Math.floor(Math.min(3,fw/2)*10)/10)+' cm for this flap.'}}
  if(hasSeam()&&!(seam>=0&&seam<=5))m.seam='Between 0 and 5 cm.';
  if((ty==='lat'||ty==='dbl')&&ids.includes('cut')&&!Object.keys(m).length)cutFeasible(ov,seam,m);
  return m}
@@ -236,12 +247,16 @@ function setUnit(nu){if(nu===U)return;
  $('v_seam').value=isNaN(seamCm)?'':r2(fromCm(seamCm));$('v_meas').value=isNaN(mm)?'':(U==='in'?r2(mm/25.4):String(Math.round(mm*10)/10));draw()}
 if(UNIT_SELECT){$('unitbox').hidden=false;try{if(localStorage.getItem('unit')==='in')U='in'}catch(e){}
  document.querySelectorAll('input[name=un]').forEach(i=>{i.checked=i.value===U;i.addEventListener('change',()=>{setUnit(i.value);try{localStorage.setItem('unit',U)}catch(e){}})});updateUnitUi(true)}
+document.addEventListener('input',ev=>{const id=(ev.target&&ev.target.id||'').slice(2);if(PROPCM[id])touched[id]=1;
+ if(id==='H_poche'||id==='Prop_H_rabat'){const set=n=>{if(touched[n])return;const e=$('v_'+n);if(e)e.value=r2(fromCm(dvc(n)))};
+  if(id==='H_poche'){set('Prop_H_rabat');set('Prop_angle_coupe');set('Prop_angle_arrondi')}
+  set('Prop_rabat_angle_coupe');set('Prop_rabat_angle_arrondi')}},true);
 renderRabats();{let q0=window.POCHE_TYPE&&TYPES[window.POCHE_TYPE]?window.POCHE_TYPE:'simple';if(!window.POCHE_TYPE)try{const q=new URLSearchParams(location.search).get('type');if(q&&TYPES[q])q0=q}catch(e){}setType(q0);$('type').value=q0;if(window.POCHE_TYPE){$('typebox').hidden=true;renderVariants()}}
 
 /* presets passed in the address (style choices and pocket dimensions, never body measurements) */
 try{const P=new URLSearchParams(location.search);
  const chk=(sel,v)=>{if(v==null)return false;const e=[...document.querySelectorAll(sel)].find(i=>i.value===v);if(e){e.checked=true;return true}return false};
  const vt=P.get('variante');if(vt&&window.POCHE_VARIANTS){const e=[...document.querySelectorAll('.vr')].find(i=>i.value===vt);if(e){e.checked=true;setType(vt);$('type').value=vt}}
- FIELDS.forEach(([n])=>{const v=P.get(n),e=$('v_'+n);if(e&&v!==null&&v!==''&&!isNaN(parseFloat(v)))e.value=v});
+ FIELDS.forEach(([n])=>{const v=P.get(n),e=$('v_'+n);if(e&&v!==null&&v!==''&&!isNaN(parseFloat(v))){let x=parseFloat(v);if(CLAMP[n])x=Math.max(CLAMP[n][0],Math.min(CLAMP[n][1],x));e.value=CLAMP[n]?String(Math.round(x*100)/100):v}});
  chk('.pc',P.get('forme'));chk('.rb',P.get('rabat'));chk('.pl',P.get('pli'));chk('.sd',P.get('cote'));
- renderVars(false);draw()}catch(e){}
+ renderVars(false);['Prop_H_rabat','Prop_angle_coupe','Prop_angle_arrondi','Prop_rabat_angle_coupe','Prop_rabat_angle_arrondi'].forEach(n=>{const e=$('v_'+n);if(e&&!touched[n])e.value=r2(fromCm(dvc(n)))});draw()}catch(e){}

@@ -72,16 +72,35 @@
     if (cm) throw new Error(cm);
     var ov = {}; F.forEach(function (f) { var v = val(f[0]); ov['#' + f[0]] = f[7] ? v / 100 : v; });
     if (window.SAH_STYLE && window.SAH_STYLE.sea !== undefined) ov['#P_Saison'] = window.SAH_STYLE.sea;
-    var seam = val('seam'), key = JSON.stringify([ov, seam]), all;
-    if (CACHE.k === key) all = CACHE.v; else {
-      all = [];
-      D.blocks.forEach(function (b, bi) {
-        if (!b.pieces.length) return;
-        var res = E.computeBlock(D, bi, ov, { chain: true });
-        E.computePieces(res, { seamWidth: seam, bevel: {}, miter: {} }).forEach(function (p) { all.push(p); });
-      });
-      CACHE = { k: key, v: all };
+    var seam = val('seam'), key = JSON.stringify([ov, seam]), all, supp;
+    if (CACHE.k === key) { all = CACHE.v; supp = CACHE.s; } else {
+      /* pinces dont l'ouverture est inférieure à 1 cm : supprimées (note 31) */
+      var build = function (o) {
+        var arr = [], m = {}, d = function (a, b) { return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : null; };
+        D.blocks.forEach(function (b, bi) {
+          if (!b.pieces.length) return;
+          var res = E.computeBlock(D, bi, o, { chain: true });
+          var g = function (k) { return res.names.get(k); };
+          if (m.back == null) m.back = d(g('Ddart1'), g('Ddart2'));
+          if (m.front == null) m.front = d(g('Fdart1'), g('Fdart2'));
+          if (m.side == null) m.side = d(g('Fdart1S'), g('Fdart2S'));
+          E.computePieces(res, { seamWidth: seam, bevel: {}, miter: {} }).forEach(function (p) { arr.push(p); });
+        });
+        return { all: arr, m: m };
+      };
+      var r1 = build(ov); supp = [];
+      var ov2 = Object.assign({}, ov);
+      if (r1.m.back != null && r1.m.back < 1) { ov2['#B_PinceTailleLargeur'] = 0; supp.push('back'); }
+      var sideOff = r1.m.side != null && r1.m.side < 1;   /* pince de côté sous 1 cm : la pince de taille devant, plus petite encore, est supprimée avec elle */
+      if (sideOff) { ov2['#P_PinceCote'] = 0; }
+      if ((r1.m.front != null && r1.m.front < 1) || sideOff) { ov2['#P_ReductionPinceTaille'] = 1; supp.push('front'); }
+      if (sideOff) supp.push('side');
+      if (supp.length) { try { r1 = build(ov2); } catch (e) { supp = []; r1 = build(ov); } }
+      all = r1.all;
+      CACHE = { k: key, v: all, s: supp };
     }
+    window.PINCES_SUPP = supp;
+    { var ps_ = JSON.stringify(window.PINCES_SUPP || []); if (ps_ !== window.PINCES_SEEN) { var first_ = window.PINCES_SEEN === undefined; window.PINCES_SEEN = ps_; if (!first_ || ps_ !== '[]') document.dispatchEvent(new Event('pinces-supp')); } }
     var sel = selected(), out = all.filter(function (p) { return sel.indexOf(p.name) >= 0; });
     for (var i = 0; i < out.length; i++) { var p = out[i]; if (p.poly.some(function (q) { return !isFinite(q.x + q.y); }) || selfX(p.poly)) throw new Error(CFG.t.err_bad); }
     window.SAH_MEAS = val('meas');

@@ -34,13 +34,52 @@
     fb: 'Si votre messagerie ne s’est pas ouverte, envoyez le message ci-dessous à cette adresse, avec votre photo en pièce jointe :',
     to: 'Adresse', obj: 'Objet', copy: 'Copier le texte', done: 'Copié', close: 'Fermer'
   };
+  /* « Proposer un patron » (note 31) */
+  var TP = en ? {
+    subject: 'Pattern proposal',
+    body: [
+      'Hello,', '',
+      'I would like to propose a pattern for patrons-gratuits.fr.', '',
+      'Design (type of garment, name):',
+      'What I am sending (Seamly2D or Valentina file, PDF, sketch, idea…):',
+      'A few words about the design:', '',
+      'I confirm:',
+      '– that this pattern is my own creation, not a copy or adaptation of a commercial pattern;',
+      '– that I agree to its free publication under the site’s licence (CC BY-NC 4.0), if it is selected.', '',
+      'I would like to be credited as: name / pseudonym / not at all (delete as appropriate)', '',
+      'Don’t forget to attach your files.'
+    ],
+    hint: 'Remember to attach your files.',
+    fb: 'If your e-mail program did not open, send the message below to this address, with your files attached:'
+  } : {
+    subject: 'Proposition de patron',
+    body: [
+      'Bonjour,', '',
+      'Je vous propose un patron pour patrons-gratuits.fr.', '',
+      'Modèle (type de vêtement, nom) :',
+      'Ce que j’envoie (fichier Seamly2D ou Valentina, PDF, croquis, idée…) :',
+      'Quelques mots sur le modèle :', '',
+      'Je confirme :',
+      '– que ce patron est ma création, et non la copie ou l’adaptation d’un patron du commerce ;',
+      '– que j’accepte sa publication gratuite sous la licence du site (CC BY-NC 4.0), s’il est retenu.', '',
+      'Je souhaite être cité(e) : nom / pseudonyme / pas du tout (rayer)', '',
+      'N’oubliez pas de joindre vos fichiers.'
+    ],
+    hint: 'Pensez à joindre vos fichiers.',
+    fb: 'Si votre messagerie ne s’est pas ouverte, envoyez le message ci-dessous à cette adresse, avec vos fichiers en pièce jointe :'
+  };
+  ['to', 'obj', 'copy', 'done', 'close'].forEach(function (k) { TP[k] = T[k]; });
   var addr = ['contact', 'patrons-gratuits.fr'].join(String.fromCharCode(64));
-  var text = T.body.join('\n');
-  var href = 'mailto:' + addr + '?subject=' + encodeURIComponent(T.subject) + '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
+  function mk(T) {
+    var text = T.body.join('\n');
+    return { T: T, text: text, href: 'mailto:' + addr + '?subject=' + encodeURIComponent(T.subject) + '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n')) };
+  }
+  var K = { photo: mk(T), proposal: mk(TP) };
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
 
-  function panel() {
+  function panel(k) {
+    var T = k.T, text = k.text;
     var p = el('div', 'photo-fb');
     p.setAttribute('role', 'region');
     p.appendChild(el('p', 'photo-hint', T.hint));
@@ -64,18 +103,26 @@
     return p;
   }
 
+  function open(kind, a, go) {
+    var k = K[kind];
+    var old = document.querySelector('.photo-fb');
+    if (old) old.remove();
+    var host = a.closest('p') || a.closest('.gal') || a;
+    var anchor = a.closest('.gal') || host;
+    if (a.closest('footer')) anchor = a.closest('footer').previousElementSibling || a.closest('footer');
+    anchor.parentNode.insertBefore(panel(k), anchor.nextSibling);
+    if (go) location.href = k.href;
+  }
+  window.PG_MAIL = { open: open };
+
   function init() {
-    var links = document.querySelectorAll('a[data-photo]');
-    for (var i = 0; i < links.length; i++) (function (a) {
-      a.href = href;
-      a.addEventListener('click', function () {
-        var old = document.querySelector('.photo-fb');
-        if (old) old.remove();
-        var host = a.closest('p') || a.closest('.gal') || a;
-        var anchor = a.closest('.gal') || host;
-        anchor.parentNode.insertBefore(panel(), anchor.nextSibling);
-      });
-    })(links[i]);
+    [['a[data-photo]', 'photo'], ['a[data-proposal]', 'proposal']].forEach(function (q) {
+      var links = document.querySelectorAll(q[0]);
+      for (var i = 0; i < links.length; i++) (function (a) {
+        a.href = K[q[1]].href;
+        a.addEventListener('click', function () { open(q[1], a, false); });
+      })(links[i]);
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

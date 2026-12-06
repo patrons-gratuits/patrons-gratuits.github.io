@@ -50,6 +50,10 @@
     D.blocks[0].pieces.forEach(function (p) { if (p.name === N.devant) hideOpening(p, s.poche === 'passepoil'); });
     F.forEach(function (f) { var v = val(f[0]); ov['#' + f[0]] = f[7] ? v / 100 : v; });
     ov['#P_LongueurSousTaille'] = window.ROBE_K[s.longueur] || 1; ov['#P_EncolureDevant'] = s.ed; ov['#P_EncolureDos'] = s.eb; ov['#P_AnglePoche'] = s.ang;
+    /* pince de poitrine de moins de 1 cm : supprimée (note 31) */
+    window.PINCES_SUPP = [];
+    if (Math.min(Math.max((mD - mHD) * 0.75, 0), 6) < 1) { ov['#P_Pince'] = 0; window.PINCES_SUPP = ['bust']; }
+    { var ps_ = JSON.stringify(window.PINCES_SUPP || []); if (ps_ !== window.PINCES_SEEN) { var first_ = window.PINCES_SEEN === undefined; window.PINCES_SEEN = ps_; if (!first_ || ps_ !== '[]') document.dispatchEvent(new Event('pinces-supp')); } }
     var seam = val('seam'), key = JSON.stringify([ov, seam, s.poche]), all;
     if (CACHE.k === key) all = CACHE.v; else {
       all = [];

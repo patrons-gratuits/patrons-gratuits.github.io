@@ -19,6 +19,7 @@
     b2: '2. Fitted: the 4 measurements to check first', b2p: 'Pre-filled from your size: correct them if needed.', b3: '3. Made to measure: the other measurements', b3p: 'Also pre-filled: correct those you can take.',
     needSize: 'Please choose your size and height first.', autoAsk: 'Size %s worked out from your %m. Now choose your height: the other measurements will be pre-filled.', autoDone: 'Size %s worked out from your %m: the other measurements are pre-filled, correct them if needed.', chk: 'check', pick: 'Choose',
     stat: { petite: 'Petite', short: 'Short', moyenne: 'Average', grande: 'Tall' },
+    pinceSupp: { back: 'Waist dart (back)', front: 'Waist dart (front)', side: 'Side dart', bust: 'Bust dart' }, pinceOut: 'removed (under 1 cm)',
     recapStd: function (sz, st, n, lv) { return 'Pattern based on size ' + sz + ', ' + st + ' height, with ' + (n ? n + ' personal measurement' + (n > 1 ? 's' : '') : 'no personal measurement') + ': ' + ['ready-to-wear', 'fitted', 'made to measure'][lv] + '.'; },
     stdAfter: 'Choose your size and height to pre-fill your measurements, then correct any you wish. The pattern updates with every change.',
     introLv: function (a, b, k) { var w = k === 'robe' ? 'dress' : k === 'berm' ? 'shorts' : 'jacket'; return '<ul class="wz-lv"><li><b>Ready-to-wear:</b> choose your size and height, that\u2019s all.</li><li><b>Fitted:</b> ' + a + ' key measurements fit the ' + w + ' to your figure.</li><li><b>Made to measure:</b> the other ' + b + ' make it truly made to measure.</li></ul>'; },
@@ -38,6 +39,7 @@
     b2: '2. Ajusté : les 4 mesures à vérifier en priorité', b2p: 'Préremplies d’après votre taille : corrigez-les si utile.', b3: '3. Sur-mesure : les autres mesures', b3p: 'Préremplies elles aussi : corrigez celles que vous pouvez prendre.',
     needSize: 'Choisissez d’abord votre taille et votre stature.', autoAsk: 'Taille %s déduite de votre %m. Choisissez maintenant votre stature : les autres mesures seront préremplies.', autoDone: 'Taille %s déduite de votre %m : les autres mesures sont préremplies, corrigez-les si utile.', chk: 'à vérifier', pick: 'Choisir',
     stat: { petite: 'Petite', short: 'Petite', moyenne: 'Moyenne', grande: 'Grande' },
+    pinceSupp: { back: 'Pince de taille (dos)', front: 'Pince de taille (devant)', side: 'Pince de côté', bust: 'Pince de poitrine' }, pinceOut: 'supprimée (moins de 1 cm)',
     recapStd: function (sz, st, n, lv) { return 'Patron établi à partir de la taille ' + sz + ', stature ' + st + ', ' + (n ? 'avec ' + n + ' mesure' + (n > 1 ? 's' : '') + ' personnalisée' + (n > 1 ? 's' : '') : 'sans mesure personnalisée') + ' : ' + ['prêt-à-porter', 'ajusté', 'sur-mesure'][lv] + '.'; },
     stdAfter: 'Choisissez votre taille et votre stature pour préremplir vos mesures, puis corrigez celles que vous souhaitez. Le patron se modifie à chaque réglage.',
     introLv: function (a, b, k) { var w = k === 'robe' ? 'la robe' : k === 'berm' ? 'le bermuda' : 'la veste', f = k === 'robe' ? 'une robe' : k === 'berm' ? 'un bermuda' : 'une veste'; return '<ul class="wz-lv"><li><b>Prêt-à-porter :</b> choisissez votre taille et votre stature, c\u2019est tout.</li><li><b>Ajusté :</b> ' + a + ' mesures à vérifier en priorité ajustent ' + w + ' à votre silhouette.</li><li><b>Sur-mesure :</b> les ' + b + ' autres en font ' + f + ' vraiment sur mesure.</li></ul>'; },
@@ -604,7 +606,8 @@
     var lastGrp = null;
     smallBox.innerHTML = '<h3>' + L.smTitle + '</h3><ul class="wz-small">' + items.map(function (x, k) {
       var head = ''; if (sm.groups && x.grp && x.grp !== lastGrp) { lastGrp = x.grp; head = '<li class="wz-smh"><b>' + esc(sm.groups[x.grp] || '') + '</b></li>'; }
-      return head + '<li><label><input type="checkbox" data-k="' + k + '"' + (smOn[x.key] === false ? '' : ' checked') + '> <span class="wz-smn">' + esc(x.label) + '</span>' + (x.desc ? ' <span class="wz-smx">— ' + esc(x.desc) + '</span>' : '') + ' <small class="wz-smd"></small></label>' + (x.href ? ' <a class="wz-smmod" href="' + esc(x.href) + '" target="_blank">' + L.smMod + '</a>' : '') + '</li>';
+      var mod = x.href ? '<a class="wz-smmod" href="' + esc(x.href) + '" target="_blank">' + L.smMod + '</a>' : '';
+      return head + '<li class="wz-smi"><div class="wz-smrow"><label><input type="checkbox" data-k="' + k + '"' + (smOn[x.key] === false ? '' : ' checked') + '> <span class="wz-smn">' + esc(x.label) + '</span> <small class="wz-smd"></small></label>' + (x.desc ? '' : mod) + '</div>' + (x.desc ? '<div class="wz-smx">' + esc(x.desc) + ' ' + mod + '</div>' : '') + '</li>';
     }).join('') + '</ul>' +
       '<p><button type="button" class="wz-smdl"></button></p><p class="pc-need" role="status" hidden></p>' +
       '<p class="wz-smerr" role="alert"></p>';
@@ -651,8 +654,13 @@
     var T = window.TAILLES_STD[STD.genre], nm = (EN && (T.kind || STD.genre) === 'homme' && stdState.stat === 'petite') ? L.stat.short : L.stat[stdState.stat];
     return '<p class="wz-stdline">' + L.recapStd(stdState.size, nm.toLowerCase(), n, lv) + '</p>';
   }
+  function pincesLine() {
+    try { if (window.FAB_COMPUTE) window.FAB_COMPUTE(); } catch (e) { return ''; }
+    var sp = window.PINCES_SUPP || [];
+    return sp.length ? '<ul class="wz-pinces">' + sp.map(function (k) { return '<li>' + L.pinceSupp[k] + ' : ' + L.pinceOut + '</li>'; }).join('').replace(/ : /g, EN ? ': ' : ' : ') + '</ul>' : '';
+  }
   function buildRecap() {
-    var html = '<h3 class="wz-rech3">' + L.recap + '</h3>' + (UI ? styleRecap() : '') + stdLine() + '<details class="wz-mesd"><summary>' + L.showMes + '</summary><table class="wz-t"><tbody>' + steps.slice(i0 + 1, i0 + 1 + nM).map(function (s, k) { return rowsOf(s, i0 + 1 + k); }).join('') + '</tbody></table></details>' +
+    var html = '<h3 class="wz-rech3">' + L.recap + '</h3>' + (UI ? styleRecap() : '') + pincesLine() + stdLine() + '<details class="wz-mesd"><summary>' + L.showMes + '</summary><table class="wz-t"><tbody>' + steps.slice(i0 + 1, i0 + 1 + nM).map(function (s, k) { return rowsOf(s, i0 + 1 + k); }).join('') + '</tbody></table></details>' +
       (C.model ? '<h3>' + C.model.title + '</h3><table class="wz-t"><tbody>' + rowsOf(sM, iM) + '</tbody></table>' : '') +
       (sA ? '<h3>' + L.adv.replace(/ \(.*\)$/, '') + '</h3><table class="wz-t"><tbody>' + rowsOf(sA, iA) + '</tbody></table>' : '') +
       (bA ? '<h3>' + L.adv.replace(/ \(.*\)$/, '') + '</h3><table class="wz-t"><tbody>' + rowsOf(bA, steps.indexOf(bA.closest('.wz-step'))).replace(/class="wz-mod"/g, 'class="wz-mod" data-open="b4"') + '</tbody></table>' : '');
@@ -736,10 +744,11 @@
   if (aliasOn && saved && saved.v) apply(saved);   /* l'alias choisi recharge toutes ses mesures, ses réglages avancés et ses options pour ce vêtement */
   /* « Pour qui ? » : en tête de la première étape ; tant qu'aucun alias n'existe, le reste de la page reste verrouillé */
   if (AL && !AL.nosave()) {
-    var alp = AL.panel(function () { armed = true; save(); AL.refreshTitle(); if (window.WZ_ACC_RESET) window.WZ_ACC_RESET(); });
+    var alp = AL.panel(function () { armed = true; save(); AL.refreshTitle(); if (window.WZ_ACC_RESET) window.WZ_ACC_RESET(); }, function () { setTimeout(function () { bNext.click(); }, 0); });
     steps[0].insertBefore(alp, steps[0].firstChild);
   }
   if (AL) AL.refreshTitle();
+  try { if (AL && !AL.nosave() && sessionStorage.getItem('pg_al_next') === '1') { sessionStorage.removeItem('pg_al_next'); setTimeout(function () { if (AL.has()) bNext.click(); }, 0); } } catch (er) { }
 
   /* --- aperçu mobile : réduit en haut, s'agrandit au toucher --- */
   var pv = document.querySelector('.card.sticky');

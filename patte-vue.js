@@ -100,7 +100,7 @@
     var r = document.querySelector('input[name=pc]:checked');
     var m = document.querySelector('#manchevue button[aria-pressed=true]');
     PatteVue.draw(svg, { forme: r ? r.value : 'droite', en: /^en/.test(document.documentElement.lang || ''), L: g('LongP', 10), lD: g('LarPDem', 5), lF: g('LaPFin', 4),
-      arrondi: g('Prop_angle_arrondi', 0.2), biseau: g('Propanglecoup', 0.25), pointe: g('AngB', 0.5), manche: m ? m.getAttribute('data-v') : 'longue', pal: 'bleu' });
+      arrondi: g('Prop_angle_arrondi', 2) / g('LongP', 10), biseau: g('Propanglecoup', 2.5) / g('LongP', 10), pointe: g('AngB', 0.5), manche: m ? m.getAttribute('data-v') : 'longue', pal: 'bleu' });
   }
   function choix() {
     var svg = document.getElementById('vue'); if (!svg || document.getElementById('manchevue')) return;

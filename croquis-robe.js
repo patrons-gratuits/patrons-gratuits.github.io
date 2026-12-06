@@ -145,8 +145,8 @@
       var x36 = xb9 + (xi - xb9) * tb, y36 = y9 - (y9 - yi) * tb;
       out.push(poly([[0, y9], [xb9, y9], [x36, y36], [-x36, y36], [-xb9, y9]], deco, INK, 1.2));
     }
-    // pinces de poitrine (devant)
-    if (!back) {
+    // pinces de poitrine (devant) ; absentes si elles font moins de 1 cm (note 31)
+    if (!back && (window.PINCES_SUPP || []).indexOf('bust') < 0) {
       [-1, 1].forEach(function (sg) {
         out.push(line([[sg * (wUnder - 0.3), yUnder + 4.6], [sg * (px(8) + 1.6), Y0 + 28.2]], INK, 0.8, ' opacity="0.75"'));
       });

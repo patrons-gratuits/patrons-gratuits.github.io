@@ -24,10 +24,10 @@ function simplifierPinces(LD){
       for(var j=i+1;j<items.length;j++){var b=items[j];if(used[j])continue;
         if(d(a.p[0],b.p[0])<0.5&&d(a.p[a.p.length-1],b.p[b.p.length-1])<0.5){ // deux côtés d'une pince en losange
           var ra=resample(a.p,40),rb=resample(b.p,40),c=ra.map(function(q,t){return [(q[0]+rb[t][0])/2,(q[1]+rb[t][1])/2];});
-          rep[i]='<polyline points="'+S(c)+'" fill="none" stroke="var(--ink)" stroke-width="1"/>';rep[j]='';used[i]=used[j]=1;return;}}
+          rep[i]='<polyline data-pn="w" points="'+S(c)+'" fill="none" stroke="var(--ink)" stroke-width="1"/>';rep[j]='';used[i]=used[j]=1;return;}}
       // pince de côté (un seul tracé en V) : ligne du milieu de l'ouverture à la pointe
       var f=a.p[0],l=a.p[a.p.length-1],mid=[(f[0]+l[0])/2,(f[1]+l[1])/2],tip=a.p.reduce(function(x,q){return d(q,mid)>d(x,mid)?q:x;},a.p[0]);
-      rep[i]='<polyline points="'+S([mid,tip])+'" fill="none" stroke="var(--ink)" stroke-width="1"/>';used[i]=1;});
+      rep[i]='<polyline data-pn="s" points="'+S([mid,tip])+'" fill="none" stroke="var(--ink)" stroke-width="1"/>';used[i]=1;});
     items.forEach(function(a,i){if(i in rep)str=str.replace(a.txt,rep[i]);});
     LD[v][k]=str;});});
 }
@@ -105,9 +105,19 @@ var VB={face:'172 48 590 664',dos:'172 48 590 664'};
 var VBF={face:'183 46 569 640',dos:'183 46 569 640'};
 /* Fentes : la bande de tissu est foncée pour qu'elle se distingue mieux, surtout sur téléphone (le petit rectangle du bas de la fente de dos garde la couleur du tissu). */
 function dkSlit(t){return t?t.replace(/stroke="var\(--fabric\)"( stroke-width="6\.4")/g,'stroke="color-mix(in srgb, var(--fabric) 50%, black)"$1'):t;}
+/* pinces de moins de 1 cm supprimées du patron (window.PINCES_SUPP) : on les retire aussi du croquis (note 31) */
+function dePince(D,back){
+  var sp=window.PINCES_SUPP||[];if(!sp.length)return D;
+  var rm=[];if(back&&sp.indexOf('back')>=0)rm.push('w');if(!back&&sp.indexOf('front')>=0)rm.push('w');
+  if(!back&&sp.indexOf('side')>=0)rm.push('s');
+  if(!rm.length)return D;
+  var D2={};for(var q in D)D2[q]=D[q];
+  ['body0','body1'].forEach(function(kk){if(D2[kk])D2[kk]=D2[kk].replace(new RegExp('<polyline data-pn="['+rm.join('')+']"[^>]*\\/>','g'),'');});
+  return D2;}
+
 function draw(sv,o,rab,view){
   genre(o.genre);
-  var back=view==='dos',k=(back?'b':'f')+(o.man==='c'?'c':'l'),D=L[k];
+  var back=view==='dos',k=(back?'b':'f')+(o.man==='c'?'c':'l'),D=dePince(L[k],back);
   if(o.genre==='f'&&o.belt==='1'){var cx0=Xp(a3x),D3={};for(var q in D)D3[q]=D[q];var pin=function(x,y){var yc2=(y-60)/S+OY,kk=1-0.06*Math.exp(-Math.pow((yc2-41)/9,2));return [cx0+(x-cx0)*kk,y];};['body0','body1','mask'].forEach(function(q){if(D[q])D3[q]=xf(D[q],pin);});D=D3;}
   var _unused=0,out=[],sh=(rab==='p'?'c':rab)||'c',Wp=C.Wp,Hp=C.Hp;
   if(!back){
@@ -139,7 +149,7 @@ function xf(str,f){return str.replace(/points="([^"]*)"/g,function(_,p){return '
   .replace(/(<(?:line|circle)[^>]*?)(c?y1?=")([-\d.]+)"/g,function(m0){return m0;});}
 function drawDress(sv,o,rab,view,R){
   genre(o.genre);
-  var back=view==='dos',k=(back?'b':'f')+(o.man==='c'?'c':'l'),D=L[k];
+  var back=view==='dos',k=(back?'b':'f')+(o.man==='c'?'c':'l'),D0=L[k],D=dePince(D0,back);
   var ys=[];(D.body0.match(/points="([^"]*)"/)[1]).trim().split(/\s+/).forEach(function(q){ys.push(+q.split(',')[1]);});
   var yh=Math.max.apply(null,ys),yc=Yp(C.yb)+0.5*S,cx=Xp(a3x),E=R.ext*S,FL=R.flare*S,half=Wmax*S/EK;
   function f(x,y){if(y<=yc)return [x,y];var y2=y+E,t=(y2-yc)/(yh+E-yc),dx=x-cx;return [x+(dx>0?1:-1)*FL*t*Math.min(1,Math.abs(dx)/half),y2];}
@@ -160,7 +170,7 @@ function drawDress(sv,o,rab,view,R){
   ['slits','slitsHem'].forEach(function(kk){if(D[kk])D2[kk]=xf(D[kk],sq(R.slitSide||12));});
   if(D.slitD)D2.slitD=xf(D.slitD,sq(R.slitBack||12));
   var FO0=FO;FO=R.flapOver==null?FO:R.flapOver;
-  var yb0=C.yb,cy0=C.cy,x00=C.x0;C.yb=yb0+(R.dLow||0);C.cy=cy0+(R.dChest||0);C.x0=x00+(R.dSpread||0);var Wp0=C.Wp;if(R.trueW){var y0=C.yb,ta=T(C.x0,y0)[0],tb=T(C.x0+Wp0,y0)[0],wf=Wp0/Math.abs(tb-ta);C.Wp=Wp0*Math.min(wf,R.trueW);}L[k]=D2;try{draw(sv,o,rab,view);}finally{L[k]=D;FO=FO0;C.yb=yb0;C.cy=cy0;C.x0=x00;C.Wp=Wp0;}
+  var yb0=C.yb,cy0=C.cy,x00=C.x0;C.yb=yb0+(R.dLow||0);C.cy=cy0+(R.dChest||0);C.x0=x00+(R.dSpread||0);var Wp0=C.Wp;if(R.trueW){var y0=C.yb,ta=T(C.x0,y0)[0],tb=T(C.x0+Wp0,y0)[0],wf=Wp0/Math.abs(tb-ta);C.Wp=Wp0*Math.min(wf,R.trueW);}L[k]=D2;try{draw(sv,o,rab,view);}finally{L[k]=D0;FO=FO0;C.yb=yb0;C.cy=cy0;C.x0=x00;C.Wp=Wp0;}
   buf=[];
   if(!back){var bt=(D.collar.match(/<circle[^>]*>/g)||[]),cys=bt.map(function(c){return +c.match(/cy="([-\d.]+)"/)[1];}),cxb=bt.length?+bt[0].match(/cx="([-\d.]+)"/)[1]:Xp(a3x);
     var y1=Math.min.apply(null,cys),step0=(Math.max.apply(null,cys)-y1)/(cys.length-1),yL=yh+E-(R.btnStop||11)*S,n=Math.round((yL-y1)/step0)+1,st=(yL-y1)/(n-1);

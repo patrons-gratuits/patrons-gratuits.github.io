@@ -176,15 +176,21 @@ body.th #form .al-panel h2.al-h{font-size:20px;margin:0 0 6px;padding:0 0 4px;bo
 .al-intro{margin:6px 0 10px;font-size:14px;color:var(--mut,#445)}
 .al-l{display:block;margin:6px 0 4px;font-weight:700;font-size:16px}
 .al-panel input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--bd,#cbd5dc);border-radius:8px;background:#fff}
-.al-go{display:block;width:100%;margin:10px 0 6px;padding:10px;border:0;border-radius:8px;background:#3d6f81;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .al-note{margin:6px 0 0;font-size:14px;color:var(--mut,#445)}
 .al-err{margin:4px 0 0;font-size:14px;color:#b00020;min-height:0}.al-err:empty{display:none}
-.al-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-.al-cur{margin:-4px 0 12px;font-size:14px;color:var(--mut,#445)}
-.al-chip{display:inline-flex;align-items:center;border:1px solid #3d6f81;border-radius:999px;background:#fff;overflow:hidden}
-.al-chip.on{background:#3d6f81;color:#fff}
-.al-chip button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:6px 8px}
-.al-chip .al-pick{padding:6px 4px 6px 14px;font-weight:600}.al-chip .al-x{padding:6px 12px 6px 6px;font-size:13px}
+.al-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 12px}
+.al-chip{display:inline-flex;align-items:center;border:1px solid #b9cdd4;border-radius:999px;background:#fff;color:#2f5867;overflow:hidden}
+.al-chip.on{background:#e3f0f4}
+.al-chip button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:6px 8px;min-height:34px}
+.al-chip .al-pick{padding:6px 4px 6px 14px;font-weight:600}.al-chip .al-x{padding:6px 12px 6px 6px;font-size:16px;line-height:1;opacity:.7}
+.al-chip .al-x:hover{opacity:1}
+.al-new{border:1px dashed #b9cdd4;border-radius:999px;background:none;color:#2f5867;font:inherit;font-weight:600;cursor:pointer;padding:6px 14px;min-height:36px}
+.al-newf{display:flex;align-items:center;gap:8px;margin:10px 0 4px}.al-chips .al-newf{margin:0;flex:1 1 220px}
+.al-newf[hidden],.al-new[hidden]{display:none}
+.al-newf input[type=text]{flex:1 1 auto;min-width:0;border-radius:999px;padding:8px 14px}
+.al-ok{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:50%;background:#3d6f81;color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.al-undo{margin:6px 0;padding:6px 10px;border-radius:8px;background:#eef5f8;font-size:14px;color:#2f5867}
+.al-undob{border:0;background:none;padding:0;font:inherit;font-weight:600;color:#2f5867;text-decoration:underline;cursor:pointer}
 body.th #form .al-h3{font-size:16px;margin:8px 0 6px;font-weight:700}
 html.al-lock .wz-step.on>*:not(.al-panel),html.al-lock .wz-nav,html.al-lock .wz-resume,html.al-lock .wz-top .wz-count{display:none!important}
 
@@ -212,3 +218,18 @@ body.th .wz-step .fld .row.stp-row input{flex:1 1 0;width:auto!important;min-wid
 body.th .wz-step .fld .row.stp-row .u{flex:0 0 auto}
 
 body.th .wz-lv{padding-left:1.2em;margin:.6em 0}body.th .wz-lv li{margin:.3em 0}
+
+/* note 31 : liste des petites pièces — nom sur une ligne, description dessous alignée sur le nom, (modifier) en fin de description */
+body.th .wz-small li.wz-smi{display:block;margin:.35rem 0}
+body.th .wz-small .wz-smrow{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+body.th .wz-small .wz-smrow label{min-height:0;align-items:baseline}
+body.th .wz-small .wz-smi input[type=checkbox]{width:1.1em;height:1.1em;margin:0;flex:0 0 auto}
+body.th .wz-small .wz-smi .wz-smn{font-weight:400}
+body.th .wz-small .wz-smx{margin:.05rem 0 0 calc(1.1em + .55rem);font-size:.86em;line-height:1.35;color:#5b7f8c;font-weight:400}
+/* note 31 : « Pour qui ? » simplifié (les boutons génériques du thème sont pleine largeur : on les ramène à leur taille) */
+body.th .al-panel .al-new,body.th .al-panel .al-undob,body.th .al-panel .al-chip button{width:auto;display:inline-flex;align-items:center;margin:0;box-shadow:none}
+body.th .al-panel .al-new{padding:6px 14px;background:none;border:1px dashed #b9cdd4;color:#2f5867;border-radius:999px}
+body.th .al-panel .al-undob{padding:0;background:none;border:0;color:#2f5867;min-height:0;text-decoration:underline}
+body.th .al-panel .al-chip button{background:none;border:0;color:#2f5867}
+body.th .al-panel .al-ok{width:38px;height:38px;padding:0;border-radius:50%;background:#3d6f81;color:#fff;border:0;display:inline-flex;align-items:center;justify-content:center}
+.al-undo{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}

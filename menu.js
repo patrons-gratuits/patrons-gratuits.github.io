@@ -36,3 +36,19 @@
     busy = false;
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* Lien « Proposer un patron » du pied de page : ouvre l'e-mail prérédigé (photo.js est chargé à la demande). Sans JavaScript, le lien mène à la section de la page À propos. */
+(function () {
+  var sc = document.currentScript || (function () { var l = document.getElementsByTagName('script'); for (var i = l.length - 1; i >= 0; i--) if (/menu\.js/.test(l[i].src)) return l[i]; })();
+  var base = sc ? sc.src.replace(/menu\.js.*$/, '') : '';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('footer a[href$="apropos.html#proposer"]');
+    if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    function go() { window.PG_MAIL.open('proposal', a, true); }
+    if (window.PG_MAIL) return go();
+    var s = document.createElement('script'); s.src = base + 'photo.js'; s.onload = go;
+    s.onerror = function () { location.href = a.href; };
+    document.head.appendChild(s);
+  });
+})();
