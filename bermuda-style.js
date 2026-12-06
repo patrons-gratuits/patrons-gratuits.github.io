@@ -36,12 +36,12 @@
     cut: 'Cut', pl: 'Front pleats', len: 'Length', hem: 'Hem finish', flaps: 'Flaps', pk: 'Pockets', cargo: 'Cargo pockets (on the thighs)', back: 'Back pockets',
     pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', yes: 'Yes', no: 'No', ps0: 'No gusset', pls: 'Side gussets', pd: 'Double gusset', pc: 'Centre gusset', fi: 'Inner fold', fe: 'Outer fold',
     c0: 'Relaxed', c1: 'Fitted', p0: 'No pleats', p1: '2 folded pleats', l0: 'At the knee', l5: '5 cm above', l10: '10 cm above', revers: 'Cuff', ourlet: 'Hem', fcc: 'Bevelled corners', fa: 'Rounded', fd: 'Straight',
-    cg: 'cargo', bk: 'back', wf: 'flap', nf: 'no flap', none: 'none'
+    cg: 'cargo', bk: 'back', locC: 'Cargo pocket', locA: 'Back pocket', wf: 'flap', nf: 'no flap', none: 'none'
   } : {
     cut: 'Coupe', pl: 'Plis devant', len: 'Longueur', hem: 'Finition du bas', flaps: 'Rabats', pk: 'Poches', cargo: 'Poches cargo (sur les cuisses)', back: 'Poches arrière',
     pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', yes: 'Oui', no: 'Non', ps0: 'Pas de soufflet', pls: 'Soufflets latéraux', pd: 'Double soufflet', pc: 'Soufflet central', fi: 'Pli interne', fe: 'Pli externe',
     c0: 'Confort', c1: 'Ajusté', p0: 'Sans pli', p1: '2 plis couchés', l0: 'Au genou', l5: '5 cm au-dessus', l10: '10 cm au-dessus', revers: 'Revers', ourlet: 'Ourlet', fcc: 'Angles coupés', fa: 'Arrondi', fd: 'Droit',
-    cg: 'cargo', bk: 'arrière', wf: 'rabat', nf: 'sans rabat', none: 'aucun'
+    cg: 'cargo', bk: 'arrière', locC: 'Poche cargo', locA: 'Poche arrière', wf: 'rabat', nf: 'sans rabat', none: 'aucun'
   };
   var NR = [], NS = [], nuiOn = false, busy = false, ROOT = null;
   var fe = function (id) { return $(id) || (ROOT && ROOT.querySelector('#' + id)); };   /* l'étape est construite avant d'être dans la page */
@@ -146,7 +146,7 @@
     cartPdf: function () { },
     smalls: function () {
       var items = [];
-      [['pk1', 'c', T.pc], ['pk2', 'a', T.pa]].forEach(function (p) { var a = $(p[0]); if (a && !a.hidden && a.getAttribute('href')) { var d = pocket(p[1]); items.push({ href: a.getAttribute('href'), label: p[2] || a.textContent.trim().replace(/\s*:.*$/, ''), grp: 'p', desc: d.charAt(0).toLowerCase() + d.slice(1) }); } });
+      [['pk1', 'c', T.pc], ['pk2', 'a', T.pa]].forEach(function (p) { var a = $(p[0]); if (a && !a.hidden && a.getAttribute('href')) { var d = pocket(p[1]); items.push({ href: a.getAttribute('href'), label: p[2] || a.textContent.trim().replace(/\s*:.*$/, ''), grp: 'p', loc: p[1] === 'c' ? N.locC : N.locA, qty: 2, desc: d.charAt(0).toLowerCase() + d.slice(1) }); } });
       return { title: T.smt, intro: T.smi, dl: '', groups: { p: /^en/i.test(document.documentElement.lang || '') ? 'Pockets' : 'Poches' }, items: items };
     },
     sepLabel: ''

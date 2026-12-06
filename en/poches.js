@@ -1,28 +1,28 @@
 const DATA=window.PATTERN_DATA;
 const TYPES={
  simple:{label:'Simple pocket (no gusset)',block:0,title:'Patch pocket',forms:[
-  {id:'rect',label:'Rectangular',pieces:[['I.1','Pocket']]},
-  {id:'cut',label:'Bevelled corners',pieces:[['I.2','Pocket']]},
-  {id:'round',label:'Rounded corners',pieces:[['I.3','Pocket']]}]},
+  {id:'rect',label:'Rectangular',pieces:[['I.1','Pocket','Facing included in the piece.']]},
+  {id:'cut',label:'Bevelled corners',pieces:[['I.2','Pocket','Facing included in the piece.']]},
+  {id:'round',label:'Rounded corners',pieces:[['I.3','Pocket','Facing included in the piece.']]}]},
  lat:{label:'Pocket with side gusset',block:1,title:'Patch pocket with side gusset',extra:['Prof_soufflet_lat'],forms:[
-  {id:'rect',label:'Rectangular',pieces:[['II.1.a','Front piece'],['II.1.b','Gusset strip 1','Sew onto the front piece.'],['II.1.c','Gusset strip 2','Sew onto gusset strip 1 and onto the garment.']]},
-  {id:'cut',label:'Bevelled corners',pieces:[['II.2.a','Front piece'],['II.2.b','Gusset strip 1','Sew onto the front piece.'],['II.2.c','Gusset strip 2','Sew onto gusset strip 1 and onto the garment.']]},
-  {id:'round',label:'Rounded corners',pieces:[['II.3.a','Front piece'],['II.3.b','Gusset strip 1','Sew onto the front piece.'],['II.3.c','Gusset strip 2','Sew onto gusset strip 1 and onto the garment.']]}]},
+  {id:'rect',label:'Rectangular',pieces:[['II.1.a','Pocket'],['II.1.b','Gusset 1 (pocket side)','Sew onto the pocket.'],['II.1.c','Gusset 2 (garment side)','Sew onto gusset 1 and onto the garment.']]},
+  {id:'cut',label:'Bevelled corners',pieces:[['II.2.a','Pocket'],['II.2.b','Gusset 1 (pocket side)','Sew onto the pocket.'],['II.2.c','Gusset 2 (garment side)','Sew onto gusset 1 and onto the garment.']]},
+  {id:'round',label:'Rounded corners',pieces:[['II.3.a','Pocket'],['II.3.b','Gusset 1 (pocket side)','Sew onto the pocket.'],['II.3.c','Gusset 2 (garment side)','Sew onto gusset 1 and onto the garment.']]}]},
  cen:{label:'Pocket with centre pleat',block:2,title:'Patch pocket with centre pleat',extra:['Prof_pli_central'],forms:[
-  {id:'rect',label:'Rectangular',pieces:[['III.1','Front piece','No integrated cuff facing: use the added cuff facing.']]},
-  {id:'cut',label:'Bevelled corners',pieces:[['III.2','Front piece','No integrated cuff facing: use the added cuff facing.']]},
-  {id:'round',label:'Rounded corners',pieces:[['III.3','Front piece','No integrated cuff facing: use the added cuff facing.']]}],
-  common:[['Revers rapporté','Added cuff facing','Sew onto the top of the front piece.',0]]},
+  {id:'rect',label:'Rectangular',pieces:[['III.1','Pocket','No facing in this piece: use the facing.']]},
+  {id:'cut',label:'Bevelled corners',pieces:[['III.2','Pocket','No facing in this piece: use the facing.']]},
+  {id:'round',label:'Rounded corners',pieces:[['III.3','Pocket','No facing in this piece: use the facing.']]}],
+  common:[['Revers rapporté','Facing','Sew onto the top of the pocket.',0]]},
  dbl:{label:'Double-gusset pocket (side gusset and centre pleat)',block:2,title:'Double-gusset patch pocket',extra:['Prof_soufflet_lat','Prof_pli_central'],forms:[
-  {id:'rect',label:'Rectangular',pieces:[['III.1','Front piece (centre pleat)','No integrated cuff facing: use the added cuff facing.'],['II.1.b','Side gusset strip 1','Sew onto the front piece.',1],['II.1.c','Side gusset strip 2','Sew onto side gusset strip 1 and onto the garment.',1]]},
-  {id:'cut',label:'Bevelled corners',pieces:[['III.2','Front piece (centre pleat)','No integrated cuff facing: use the added cuff facing.'],['II.2.b','Side gusset strip 1','Sew onto the front piece.',1],['II.2.c','Side gusset strip 2','Sew onto side gusset strip 1 and onto the garment.',1]]},
-  {id:'round',label:'Rounded corners',pieces:[['III.3','Front piece (centre pleat)','No integrated cuff facing: use the added cuff facing.'],['II.3.b','Side gusset strip 1','Sew onto the front piece.',1],['II.3.c','Side gusset strip 2','Sew onto side gusset strip 1 and onto the garment.',1]]}],
-  common:[['Revers rapporté','Added cuff facing','Sew onto the top of the front piece.',0]]},
+  {id:'rect',label:'Rectangular',pieces:[['III.1','Pocket','No facing in this piece: use the facing.'],['II.1.b','Gusset 1 (pocket side)','Sew onto the pocket.',1],['II.1.c','Gusset 2 (garment side)','Sew onto gusset 1 and onto the garment.',1]]},
+  {id:'cut',label:'Bevelled corners',pieces:[['III.2','Pocket','No facing in this piece: use the facing.'],['II.2.b','Gusset 1 (pocket side)','Sew onto the pocket.',1],['II.2.c','Gusset 2 (garment side)','Sew onto gusset 1 and onto the garment.',1]]},
+  {id:'round',label:'Rounded corners',pieces:[['III.3','Pocket','No facing in this piece: use the facing.'],['II.3.b','Gusset 1 (pocket side)','Sew onto the pocket.',1],['II.3.c','Gusset 2 (garment side)','Sew onto gusset 1 and onto the garment.',1]]}],
+  common:[['Revers rapporté','Facing','Sew onto the top of the pocket.',0]]},
  sou1:{label:'Side-gusset pocket – one-piece variant',block:5,title:'Side-gusset pocket (one piece)',extra:['Prof_soufflet_lat'],defs:{Prof_soufflet_lat:4},forms:[
   {id:'rect',label:'Rectangular',pieces:[['Poche à soufflets latéraux (une pièce)','Pocket (front and gussets)']]}]},
  sou2:{label:'Double-gusset pocket (side gusset and centre pleat) – variant with separate gussets',block:5,title:'Double-gusset pocket (separate gussets)',extra:['Prof_soufflet_lat','Prof_pli_central'],defs:{Prof_soufflet_lat:4,Prof_pli_central:3.5},forms:[
-  {id:'rect',label:'Rectangular',pieces:[['Devant de poche','Front (centre pleat)','No integrated cuff facing: use the added cuff facing.'],['Soufflet côté gauche','Gusset on the high side of the opening','On the side where the opening is highest.'],['Soufflet côté droit','Gusset on the low side of the opening','Mirror image of the high-side gusset, shorter when the opening is slanted.'],['Soufflet bas','Bottom gusset']]}],
-  common:[['Revers rapporté','Added cuff facing','Sew onto the top of the front piece.',0]]}};
+  {id:'rect',label:'Rectangular',pieces:[['Devant de poche','Pocket','No facing in this piece: use the facing.'],['Soufflet côté gauche','Gusset on the high side of the opening','On the side where the opening is highest.'],['Soufflet côté droit','Gusset on the low side of the opening','Mirror image of the high-side gusset, shorter when the opening is slanted.'],['Soufflet bas','Bottom gusset']]}],
+  common:[['Revers rapporté','Facing','Sew onto the top of the pocket.',0]]}};
 const FIELDS=[
  ['H_poche','Pocket height','cm',1,null],['L_poche','Pocket width','cm',1,null],
  ['A_biseau_entree','Opening slant (0 = straight)','°',1,null],
@@ -34,7 +34,7 @@ const FIELDS=[
  ['Prop_angle_arrondi','Corner radius','',0.01,null],
  ['Prop_H_rabat','Flap height','',0.01,null,'rab'],['Add_L_rabat','Extra flap width','cm',0.1,null,'rab'],
  ['Prop_rabat_angle_coupe','Flap bevelled corner size','',0.01,null,'rab'],['Prop_rabat_angle_arrondi','Flap corner radius','',0.01,null,'rab']];
-const RAB={cut:['Rabat angles coupés','Cut corners'],round:['Rabat arrondi','Rounded'],rect:['Rabat droit','Straight']};
+const RAB={cut:['Rabat chanfrein','Cut corners'],round:['Rabat arrondi','Rounded'],rect:['Rabat rectangulaire','Straight']};
 const fm=v=>String(Math.round(v*10)/10);
 const UNIT_SELECT=true;let U='cm';const K=2.54;
 const r2=x=>String(Math.round(x*100)/100);
@@ -149,7 +149,7 @@ function showErrors(m){document.querySelectorAll('.err').forEach(e=>{e.textConte
 function chosen(){const T=TYPES[cur];const forms=[...document.querySelectorAll('.pc:checked')].map(c=>T.forms.find(f=>f.id===c.value)).filter(Boolean);
  const list=[];forms.forEach(f=>f.pieces.forEach(([n,part,ann,blk])=>list.push({n,form:f.label.replace(/ \(.*\)$/,''),part,ann,blk:blk===undefined?T.block:blk})));
  if(forms.length)(T.common||[]).forEach(([n,part,ann,blk])=>{if(!list.some(x=>x.n===n))list.push({n,form:'',part,ann,blk:blk===undefined?T.block:blk})});
- const rb=rabId();if(rb)list.push({n:RAB[rb][0],form:'Flap',part:RAB[rb][1],ann:'Cut on the fold of the fabric. Do not sew between the notches (turning gap).',blk:4});
+ const rb=rabId();if(rb)list.push({n:RAB[rb][0],form:'Rabat',part:'Flap',ann:'Cut on the fold of the fabric. Do not sew between the notches (turning gap). Shape: '+RAB[rb][1].toLowerCase()+'.',blk:4});
  return{forms,list}}
 function compute(){const {ov,seam}=inputs();const T=TYPES[cur];const {forms,list}=chosen();
  const bad=check(ov,seam,forms);if(showErrors(bad)){const e=new Error('');e.fieldErrors=true;throw e}
@@ -181,7 +181,7 @@ function draw(){syncFields();updateFracs();let r;try{r=compute()}catch(e){$('msg
  $('dl').disabled=$('dl1').disabled=false;
  $('msg').textContent='';const svg=$('prev');let out='',VW=5,VH=5;
  const GAP=2;let K=1;const multiF=new Set(r.list.map(x=>x.form).filter(f=>f&&f!=='Flap')).size>1;
- const pack=()=>{let ROWG=3*Math.max(1,K); let items;items=r.pcs.map(p=>{const it=r.list.find(x=>x.n===p.name);const pts=(p.sa||p.poly).concat(...(p.internal||[]));const b=PatternEngine.bbox(pts);const lab=(it?((it.form&&(it.form==='Flap'||multiF)?it.form+' – ':'')+it.part):p.name)+(p.tagP?' – '+p.tagP:'')+(p.tagL?' '+p.tagL:'');return {p,it,b,lab,w:Math.max(b.w,lab.length*0.46*K)}});
+ const pack=()=>{let ROWG=3*Math.max(1,K); let items;items=r.pcs.map(p=>{const it=r.list.find(x=>x.n===p.name);const pts=(p.sa||p.poly).concat(...(p.internal||[]));const b=PatternEngine.bbox(pts);const lab=(it?it.part:p.name)+(p.tagP?' – '+p.tagP:'')+(p.tagL?' '+p.tagL:'');return {p,it,b,lab,w:Math.max(b.w,lab.length*0.46*K)}});
   /* rangement en rangées : on choisit le nombre de rangées qui donne la plus grande échelle dans le cadre */
   const n=items.length,fw=Math.max(svg.clientWidth||600,200),fh=Math.max(0.7*(window.innerHeight||800),200);
   const rowsFor=(it0,k)=>{const m=it0.length,pw=[0];it0.forEach(x=>pw.push(pw[pw.length-1]+x.w+GAP));const W=(i,j)=>pw[j]-pw[i]-GAP;const INF=1e18;const dp=[],cut=[];for(let q=0;q<=k;q++){dp.push(new Array(m+1).fill(INF));cut.push(new Array(m+1).fill(0))}dp[0][0]=0;
@@ -212,11 +212,11 @@ function exportPieces(single){let r=compute();if(!r.pcs.length){throw new Error(
  let m=parseFloat($('v_meas').value);if(U==='in')m*=25.4;if(Math.abs(m-50)<0.2)m=50;const sc=(!single&&m>=40&&m<=60)?50/m:1;
  const d=new Date(),dt=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
  const multiF2=new Set(r.list.map(x=>x.form).filter(f=>f&&f!=='Flap')).size>1;
- const named=r.pcs.map(p=>{const it=r.list.find(x=>x.n===p.name)||{};return Object.assign({},p,{name:r.T.title+' - '+(it.form?it.form+' - ':'')+(it.part||p.name)+(p.tagP?' - '+p.tagP:'')+(p.tagL?' '+p.tagL:''),note:info[0],ann:it.ann||'',lbl:((it.form==='Flap'?it.form:it.part)||'')+(p.tag?' '+p.tag:'')+(p.tagL==='×2'?' ×2':''),rlabel:((it.form&&(it.form==='Flap'||multiF2)?it.form+' - ':'')+(it.part||p.name))+(p.tagP?' - '+p.tagP:'')+(p.tagL&&p.tagL!=='×2'?' '+p.tagL:(p.tag?' '+p.tag:'')),rqty:(p.quantity||1)*(p.tagL==='×2'?2:1),fold:!!p.onFold,nograin:!(/^(Face avant|Poche|Devant)/.test(it.part||'')&&it.form!=='Rabat')})});
+ const named=r.pcs.map(p=>{const it=r.list.find(x=>x.n===p.name)||{};const pt=it.part||p.name,sfx=(p.tagP?' - '+p.tagP:'')+(p.tagL&&p.tagL!=='×2'?' '+p.tagL:(p.tag?' '+p.tag:''));return Object.assign({},p,{name:r.T.title+' - '+pt+(p.tagP?' - '+p.tagP:'')+(p.tagL?' '+p.tagL:''),note:info[0],ann:it.ann||'',lbl:pt+(p.tag?' '+p.tag:'')+(p.tagL==='×2'?' ×2':''),rlabel:pt+sfx,rqty:(p.quantity||1)*(p.tagL==='×2'?2:1),rfab:'Main fabric',fold:!!p.onFold,nograin:!(it.form!=='Rabat'&&/^(I\.\d|II\.\d\.a|III\.\d|Devant de poche|Poche à soufflets latéraux)/.test(it.n||''))})});
  const A_=r.ov.A_biseau_entree,prm=[['Model',r.T.title],['Dimensions',info[0]]];
  if(A_>0){prm.push(['Opening','slanted, '+A_+' degrees']);prm.push(['Slant side',{d:'right pocket',g:'left pocket',gd:'both (a pair): (a) left pocket, (b) right pocket'}[sideId()]])}else prm.push(['Opening','straight']);
  if(cur==='cen'||cur==='dbl'||cur==='sou2'){if(A_>0)prm.push(['Centre pleat',pliId()==='i'?'inside (front pieces cut with the wrong side of the fabric showing)':'outside'])}
- const fl=r.list.filter(x=>x.form&&x.form!=='Flap').map(x=>x.form).filter((v,i,a)=>a.indexOf(v)===i);if(fl.length)prm.push(['Chosen shapes',fl.join(', ')]);
+ const fl=r.list.filter(x=>x.form&&x.form!=='Rabat').map(x=>x.form).filter((v,i,a)=>a.indexOf(v)===i);if(fl.length)prm.push(['Chosen shapes',fl.join(', ')]);
  return {named,info,prm,sc,dt,title:r.T.title,dim:'H '+fu(r.ov.H_poche).replace(/ \S+$/,'')+' × W '+fu(r.ov.L_poche)}}
 function download(single){let X;try{X=exportPieces(single)}catch(e){$('msg').textContent=e.fieldErrors?'Please correct the values marked in red.':cmx(e.message);return}const {named,info,prm,sc,dt,title}=X;const r={T:{title}};
  const o=PatternPDF.build(named,{title:single?'Pocket - one-page pattern 1:1':'Pocket - A4 pattern 1:1',lines:info,scale:sc,date:dt,single:!!single,recap:{title:r.T.title,params:prm}});

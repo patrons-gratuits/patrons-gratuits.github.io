@@ -210,3 +210,5 @@ body.th .stp-row input[type=number],body.th .stp-row input.uin{flex:1 1 auto;wid
 body.th .stp-row .u{flex:0 0 auto}
 body.th .wz-step .fld .row.stp-row input{flex:1 1 0;width:auto!important;min-width:4em;max-width:11rem}
 body.th .wz-step .fld .row.stp-row .u{flex:0 0 auto}
+
+body.th .wz-lv{padding-left:1.2em;margin:.6em 0}body.th .wz-lv li{margin:.3em 0}

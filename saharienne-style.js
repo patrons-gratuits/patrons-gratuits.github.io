@@ -26,7 +26,7 @@
     chestP: 'chest pockets: ', rchest: 'right chest: ', lchest: 'left chest: ', lowP: 'lower pockets: ', none: 'none', holder: 'pen and glasses holder', wflap: ' with flap', nflap: ' without flap', rflap: 'with flap', nrflap: 'without flap', facing: ' facing ', rRight: 'Right: ', rLeft: 'left: ',
     inw: ' folded inwards', outw: ' folded outwards',
     links: 'You will be able to customise each small piece at the end.', smTitle: 'Going further: customise each piece', smIntro: 'Each piece opens on its own page, already set for your jacket. If the setting suits you, just download the PDF. Otherwise, change the dimensions and shapes, then print the pattern of your choice.', smDl: 'Customise',
-    lEpa: 'Epaulettes', lPat: 'Sleeve tabs', lPmc: 'Sleeve pockets', lCart: 'Pen and glasses holder', lCh: 'Chest pockets', lChR: 'Right chest pocket', lChL: 'Left chest pocket', lLow: 'Lower pockets',
+    lEpa: 'Epaulettes', nLoc: { chest: 'Chest pocket', low: 'Lower pocket', pmc: 'Sleeve pocket', epa: 'Epaulette', pat: 'Sleeve tab', cart: 'Pen and glasses holder' }, lPat: 'Sleeve tabs', lPmc: 'Sleeve pockets', lCart: 'Pen and glasses holder', lCh: 'Chest pockets', lChR: 'Right chest pocket', lChL: 'Left chest pocket', lLow: 'Lower pockets',
     rv: 'Version', rm: 'Sleeves', rf: 'Slits', rs: 'Small pieces', rr: 'Flaps', rch: 'Chest pockets', rlo: 'Lower pockets', rc: 'Pen and glasses holder',
     sep: 'To download separately:',
     nu: { sleevesT: 'Sleeves', yes: 'Yes', no: 'No', pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', ps0: 'No gusset', pl: 'Side gussets', pd: 'Double gusset', pc: 'Centre gusset', fi: 'Inner fold', fe: 'Outer fold', hold: 'Pen and glasses holder', none: 'None', rside: 'Right side', lside: 'Left side', chest: 'Chest pockets', low: 'Lower pockets', sleeve: 'Sleeve pockets', slB: 'Back', slS: 'Sides', cm: 'Short', cl: 'Long', ch: 'chest', lo: 'lower', sl: 'sleeves', wf: 'flap', nf: 'no flap' }
@@ -37,7 +37,7 @@
     slits: 'Fentes', f0: 'Aucune', fc: 'De côté', fd: 'De dos', soon: 'bientôt', pvTitle: 'Avant de télécharger', pvSup: 'Pièces superposées', pvSupD: 'Les doublures et entoilages sont tracés sur la pièce dont ils dérivent. Moins de pages, un peu plus de lecture.', pvSep: 'Pièces séparées', pvSepD: 'Chaque pièce a son propre tracé, y compris doublures et entoilages. Plus de pages, lecture simple.', pvPlan: 'Plan d’assemblage (page 1 du PDF)', pvSepCap: 'Chaque pièce est imprimée sur ses propres pages.', pvCancel: 'Annuler', pvGo: 'Télécharger le PDF', pvWait: 'Calcul en cours…', modeH: 'Pièces sur les pages imprimées', modeSup: 'Pièces superposées', modeSupD: 'moins de pages ; doublures, parementures et entoilages sont à décalquer sur la pièce dont elles dérivent (conseillé)', modeSep: 'Pièces séparées', modeSepD: 'chaque pièce est à découper directement, rien à décalquer', pgw: 'pages',
     small: 'Petites pièces', emp: 'Pièce d’épaule', epa: 'Épaulettes', pat: 'Pattes de manches', pmc: 'Poches de manches', empn: 'La pièce d’épaule est propre à la saharienne doublée.',
     cart: 'Cartouchière', cart_h: 'Remplace la poche de poitrine de ce côté.', cdg: 'côté gauche', cdd: 'côté droit', pk: 'Poches', cartline: 'Cartouchière (choisie dans Petites pièces)', c0: 'Aucune', cg: 'Pour droitier (à gauche)', cd: 'Pour gaucher (à droite)',
-    chest: 'Poches de poitrine', same: 'Même choix des deux côtés', right: 'Côté droit, une fois la veste portée', left: 'Côté gauche, une fois la veste portée', low: 'Poches du bas',
+    chest: 'Poches de poitrine', same: 'Même choix des deux côtés', right: 'Côté droit, une fois la veste portée', left: 'Côté gauche, une fois la veste portée', low: 'Poches basses',
     t0: 'Aucune', tp: 'Sans soufflet', tc: 'Soufflet central', tl: 'Soufflets latéraux', td: 'Double soufflet', tk: 'Cartouchière', flap: 'Avec rabat',
     gus: 'Soufflet central', gi: 'vers l’intérieur', ge: 'vers l’extérieur',
     flaps: 'Forme des rabats', fdr: 'Droit', fa: 'Arrondi', fcc: 'Angles coupés', flaps_h: 'Forme du rabat lorsque l’option rabat est sélectionnée ci-dessous.',
@@ -47,8 +47,8 @@
     chestP: 'poches de poitrine : ', rchest: 'poitrine droite : ', lchest: 'poitrine gauche : ', lowP: 'poches du bas : ', none: 'aucune', holder: 'cartouchière', wflap: ' à rabat', nflap: ' sans rabat', rflap: 'avec rabat', nrflap: 'sans rabat', facing: ' ', rRight: 'Droite : ', rLeft: 'gauche : ',
     inw: ' tourné vers l’intérieur', outw: ' tourné vers l’extérieur',
     links: 'Vous pourrez personnaliser chaque petite pièce à la fin.', smTitle: 'Aller plus loin : personnaliser chaque pièce', smIntro: 'Chaque pièce s’ouvre sur sa propre page, déjà réglée pour votre saharienne. Si ce réglage vous convient, il suffit de télécharger le PDF. Sinon, modifiez les dimensions et les formes, puis imprimez le patron de votre choix.', smDl: 'Personnaliser',
-    lEpa: 'Épaulettes', lPat: 'Pattes de manches', lPmc: 'Poches de manches', lCart: 'Cartouchière', lCh: 'Poches de poitrine', lChR: 'Poche de poitrine droite', lChL: 'Poche de poitrine gauche', lLow: 'Poches du bas',
-    rv: 'Version', rm: 'Manches', rf: 'Fentes', rs: 'Petites pièces', rr: 'Rabats', rch: 'Poches de poitrine', rlo: 'Poches du bas', rc: 'Cartouchière',
+    lEpa: 'Épaulettes', nLoc: { chest: 'Poche de poitrine', low: 'Poche basse', pmc: 'Poche de manche', epa: 'Épaulette', pat: 'Patte de manche', cart: 'Cartouchière' }, lPat: 'Pattes de manches', lPmc: 'Poches de manches', lCart: 'Cartouchière', lCh: 'Poches de poitrine', lChR: 'Poche de poitrine droite', lChL: 'Poche de poitrine gauche', lLow: 'Poches basses',
+    rv: 'Version', rm: 'Manches', rf: 'Fentes', rs: 'Petites pièces', rr: 'Rabats', rch: 'Poches de poitrine', rlo: 'Poches basses', rc: 'Cartouchière',
     sep: 'À télécharger séparément :',
     nu: { sleevesT: 'Manches', yes: 'Oui', no: 'Non', pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', ps0: 'Pas de soufflet', pl: 'Soufflets latéraux', pd: 'Double soufflet', pc: 'Soufflet central', fi: 'Pli interne', fe: 'Pli externe', hold: 'Cartouchière', none: 'Aucune', rside: 'Côté droit', lside: 'Côté gauche', chest: 'Poches de poitrine', low: 'Poches basses', sleeve: 'Poches de manches', slB: 'Dos', slS: 'Côtés', cm: 'Courtes', cl: 'Longues', ch: 'poitrine', lo: 'basses', sl: 'manches', wf: 'rabat', nf: 'sans rabat' }
   };
@@ -410,7 +410,7 @@
   }
   var last = null, lastLinks = [], lastSmall = [];
   /* cartouchière : modèle affiché, PDF A4 1:1 direct (même étalonnage d'impression que le patron de la veste) */
-  var CART_CF = {"fr":{"title":"Cartouchière","names":{"Principale":"Principale","Poche":"Poche","Ruban":"Ruban","Thermocollant pièce principale":"Thermocollant"},"ann":{"Principale":"Tissu principal ou fantaisie - 8 boutonnières (traits rouges) pour le passage du ruban","Poche":"Tissu principal ou fantaisie","Ruban":"Tissu principal ou fantaisie - à passer dans les boutonnières de la Principale","Thermocollant pièce principale":"Thermocollant (à repasser sur l’envers de la Principale)"},"info":"Dimensions fixes : 12 x 12 cm, rempli 1,5 cm, sans marge (rempli)","pdf":"Cartouchière avec poche - patron A4 1:1","file":"cartouchiere-avec-poche.pdf"},"en":{"title":"Pen and glasses holder","names":{"Principale":"Main piece","Poche":"Pocket","Ruban":"Ribbon strip","Thermocollant pièce principale":"Fusible interfacing"},"ann":{"Principale":"Main or fancy fabric - 8 buttonholes (red lines) for the ribbon to pass through","Poche":"Main or fancy fabric","Ruban":"Main or fancy fabric - thread through the buttonholes of the Main piece","Thermocollant pièce principale":"Fusible interfacing (iron onto the wrong side of the Main piece)"},"info":"Fixed dimensions: 12 x 12 cm, fold-under allowance 1.5 cm, no seam allowance","pdf":"Pen and glasses holder with pocket - A4 pattern 1:1","file":"pen-and-glasses-holder-with-pocket.pdf"}};
+  var CART_CF = {"fr":{"title":"Cartouchière","names":{"Principale":"Principale","Poche":"Poche","Ruban":"Ruban","Thermocollant pièce principale":"Thermocollant"},"ann":{"Principale":"Tissu principal ou fantaisie - 8 boutonnières (traits rouges) pour le passage du ruban","Poche":"Tissu principal ou fantaisie","Ruban":"Tissu principal ou fantaisie - à passer dans les boutonnières de la Principale","Thermocollant pièce principale":"Thermocollant (à repasser sur l’envers de la Principale)"},"info":"Dimensions fixes : 12 x 12 cm, rempli 1,5 cm, sans marge (rempli)","pdf":"Cartouchière avec poche - patron A4 1:1","file":"cartouchiere-avec-poche.pdf"},"en":{"title":"Pen and glasses holder","names":{"Principale":"Main piece","Poche":"Pocket","Ruban":"Ribbon","Thermocollant pièce principale":"Fusible interfacing"},"ann":{"Principale":"Main or fancy fabric - 8 buttonholes (red lines) for the ribbon to pass through","Poche":"Main or fancy fabric","Ruban":"Main or fancy fabric - thread through the buttonholes of the Main piece","Thermocollant pièce principale":"Fusible interfacing (iron onto the wrong side of the Main piece)"},"info":"Fixed dimensions: 12 x 12 cm, fold-under allowance 1.5 cm, no seam allowance","pdf":"Pen and glasses holder with pocket - A4 pattern 1:1","file":"pen-and-glasses-holder-with-pocket.pdf"}};
   /* cartouchière : pièces calculées (même calcul que son PDF), sans mise en page */
   function cartExport(cb) {
     var cf = CART_CF[EN ? 'en' : 'fr'];
@@ -418,7 +418,7 @@
       try {
         var D = window.CART_DATA, E = window.PatternEngine, res = E.computeBlock(D, 0), all = E.computePieces(res, {});
         var pcs = ['Principale', 'Poche', 'Ruban', 'Thermocollant pièce principale'].map(function (n) { return all.find(function (p) { return p.name === n; }); }).filter(Boolean);
-        var named = pcs.map(function (p) { return Object.assign({}, p, { name: cf.title + ' - ' + (cf.names[p.name] || p.name), note: cf.info, ann: cf.ann[p.name] || '', rlabel: cf.names[p.name] || p.name, fold: false }); });
+        var named = pcs.map(function (p) { return Object.assign({}, p, { name: cf.title + ' - ' + (cf.names[p.name] || p.name), note: cf.info, ann: cf.ann[p.name] || '', rlabel: cf.names[p.name] || p.name, rfab: (cf.ann[p.name] || '').split(' - ')[0].replace(/\s*\(.*$/, ''), fold: false }); });
         cb(null, { named: named, dim: cf.info.replace(/^[^:]*: /, '').replace(/,.*$/, ''), info: cf.info });
       } catch (e) { cb(e); }
     }
@@ -433,7 +433,7 @@
       try {
         var D = window.CART_DATA, E = window.PatternEngine, res = E.computeBlock(D, 0), all = E.computePieces(res, {});
         var pcs = ['Principale', 'Poche', 'Ruban', 'Thermocollant pièce principale'].map(function (n) { return all.find(function (p) { return p.name === n; }); }).filter(Boolean);
-        var named = pcs.map(function (p) { return Object.assign({}, p, { name: cf.title + ' - ' + (cf.names[p.name] || p.name), note: cf.info, ann: cf.ann[p.name] || '', rlabel: cf.names[p.name] || p.name, fold: false }); });
+        var named = pcs.map(function (p) { return Object.assign({}, p, { name: cf.title + ' - ' + (cf.names[p.name] || p.name), note: cf.info, ann: cf.ann[p.name] || '', rlabel: cf.names[p.name] || p.name, rfab: (cf.ann[p.name] || '').split(' - ')[0].replace(/\s*\(.*$/, ''), fold: false }); });
         var m = parseFloat(window.SAH_MEAS); if (Math.abs(m - 50) < 0.2) m = 50;
         var sc = (m >= 40 && m <= 60) ? 50 / m : 1, d = new Date();
         var dt = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
@@ -564,13 +564,15 @@
     },
     smalls: function () {
       var d = pocketDims();
+      var smLoc = function (k) { return ({ chest: T.nLoc.chest, low: T.nLoc.low, pmc: T.nLoc.pmc, epa: T.nLoc.epa, pat: T.nLoc.pat, cart: T.nLoc.cart })[k] || ''; };
+      var smQty = function (k) { if (k === 'chest') return lastSmall.filter(function (y) { return y.kind === 'chest'; }).length > 1 ? 1 : (((last && last.o) || st).cart !== '0' ? 1 : 2); return 2; };   /* quantités pour le vêtement entier */
       return { title: T.smTitle, intro: T.smIntro, dl: T.smDl, groups: { p: T.gP, o: T.gO }, items: lastSmall.map(function (x) {
-        if (x.kind === 'cart') return { href: '', label: x.label, act: 'cart', grp: x.grp, desc: x.desc };
+        if (x.kind === 'cart') return { href: '', label: x.label, act: 'cart', grp: x.grp, desc: x.desc, loc: smLoc('cart'), qty: 1 };
         var h = x.kind === 'epa' ? 'epaulettes.html' + epaQ() : x.href, sep = h.indexOf('?') < 0 ? '?' : '&';   /* longueur d'épaule recalculée à chaque appel : les mesures ont pu changer depuis le dernier dessin */
         if (x.kind === 'pat') h += sep + 'LongP=10&LarPDem=4.5&LaPFin=4.5';
         else if (x.kind === 'pmc') { var sp = sleevePocket(); if (sp) h += sep + 'H_poche=' + sp.h + '&L_poche=' + sp.w; }
         else if (d && d[x.kind]) h += sep + 'H_poche=' + d[x.kind].h + '&L_poche=' + d[x.kind].w;
-        return { href: h, label: x.label, grp: x.grp, desc: x.desc };
+        return { href: h, label: x.label, grp: x.grp, desc: x.desc, loc: smLoc(x.kind), qty: smQty(x.kind) };
       }) };
     },
     sepLabel: T.sep

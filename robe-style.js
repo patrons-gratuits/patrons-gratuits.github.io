@@ -149,8 +149,8 @@
     cartPdf: function () { },
     smalls: function () {
       if (st.poche !== 'passepoil') return { title: '', intro: '', dl: '', items: [] };
-      return EN ? { title: 'Small parts', intro: 'Each piece opens on its own page, already set for your dress. If the setting suits you, just download the PDF. Otherwise, change the dimensions and shapes, then print the pattern of your choice.', dl: 'Customise', items: [{ href: ppHref(), label: 'Welt pockets' }] }
-        : { title: 'Petites pièces', intro: 'Chaque pièce s’ouvre sur sa propre page, déjà réglée pour votre robe. Si ce réglage vous convient, il suffit de télécharger le PDF. Sinon, modifiez les dimensions et les formes, puis imprimez le patron de votre choix.', dl: 'Personnaliser', items: [{ href: ppHref(), label: 'Poches passepoilées' }] };
+      return EN ? { title: 'Small parts', intro: 'Each piece opens on its own page, already set for your dress. If the setting suits you, just download the PDF. Otherwise, change the dimensions and shapes, then print the pattern of your choice.', dl: 'Customise', items: [{ href: ppHref(), label: 'Welt pockets', loc: 'Welt pocket', qty: 1 }] }
+        : { title: 'Petites pièces', intro: 'Chaque pièce s’ouvre sur sa propre page, déjà réglée pour votre robe. Si ce réglage vous convient, il suffit de télécharger le PDF. Sinon, modifiez les dimensions et les formes, puis imprimez le patron de votre choix.', dl: 'Personnaliser', items: [{ href: ppHref(), label: 'Poches passepoilées', loc: 'Poche passepoilée', qty: 1 }] };
     },
     pdfLine: function () { return st.poche !== 'passepoil' ? '' : (EN ? 'This PDF contains the dress. Small part: below.' : 'Ce PDF contient la robe. Petite pièce : ci-dessous.'); },
     sepLabel: ''

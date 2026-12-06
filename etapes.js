@@ -21,8 +21,8 @@
     stat: { petite: 'Petite', short: 'Short', moyenne: 'Average', grande: 'Tall' },
     recapStd: function (sz, st, n, lv) { return 'Pattern based on size ' + sz + ', ' + st + ' height, with ' + (n ? n + ' personal measurement' + (n > 1 ? 's' : '') : 'no personal measurement') + ': ' + ['ready-to-wear', 'fitted', 'made to measure'][lv] + '.'; },
     stdAfter: 'Choose your size and height to pre-fill your measurements, then correct any you wish. The pattern updates with every change.',
-    introPrio: function (a, b, d) { var w = d ? 'dress' : 'jacket'; return 'You can go from ready-to-wear to made to measure. ' + a + ' measurements to check first, which fit the ' + w + ' to your figure; the other ' + b + ' make it a truly made-to-measure ' + w + '.'; },
-    introTape: 'A tape measure and about 10 minutes; help from another person is a plus. Take your measurements in underwear or very thin clothing, with the tape flat against the body, not tight.', introBra: ' For the bust measurements, wear a bra.'
+    introLv: function (a, b, k) { var w = k === 'robe' ? 'dress' : k === 'berm' ? 'shorts' : 'jacket'; return '<ul class="wz-lv"><li><b>Ready-to-wear:</b> choose your size and height, that\u2019s all.</li><li><b>Fitted:</b> ' + a + ' key measurements fit the ' + w + ' to your figure.</li><li><b>Made to measure:</b> the other ' + b + ' make it truly made to measure.</li></ul>'; },
+    introTape: 'A tape measure and about 10 minutes; help from another person is a plus. Take your measurements in underwear or very thin clothing, with the tape flat against the body, not tight.', introBra: 'For bust measurements, wear a bra.'
   } : {
     prev: 'Précédent', next: 'Suivant', start: 'Commencer', see: 'Voir le récapitulatif', toPrint: 'Suivant : l’impression', back: 'Retour au récapitulatif',
     intro: 'Avant de commencer', recap: 'Récapitulatif', adv: 'Réglages avancés (facultatif)', advB: 'Réglages avancés : longueur et aisances (facultatif)', advLead: 'Rarement modifiés : vous pouvez passer directement à la suite.', advIntro: 'Valeurs calculées d’après vos mesures. Vous pouvez les modifier ci-dessous.', lenCalc: 'Calculée d’après vos mesures', lenAdj: 'Ajustement (+ / −)', lenFinal: 'Longueur finale', lenAdjSuffix: ' : ajustement', prop: 'Proposée', yours: 'Votre valeur',
@@ -40,8 +40,8 @@
     stat: { petite: 'Petite', short: 'Petite', moyenne: 'Moyenne', grande: 'Grande' },
     recapStd: function (sz, st, n, lv) { return 'Patron établi à partir de la taille ' + sz + ', stature ' + st + ', ' + (n ? 'avec ' + n + ' mesure' + (n > 1 ? 's' : '') + ' personnalisée' + (n > 1 ? 's' : '') : 'sans mesure personnalisée') + ' : ' + ['prêt-à-porter', 'ajusté', 'sur-mesure'][lv] + '.'; },
     stdAfter: 'Choisissez votre taille et votre stature pour préremplir vos mesures, puis corrigez celles que vous souhaitez. Le patron se modifie à chaque réglage.',
-    introPrio: function (a, b, d) { var w = d ? 'robe' : 'veste'; return 'Vous pouvez aller du prêt-à-porter au sur-mesure. ' + a + ' mesures à vérifier en priorité qui ajustent la ' + w + ' à votre silhouette ; les ' + b + ' autres en font une ' + w + ' vraiment sur mesure.'; },
-    introTape: 'Un mètre ruban et environ 10 minutes ; l’aide d’une autre personne est un plus. Prenez vos mesures en sous-vêtements ou avec des vêtements très fins, le mètre ruban à plat contre le corps, sans serrer.', introBra: ' Pour les mesures de poitrine, portez un soutien-gorge.'
+    introLv: function (a, b, k) { var w = k === 'robe' ? 'la robe' : k === 'berm' ? 'le bermuda' : 'la veste', f = k === 'robe' ? 'une robe' : k === 'berm' ? 'un bermuda' : 'une veste'; return '<ul class="wz-lv"><li><b>Prêt-à-porter :</b> choisissez votre taille et votre stature, c\u2019est tout.</li><li><b>Ajusté :</b> ' + a + ' mesures à vérifier en priorité ajustent ' + w + ' à votre silhouette.</li><li><b>Sur-mesure :</b> les ' + b + ' autres en font ' + f + ' vraiment sur mesure.</li></ul>'; },
+    introTape: 'Un mètre ruban et environ 10 minutes ; l’aide d’une autre personne est un plus. Prenez vos mesures en sous-vêtements ou avec des vêtements très fins, le mètre ruban à plat contre le corps, sans serrer.', introBra: 'Pour les mesures de poitrine, portez un soutien-gorge.'
   };
   var $ = function (id) { return document.getElementById(id); };
   var C = window.WZ_CFG;
@@ -181,7 +181,9 @@
   
   var mids = C.measures, nM = STD ? 1 : mids.length;
   var ul = (C.intro.list && nM > 1 && !STD) ? '<ol class="wz-list">' + mids.map(function (id) { return '<li>' + labelText(id) + '</li>'; }).join('') + '</ol>' : '';
-  s0.insertAdjacentHTML('beforeend', (STD ? '<p>' + L.stdAfter + '</p><p>' + (STD.prioText || L.introPrio(STD.prio.length, C.measures.length - STD.prio.length, /robe/.test(document.body.getAttribute('data-modele') || location.pathname))) + '</p><p>' + L.introTape + (/femme/.test(STD.genre) ? L.introBra : '') + (STD.tapeExtra || '') + '</p>' : C.intro.lead + ul + C.intro.after) + (UI ? '' : '<div class="wz-resume" hidden></div>'));
+  var pth = document.body.getAttribute('data-modele') || location.pathname, gk = /robe/.test(pth) ? 'robe' : /bermuda/.test(pth) ? 'berm' : 'veste';
+  var bust = STD && /femme/.test(STD.genre) && C.measures.some(function (id) { return /poitrine|bust/i.test(labelText(id)); });   /* soutien-gorge : seulement si le vêtement femme a une mesure de poitrine */
+  s0.insertAdjacentHTML('beforeend', (STD ? L.introLv(STD.prio.length, C.measures.length - STD.prio.length, gk) + '<p>' + L.introTape + (STD.tapeExtra || '') + '</p>' + (bust ? '<p>' + L.introBra + '</p>' : '') : C.intro.lead + ul + C.intro.after) + (UI ? '' : '<div class="wz-resume" hidden></div>'));
   /* renvoi vers l'onglet Mesures : affiché seulement à l'étape Mesures, au-dessus des champs */
   var mlinkHTML = '';
   (function () {
@@ -534,6 +536,14 @@
     return out.join(' ; ');
   }
   var smRes = {}, smLast = [];
+  /* nomenclature des petites pièces (note 30) : « Emplacement – Pièce », quantité pour le vêtement entier ; les modules ne connaissent pas l'emplacement */
+  function smDeco(named, it) {
+    if (!it || !it.loc) return named;
+    return named.map(function (p) {
+      var part = p.rlabel || p.name, full = part === it.loc ? part : it.loc + ' – ' + part;
+      return Object.assign({}, p, { name: full, rlabel: full, lbl: (p.lbl || part) === it.loc ? it.loc : it.loc + ' – ' + (p.lbl || part), rqty: (p.rqty || p.quantity || 1) * (it.qty || 1) });
+    });
+  }
   function smKey(x) { return (x.act || x.href) + '|' + smSeam() + '|' + smUnit(); }
   function smLoad(x) {
     var key = smKey(x);
@@ -564,7 +574,7 @@
   function smMap(sm) {
     var fromKey = location.pathname.replace(/^.*\//, '').replace(/\.html$/, '');
     var withFrom = function (h) { return h ? h + (h.indexOf('?') < 0 ? '?' : '&') + 'from=' + encodeURIComponent(fromKey) : h; };   /* la pièce sait de quel patron elle vient : lien de retour et réglages repris */
-    return sm.items.map(function (x) { return { key: x.act ? 'act:' + x.act : x.href, act: x.act, href: withFrom(x.href), label: x.label, grp: x.grp, desc: x.desc }; });
+    return sm.items.map(function (x) { return { key: x.act ? 'act:' + x.act : x.href, act: x.act, href: withFrom(x.href), label: x.label, grp: x.grp, desc: x.desc, loc: x.loc, qty: x.qty }; });
   }
   /* réglages « (modifier) » des petites pièces, gardés par retour.js sous « pgr:page?options » : clés de la liste actuelle (pour le lien de partage) */
   window.WZ_SMKEYS = function () {
@@ -619,7 +629,7 @@
         if (!sel.length) return; errP.textContent = ''; b.disabled = true;
         Promise.all(sel.map(smLoad)).then(function (rs) {
           var named = [], prm = [], dims = [];
-          rs.forEach(function (r, k) { named = named.concat(r.named); prm.push([sel[k].label, r.info || r.dim || '']); dims.push(sel[k].label); });
+          rs.forEach(function (r, k) { named = named.concat(smDeco(r.named, sel[k])); prm.push([sel[k].label, r.info || r.dim || '']); dims.push(sel[k].label); });
           var m = parseFloat(window.SAH_MEAS); if (Math.abs(m - 50) < 0.2) m = 50;
           var sc = (!single && m >= 40 && m <= 60) ? 50 / m : 1, d = new Date();
           var dt = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
