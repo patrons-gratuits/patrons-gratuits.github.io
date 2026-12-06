@@ -744,10 +744,13 @@
   if (aliasOn && saved && saved.v) apply(saved);   /* l'alias choisi recharge toutes ses mesures, ses réglages avancés et ses options pour ce vêtement */
   /* « Pour qui ? » : en tête de la première étape ; tant qu'aucun alias n'existe, le reste de la page reste verrouillé */
   if (AL && !AL.nosave()) {
-    var alp = AL.panel(function () { armed = true; save(); AL.refreshTitle(); if (window.WZ_ACC_RESET) window.WZ_ACC_RESET(); }, function () { setTimeout(function () { bNext.click(); }, 0); });
+    /* écran Style : on reste sur l'écran, devant les options ; autre vêtement (béret) : écran suivant */
+    var toOpts = function () { try { var ds = steps[0].querySelectorAll('details'), d = null; Array.prototype.forEach.call(ds, function (x) { if (!d && x.open && !x.closest('.al-panel')) d = x; }); if (!d) { d = ds[0]; if (d) d.open = true; } if (d) d.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (er) { } };
+    var alp = AL.panel(function () { armed = true; save(); AL.refreshTitle(); if (window.WZ_ACC_RESET) window.WZ_ACC_RESET(); }, UI ? toOpts : function () { setTimeout(function () { bNext.click(); }, 0); }, !!UI);
     steps[0].insertBefore(alp, steps[0].firstChild);
   }
   if (AL) AL.refreshTitle();
+  try { if (AL && !AL.nosave() && UI && sessionStorage.getItem('pg_al_stay') === '1') { sessionStorage.removeItem('pg_al_stay'); setTimeout(function () { if (AL.has()) toOpts(); }, 300); } } catch (er) { }
   try { if (AL && !AL.nosave() && sessionStorage.getItem('pg_al_next') === '1') { sessionStorage.removeItem('pg_al_next'); setTimeout(function () { if (AL.has()) bNext.click(); }, 0); } } catch (er) { }
 
   /* --- aperçu mobile : réduit en haut, s'agrandit au toucher --- */

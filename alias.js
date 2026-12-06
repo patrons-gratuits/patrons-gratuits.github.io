@@ -11,13 +11,13 @@
     first: 'Your first name or an alias', me: 'Me', go: 'Continue', newP: 'Or a new person (on this device)', ph: 'First name or alias', create: 'Create',
     note: 'Stays on this device, nothing is sent. Used to find your measurements again and to share them.', del: 'Delete', needName: 'Please enter a first name or an alias.',
     confDel: 'Delete {n} and their measurements from this device?', confRepl: 'Replace {n}’s measurements with the ones received?', mine: 'My measurements', recv: 'Received measurements',
-    undo: 'Deleted', undoB: 'Undo', newB: '+ New person', ok: 'Confirm', forP: ' — for ', locked: 'Choose who this pattern is for to begin.'
+    undo: 'Deleted', undoB: 'Undo', newB: '+ New person', ok: 'Confirm', forL: 'For:', chg: '(change)', forP: ' — for ', locked: 'Choose who this pattern is for to begin.'
   } : {
     who: 'Pour qui ?', introFirst: 'Pour qui composez-vous ce patron ? Ses mesures et ses options seront gardées sous ce nom.', introMany: 'Choisissez la personne : ses mesures et ses options sont reprises.',
     first: 'Votre prénom ou un alias', me: 'Moi', go: 'Continuer', newP: 'Ou nouvelle personne (sur cet appareil)', ph: 'Prénom ou alias', create: 'Créer',
     note: 'Reste sur cet appareil, rien n’est envoyé. Sert à retrouver ses mesures et à les partager.', del: 'Supprimer', needName: 'Indiquez un prénom ou un alias.',
     confDel: 'Supprimer {n} et ses mesures de cet appareil ?', confRepl: 'Remplacer les mesures {de} par celles reçues ?', mine: 'Mes mesures', recv: 'Mesures reçues',
-    undo: 'Supprimé', undoB: 'Annuler', newB: '+ Nouvelle personne', ok: 'Valider', forP: ' — pour ', locked: 'Choisissez d’abord pour qui est ce patron.'
+    undo: 'Supprimé', undoB: 'Annuler', newB: '+ Nouvelle personne', ok: 'Valider', forL: 'Pour :', chg: '(changer)', forP: ' — pour ', locked: 'Choisissez d’abord pour qui est ce patron.'
   };
   /* mémoires de chaque patron (l'ancien stockage, une seule mémoire par vêtement) : repris à la première ouverture */
   var PAT = ['beret_basque_mesures_v1', 'beret_mesures_v1', 'bermuda_femme_mesures_v1', 'bermuda_homme_mesures_v1', 'bob_mesures_v1', 'robe_bea_v1', 'robesah_v1', 'sahariennes_mesures_v1', 'sahariennes_femme_v1'];
@@ -155,14 +155,28 @@
   };
 
   /* ---------- l'écran « Pour qui ? » ---------- */
+  var stayMode = false;
   function mk(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   /* onFirst() : appelé quand le premier alias est enregistré (la page se déverrouille) ; onNext() : passe à l'écran suivant */
-  function panel(onFirst, onNext) {
+  function panel(onFirst, onNext, stay) {
     var box = mk('section', 'al-panel'); box.setAttribute('aria-labelledby', 'al-h');
+    /* mode « stay » (écran Style) : le choix d'une personne referme le cadre et laisse l'utilisateur sur l'écran, devant les options */
+    var wrap = null, line = null, collapsed = false; stayMode = !!stay;
+    if (stay) {
+      wrap = mk('div', 'al-wrap'); line = mk('p', 'al-for'); wrap.appendChild(line); wrap.appendChild(box);
+      collapsed = !!cur();
+      var chg = function () { collapsed = false; sync(); try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { } };
+      var sync = function () {
+        var c = cur(); box.hidden = collapsed && !!c; line.hidden = !(collapsed && c);
+        if (c) { line.innerHTML = esc(T.forL) + ' <b>' + esc(c.name) + '</b> '; var cb = mk('button', 'al-chg'); cb.type = 'button'; cb.textContent = T.chg; cb.addEventListener('click', chg); line.appendChild(cb); }
+      };
+      var syncStay = sync;
+    }
+    var picked = function () { if (stay) { collapsed = true; syncStay(); if (onNext) setTimeout(onNext, 0); } else if (onNext) onNext(); };
     var first = S.list.length === 0, pend = null;
-    var next = function () { if (onNext) onNext(); };
-    var flagNext = function () { try { sessionStorage.setItem('pg_al_next', '1'); } catch (e) { } };
+    var next = picked;
+    var flagNext = function () { try { sessionStorage.setItem(stay ? 'pg_al_stay' : 'pg_al_next', '1'); } catch (e) { } };
     /* suppression différée de quelques secondes : « Annuler » rétablit la personne, sans fenêtre de confirmation */
     function commit(noReload) {
       if (!pend) return; var p = pend; pend = null; clearTimeout(p.t);
@@ -217,13 +231,14 @@
       box.insertAdjacentHTML('beforeend', '<p class="al-note">' + T.note + '</p>');
     }
     draw();
+    if (stay) { syncStay(); return wrap; }
     return box;
   }
   function switchTo(id, goNext) {
     if (id === S.cur) return;
     if (window.WZ_FLUSH) window.WZ_FLUSH();   /* enregistre d'abord l'état de l'alias qu'on quitte */
     A.choose(id);
-    try { sessionStorage.setItem('pg_al_apply', '1'); if (goNext) sessionStorage.setItem('pg_al_next', '1'); } catch (e) { }
+    try { sessionStorage.setItem('pg_al_apply', '1'); if (goNext) sessionStorage.setItem(stayMode ? 'pg_al_stay' : 'pg_al_next', '1'); } catch (e) { }
     location.reload();
   }
   /* page verrouillée tant qu'aucun alias n'existe (sauf lien 2 : la fiche ne crée rien) */
