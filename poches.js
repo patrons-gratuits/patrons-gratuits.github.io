@@ -25,7 +25,7 @@ const TYPES={
   common:[['Revers rapporté','Revers','À coudre sur le haut de la poche.',0]]}};
 const FIELDS=[
  ['H_poche','Hauteur de la poche','cm',1,null],['L_poche','Largeur de la poche','cm',1,null],
- ['A_biseau_entree','Inclinaison de l’entrée (0 = droite)','°',1,null],
+ ['A_biseau_entree','Inclinaison de l’entrée','°',1,null],
  ['H_revers','Hauteur du revers','cm',0.1,null],['Val_repli_poche','Rempli (côtés et fond)','cm',0.1,'de 0 à 2 cm','simple lat cen dbl sou2'],
  ['GenRHP','Rempli haut de poche (proportion du revers)','',0.05,'de 0 à 2','simple lat cen dbl sou2'],
  ['Prof_soufflet_lat','Profondeur du soufflet latéral','cm',0.1,null,'lat dbl sou1 sou2'],
@@ -79,14 +79,15 @@ function renderVars(skip){if(!skip)FIELDS.forEach(([n])=>{const e=$('v_'+n);if(e
  $('avars').innerHTML=FIELDS.filter(f=>f[0]==='A_biseau_entree'&&ok(f)).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
  const SH=['Prop_angle_coupe','Prop_angle_arrondi'],ORD=['H_poche','L_poche','H_revers','Prof_soufflet_lat','Prof_pli_central','Val_repli_poche','GenRHP'];
  $('svars').innerHTML=FIELDS.filter(f=>SH.includes(f[0])&&ok(f)).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
- $('vars').innerHTML=FIELDS.filter(f=>f[0]!=='A_biseau_entree'&&f[0]!=='GenRHP'&&f[0]!=='Val_repli_poche'&&!SH.includes(f[0])&&ok(f)).sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0])).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
+ const REST=FIELDS.filter(f=>f[0]!=='A_biseau_entree'&&f[0]!=='GenRHP'&&f[0]!=='Val_repli_poche'&&!SH.includes(f[0])&&ok(f)).sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0])),HT=x=>REST.filter(f=>x.includes(f[0])).map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
+  $('vars').innerHTML=HT(['H_poche','L_poche']);$('rvers').innerHTML=HT(['H_revers']);$('pvars').innerHTML=HT(['Prof_soufflet_lat','Prof_pli_central']);/* note 38 : un conteneur par section du menu */
  $('rvars').innerHTML=FIELDS.filter(f=>f[5]==='rab').map(([n,l,u,s])=>fieldHtml(n,l,u,s)).join('');
- document.querySelectorAll('#avars input,#svars input,#vars input,#advvars input,#rvars input').forEach(i=>i.addEventListener('input',draw))}
+ document.querySelectorAll('#avars input,#svars input,#vars input,#rvers input,#pvars input,#advvars input,#rvars input').forEach(i=>i.addEventListener('input',draw))}
 const SIDES=[['d','Poche droite'],['g','Poche gauche'],['gd','Les deux (une paire)']];
 function renderSide(){const was=sideId();$('sidebox').innerHTML='<label>Côté du biseau<small class="hint"> — côté du vêtement sur lequel la poche est cousue, vu porté</small></label><div class="pieces" id="sides">'+SIDES.map(([v,l])=>`<label><input type="radio" name="sd" class="sd" value="${v}" ${v===was?'checked':''}> ${l}</label>`).join('')+'</div>';
  document.querySelectorAll('.sd').forEach(i=>i.addEventListener('change',draw))}
 const FRONT=/^III\.[123]$|^Devant de poche$/;const hasFront=()=>chosen().list.some(x=>FRONT.test(x.n));
-function renderPli(){const was=pliId();$('plibox').innerHTML='<label>Pli central<small class="hint"> — sens du pli du soufflet central</small></label><div class="pieces">'+[['e','Pli extérieur'],['i','Pli intérieur']].map(([v,l])=>`<label><input type="radio" name="pl" class="pl" value="${v}" ${v===was?'checked':''}> ${l}</label>`).join('')+'</div>';
+function renderPli(){const was=pliId();$('plibox').innerHTML='<div class="pieces" id="plpills">'+[['e','Pli extérieur'],['i','Pli intérieur']].map(([v,l])=>`<label><input type="radio" name="pl" class="pl" value="${v}" ${v===was?'checked':''}> ${l}</label>`).join('')+'</div>';
  document.querySelectorAll('.pl').forEach(i=>i.addEventListener('change',draw))}
 function pliId(){const r=document.querySelector('.pl:checked');return r?r.value:'e'}
 function sideId(){const r=document.querySelector('.sd:checked');return r?r.value:'g'}
@@ -109,7 +110,7 @@ function syncFields(){const on=hasSeam();$('v_seam').disabled=!on;[document.quer
 const rbv=rabId();[['Prop_H_rabat',!!rbv],['Add_L_rabat',!!rbv],['Prop_rabat_angle_coupe',rbv==='cut'],['Prop_rabat_angle_arrondi',rbv==='round']].forEach(([n,on])=>{const i=$('v_'+n);if(!i)return;i.disabled=!on;show($('w_'+n),on);if(!on){const e=$('e_'+n);if(e)e.textContent='';i.classList.remove('bad')}});
 const f=document.querySelector('.pc:checked'),id=f?f.value:'rect';
  [['Prop_angle_coupe','cut'],['Prop_angle_arrondi','round']].forEach(([n,want])=>{const i=$('v_'+n);if(!i)return;const off=id!==want;i.disabled=off;show($('w_'+n),!off);if(off){const e=$('e_'+n);if(e)e.textContent='';i.classList.remove('bad')}})}
-function renderVariants(){const V=window.POCHE_VARIANTS;if(!V)return;$('varbox').innerHTML='<h2>'+V.title+'</h2><div class="pieces">'+V.opts.map(([v,l])=>`<label><input type="radio" name="vr" class="vr" value="${v}" ${v===cur?'checked':''}> ${l}</label>`).join('')+'</div>';
+function renderVariants(){const V=window.POCHE_VARIANTS;if(!V)return;$('varbox').innerHTML='<label class="gl">'+V.title+'</label><div class="pieces">'+V.opts.map(([v,l])=>`<label><input type="radio" name="vr" class="vr" value="${v}" ${v===cur?'checked':''}> ${l}</label>`).join('')+'</div>';
  document.querySelectorAll('.vr').forEach(i=>i.addEventListener('change',()=>{setType(i.value);$('type').value=i.value}))}
 function setType(t){const prev=cur;FIELDS.forEach(([n])=>{const e=$('v_'+n);if(e&&(!PROPCM[n]||touched[n]))keep[n]=e.value});cur=t;
  FIELDS.forEach(([n])=>{const a=(TYPES[prev].defs||{})[n],b=(TYPES[t].defs||{})[n];if((a!==undefined||b!==undefined)&&keep[n]!==undefined&&Math.abs(parseFloat(keep[n])-fromCm(a!==undefined?a:def[n]))<1e-6)keep[n]=r2(fromCm(b!==undefined?b:def[n]))});
@@ -188,7 +189,7 @@ if(ov.A_biseau_entree>0&&pliId()==='i')list.forEach(x=>{if(FRONT.test(x.n))x.ann
 function fracStr(x){if(!(x>=0))return '';const q=Math.round(x*16),w=Math.floor(q/16);let n=q%16,d=16;while(n&&n%2===0){n/=2;d/=2}
  const f=n?n+'/'+d:'';const s=w&&f?w+' '+f:(f||String(w));return (Math.abs(x*16-q)<0.02?'= ':'≈ ')+s+' in'}
 function updateFracs(){document.querySelectorAll('.frac').forEach(e=>{if(U!=='in'){e.textContent='';return}const i=$('v_'+e.id.slice(2));const v=i?parseFloat(i.value):NaN;e.textContent=isNaN(v)?'':fracStr(v)})}
-function draw(){syncFields();updateFracs();let r;try{r=compute()}catch(e){$('msg').textContent=e.fieldErrors?'Corrigez les valeurs signalées en rouge.':cmx(e.message);$('dl').disabled=$('dl1').disabled=true;return}
+function draw(){if(window.CP)window.CP.sync();syncFields();updateFracs();let r;try{r=compute()}catch(e){$('msg').textContent=e.fieldErrors?'Corrigez les valeurs signalées en rouge.':cmx(e.message);$('dl').disabled=$('dl1').disabled=true;return}
  $('dl').disabled=$('dl1').disabled=false;
  $('msg').textContent='';const svg=$('prev');let out='',VW=5,VH=5;
  const GAP=2;let K=1;const multiF=new Set(r.list.map(x=>x.form).filter(f=>f&&f!=='Rabat')).size>1;
@@ -256,6 +257,6 @@ renderRabats();{let q0=window.POCHE_TYPE&&TYPES[window.POCHE_TYPE]?window.POCHE_
 try{const P=new URLSearchParams(location.search);
  const chk=(sel,v)=>{if(v==null)return false;const e=[...document.querySelectorAll(sel)].find(i=>i.value===v);if(e){e.checked=true;return true}return false};
  const vt=P.get('variante');if(vt&&window.POCHE_VARIANTS){const e=[...document.querySelectorAll('.vr')].find(i=>i.value===vt);if(e){e.checked=true;setType(vt);$('type').value=vt}}
- FIELDS.forEach(([n])=>{const v=P.get(n),e=$('v_'+n);if(e&&v!==null&&v!==''&&!isNaN(parseFloat(v))){let x=parseFloat(v);if(CLAMP[n])x=Math.max(CLAMP[n][0],Math.min(CLAMP[n][1],x));e.value=CLAMP[n]?String(Math.round(x*100)/100):v}});
+ FIELDS.forEach(([n])=>{const v=P.get(n),e=$('v_'+n);if(e&&v!==null&&v!==''&&!isNaN(parseFloat(v))){let x=parseFloat(v);if(CLAMP[n])x=Math.max(CLAMP[n][0],Math.min(CLAMP[n][1],x));e.value=CLAMP[n]?String(Math.round(x*100)/100):v;if(PROPCM[n])touched[n]=1}});{const mg=P.get('marge');if(mg!==null&&mg!==''&&!isNaN(parseFloat(mg))&&$('v_seam'))$('v_seam').value=mg}
  chk('.pc',P.get('forme'));chk('.rb',P.get('rabat'));chk('.pl',P.get('pli'));chk('.sd',P.get('cote'));
  renderVars(false);['Prop_H_rabat','Prop_angle_coupe','Prop_angle_arrondi','Prop_rabat_angle_coupe','Prop_rabat_angle_arrondi'].forEach(n=>{const e=$('v_'+n);if(e&&!touched[n])e.value=r2(fromCm(dvc(n)))});draw()}catch(e){}

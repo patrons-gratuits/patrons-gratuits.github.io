@@ -1,0 +1,28 @@
+/* poche-composer.css — menu des pages de poches (note 38) : sections qui se referment, pastilles, mêmes teintes que l'écran « Votre style » */
+p.hook{margin:.2em 0 .6em;font-size:1.05rem;color:var(--ac)}
+p.pbuild{margin:0 0 .4em}
+p.pguides{margin:0 0 .6em;font-size:.92rem;color:var(--mut)}
+.cmp{margin:0 0 14px}
+.cmp details.cp{margin:0 0 10px;border:1.5px solid #b9cdd4;border-radius:10px;background:#f3f8fa;padding:0 12px}
+.cmp details.cp>summary{cursor:pointer;font-weight:700;font-size:.95rem;color:#2f5867;padding:10px 0}
+.cmp details.cp[open]>summary{border-bottom:1px solid #d5e2e7;margin-bottom:8px}
+.cmp .cp-b{padding:2px 0 8px}
+.cmp .fld{margin:0 0 10px}
+.cmp .gl{display:block;font-weight:700;font-size:.9rem;color:#2f5867;margin:10px 0 4px}
+.cmp .hint:empty{display:none}
+.cmp p.hint{font-size:.8rem;color:var(--mut);margin:6px 0 0}
+/* pastilles : boutons radio d'origine habillés en pastilles, et boutons de l'entrée et du soufflet */
+.cmp .pieces,.cmp .opts{display:grid;grid-template-columns:minmax(0,max-content);gap:6px;margin:4px 0 8px}
+.cmp #entbox .opts,.cmp #varbox .pieces,.cmp #plibox .pieces{grid-template-columns:repeat(2,minmax(0,max-content))}
+body.th main .cmp .pieces label,.cmp button.p{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;text-align:center;border:1.5px solid #b9cdd4;border-radius:999px;background:#fff;color:#2f5867;font-weight:600;font-size:.82rem;line-height:1.2;padding:6px 14px;min-width:9.5em;min-height:32px;margin:0;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.cmp .pieces input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+body.th main .cmp .pieces label:has(input:checked),.cmp button.p.on{background:#3d6f81;border-color:#3d6f81;color:#fff}
+body.th main .cmp .pieces label:has(input:focus-visible),.cmp button.p:focus-visible{outline:2px solid #3d6f81;outline-offset:2px}
+body.th main .cmp .pieces label:has(input:disabled){opacity:.45;cursor:default}
+body.th main .cmp #entbox button.p,body.th main .cmp #varbox .pieces label,body.th main .cmp #plibox .pieces label{min-width:0}
+/* sous-pastilles du pli : sous « Double soufflet » et « Soufflet central » */
+.cmp #plibox{margin:-2px 0 6px 16px}
+body.th main .cmp #plibox .pieces label{font-size:.76rem;padding:4px 10px;min-height:28px;border-width:1px}
+body.th main .cmp #plibox .pieces label:has(input:checked){background:#6f9aab;border-color:#6f9aab}
+.cmp #soufpills{margin-bottom:6px}
+@media (max-width:420px){body.th main .cmp .pieces label,.cmp button.p{min-width:0;padding-left:10px;padding-right:10px}.cmp #soufpills{grid-template-columns:minmax(0,1fr)}}

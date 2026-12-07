@@ -337,7 +337,7 @@
 
   function init() {
     if ($('cpshare')) return;
-    var cs = $('cpset'); if (!cs) return;
+    var cs = $('cpset') || $('cpanchor'); if (!cs) return;
     if (!$('shx-css')) { var st = document.createElement('style'); st.id = 'shx-css'; st.textContent = css; document.head.appendChild(st); }
     var b = document.createElement('button'); b.type = 'button'; b.id = 'cpshare'; b.innerHTML = ICON + T.share;
     b.addEventListener('click', open);

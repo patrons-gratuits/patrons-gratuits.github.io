@@ -235,3 +235,5 @@ body.th .al-panel .al-undob{padding:0;background:none;border:0;color:#2f5867;min
 body.th .al-panel .al-chip button{background:none;border:0;color:#2f5867}
 body.th .al-panel .al-ok{width:38px;height:38px;padding:0;border-radius:50%;background:#3d6f81;color:#fff;border:0;display:inline-flex;align-items:center;justify-content:center}
 .al-undo{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+
+html.wz-hasstyle:not([data-wz-step="style"]) h1+.hook{display:none}

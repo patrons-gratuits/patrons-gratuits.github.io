@@ -6,6 +6,8 @@
   var $ = function (id) { return document.getElementById(id); }, D = window.PP_DATA, E = PatternEngine;
   var T = EN ? {
     types: { dbl: 'Double welt', one: 'Single welt', onef: 'Single welt with flap', fen: 'Slit pocket', fenf: 'Slit pocket with flap' },
+    C: { sec: { ouv: 'Opening', fin: 'Opening finish', pas: 'Welt', rab: 'Flap', sac: 'Pocket bag' }, droite: 'Straight', inclinee: 'Slanted', sdroite: 'straight', sinclinee: 'slanted',
+      fin: { dbl: 'Double welt', one: 'Single welt', fen: 'Slit pocket' }, finl: { dbl: 'double welt', one: 'single welt', fen: 'slit pocket' }, oui: 'Yes', non: 'No', soui: 'yes', snon: 'no', lip: 'lip' },
     title: 'Welt pocket', pdf: 'Welt pocket - A4 pattern 1:1', pdf1: 'Welt pocket - one-page pattern 1:1', file: 'welt-pocket-pattern.pdf', file1: 'welt-pocket-pattern-one-page.pdf',
     range: 'Between %a and %b%u.', bad: 'This combination of values does not give a feasible pattern: change the dimensions.', fix: 'Fix the values shown in red.',
     seamBig: 'Seam allowance too large for this pocket: %m cm at most.',
@@ -26,6 +28,8 @@
     }
   } : {
     types: { dbl: 'Double passepoil', one: 'Un passepoil', onef: 'Un passepoil avec rabat', fen: 'Poche fendue', fenf: 'Poche fendue avec rabat' },
+    C: { sec: { ouv: 'Ouverture', fin: 'Finition de l’ouverture', pas: 'Passepoil', rab: 'Rabat', sac: 'Sac de poche' }, droite: 'Droite', inclinee: 'Inclinée', sdroite: 'droite', sinclinee: 'inclinée',
+      fin: { dbl: 'Double passepoil', one: 'Un passepoil', fen: 'Fendue' }, finl: { dbl: 'double passepoil', one: 'un passepoil', fen: 'fendue' }, oui: 'Oui', non: 'Non', soui: 'oui', snon: 'non', lip: 'lèvre' },
     title: 'Poche passepoilée', pdf: 'Poche passepoilée - patron A4 1:1', pdf1: 'Poche passepoilée - patron en une page 1:1', file: 'patron-poche-passepoilee.pdf', file1: 'patron-poche-passepoilee-une-page.pdf',
     range: 'Entre %a et %b%u.', bad: 'Cette combinaison de valeurs ne donne pas un patron réalisable : modifiez les dimensions.', fix: 'Corrigez les valeurs signalées en rouge.',
     seamBig: 'Marge de couture trop grande pour cette poche : %m cm au maximum.',
@@ -69,13 +73,14 @@
   function sync() {
     var t = ty(), ang = num('AngleEntree', 15);
     show($('w_LevreD'), cur === 'dbl'); show($('w_LevreS'), cur === 'one' || cur === 'onef');
-    show($('sec_levre'), t.nb > 0); show($('lev_note'), cur === 'dbl'); show($('sec_rabat'), !!t.rab);
+    show($('cs_pas'), t.nb > 0); show($('lev_note'), cur === 'dbl'); show($('sec_rabat'), !!t.rab);
     ['LevreD', 'LevreS'].forEach(function (n) { var i = $('v_' + n); if (i) i.disabled = !vis(n); });
     var hr = $('v_HautRabat'), fo = $('v_forme'); if (hr) hr.disabled = !t.rab; if (fo) fo.disabled = !t.rab;
-    var cs = $('v_cote'); if (cs) { cs.disabled = !(ang > 0); $('w_cote').style.opacity = ang > 0 ? '' : '.5'; }
+    var cs = $('v_cote'); if (cs) { cs.disabled = !(ang > 0); $('w_cote').style.display = ang > 0 ? '' : 'none'; }
     var bt = $('bouton'), forced = !!t.rab && ang > 45;
     if (bt) { if (forced) bt.checked = true; bt.disabled = !t.rab || forced; }
     show($('bouton_msg'), forced); $('bouton_msg').textContent = forced ? T.btnForced : '';
+    cmpSync();
   }
   function sideId() { var s = $('v_cote'); return s && s.value ? s.value : 'gd'; }
 
@@ -243,6 +248,52 @@
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([res.bytes], { type: 'application/pdf' })); a.download = single ? T.file1 : T.file; a.click();
   }
 
+
+  /* ---------- menu en sections, dans l'ordre de construction (note 38) ---------- */
+  var CM = { built: false, lastA: 15 }, CORD = ['ouv', 'fin', 'pas', 'rab', 'sac'], CS = {};
+  function finOf(k) { return k.replace(/f$/, ''); }
+  function fv(n) { var v = num(n, NaN); return isNaN(v) ? '' : fm(v) + ' cm'; }
+  function cpill(txt, key) { var b = document.createElement('button'); b.type = 'button'; b.className = 'p'; b.dataset.k = key; b.textContent = txt; b.setAttribute('aria-pressed', 'false'); return b; }
+  function cmpSummary(k) {
+    var C = T.C, t = ty(), ang = num('AngleEntree', 0);
+    if (k === 'ouv') return fv('LongOuv') + ', ' + (ang > 0 ? C.sinclinee + ' ' + fm(ang) + '°' : C.sdroite);
+    if (k === 'fin') return C.finl[finOf(cur)];
+    if (k === 'pas') return C.lip + ' ' + fv(cur === 'dbl' ? 'LevreD' : 'LevreS');
+    if (k === 'rab') { if (!t.rab) return C.snon; var fo = $('v_forme'), fl = fo && fo.options[fo.selectedIndex] ? fo.options[fo.selectedIndex].text.toLowerCase() : ''; return C.soui + ', ' + fv('HautRabat') + (fl ? ', ' + fl : ''); }
+    return fv('ProfUtile');
+  }
+  function cmpUpd(k) { var d = CS[k]; if (!d) return; d.querySelector('summary').textContent = d.open ? T.C.sec[k] : T.C.sec[k] + ' : ' + cmpSummary(k); }
+  function setA(a) { var e = $('v_AngleEntree'); if (!e) return; e.value = String(a); e.dispatchEvent(new Event('input', { bubbles: true })); }
+  function cmpBuild() {
+    var C = T.C;
+    CORD.forEach(function (k) {
+      var d = $('cs_' + k); if (!d) return; CS[k] = d;
+      d.addEventListener('toggle', function () { if (d.open) CORD.forEach(function (o) { if (o !== k && CS[o] && CS[o].open) CS[o].open = false; }); cmpUpd(k); });
+    });
+    var eb = $('entbox');
+    if (eb) { eb.innerHTML = '<div class="opts h" role="group"></div>'; var g = eb.firstChild, bd = cpill(C.droite, 'd'), bi = cpill(C.inclinee, 'i'); g.appendChild(bd); g.appendChild(bi);
+      bd.onclick = function () { var a = num('AngleEntree', 0); if (a > 0) CM.lastA = a; setA(0); };
+      bi.onclick = function () { if (num('AngleEntree', 0) > 0) return; setA(CM.lastA > 0 ? CM.lastA : 15); }; }
+    var fb = $('finbox');
+    if (fb) { fb.innerHTML = '<div class="opts v" role="group"></div>'; ['dbl', 'one', 'fen'].forEach(function (k) { var b = cpill(C.fin[k], k); b.onclick = function () { setType(k === 'dbl' ? 'dbl' : k + (ty().rab ? 'f' : '')); }; fb.firstChild.appendChild(b); }); }
+    var rb = $('rabbox');
+    if (rb) { rb.innerHTML = '<div class="opts h" role="group"></div>'; [['o', C.oui], ['n', C.non]].forEach(function (a) { var b = cpill(a[1], a[0]); b.onclick = function () { var f = finOf(cur); if (f === 'dbl') return; setType(f + (a[0] === 'o' ? 'f' : '')); }; rb.firstChild.appendChild(b); }); }
+    var o = null; try { o = sessionStorage.getItem('pp_open'); sessionStorage.removeItem('pp_open'); } catch (e) { }
+    (CS[o] || CS.ouv).open = true;
+    CM.built = true;
+  }
+  function cmpSync() {
+    if (!CM.built) return;
+    var ang = num('AngleEntree', 0), t = ty(), f = finOf(cur);
+    if (ang > 0) CM.lastA = ang;
+    var w = $('w_AngleEntree'); if (w) w.style.display = ang > 0 ? '' : 'none';
+    [].forEach.call(document.querySelectorAll('#entbox button.p'), function (b) { var on = (b.dataset.k === 'i') === (ang > 0); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    [].forEach.call(document.querySelectorAll('#finbox button.p'), function (b) { var on = b.dataset.k === f; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    [].forEach.call(document.querySelectorAll('#rabbox button.p'), function (b) { var on = (b.dataset.k === 'o') === !!t.rab; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    show($('cs_rab'), f !== 'dbl');
+    CORD.forEach(cmpUpd);
+  }
+
   /* ---------- démarrage ---------- */
   var pvc = $('vue') && $('vue').closest('.card'); if (pvc) pvc.classList.add('pvc');
   { var hmax = 0, setH = function (reset) { var h = window.innerHeight; if (reset || h > hmax) { hmax = h; document.documentElement.style.setProperty('--pvh', h + 'px'); } }; setH(true); window.addEventListener('resize', function () { setH(false); }); window.addEventListener('orientationchange', function () { hmax = 0; setTimeout(function () { setH(true); }, 300); }); }
@@ -266,5 +317,6 @@
     var qc = ({ paire: 'gd', pair: 'gd', gd: 'gd', droite: 'd', right: 'd', d: 'd', gauche: 'g', left: 'g', g: 'g' })[Q.get('cote')];
     if (qc && $('v_cote')) $('v_cote').value = qc;
   } catch (e) {}
+  cmpBuild();
   draw();
 })();

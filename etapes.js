@@ -176,6 +176,7 @@
   /* étape « Style » (saharienne) : premier écran, avant l'accueil des mesures */
   var UI = window.SAH_STYLE_UI || null, sS = null;
   if (UI) { sS = step('style', UI.title, UI.title, 'style'); UI.build(sS); }
+  if (UI) document.documentElement.classList.add('wz-hasstyle');   /* note 36 : la description du vêtement ne s'affiche qu'à l'écran Style (masquée par le CSS, pas retirée de la page) */
   var i0 = UI ? 1 : 0;
 
   /* 0. accueil */
@@ -436,7 +437,7 @@
     ['unitschange', 'sah-style'].forEach(function (t) { document.addEventListener(t, function () { laterFab(300); }); window.addEventListener(t, function () { laterFab(300); }); });
   }
   /* « Un problème ? » et « Vous avez réalisé ce modèle ? » : seulement à l’étape de téléchargement */
-  var pbN = document.querySelector('p.note'); var cuN = document.getElementById('cpuserP'); if (cuN) sR.appendChild(cuN); if (pbN && pbN.querySelector('#cpset')) sR.appendChild(pbN);
+  var pbN = document.querySelector('p.note'); var cuN = document.getElementById('cpuserP'); if (cuN) sR.appendChild(cuN); if (pbN && (pbN.querySelector('#cpset') || pbN.id === 'cpanchor')) sR.appendChild(pbN);
 
   Array.prototype.slice.call(form.children).forEach(function (n) { n.remove(); });
   form.appendChild(top); form.appendChild(stage); form.appendChild(nav); form.appendChild(priv);
