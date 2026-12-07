@@ -87,7 +87,7 @@ const SIDES=[['d','Right pocket'],['g','Left pocket'],['gd','Both (a pair)']];
 function renderSide(){const was=sideId();$('sidebox').innerHTML='<label>Slant side<small class="hint"> — side of the garment the pocket is sewn on, as worn</small></label><div class="pieces" id="sides">'+SIDES.map(([v,l])=>`<label><input type="radio" name="sd" class="sd" value="${v}" ${v===was?'checked':''}> ${l}</label>`).join('')+'</div>';
  document.querySelectorAll('.sd').forEach(i=>i.addEventListener('change',draw))}
 const FRONT=/^III\.[123]$|^Devant de poche$/;const hasFront=()=>chosen().list.some(x=>FRONT.test(x.n));
-function renderPli(){const was=pliId();$('plibox').innerHTML='<div class="pieces" id="plpills">'+[['e','Outside pleat'],['i','Inside pleat']].map(([v,l])=>`<label><input type="radio" name="pl" class="pl" value="${v}" ${v===was?'checked':''}> ${l}</label>`).join('')+'</div>';
+function renderPli(){const was=pliId();$('plibox').innerHTML='<div class="pieces" id="plpills">'+[['i','Inward'],['e','Outward']].map(([v,l])=>`<label><input type="radio" name="pl" class="pl" value="${v}" ${v===was?'checked':''}> ${l}</label>`).join('')+'</div>';
  document.querySelectorAll('.pl').forEach(i=>i.addEventListener('change',draw))}
 function pliId(){const r=document.querySelector('.pl:checked');return r?r.value:'e'}
 function sideId(){const r=document.querySelector('.sd:checked');return r?r.value:'g'}
@@ -168,12 +168,12 @@ function compute(){const {ov,seam}=inputs();const T=TYPES[cur];const {forms,list
  if(ov.A_biseau_entree>0)list.forEach(x=>{if(/^III\.|^Devant de poche$/.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'After pleating and fixing the pleat, cut the top along the black line, extended to the red cross.'});
  if(ov.A_biseau_entree>0)list.forEach(x=>{if(/^Poche à soufflets latéraux|^Soufflet côté (gauche|droit)$/.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'The top is mirrored on every fold line. After pleating and fixing the gussets, even off the top by following the slant of the pocket (final cut).'});
 if(!(ov.A_biseau_entree>0))list.forEach(x=>{if(/^Soufflet côté (gauche|droit)$/.test(x.n)){x.part='Side gusset';x.ann=''}});
-if(ov.A_biseau_entree>0&&pliId()==='i')list.forEach(x=>{if(FRONT.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'Inside pleat: cut this piece with the wrong side of the fabric facing up.'});
+if(ov.A_biseau_entree>0&&pliId()==='i')list.forEach(x=>{if(FRONT.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'Inward: cut this piece with the wrong side of the fabric facing up.'});
  if(ov.A_biseau_entree>0&&sideId()==='gd')list.forEach(x=>{if(SIDED.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'(a) = left pocket, (b) = right pocket. Cut both pieces with the right side of the fabric facing up.'});
  const sel=list.map(x=>x.n);
  const build=sw=>{let pcs=[];[...new Set(list.map(x=>x.blk))].forEach(b=>{const res=PatternEngine.computeBlock(DATA,b,ov);const only=list.filter(x=>x.blk===b).map(x=>x.n);
   const pp=PatternEngine.computePieces(res,{seamWidth:sw,only}).filter(p=>only.includes(p.name));if(ov.A_biseau_entree>0){const t8=Object.values(res.pts).find(q=>q.name==='T8');if(t8)pp.forEach(p=>{if(/^III\./.test(p.name))p.dot={x:t8.x,y:t8.y};else if(p.name==='Devant de poche'){const f=Object.values(res.pts).find(q=>q.name==='A34');if(f&&t8.x>f.x){const k=(t8.y-f.y)/(t8.x-f.x);p.dot={x:t8.x+sw,y:t8.y+sw*k}}}})}pcs=pcs.concat(pp)});
-  if(ov.A_biseau_entree>0){const sd=sideId(),out=[];pcs.forEach(p=>{if(FRONT.test(p.name))p.tagP=pliId()==='i'?'inside pleat':'outside pleat';if(p.name==='Soufflet bas'&&sd==='gd')p.tagL='×2';if(!SIDED.test(p.name)){out.push(p);return}
+  if(ov.A_biseau_entree>0){const sd=sideId(),out=[];pcs.forEach(p=>{if(FRONT.test(p.name))p.tagP=pliId()==='i'?'inward':'outward';if(p.name==='Soufflet bas'&&sd==='gd')p.tagL='×2';if(!SIDED.test(p.name)){out.push(p);return}
    const inv=FRONT.test(p.name)&&pliId()==='i';
    if(sd==='g'){out.push(inv?mirrorPiece(p):p)}else if(sd==='d'){out.push(inv?p:mirrorPiece(p))}else{const m=mirrorPiece(p);const A_=inv?m:p,B_=inv?p:m;A_.tag='(a)';A_.tagL='(a) – left pocket';B_.tag='(b)';B_.tagL='(b) – right pocket';out.push(A_,B_)}});pcs=out}
   pcs.sort((a,b)=>sel.indexOf(a.name)-sel.indexOf(b.name));return pcs};
@@ -227,13 +227,13 @@ function exportPieces(single){let r=compute();if(!r.pcs.length){throw new Error(
  const named=r.pcs.map(p=>{const it=r.list.find(x=>x.n===p.name)||{};const pt=it.part||p.name,sfx=(p.tagP?' - '+p.tagP:'')+(p.tagL&&p.tagL!=='×2'?' '+p.tagL:(p.tag?' '+p.tag:''));return Object.assign({},p,{name:r.T.title+' - '+pt+(p.tagP?' - '+p.tagP:'')+(p.tagL?' '+p.tagL:''),note:info[0],ann:it.ann||'',lbl:pt+(p.tag?' '+p.tag:'')+(p.tagL==='×2'?' ×2':''),rlabel:pt+sfx,rqty:(p.quantity||1)*(p.tagL==='×2'?2:1),rfab:'Main fabric',fold:!!p.onFold,nograin:!(it.form!=='Rabat'&&/^(I\.\d|II\.\d\.a|III\.\d|Devant de poche|Poche à soufflets latéraux)/.test(it.n||''))})});
  const A_=r.ov.A_biseau_entree,prm=[['Model',r.T.title],['Dimensions',info[0]]];
  if(A_>0){prm.push(['Opening','slanted, '+A_+' degrees']);prm.push(['Slant side',{d:'right pocket',g:'left pocket',gd:'both (a pair): (a) left pocket, (b) right pocket'}[sideId()]])}else prm.push(['Opening','straight']);
- if(cur==='cen'||cur==='dbl'||cur==='sou2'){if(A_>0)prm.push(['Centre pleat',pliId()==='i'?'inside (front pieces cut with the wrong side of the fabric showing)':'outside'])}
+ if(cur==='cen'||cur==='dbl'||cur==='sou2'){if(A_>0)prm.push(['Centre pleat',pliId()==='i'?'inward (front pieces cut with the wrong side of the fabric showing)':'outward'])}
  const fl=r.list.filter(x=>x.form&&x.form!=='Rabat').map(x=>x.form).filter((v,i,a)=>a.indexOf(v)===i);if(fl.length)prm.push(['Chosen shapes',fl.join(', ')]);
- return {named,info,prm,sc,dt,title:r.T.title,dim:'H '+fu(r.ov.H_poche).replace(/ \S+$/,'')+' × W '+fu(r.ov.L_poche)}}
+ return {named,info,prm,sc,dt,title:r.T.title,h:r.ov.H_poche,l:r.ov.L_poche,opt:(rabId()?'flap-'+RAB[rabId()][1].toLowerCase().replace(/ /g,'-'):(A_>0?'bevelled':(fl.length?fl[0]:'straight'))),dim:'H '+fu(r.ov.H_poche).replace(/ \S+$/,'')+' × W '+fu(r.ov.L_poche)}}
 function download(single){let X;try{X=exportPieces(single)}catch(e){$('msg').textContent=e.fieldErrors?'Please correct the values marked in red.':cmx(e.message);return}const {named,info,prm,sc,dt,title}=X;const r={T:{title}};
  const o=PatternPDF.build(named,{title:single?'Pocket - one-page pattern 1:1':'Pocket - A4 pattern 1:1',lines:info,scale:sc,date:dt,single:!!single,recap:{title:r.T.title,params:prm}});
  $('msg').textContent=o.warnings.join(' ');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.bytes],{type:'application/pdf'}));a.download=single?'pocket-pattern-one-page.pdf':'pocket-pattern.pdf';a.click()}
+ try{const pg=({'simple':'simple','double-soufflet':'double-bellows','soufflet-central':'center-bellows','soufflets-lateraux':'side-bellows','passepoilees':'welt'})[(location.pathname.split('/').pop()||'').replace(/\.html$/,'').replace(/^poches?-/,'')]||'pocket',oo=X.ov||{};window.PGHINT={piece:'pocket-'+pg,h:X.h,l:X.l,opt:X.opt}}catch(e){};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.bytes],{type:'application/pdf'}));a.download=single?'pocket-pattern-one-page.pdf':'pocket-pattern.pdf';a.click()}
 window.PG_EXPORT=function(o){if(o&&o.seam!=null&&$('v_seam')){$('v_seam').value=o.seam;}const X=exportPieces(false);return {named:X.named,dim:X.dim,info:X.info[0]}};
 document.querySelectorAll('#v_seam,#v_meas').forEach(i=>i.addEventListener('input',draw));$('dl').onclick=()=>download(false);$('dl1').onclick=()=>download(true);const MEAS0=$('meashint').textContent,CAL0=$('calnote').textContent;
 function updateUnitUi(init){const inch=U==='in';document.querySelectorAll('.ucm').forEach(e=>e.textContent=U);

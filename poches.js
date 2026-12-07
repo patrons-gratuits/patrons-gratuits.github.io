@@ -87,7 +87,7 @@ const SIDES=[['d','Poche droite'],['g','Poche gauche'],['gd','Les deux (une pair
 function renderSide(){const was=sideId();$('sidebox').innerHTML='<label>Côté du biseau<small class="hint"> — côté du vêtement sur lequel la poche est cousue, vu porté</small></label><div class="pieces" id="sides">'+SIDES.map(([v,l])=>`<label><input type="radio" name="sd" class="sd" value="${v}" ${v===was?'checked':''}> ${l}</label>`).join('')+'</div>';
  document.querySelectorAll('.sd').forEach(i=>i.addEventListener('change',draw))}
 const FRONT=/^III\.[123]$|^Devant de poche$/;const hasFront=()=>chosen().list.some(x=>FRONT.test(x.n));
-function renderPli(){const was=pliId();$('plibox').innerHTML='<div class="pieces" id="plpills">'+[['e','Pli extérieur'],['i','Pli intérieur']].map(([v,l])=>`<label><input type="radio" name="pl" class="pl" value="${v}" ${v===was?'checked':''}> ${l}</label>`).join('')+'</div>';
+function renderPli(){const was=pliId();$('plibox').innerHTML='<div class="pieces" id="plpills">'+[['i','Interne'],['e','Externe']].map(([v,l])=>`<label><input type="radio" name="pl" class="pl" value="${v}" ${v===was?'checked':''}> ${l}</label>`).join('')+'</div>';
  document.querySelectorAll('.pl').forEach(i=>i.addEventListener('change',draw))}
 function pliId(){const r=document.querySelector('.pl:checked');return r?r.value:'e'}
 function sideId(){const r=document.querySelector('.sd:checked');return r?r.value:'g'}
@@ -168,7 +168,7 @@ function compute(){const {ov,seam}=inputs();const T=TYPES[cur];const {forms,list
  if(ov.A_biseau_entree>0)list.forEach(x=>{if(/^III\.|^Devant de poche$/.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'Après avoir plissé et fixé le pli, couper le haut suivant la ligne noire, prolongée jusqu’à la croix rouge.'});
  if(ov.A_biseau_entree>0)list.forEach(x=>{if(/^Poche à soufflets latéraux|^Soufflet côté (gauche|droit)$/.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'Le haut est en miroir sur chaque ligne de pli. Après avoir plissé et fixé les soufflets, égaliser le haut en suivant le biseau de la poche (coupe finale).'});
 if(!(ov.A_biseau_entree>0))list.forEach(x=>{if(/^Soufflet côté (gauche|droit)$/.test(x.n)){x.part='Soufflet de côté';x.ann=''}});
-if(ov.A_biseau_entree>0&&pliId()==='i')list.forEach(x=>{if(FRONT.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'Pli intérieur : couper cette pièce envers du tissu visible.'});
+if(ov.A_biseau_entree>0&&pliId()==='i')list.forEach(x=>{if(FRONT.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'Interne : couper cette pièce envers du tissu visible.'});
  if(ov.A_biseau_entree>0&&sideId()==='gd')list.forEach(x=>{if(SIDED.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'(a) = poche gauche, (b) = poche droite. Couper les deux pièces endroit du tissu visible.'});
  const sel=list.map(x=>x.n);
  const build=sw=>{let pcs=[];[...new Set(list.map(x=>x.blk))].forEach(b=>{const res=PatternEngine.computeBlock(DATA,b,ov);const only=list.filter(x=>x.blk===b).map(x=>x.n);
@@ -227,13 +227,13 @@ function exportPieces(single){let r=compute();if(!r.pcs.length){const e=new Erro
  const named=r.pcs.map(p=>{const it=r.list.find(x=>x.n===p.name)||{};const pt=it.part||p.name,sfx=(p.tagP?' - '+p.tagP:'')+(p.tagL&&p.tagL!=='×2'?' '+p.tagL:(p.tag?' '+p.tag:''));return Object.assign({},p,{name:r.T.title+' - '+pt+(p.tagP?' - '+p.tagP:'')+(p.tagL?' '+p.tagL:''),note:info[0],ann:it.ann||'',lbl:pt+(p.tag?' '+p.tag:'')+(p.tagL==='×2'?' ×2':''),rlabel:pt+sfx,rqty:(p.quantity||1)*(p.tagL==='×2'?2:1),rfab:'Tissu principal',fold:!!p.onFold,nograin:!(it.form!=='Rabat'&&/^(I\.\d|II\.\d\.a|III\.\d|Devant de poche|Poche à soufflets latéraux)/.test(it.n||''))})});
  const A_=r.ov.A_biseau_entree,prm=[['Modèle',r.T.title],['Dimensions',info[0]]];
  if(A_>0){prm.push(['Entrée','biseautée, '+A_+' degrés']);prm.push(['Côté du biseau',{d:'poche droite',g:'poche gauche',gd:'les deux (une paire) : (a) poche gauche, (b) poche droite'}[sideId()]])}else prm.push(['Entrée','droite']);
- if(cur==='cen'||cur==='dbl'||cur==='sou2'){if(A_>0)prm.push(['Pli central',pliId()==='i'?'intérieur (pièces du devant coupées envers du tissu visible)':'extérieur'])}
+ if(cur==='cen'||cur==='dbl'||cur==='sou2'){if(A_>0)prm.push(['Pli central',pliId()==='i'?'interne (pièces du devant coupées envers du tissu visible)':'externe'])}
  const fl=r.list.filter(x=>x.form&&x.form!=='Rabat').map(x=>x.form).filter((v,i,a)=>a.indexOf(v)===i);if(fl.length)prm.push(['Formes choisies',fl.join(', ')]);
- return {named,info,prm,sc,dt,title:r.T.title,dim:'H '+fu(r.ov.H_poche).replace(/ \S+$/,'')+' × L '+fu(r.ov.L_poche)}}
+ return {named,info,prm,sc,dt,title:r.T.title,h:r.ov.H_poche,l:r.ov.L_poche,opt:(rabId()?RAB[rabId()][0]:(A_>0?'biseautee':(fl.length?fl[0]:'droite'))),dim:'H '+fu(r.ov.H_poche).replace(/ \S+$/,'')+' × L '+fu(r.ov.L_poche)}}
 function download(single){let X;try{X=exportPieces(single)}catch(e){$('msg').textContent=e.fieldErrors?'Corrigez les valeurs signalées en rouge.':cmx(e.message);return}const {named,info,prm,sc,dt,title}=X;const r={T:{title}};
  const o=PatternPDF.build(named,{title:single?'Poche - patron en une page 1:1':'Poche - patron A4 1:1',lines:info,scale:sc,date:dt,single:!!single,recap:{title:r.T.title,params:prm}});
  $('msg').textContent=o.warnings.join(' ');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.bytes],{type:'application/pdf'}));a.download=single?'patron-poche-une-page.pdf':'patron-poche.pdf';a.click()}
+ try{const pg=(location.pathname.split('/').pop()||'').replace(/\.html$/,'').replace(/^poches?-/,''),oo=X.ov||{};window.PGHINT={piece:'poche-'+pg,h:X.h,l:X.l,opt:X.opt}}catch(e){};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.bytes],{type:'application/pdf'}));a.download=single?'patron-poche-une-page.pdf':'patron-poche.pdf';a.click()}
 window.PG_EXPORT=function(o){if(o&&o.seam!=null&&$('v_seam')){$('v_seam').value=o.seam;}const X=exportPieces(false);return {named:X.named,dim:X.dim,info:X.info[0]}};
 document.querySelectorAll('#v_seam,#v_meas').forEach(i=>i.addEventListener('input',draw));$('dl').onclick=()=>download(false);$('dl1').onclick=()=>download(true);const MEAS0=$('meashint').textContent,CAL0=$('calnote').textContent;
 function updateUnitUi(init){const inch=U==='in';document.querySelectorAll('.ucm').forEach(e=>e.textContent=U);

@@ -1,7 +1,11 @@
 /* poche-composer.css — menu des pages de poches (note 38) : sections qui se referment, pastilles, mêmes teintes que l'écran « Votre style » */
-p.hook{margin:.2em 0 .6em;font-size:1.05rem;color:var(--ac)}
-p.pbuild{margin:0 0 .4em}
-p.pguides{margin:0 0 .6em;font-size:.92rem;color:var(--mut)}
+/* texte d'introduction : une seule teinte bleu-gris ; les liens ne se distinguent que par le soulignement */
+:root{--intro:#4b6472}
+@media(prefers-color-scheme:dark){:root{--intro:#a9c1ce}}
+p.hook,p.pguides{color:var(--intro)}
+p.hook{margin:.2em 0 .6em;font-size:1.05rem}
+p.pguides{margin:0 0 .6em;font-size:1.05rem}
+p.pguides a,p.pguides a b{color:inherit;font-weight:inherit;text-decoration:underline}
 .cmp{margin:0 0 14px}
 .cmp details.cp{margin:0 0 10px;border:1.5px solid #b9cdd4;border-radius:10px;background:#f3f8fa;padding:0 12px}
 .cmp details.cp>summary{cursor:pointer;font-weight:700;font-size:.95rem;color:#2f5867;padding:10px 0}
@@ -21,8 +25,13 @@ body.th main .cmp .pieces label:has(input:focus-visible),.cmp button.p:focus-vis
 body.th main .cmp .pieces label:has(input:disabled){opacity:.45;cursor:default}
 body.th main .cmp #entbox button.p,body.th main .cmp #varbox .pieces label,body.th main .cmp #plibox .pieces label{min-width:0}
 /* sous-pastilles du pli : sous « Double soufflet » et « Soufflet central » */
-.cmp #plibox{margin:-2px 0 6px 16px}
-body.th main .cmp #plibox .pieces label{font-size:.76rem;padding:4px 10px;min-height:28px;border-width:1px}
-body.th main .cmp #plibox .pieces label:has(input:checked){background:#6f9aab;border-color:#6f9aab}
-.cmp #soufpills{margin-bottom:6px}
-@media (max-width:420px){body.th main .cmp .pieces label,.cmp button.p{min-width:0;padding-left:10px;padding-right:10px}.cmp #soufpills{grid-template-columns:minmax(0,1fr)}}
+.cmp #plibox{margin:0 0 8px}
+@media (max-width:420px){body.th main .cmp .pieces label,.cmp button.p{min-width:0;padding-left:10px;padding-right:10px}}
+/* téléphone : l'aperçu collé en haut ne doit pas masquer le titre de la section ouverte (note 40) */
+@media(max-width:760px){
+ .card.sticky.pcol{padding-top:4px;padding-bottom:4px}
+ .card.sticky.pcol .vtitle,.card.sticky.pcol .vnote{display:none}
+ html body.th .card.sticky:has(#vue) #vue{max-height:17vh}
+ html body.th .card.sticky.pcol:has(#vue) #vue{max-height:8vh}
+ .cmp details.cp{scroll-margin-top:90px}
+}

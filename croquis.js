@@ -115,6 +115,7 @@ function dePince(D,back){
   ['body0','body1'].forEach(function(kk){if(D2[kk])D2[kk]=D2[kk].replace(new RegExp('<polyline data-pn="['+rm.join('')+']"[^>]*\\/>','g'),'');});
   return D2;}
 
+var DRESS=false;
 function draw(sv,o,rab,view){
   genre(o.genre);
   var back=view==='dos',k=(back?'b':'f')+(o.man==='c'?'c':'l'),D=dePince(L[k],back);
@@ -125,12 +126,15 @@ function draw(sv,o,rab,view){
       out.push(D['body'+mi]);if(o.emp)out.push(D['yoke'+mi]);
       buf=[];
       var cp=o.same?[o.ps,o.psr,o.pss]:(m?[o.pd,o.pdr,o.pds]:[o.pg,o.pgr,o.pgs]);
-      pocket(m,C.x0,C.yb-Hp,Wp,Hp,o.pb,o.pbr,o.pbs,sh);
-      pocket(m,C.x0,C.cy,Wp*2/3,Hp*2/3,cp[0],cp[1],cp[2],sh);
+      /* note 40 : poches basses décalées de 3 cm vers le côté ; poche de poitrine agrandie de 18 % (bord intérieur inchangé),
+         descendue de 3 cm (homme) ou dont le haut est à 4 cm au-dessus de la ligne des pointes de seins (femme, robe) */
+      var kc=1.18,cw=Wp*2/3*kc,ch=Hp*2/3*kc,ct=o.genre==='f'?C.cy+Hp*2/3+(DRESS?0:2)-4:C.cy+3;
+      pocket(m,C.x0+3,C.yb-Hp,Wp,Hp,o.pb,o.pbr,o.pbs,sh);
+      pocket(m,C.x0,ct,cw,ch,cp[0],cp[1],cp[2],sh);
       out.push(buf.join(''));});
   }else{out.push(D.body0);if(o.emp)out.push(D.yoke0);}
   if(o.genre==='f'&&o.belt==='1')out.push(xf(beltSvg(back),pin));
-  out.push(D.sleeve);if(o.pmc)out.push(window.SahPocheManche?SahPocheManche(D.spocket,o.pmr?sh:'0'):D.spocket);if(o.pat)out.push(D.tabs);
+  out.push(D.sleeve);if(o.pmc)out.push(window.SahPocheManche?SahPocheManche(D.spocket,o.pmr?sh:'0',o.genre==='f'?'f':'h',o.man==='c'):D.spocket);if(o.pat)out.push(D.tabs);
   if(D.mask)out.push(D.mask);if(o.epa)out.push(D.epa);out.push(D.collar);
   if(o.fen==='c')out.push(dkSlit(D.slits),dkSlit(D.slitsHem));else{out.push(D.hem0);if(back&&o.fen==='d')out.push(dkSlit(D.slitD));}
   var vb=o.genre==='f'?VBF:VB;sv.setAttribute('viewBox',vb[view]||vb.face);
@@ -170,7 +174,7 @@ function drawDress(sv,o,rab,view,R){
   ['slits','slitsHem'].forEach(function(kk){if(D[kk])D2[kk]=xf(D[kk],sq(R.slitSide||12));});
   if(D.slitD)D2.slitD=xf(D.slitD,sq(R.slitBack||12));
   var FO0=FO;FO=R.flapOver==null?FO:R.flapOver;
-  var yb0=C.yb,cy0=C.cy,x00=C.x0;C.yb=yb0+(R.dLow||0);C.cy=cy0+(R.dChest||0);C.x0=x00+(R.dSpread||0);var Wp0=C.Wp;if(R.trueW){var y0=C.yb,ta=T(C.x0,y0)[0],tb=T(C.x0+Wp0,y0)[0],wf=Wp0/Math.abs(tb-ta);C.Wp=Wp0*Math.min(wf,R.trueW);}L[k]=D2;try{draw(sv,o,rab,view);}finally{L[k]=D0;FO=FO0;C.yb=yb0;C.cy=cy0;C.x0=x00;C.Wp=Wp0;}
+  var yb0=C.yb,cy0=C.cy,x00=C.x0;C.yb=yb0+(R.dLow||0);C.cy=cy0+(R.dChest||0);C.x0=x00+(R.dSpread||0);var Wp0=C.Wp;if(R.trueW){var y0=C.yb,ta=T(C.x0,y0)[0],tb=T(C.x0+Wp0,y0)[0],wf=Wp0/Math.abs(tb-ta);C.Wp=Wp0*Math.min(wf,R.trueW);}L[k]=D2;DRESS=true;try{draw(sv,o,rab,view);}finally{DRESS=false;L[k]=D0;FO=FO0;C.yb=yb0;C.cy=cy0;C.x0=x00;C.Wp=Wp0;}
   buf=[];
   if(!back){var bt=(D.collar.match(/<circle[^>]*>/g)||[]),cys=bt.map(function(c){return +c.match(/cy="([-\d.]+)"/)[1];}),cxb=bt.length?+bt[0].match(/cx="([-\d.]+)"/)[1]:Xp(a3x);
     var y1=Math.min.apply(null,cys),step0=(Math.max.apply(null,cys)-y1)/(cys.length-1),yL=yh+E-(R.btnStop||11)*S,n=Math.round((yL-y1)/step0)+1,st=(yL-y1)/(n-1);

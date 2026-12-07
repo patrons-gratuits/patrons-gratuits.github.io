@@ -52,3 +52,65 @@
     document.head.appendChild(s);
   });
 })();
+
+/* Noms automatiques des PDF (note 40) : sans accents ni espaces.
+   Vêtement : <vetement>_<personne>_<format>_<date>.pdf ; pièce : <piece>_<HxL>cm_<option>_<format>_<date>.pdf
+   Les pages de pièces posent window.PGHINT = {piece, h, l, opt} juste avant le clic de téléchargement. */
+(function () {
+  if (window.PGNAME) return;
+  var EN = /^en/i.test(document.documentElement.lang || '');
+  function slug(t) { return String(t == null ? '' : t).replace(/[’']/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9.]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function num(v) { v = Math.round(parseFloat(v) * 10) / 10; return isFinite(v) ? String(v) : ''; }
+  var MAP = {
+    'patron-saharienne': ['saharienne-homme', 'safari-jacket-men'], 'patron-saharienne-doublee': ['saharienne-homme-doublee', 'lined-safari-jacket-men'],
+    'patron-saharienne-femme': ['saharienne-femme', 'safari-jacket-women'], 'patron-robe-saharienne': ['robe-saharienne', 'safari-dress'],
+    'patron-robe-bea': ['robe-bea', 'bea-dress'], 'patron-bermuda-homme': ['bermuda-homme', 'bermuda-men'], 'patron-bermuda-femme': ['bermuda-femme', 'bermuda-women'],
+    'patron-bob': ['bob', 'bob-hat'], 'patron-beret': ['beret', 'beret'], 'patron-beret-basque': ['beret-basque', 'basque-beret'],
+    'patron-epaulette': ['epaulette', 'epaulette'], 'patron-patte-manche': ['patte-manche', 'sleeve-tab'], 'patron-poche': ['poche', 'pocket'],
+    'patron-poche-passepoilee': ['poche-passepoilee', 'welt-pocket'], 'petites-pieces': ['petites-pieces', 'small-pieces'],
+    'cartouchiere-simplifiee': ['cartouchiere-simplifiee', 'pen-and-glasses-holder-simplified'], 'cartouchiere-avec-poche': ['cartouchiere-avec-poche', 'pen-and-glasses-holder-with-pocket']
+  };
+  var EN2FR = { 'safari-jacket-pattern': 'patron-saharienne', 'lined-safari-jacket-pattern': 'patron-saharienne-doublee', 'womens-safari-jacket-pattern': 'patron-saharienne-femme',
+    'safari-dress-pattern': 'patron-robe-saharienne', 'pattern-bea-dress': 'patron-robe-bea', 'pattern-bermuda-homme': 'patron-bermuda-homme', 'pattern-bermuda-femme': 'patron-bermuda-femme',
+    'epaulette-pattern': 'patron-epaulette', 'sleeve-tab-pattern': 'patron-patte-manche', 'pocket-pattern': 'patron-poche', 'welt-pocket-pattern': 'patron-poche-passepoilee', 'small-parts': 'petites-pieces',
+    'pen-and-glasses-holder-simplified': 'cartouchiere-simplifiee', 'pen-and-glasses-holder-with-pocket': 'cartouchiere-avec-poche' };
+  var PAGE = { 'saharienne': 'patron-saharienne', 'saharienne-doublee': 'patron-saharienne-doublee', 'saharienne-femme': 'patron-saharienne-femme', 'robe-saharienne': 'patron-robe-saharienne',
+    'robe-bea': 'patron-robe-bea', 'bermuda-homme': 'patron-bermuda-homme', 'bermuda-femme': 'patron-bermuda-femme', 'bob': 'patron-bob', 'beret': 'patron-beret', 'beret-basque': 'patron-beret-basque',
+    'cartouchiere': 'cartouchiere-avec-poche' };
+  function iso() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function person() { try { var n = window.ALIAS && window.ALIAS.name ? window.ALIAS.name() : ''; return slug(n); } catch (e) { return ''; } }
+  function build(orig, hint) {
+    var single = /(^|-)(une-page|one-page)(\.pdf)?$/.test(orig.replace(/\.pdf$/, '')) || /(une-page|one-page)/.test(orig);
+    var key = orig.replace(/\.pdf$/i, '').replace(/-(une-page|one-page)$/, '');
+    key = EN2FR[key] || key;
+    var small = key === 'petites-pieces';
+    var m = MAP[key], base = m ? m[EN ? 1 : 0] : slug(key.replace(/^patron-/, '').replace(/^pattern-|-pattern$/g, ''));
+    var fmt = single ? '1-page' : 'A4', parts;
+    if (hint && hint.piece) {
+      base = hint.piece;
+      parts = [base]; if (hint.h && hint.l) parts.push(num(hint.h) + 'x' + num(hint.l) + 'cm'); else if (hint.l) parts.push(num(hint.l) + 'cm');
+      if (hint.opt) parts.push(slug(hint.opt).toLowerCase());
+      parts.push(fmt, iso());
+    } else if (small) {
+      var pg = (location.pathname.split('/').pop() || '').replace(/\.html$/, '').replace(/-(couture|mesures|guide)$/, '');
+      var gk = PAGE[pg]; var gb = gk && MAP[gk] ? MAP[gk][EN ? 1 : 0] : slug(pg);
+      parts = [gb, person(), base, single ? '1-page' : 'A4', iso()];
+    } else {
+      var pieceKeys = { 'patron-epaulette': 1, 'patron-patte-manche': 1, 'patron-poche': 1, 'patron-poche-passepoilee': 1, 'cartouchiere-simplifiee': 1, 'cartouchiere-avec-poche': 1 };
+      parts = pieceKeys[key] ? [base, fmt, iso()] : [base, person(), fmt, iso()];
+    }
+    return parts.filter(function (x) { return x; }).join('_') + '.pdf';
+  }
+  window.PGNAME = { build: build, slug: slug };
+  var orig = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    try {
+      var n = this.getAttribute('download');
+      if (n && /\.pdf$/i.test(n) && /^blob:/.test(this.href) && !/_patrons-gratuits\.pdf$/.test(n)) {
+        var h = window.PGHINT; window.PGHINT = null;
+        this.setAttribute('download', build(n, h));
+      }
+    } catch (e) {}
+    return orig.apply(this, arguments);
+  };
+})();

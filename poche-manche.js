@@ -51,8 +51,39 @@
     }
     return [[x0, y0], [x1, y0], [x1, y1 - r], [x1 - q, y1], [x0 + q, y1], [x0, y1 - r]]; // 'c' (et 'p')
   }
-  window.SahPocheManche = function (str, sh) {
+  /* Note 40 : poche de manche plus grande (ancienne poche de poitrine) et placée d'après le coude : bas à 4 cm au-dessus du coude
+     (manche courte : à 2,5 cm au-dessus de l'ourlet si c'est plus haut), centrée sur l'axe de l'épaule.
+     Le dessin d'origine (pré-calculé) représente une poche de 9 x 10 cm dont le haut est à 14 cm sous la pointe d'épaule ;
+     on l'agrandit et on la déplace le long de la manche dans son propre repère (la perspective est conservée). */
+  var REF = { h: { w: 12.67, h: 13.64, ec: 40 }, f: { w: 9.02, h: 10.75, ec: 34 } };
+  function reshape(els, g, shortS) {
+    var R = REF[g === 'f' ? 'f' : 'h'], res = [];
+    for (var q = 0; q + 3 < els.length; q += 4) {
+      var poly = P(els[q]), k = corners(poly);
+      if (k.length !== 4) return els;
+      var TL = poly[k[0]], TR = poly[k[1]], BL = poly[k[3]];
+      var ev = [TR[0] - TL[0], TR[1] - TL[1]], eu = [BL[0] - TL[0], BL[1] - TL[1]], Hpx = Math.hypot(eu[0], eu[1]);
+      var bot = Math.min(R.ec - 4, shortS ? 0.705 * R.ec - 2.5 : 1e9), ds = bot - R.h - 14;
+      var sv = R.w / 9, su = R.h / 10, shift = ds * Hpx / 10 / Hpx;   // décalage le long de la manche, en fraction de la hauteur d'origine : ds / 10
+      var det = ev[0] * eu[1] - ev[1] * eu[0];
+      var map = function (pt) {
+        var dx = pt[0] - TL[0], dy = pt[1] - TL[1], al = (dx * eu[1] - dy * eu[0]) / det, be = (ev[0] * dy - ev[1] * dx) / det;   // pt = TL + al*ev + be*eu
+        var al2 = 0.5 + (al - 0.5) * sv, be2 = be * su + ds / 10;
+        return [TL[0] + al2 * ev[0] + be2 * eu[0], TL[1] + al2 * ev[1] + be2 * eu[1]];
+      };
+      for (var j = 0; j < 4; j++) {
+        var e = els[q + j];
+        if (/^<circle/.test(e)) {
+          var cx = +e.match(/cx="([-\d.]+)"/)[1], cy = +e.match(/cy="([-\d.]+)"/)[1], c2 = map([cx, cy]);
+          res.push(e.replace(/cx="[^"]*"/, 'cx="' + c2[0].toFixed(1) + '"').replace(/cy="[^"]*"/, 'cy="' + c2[1].toFixed(1) + '"'));
+        } else res.push(e.replace(/points="[^"]*"/, 'points="' + S(P(e).map(map)) + '"'));
+      }
+    }
+    return res;
+  }
+  window.SahPocheManche = function (str, sh, g, shortS) {
     var els = str.match(/<(polygon|polyline|circle)[^>]*\/>/g), out = [];
+    if (g) els = reshape(els, g, shortS);
     for (var g = 0; g + 3 < els.length; g += 4) {
       out.push(els[g], els[g + 1]);
       if (sh === '0') { out.push(revers(P(els[g]))); continue; }   // sans rabat : revers imposé

@@ -10,8 +10,8 @@
       box = document.createElement('p'); box.id = 'revvue'; box.className = 'vnote';
       var en = /^en/.test(document.documentElement.lang || '');
       box.innerHTML = en
-        ? 'Cuff facing: <label><input type="radio" name="revvue" value="int" checked> turned inside</label> <label><input type="radio" name="revvue" value="ext"> turned outside</label><br><small>This is chosen when sewing: it does not change the pattern.</small>'
-        : 'Revers : <label><input type="radio" name="revvue" value="int" checked> vers l’intérieur</label> <label><input type="radio" name="revvue" value="ext"> vers l’extérieur</label><br><small>Ce choix se fait au montage : il ne change pas le patron.</small>';
+        ? 'Cuff facing: <label><input type="radio" name="revvue" value="int" checked> Inward</label> <label><input type="radio" name="revvue" value="ext"> Outward</label><br><small>This is chosen when sewing: it does not change the pattern.</small>'
+        : 'Revers : <label><input type="radio" name="revvue" value="int" checked> Interne</label> <label><input type="radio" name="revvue" value="ext"> Externe</label><br><small>Ce choix se fait au montage : il ne change pas le patron.</small>';
       svg.parentNode.insertBefore(box, svg.nextSibling);
     }
     var vr = r('input[name=vr]', ty);                       // variante éventuelle (sou1, sou2)

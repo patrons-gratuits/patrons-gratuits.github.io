@@ -17,19 +17,19 @@
     small: 'Small pieces', emp: 'Shoulder yoke', epa: 'Epaulettes', pat: 'Sleeve tabs', pmc: 'Sleeve pockets', empn: 'The shoulder yoke belongs to the lined jacket.',
     cart: 'Pen and glasses holder', cart_h: 'Replaces the chest pocket on that side.', cdg: 'left side', cdd: 'right side', pk: 'Pockets', cartline: 'Pen and glasses holder (chosen in Small pieces)', c0: 'None', cg: 'For right-handers (left side)', cd: 'For left-handers (right side)',
     chest: 'Chest pockets', same: 'Same choice on both sides', right: 'Right side, as worn', left: 'Left side, as worn', low: 'Lower pockets',
-    t0: 'None', tp: 'No gusset', tc: 'Centre gusset', tl: 'Side gussets', td: 'Double gusset', tk: 'Pen and glasses holder', flap: 'With flap',
-    gus: 'Centre gusset', gi: 'inwards', ge: 'outwards',
+    t0: 'None', tp: 'No gusset', tc: 'Centre', tl: 'Side', td: 'Double', tk: 'Pen and glasses holder', flap: 'With flap',
+    gus: 'Centre gusset', gi: 'inward', ge: 'outward',
     flaps: 'Flap shape', fdr: 'Straight', fa: 'Rounded', fcc: 'Cut corners', flaps_h: 'Flap shape when the flap option is selected below.',
     face: 'Front', dos: 'Back', leg: 'Dynamic schematic drawing: it follows the options you choose.', alt: 'Sketch of the safari jacket',
     sum: 'Your jacket:', simple: 'Simple jacket', lined: 'Lined jacket', long: 'long sleeves', short: 'short sleeves', noslit: 'no slits', sslit: 'side slits', bslit: 'back slit',
     yoke: 'shoulder yoke', epaul: 'epaulettes', tabs: 'sleeve tabs', spock: 'sleeve pockets', flapsOf: 'flaps ', fdn: 'straight', fan: 'rounded', fcn: 'with cut corners', rfl: { d: 'with straight flap', a: 'with rounded flap', c: 'with cut-corner flap' }, spockP: 'sleeve pockets: ', gP: 'Pockets', gO: 'Other small pieces',
-    chestP: 'chest pockets: ', rchest: 'right chest: ', lchest: 'left chest: ', lowP: 'lower pockets: ', none: 'none', holder: 'pen and glasses holder', wflap: ' with flap', nflap: ' without flap', rflap: 'with flap', nrflap: 'without flap', facing: ' facing ', rRight: 'Right: ', rLeft: 'left: ',
-    inw: ' folded inwards', outw: ' folded outwards',
+    chestP: 'chest pockets: ', rchest: 'right chest: ', lchest: 'left chest: ', lowP: 'lower pockets: ', none: 'none', holder: 'pen and glasses holder', wflap: ' with flap', nflap: ' without flap', rflap: 'with flap', nrflap: 'without flap', facing: ', ', rRight: 'Right: ', rLeft: 'left: ',
+    inw: ' inward', outw: ' outward',
     links: 'You will be able to customise each small piece at the end.', smTitle: 'Going further: customise each piece', smIntro: 'Each piece opens on its own page, already set for your jacket. If the setting suits you, just download the PDF. Otherwise, change the dimensions and shapes, then print the pattern of your choice.', smDl: 'Customise',
     lEpa: 'Epaulettes', nLoc: { chest: 'Chest pocket', low: 'Lower pocket', pmc: 'Sleeve pocket', epa: 'Epaulette', pat: 'Sleeve tab', cart: 'Pen and glasses holder' }, lPat: 'Sleeve tabs', lPmc: 'Sleeve pockets', lCart: 'Pen and glasses holder', lCh: 'Chest pockets', lChR: 'Right chest pocket', lChL: 'Left chest pocket', lLow: 'Lower pockets',
     rv: 'Version', rm: 'Sleeves', rf: 'Slits', rs: 'Small pieces', rr: 'Flaps', rch: 'Chest pockets', rlo: 'Lower pockets', rc: 'Pen and glasses holder',
     sep: 'To download separately:',
-    nu: { sleevesT: 'Sleeves', yes: 'Yes', no: 'No', pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', ps0: 'No gusset', pl: 'Side gussets', pd: 'Double gusset', pc: 'Centre gusset', fi: 'Inner fold', fe: 'Outer fold', hold: 'Pen and glasses holder', none: 'None', rside: 'Right side', lside: 'Left side', chest: 'Chest pockets', low: 'Lower pockets', sleeve: 'Sleeve pockets', slB: 'Back', slS: 'Sides', cm: 'Short', cl: 'Long', ch: 'chest', lo: 'lower', sl: 'sleeves', wf: 'flap', nf: 'no flap' }
+    nu: { sleevesT: 'Sleeves', yes: 'Yes', no: 'No', pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', ps0: 'None', pl: 'Side', pd: 'Double', pc: 'Centre', fi: 'Inward', fe: 'Outward', hold: 'Pen and glasses holder', none: 'None', rside: 'Right side', lside: 'Left side', chest: 'Chest pockets', low: 'Lower pockets', sleeve: 'Sleeve pockets', slB: 'Back', slS: 'Sides', cm: 'Short', cl: 'Long', ch: 'chest', lo: 'lower', sl: 'sleeves', wf: 'flap', nf: 'no flap' }
   } : {
     title: 'Votre style', lead: 'Composez votre saharienne en 3 étapes : 1. Style, 2. Mesures, 3. Impression.',
     ver: 'Version', sea: 'Saison', se: 'Été', sd: 'Demi-saison', seah: 'Été : se porte sur un T-shirt ou une chemise.<br>Demi-saison : un peu plus d’ampleur pour une chemise et un pull léger.', s: 'Simple', d: 'Doublée', hs: 'Une épaisseur, la plus rapide à coudre.', hd: '',
@@ -38,19 +38,19 @@
     small: 'Petites pièces', emp: 'Pièce d’épaule', epa: 'Épaulettes', pat: 'Pattes de manches', pmc: 'Poches de manches', empn: 'La pièce d’épaule est propre à la saharienne doublée.',
     cart: 'Cartouchière', cart_h: 'Remplace la poche de poitrine de ce côté.', cdg: 'côté gauche', cdd: 'côté droit', pk: 'Poches', cartline: 'Cartouchière (choisie dans Petites pièces)', c0: 'Aucune', cg: 'Pour droitier (à gauche)', cd: 'Pour gaucher (à droite)',
     chest: 'Poches de poitrine', same: 'Même choix des deux côtés', right: 'Côté droit, une fois la veste portée', left: 'Côté gauche, une fois la veste portée', low: 'Poches basses',
-    t0: 'Aucune', tp: 'Sans soufflet', tc: 'Soufflet central', tl: 'Soufflets latéraux', td: 'Double soufflet', tk: 'Cartouchière', flap: 'Avec rabat',
-    gus: 'Soufflet central', gi: 'vers l’intérieur', ge: 'vers l’extérieur',
+    t0: 'Aucune', tp: 'Sans soufflet', tc: 'Central', tl: 'Latéral', td: 'Double', tk: 'Cartouchière', flap: 'Avec rabat',
+    gus: 'Soufflet central', gi: 'interne', ge: 'externe',
     flaps: 'Forme des rabats', fdr: 'Droit', fa: 'Arrondi', fcc: 'Angles coupés', flaps_h: 'Forme du rabat lorsque l’option rabat est sélectionnée ci-dessous.',
     face: 'Face', dos: 'Dos', leg: 'Dessin schématique dynamique : il suit vos choix d’options.', alt: 'Croquis de la saharienne',
     sum: 'Votre saharienne :', simple: 'Saharienne simple', lined: 'Saharienne doublée', long: 'manches longues', short: 'manches courtes', noslit: 'sans fente', sslit: 'fentes de côté', bslit: 'fente de dos',
     yoke: 'pièce d’épaule', epaul: 'épaulettes', tabs: 'pattes de manches', spock: 'poches de manches', flapsOf: 'rabats ', fdn: 'droits', fan: 'arrondis', fcn: 'à angles coupés', rfl: { d: 'avec rabat droit', a: 'avec rabat arrondi', c: 'avec rabat à angles coupés' }, spockP: 'poches de manches : ', gP: 'Poches', gO: 'Autres petites pièces',
-    chestP: 'poches de poitrine : ', rchest: 'poitrine droite : ', lchest: 'poitrine gauche : ', lowP: 'poches du bas : ', none: 'aucune', holder: 'cartouchière', wflap: ' à rabat', nflap: ' sans rabat', rflap: 'avec rabat', nrflap: 'sans rabat', facing: ' ', rRight: 'Droite : ', rLeft: 'gauche : ',
-    inw: ' tourné vers l’intérieur', outw: ' tourné vers l’extérieur',
+    chestP: 'poches de poitrine : ', rchest: 'poitrine droite : ', lchest: 'poitrine gauche : ', lowP: 'poches du bas : ', none: 'aucune', holder: 'cartouchière', wflap: ' à rabat', nflap: ' sans rabat', rflap: 'avec rabat', nrflap: 'sans rabat', facing: ', ', rRight: 'Droite : ', rLeft: 'gauche : ',
+    inw: ' interne', outw: ' externe',
     links: 'Vous pourrez personnaliser chaque petite pièce à la fin.', smTitle: 'Aller plus loin : personnaliser chaque pièce', smIntro: 'Chaque pièce s’ouvre sur sa propre page, déjà réglée pour votre saharienne. Si ce réglage vous convient, il suffit de télécharger le PDF. Sinon, modifiez les dimensions et les formes, puis imprimez le patron de votre choix.', smDl: 'Personnaliser',
     lEpa: 'Épaulettes', nLoc: { chest: 'Poche de poitrine', low: 'Poche basse', pmc: 'Poche de manche', epa: 'Épaulette', pat: 'Patte de manche', cart: 'Cartouchière' }, lPat: 'Pattes de manches', lPmc: 'Poches de manches', lCart: 'Cartouchière', lCh: 'Poches de poitrine', lChR: 'Poche de poitrine droite', lChL: 'Poche de poitrine gauche', lLow: 'Poches basses',
     rv: 'Version', rm: 'Manches', rf: 'Fentes', rs: 'Petites pièces', rr: 'Rabats', rch: 'Poches de poitrine', rlo: 'Poches basses', rc: 'Cartouchière',
     sep: 'À télécharger séparément :',
-    nu: { sleevesT: 'Manches', yes: 'Oui', no: 'Non', pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', ps0: 'Pas de soufflet', pl: 'Soufflets latéraux', pd: 'Double soufflet', pc: 'Soufflet central', fi: 'Pli interne', fe: 'Pli externe', hold: 'Cartouchière', none: 'Aucune', rside: 'Côté droit', lside: 'Côté gauche', chest: 'Poches de poitrine', low: 'Poches basses', sleeve: 'Poches de manches', slB: 'Dos', slS: 'Côtés', cm: 'Courtes', cl: 'Longues', ch: 'poitrine', lo: 'basses', sl: 'manches', wf: 'rabat', nf: 'sans rabat' }
+    nu: { sleevesT: 'Manches', yes: 'Oui', no: 'Non', pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', ps0: 'Aucun', pl: 'Latéral', pd: 'Double', pc: 'Central', fi: 'Interne', fe: 'Externe', hold: 'Cartouchière', none: 'Aucune', rside: 'Côté droit', lside: 'Côté gauche', chest: 'Poches de poitrine', low: 'Poches basses', sleeve: 'Poches de manches', slB: 'Dos', slS: 'Côtés', cm: 'Courtes', cl: 'Longues', ch: 'poitrine', lo: 'basses', sl: 'manches', wf: 'rabat', nf: 'sans rabat' }
   };
 
   /* textes propres à la robe (les autres intitulés sont ceux de la saharienne) */
@@ -188,11 +188,11 @@
     var o = document.createElement('div'); o.className = 'opts ' + cls; o.setAttribute('role', 'group'); o.setAttribute('aria-label', label);
     opts.forEach(function (op) {
       var b = pill(op[1], op[0]); b.onclick = function () { pick(op[0]); nuiRefresh(); if (solo) nuiAdvance(r); }; o.appendChild(b);
-      if (sub && sub.after === op[0]) {
+      if (sub && [].concat(sub.after).indexOf(op[0]) >= 0) {
         var sp = document.createElement('div'); sp.className = 'sub2';
         sub.opts.forEach(function (so) { var sb = pill(so[1], so[0]); sb.onclick = function () { sub.pick(so[0]); nuiRefresh(); }; sp.appendChild(sb); });
         o.appendChild(sp);
-        NR.push(function () { sp.style.display = sub.show() ? '' : 'none'; [].forEach.call(sp.querySelectorAll('button'), function (x) { var on = x.dataset.k === sub.cur(); x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); });
+        NR.push(function () { sp.style.display = sub.show(op[0]) ? '' : 'none'; [].forEach.call(sp.querySelectorAll('button'), function (x) { var on = x.dataset.k === sub.cur(); x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); });
       }
     });
     r.appendChild(o); parent.appendChild(r);
@@ -218,7 +218,7 @@
   }
   function buildNui(form) {
     var N = T.nu, ON = [['o', N.yes], ['n', N.no]];
-    var SOUF = [['p', N.ps0], ['l', N.pl], ['d', N.pd], ['c', N.pc]], PLI = [['i', N.fi], ['e', N.fe]];
+    var SOUF = [['p', N.ps0], ['l', N.pl], ['c', N.pc], ['d', N.pd]], PLI = [['i', N.fi], ['e', N.fe]];
     var ui = document.createElement('div'); ui.id = 'nui'; form.insertBefore(ui, form.firstChild);
     function add(rec) { ui.appendChild(rec.d); return rec.body; }
     var hint = function (body, id, txt) { var p = document.createElement('p'); p.className = 'hint'; p.id = id; p.textContent = txt || ''; body.appendChild(p); return p; };
@@ -245,8 +245,8 @@
     one(T.flaps, [['c', T.fcc], ['a', T.fa], ['d', T.fdr]], function (k) { clickIn('rab-' + k); }, function () { return val('rab'); }, { cls: 'v' });
     /* poches */
     var pkRec = nsec(T.pk, false, function () {
-      var o = readDom(), nm = function (t, r) { return t === '0' ? lc(N.none) : lc(NAMES[t]) + (r ? ', ' + N.wf : ''); };
-      return T.pk + ' : ' + N.ch + ' ' + nm(o.ps, o.psr) + ' ; ' + N.lo + ' ' + nm(o.pb, o.pbr) + ' ; ' + N.sl + ' ' + (o.pmc ? (o.pmr ? N.wf : N.nf) : lc(N.none));
+      var o = readDom(), nm = function (t, r, sn) { return t === '0' ? lc(N.none) : lc(NAMES[t]) + (t === 'c' || t === 'd' ? ', ' + (sn === 'e' ? T.ge : T.gi) : '') + (r ? ', ' + N.wf : ''); };
+      return T.pk + ' : ' + N.ch + ' ' + nm(o.ps, o.psr, o.pss) + ' ; ' + N.lo + ' ' + nm(o.pb, o.pbr, o.pbs) + ' ; ' + N.sl + ' ' + (o.pmc ? (o.pmr ? N.wf : N.nf) : lc(N.none));
     });
     b = add(pkRec);
     var g = b;
@@ -257,11 +257,11 @@
     nq(g, N.pocket, ON, 'h', function (k) { clickIn('ps-' + (k === 'n' ? '0' : lastPs)); }, function () { return val('ps') === '0' ? 'n' : 'o'; });
     nq(g, N.flap, ON, 'h', function (k) { setCb('ps-rab', k === 'o'); }, function () { return I('ps-rab').checked ? 'o' : 'n'; }, function () { return val('ps') !== '0'; });
     nq(g, N.gusset, SOUF, 'v', function (k) { lastPs = k; clickIn('ps-' + k); }, function () { return val('ps'); }, function () { return val('ps') !== '0'; },
-      { after: 'c', opts: PLI, pick: function (k) { clickIn('ps-souf-' + k); }, cur: function () { return val('ps-souf'); }, show: function () { return ['c', 'd'].indexOf(val('ps')) >= 0; } });
+      { after: ['c', 'd'], opts: PLI, pick: function (k) { clickIn('ps-souf-' + k); }, cur: function () { return val('ps-souf'); }, show: function (k) { return val('ps') === k; } });
     h5(N.low);   /* toujours présentes : pas de Oui / Non */
     nq(g, N.flap, ON, 'h', function (k) { setCb('pb-rab', k === 'o'); }, function () { return I('pb-rab').checked ? 'o' : 'n'; });
     nq(g, N.gusset, SOUF, 'v', function (k) { clickIn('pb-' + k); }, function () { return val('pb'); }, null,
-      { after: 'c', opts: PLI, pick: function (k) { clickIn('pb-souf-' + k); }, cur: function () { return val('pb-souf'); }, show: function () { return ['c', 'd'].indexOf(val('pb')) >= 0; } });
+      { after: ['c', 'd'], opts: PLI, pick: function (k) { clickIn('pb-souf-' + k); }, cur: function () { return val('pb-souf'); }, show: function (k) { return val('pb') === k; } });
     h5(N.sleeve);
     nq(g, N.pocket, ON, 'h', function (k) { clickIn('pm-' + (k === 'o' ? 'p' : '0')); }, function () { return val('pm') === '0' ? 'n' : 'o'; });
     nq(g, N.flap, ON, 'h', function (k) { setCb('pmr', k === 'o'); }, function () { return I('pmr').checked ? 'o' : 'n'; }, function () { return val('pm') !== '0'; });
@@ -324,7 +324,7 @@
   /* la phrase sous le dessin reprend exactement les libellés du récapitulatif (pkR), en minuscules : une seule source */
   function pk(t, r, sn) { return pkR(t, r, sn).toLowerCase(); }
   var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
-  /* libellés du récapitulatif : une majuscule en début de ligne, ordre naturel (« Soufflet central vers l’intérieur, avec rabat ») */
+  /* libellés du récapitulatif : une majuscule en début de ligne, ordre naturel (« Central, externe, avec rabat ») */
   var curRab = 'c';
   function pkR(t, r, sn) {
     if (t === '0') return cap(T.none); if (t === 'k') return cap(T.holder);
@@ -448,24 +448,19 @@
     document.head.appendChild(sc2);
   }
   /* dimensions des poches du modèle : lignes de repérage horizontales du Devant, hauteur par la proportion 14/13 */
-  /* poche de manche : limites en proportion de B_B1 (hauteur) et Dos_Devant (largeur), bas = niveau B71 - 2,5 cm ; valeurs par defaut 10 x 9 cm sur le modele */
+  /* poche de manche (note 40) : même taille que l'ancienne poche de poitrine, soit la poche de poitrine actuelle ÷ 1,18 ;
+     position : bas à 4 cm au-dessus du coude, centrée sur l'axe de l'épaule (repère tracé par les données du patron) */
   function sleevePocket() {
-    try {
-      var D = window.SAH_DATA, E = window.PatternEngine, ov = window.SAH_OV; if (!D || !E || !ov) return null;
-      var want = { B: 1, B1: 1, Dos: 1, Devant: 1 }, pt = {};
-      D.blocks.forEach(function (bl, bi) {
-        if (!bl.pieces || !bl.pieces.length) return;
-        var res = null;
-        bl.calc.forEach(function (c) { if (want[c.name] && !pt[c.name]) { if (!res) res = E.computeBlock(D, bi, ov, { chain: true }); var q = res.pts[c.id]; if (q) pt[c.name] = q; } });
-      });
-      if (!pt.B || !pt.B1 || !pt.Dos || !pt.Devant) return null;
-      var bb1 = pt.B1.y - pt.B.y, dd = pt.Devant.x - pt.Dos.x, ec = ov['#M_EpauleCoude'];
-      if (!(bb1 > 0) || !(dd > 0) || !(ec > 0)) return null;
-      var top = bb1 * 14 / 19.2, bot = bb1 + ec * 0.705 - 19.2 - 2.5, maxW = dd * 10 / 43.72, avail = bot - top;
-      if (!(avail > 3) || !(maxW > 3)) return null;
-      function r1(v) { return Math.round(v * 10) / 10; }
-      return { w: r1(0.9 * maxW), h: r1(avail * 10 / 11.7) };
-    } catch (e) { return null; }
+    function r1(v) { return Math.round(v * 10) / 10; }
+    if (FEM) return window.SAH_POCKETS && window.SAH_POCKETS.sleeve ? window.SAH_POCKETS.sleeve : null;
+    var d = pocketDims(); if (!d || !d.chest) return null;
+    var w = d.chest.w / 1.18; return { w: r1(w), h: r1(w * 14 / 13) };
+  }
+  /* patte de manche longue (note 40) : longueur = 8 + (tour de poignet + aisance de poignet − 26) × 2/3, minimum 8 cm */
+  function pattLen() {
+    function g(n) { var e = document.getElementById('v_' + n), v = e ? parseFloat(e.value) : NaN; if (isNaN(v)) { var D = window.SAH_DATA || window.SAHF_DATA || window.ROBESAH_DATA; if (D) D.variables.forEach(function (x) { if (x.name === '#' + n) v = parseFloat(x.formula); }); } return v; }
+    var t = g('M_TourPoignet'), a = g('A_Poignet'); if (!(t > 0) || !isFinite(a)) return 10;
+    return Math.round(Math.max(8, 8 + (t + a - 26) * 2 / 3) * 10) / 10;
   }
   function epaQ() {
     var v = window.SAH_OV; if (!v) return '';
@@ -476,7 +471,7 @@
     return '?LongEp=' + (Math.round(L * 100) / 100);
   }
   function pocketDims() {
-    if (FEM && window.SAH_FEMME_DIMS) return window.SAH_FEMME_DIMS;
+    if (FEM) return window.SAH_POCKETS ? { chest: window.SAH_POCKETS.chest, low: window.SAH_POCKETS.low } : null;
     var P = window.SAH_PCS, dv = null; if (!P) return null;
     P.forEach(function (p) { if (p.name === 'Devant' && !dv) dv = p; });
     if (!dv || !dv.internal) return null;
@@ -570,7 +565,7 @@
       return { title: T.smTitle, intro: T.smIntro, dl: T.smDl, groups: { p: T.gP, o: T.gO }, items: lastSmall.map(function (x) {
         if (x.kind === 'cart') return { href: '', label: x.label, act: 'cart', grp: x.grp, desc: x.desc, loc: smLoc('cart'), qty: 1 };
         var h = x.kind === 'epa' ? 'epaulettes.html' + epaQ() : x.href, sep = h.indexOf('?') < 0 ? '?' : '&';   /* longueur d'épaule recalculée à chaque appel : les mesures ont pu changer depuis le dernier dessin */
-        if (x.kind === 'pat') h += sep + 'LongP=10&LarPDem=4.5&LaPFin=4.5';
+        if (x.kind === 'pat') h += sep + 'LongP=' + pattLen() + '&LarPDem=4.5&LaPFin=4.5';
         else if (x.kind === 'pmc') { var sp = sleevePocket(); if (sp) h += sep + 'H_poche=' + sp.h + '&L_poche=' + sp.w; }
         else if (d && d[x.kind]) h += sep + 'H_poche=' + d[x.kind].h + '&L_poche=' + d[x.kind].w;
         return { href: h, label: x.label, grp: x.grp, desc: x.desc, loc: smLoc(x.kind), qty: smQty(x.kind) };

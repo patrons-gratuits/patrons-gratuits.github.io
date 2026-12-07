@@ -8,10 +8,9 @@
   var EN = /^en/i.test(document.documentElement.lang || '');
   var $ = function (i) { return document.getElementById(i); };
   var S = EN ? {
-    sec: { taille: 'Size', entree: 'Opening', souf: 'Gusset', revers: 'Facing', bas: 'Pocket bottom', rabat: 'Flap' },
+    sec: { taille: 'Size', entree: 'Opening', souf: 'Gusset', soufT: { lat: 'Side gusset', cen: 'Centre gusset', dbl: 'Double gusset' }, revers: 'Facing', bas: 'Pocket bottom', rabat: 'Flap' },
     droite: 'Straight', inclinee: 'Slanted', sdroite: 'straight', sinclinee: 'slanted',
-    pills: { none: 'No gusset', lat: 'Side gussets', dbl: 'Double gusset', cen: 'Centre pleat' },
-    sum: { none: 'none', lat: 'side gussets', one: ', one piece', dbl: 'double', cen: 'centre pleat', ext: 'outside pleat', int: 'inside pleat', rap: ', applied gussets' },
+    sum: { none: 'none', std: ', standard', one: ', one piece', rap: ', applied gussets', ext: 'outward', int: 'inward', lat: 'side', pli: 'pleat' },
     sans: 'no flap', cm: 'cm', inch: 'in',
     expl: {
       lat: 'Standard: a strip runs around the sides and bottom. One piece: the face and the gusset pleats on the same piece, facing included.',
@@ -20,10 +19,9 @@
     },
     lvl: { simple: ['●○○○', 'Beginner'], cen: ['●●○○', 'Easy'], lat: ['●●○○', 'Easy'], sou1: ['●●●○', 'Intermediate'], dbl: ['●●●○', 'Intermediate'], sou2: ['●●●●', 'Advanced'] }
   } : {
-    sec: { taille: 'Taille', entree: 'Entrée', souf: 'Soufflet', revers: 'Revers', bas: 'Bas de poche', rabat: 'Rabat' },
+    sec: { taille: 'Taille', entree: 'Entrée', souf: 'Soufflet', soufT: { lat: 'Soufflet latéral', cen: 'Soufflet central', dbl: 'Double soufflet' }, revers: 'Revers', bas: 'Bas de poche', rabat: 'Rabat' },
     droite: 'Droite', inclinee: 'Inclinée', sdroite: 'droite', sinclinee: 'inclinée',
-    pills: { none: 'Pas de soufflet', lat: 'Soufflets latéraux', dbl: 'Double soufflet', cen: 'Soufflet central' },
-    sum: { none: 'aucun', lat: 'latéraux', one: ', en une pièce', dbl: 'double', cen: 'central', ext: 'pli extérieur', int: 'pli intérieur', rap: ', soufflets rapportés' },
+    sum: { none: 'aucun', std: ', standard', one: ', en une pièce', rap: ', soufflets rapportés', ext: 'externe', int: 'interne', lat: 'latéral', pli: 'pli' },
     sans: 'sans rabat', cm: 'cm', inch: 'in',
     expl: {
       lat: 'Standard : une bande fait le tour des côtés et du fond. En une pièce : la face et les plis des soufflets sur la même pièce, revers intégré.',
@@ -37,8 +35,10 @@
   var ORDER = ['taille', 'entree', 'souf', 'revers', 'bas', 'rabat'];
   var secs = {}, built = false, lastA = 0;
 
-  function fv(n) { var e = $('v_' + n); if (!e || e.value === '') return ''; var v = parseFloat(e.value); if (isNaN(v)) return ''; return U === 'cm' ? fm(v) : r2(v); }
-  function unit() { return U === 'cm' ? S.cm : S.inch; }
+  function imp() { return !!(window.UNITS && window.UNITS.mode && window.UNITS.mode() === 'in'); }
+  function fv(n) { var e = $('v_' + n); if (!e || e.value === '') return ''; var v = parseFloat(e.value); if (isNaN(v)) return ''; if (imp()) return window.UNITS.fmt(v); return U === 'cm' ? fm(v) : r2(v); }
+  function fa(n) { var e = $('v_' + n); if (!e || e.value === '') return ''; var v = parseFloat(e.value); return isNaN(v) ? '' : fm(v); }
+  function unit() { return imp() ? S.inch : (U === 'cm' ? S.cm : S.inch); }
   function inclined() { var e = $('v_A_biseau_entree'); return !!e && parseFloat(e.value) > 0; }
   function pliI() { var r = document.querySelector('.pl:checked'); return r && r.value === 'i'; }
 
@@ -46,14 +46,13 @@
     var fam = FAM[cur], t;
     switch (k) {
       case 'taille': return fv('H_poche') + ' × ' + fv('L_poche') + ' ' + unit();
-      case 'entree': return inclined() ? S.sinclinee + ', ' + fv('A_biseau_entree') + '°' : S.sdroite;
+      case 'entree': return inclined() ? S.sinclinee + ', ' + fa('A_biseau_entree') + '°' : S.sdroite;
       case 'souf':
-        if (fam === 'none') return S.sum.none;
-        t = S.sum[fam];
-        if (fam === 'dbl' || fam === 'cen') t += ', ' + (pliI() ? S.sum.int : S.sum.ext);
-        if (cur === 'sou1') t += S.sum.one;
-        if (cur === 'sou2') t += S.sum.rap;
-        return t;
+        var L = fv('Prof_soufflet_lat'), C = fv('Prof_pli_central'), u = ' ' + unit(), side = pliI() ? S.sum.int : S.sum.ext, real = cur === 'sou1' ? S.sum.one : cur === 'sou2' ? S.sum.rap : S.sum.std;
+        if (fam === 'lat') return L + u + real;
+        if (fam === 'cen') return side + ', ' + C + u;
+        if (fam === 'dbl') return side + ', ' + S.sum.lat + ' ' + L + u + ', ' + S.sum.pli + ' ' + C + u + real;
+        return S.sum.none;
       case 'revers': return fv('H_revers') + ' ' + unit();
       case 'bas': { var c = document.querySelector('.pc:checked'), f = c && TYPES[cur].forms.find(function (x) { return x.id === c.value; }); return f ? f.label.toLowerCase() : ''; }
       case 'rabat': { var rb = rabId(); return rb ? RAB[rb][1].toLowerCase() + ', ' + fv('Prop_H_rabat') + ' ' + unit() : S.sans; }
@@ -61,7 +60,8 @@
     return '';
   }
   function title(k) { var d = secs[k]; return d.querySelector('summary'); }
-  function upd(k) { var d = secs[k]; if (!d) return; var s = d.querySelector('summary'); s.textContent = d.open ? S.sec[k] : S.sec[k] + ' : ' + summary(k); }
+  function nm(k) { return k === 'souf' ? (S.sec.soufT[FAM[cur]] || S.sec.souf) : S.sec[k]; }
+  function upd(k) { var d = secs[k]; if (!d) return; var s = d.querySelector('summary'); s.textContent = d.open ? nm(k) : nm(k) + ' : ' + summary(k); }
 
   function pillBtn(txt, key) { var b = document.createElement('button'); b.type = 'button'; b.className = 'p'; b.dataset.k = key; b.textContent = txt; b.setAttribute('aria-pressed', 'false'); return b; }
 
@@ -84,12 +84,8 @@
         setA(a);
       };
     }
-    /* Soufflet : liste de pastilles (l'adresse change avec le soufflet) */
-    var sb = $('soufbox');
-    if (sb) {
-      sb.innerHTML = '<div class="opts v" role="group" id="soufpills"></div>'; var sg = sb.firstChild;
-      ['none', 'lat', 'dbl', 'cen'].forEach(function (k) { var b = pillBtn(S.pills[k], k); b.onclick = function () { goSouf(k); }; sg.appendChild(b); });
-    }
+    /* Soufflet : la page est verrouillée sur son type (note 39) ; la section n'existe pas sur la poche simple */
+    if (FAM[cur] === 'none' && $('cs_souf')) { var cs = $('cs_souf'); cs.hidden = true; cs.style.display = 'none'; delete secs.souf; ORDER = ORDER.filter(function (x) { return x !== 'souf'; }); }
     var ve = document.createElement('p'); ve.className = 'hint'; ve.id = 'vexpl'; var vb = $('varbox'); if (vb) vb.parentNode.appendChild(ve);
     document.addEventListener('change', function (ev) { if (ev.target && ev.target.classList && ev.target.classList.contains('vr')) sync(); });
     var o = null; try { o = sessionStorage.getItem('cp_open'); sessionStorage.removeItem('cp_open'); } catch (e) { }
@@ -100,36 +96,30 @@
   }
   function setA(a) { var e = $('v_A_biseau_entree'); if (!e) return; e.value = String(a); e.dispatchEvent(new Event('input', { bubbles: true })); }
 
-  function goSouf(k) {
-    if (FAM[cur] === k) return;
-    var p = new URLSearchParams();
-    FIELDS.forEach(function (f) {
-      var n = f[0], e = $('v_' + n); if (!e || e.value === '' || isNaN(parseFloat(e.value))) return;
-      if (PROPCM[n] ? !touched[n] : Math.abs(parseFloat(e.value) - fromCm(dv(n))) < 1e-6) return;   /* valeurs d'origine : celles de la nouvelle page */
-      p.set(n, e.value);
-    });
-    var pc = document.querySelector('.pc:checked'); if (pc) p.set('forme', pc.value);
-    var rb = rabId(); if (rb) p.set('rabat', rb);
-    var pl = document.querySelector('.pl:checked'); if (pl) p.set('pli', pl.value);
-    var sd = document.querySelector('.sd:checked'); if (sd && inclined()) p.set('cote', sd.value);
-    var sm = $('v_seam'); if (sm && sm.value !== '') p.set('marge', sm.value);
-    try { sessionStorage.setItem('cp_open', 'cs_souf'); } catch (e) { }
-    location.href = PAGE[k] + (p.toString() ? '?' + p.toString() : '');
-  }
-
   function sync() {
     if (!built) return;
     var inc = inclined(), a = $('v_A_biseau_entree');
     if (inc && a) lastA = parseFloat(a.value);
     var w = $('w_A_biseau_entree'); if (w) w.style.display = inc ? '' : 'none';
     [].forEach.call(document.querySelectorAll('#entbox button.p'), function (b) { var on = (b.dataset.k === 'i') === inc; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-    var fam = FAM[cur], act = null;
-    [].forEach.call(document.querySelectorAll('#soufpills>button.p'), function (b) { var on = b.dataset.k === fam; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); if (on) act = b; });
-    var pb = $('plibox'); if (pb && act && (fam === 'dbl' || fam === 'cen') && pb.previousElementSibling !== act) act.after(pb);
+    var fam = FAM[cur];
     var ex = $('vexpl'); if (ex) ex.textContent = S.expl[fam] || '';
     var lv = S.lvl[cur], lp = document.querySelector('p.lvl'); if (lv && lp) { var sp = lp.querySelector('.lvw'); if (sp) { sp.textContent = lv[1]; if (lp.firstChild && lp.firstChild.nodeType === 3) lp.firstChild.nodeValue = lv[0] + ' '; } }
     ORDER.forEach(upd);
   }
+  document.addEventListener('unitschange', function () { setTimeout(sync, 0); });
   window.CP = { sync: sync };
   build();
+})();
+
+/* note 40 : sur téléphone, l'aperçu collé en haut se réduit dès qu'on fait défiler les réglages */
+(function () {
+  var p = null, on = false;
+  function upd() {
+    p = p || document.querySelector('.card.sticky'); if (!p) return;
+    var small = window.matchMedia && matchMedia('(max-width:760px)').matches;
+    var want = small && (window.pageYOffset || document.documentElement.scrollTop) > 160;
+    if (want !== on) { on = want; p.classList.toggle('pcol', want); }
+  }
+  window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
 })();

@@ -237,7 +237,7 @@
     });
     var prm = [['', info]];
     if (o.ang > 0) prm.push([EN ? 'Side' : 'Côté', T.side[o.sd]]);
-    return { named: named, info: info, prm: prm, sc: sc, dt: dt, dim: (EN ? 'L ' : 'L ') + fu(o.L) };
+    return { named: named, info: info, prm: prm, sc: sc, dt: dt, dim: (EN ? 'L ' : 'L ') + fu(o.L), lcm: o.L, opt: T.types[cur] };
   }
   window.PG_EXPORT = function (q) { if (q && q.seam != null && $('v_seam')) $('v_seam').value = q.seam; var X = exportPieces(false); return { named: X.named, dim: X.dim, info: X.info }; };
   function download(single) {
@@ -245,6 +245,7 @@
     var named = X.named, info = X.info, prm = X.prm, sc = X.sc, dt = X.dt;
     var res = PatternPDF.build(named, { title: single ? T.pdf1 : T.pdf, lines: [info], scale: sc, date: dt, single: !!single, recap: { title: T.title + ' - ' + T.types[cur], params: prm } });
     $('msg').textContent = res.warnings.join(' ');
+    window.PGHINT = { piece: EN ? 'welt-pocket' : 'poche-passepoilee', l: X.lcm, opt: X.opt };
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([res.bytes], { type: 'application/pdf' })); a.download = single ? T.file1 : T.file; a.click();
   }
 

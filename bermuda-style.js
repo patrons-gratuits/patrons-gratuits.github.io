@@ -13,6 +13,8 @@
     var t = $('v_cq_' + pre + 't'); if (!t) return '';
     var s = t.options[t.selectedIndex].text;
     if (t.value === '0') return EN ? 'No' : 'Non';
+    if (t.value === 's') s = N.sn.s.charAt(0).toUpperCase() + N.sn.s.slice(1);
+    if (t.value === 'c' || t.value === 'd') { var pl = $('v_cq_' + pre + 'p'); s += ', ' + (pl && pl.value === 'e' ? N.fe : N.fi).toLowerCase(); }
     var r = $('v_cq_' + pre + 'r'), f = $('v_cq_cf');   /* une seule forme de rabat pour toutes les poches */
     return s + (r && r.value === '1' ? ', ' + T.flap + (bare ? '' : ' (' + f.options[f.selectedIndex].text.toLowerCase() + ')') : ', ' + T.noflap);
   }
@@ -34,12 +36,12 @@
      donc le croquis, le patron, le partage et les alias suivent sans autre changement. */
   var N = EN ? {
     cut: 'Cut', pl: 'Front pleats', len: 'Length', hem: 'Hem finish', flaps: 'Flaps', pk: 'Pockets', cargo: 'Cargo pockets (on the thighs)', back: 'Back pockets',
-    pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', yes: 'Yes', no: 'No', ps0: 'No gusset', pls: 'Side gussets', pd: 'Double gusset', pc: 'Centre gusset', fi: 'Inner fold', fe: 'Outer fold',
+    pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', yes: 'Yes', no: 'No', ps0: 'None', pls: 'Side', pd: 'Double', pc: 'Centre', fi: 'Inward', fe: 'Outward', sn: { s: 'no gusset', l: 'side', d: 'double', c: 'centre' },
     c0: 'Relaxed', c1: 'Fitted', p0: 'No pleats', p1: '2 folded pleats', l0: 'At the knee', l5: '5 cm above', l10: '10 cm above', revers: 'Cuff', ourlet: 'Hem', fcc: 'Bevelled corners', fa: 'Rounded', fd: 'Straight',
     cg: 'cargo', bk: 'back', locC: 'Cargo pocket', locA: 'Back pocket', wf: 'flap', nf: 'no flap', none: 'none'
   } : {
     cut: 'Coupe', pl: 'Plis devant', len: 'Longueur', hem: 'Finition du bas', flaps: 'Rabats', pk: 'Poches', cargo: 'Poches cargo (sur les cuisses)', back: 'Poches arrière',
-    pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', yes: 'Oui', no: 'Non', ps0: 'Pas de soufflet', pls: 'Soufflets latéraux', pd: 'Double soufflet', pc: 'Soufflet central', fi: 'Pli interne', fe: 'Pli externe',
+    pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', yes: 'Oui', no: 'Non', ps0: 'Aucun', pls: 'Latéral', pd: 'Double', pc: 'Central', fi: 'Interne', fe: 'Externe', sn: { s: 'sans soufflet', l: 'latéral', d: 'double', c: 'central' },
     c0: 'Confort', c1: 'Ajusté', p0: 'Sans pli', p1: '2 plis couchés', l0: 'Au genou', l5: '5 cm au-dessus', l10: '10 cm au-dessus', revers: 'Revers', ourlet: 'Ourlet', fcc: 'Angles coupés', fa: 'Arrondi', fd: 'Droit',
     cg: 'cargo', bk: 'arrière', locC: 'Poche cargo', locA: 'Poche arrière', wf: 'rabat', nf: 'sans rabat', none: 'aucun'
   };
@@ -55,11 +57,11 @@
     var o = document.createElement('div'); o.className = 'opts ' + cls; o.setAttribute('role', 'group'); o.setAttribute('aria-label', label);
     opts.forEach(function (op) {
       var b = pill(op[1], op[0]); b.onclick = function () { pick(op[0]); nuiRefresh(); if (solo) nuiAdvance(r); }; o.appendChild(b);
-      if (sub && sub.after === op[0]) {
+      if (sub && [].concat(sub.after).indexOf(op[0]) >= 0) {
         var sp = document.createElement('div'); sp.className = 'sub2';
         sub.opts.forEach(function (so) { var sb = pill(so[1], so[0]); sb.onclick = function () { sub.pick(so[0]); nuiRefresh(); }; sp.appendChild(sb); });
         o.appendChild(sp);
-        NR.push(function () { sp.style.display = sub.show() ? '' : 'none'; [].forEach.call(sp.querySelectorAll('button'), function (x) { var on = x.dataset.k === sub.cur(); x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); });
+        NR.push(function () { sp.style.display = sub.show(op[0]) ? '' : 'none'; [].forEach.call(sp.querySelectorAll('button'), function (x) { var on = x.dataset.k === sub.cur(); x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); });
       }
     });
     r.appendChild(o); parent.appendChild(r);
@@ -84,7 +86,7 @@
   function nuiSum(x) { x.d.querySelector('summary').textContent = x.d.open ? x.title : x.sum(); }
   function buildNui(sec) {
     ROOT = sec;
-    var ON = [['o', N.yes], ['n', N.no]], SOUF = [['s', N.ps0], ['l', N.pls], ['d', N.pd], ['c', N.pc]], PLI = [['i', N.fi], ['e', N.fe]];
+    var ON = [['o', N.yes], ['n', N.no]], SOUF = [['s', N.ps0], ['l', N.pls], ['c', N.pc], ['d', N.pd]], PLI = [['i', N.fi], ['e', N.fe]];
     var ui = document.createElement('div'); ui.id = 'nui'; var h2 = sec.querySelector('h2'); if (h2) h2.after(ui); else sec.insertBefore(ui, sec.firstChild);
     var one = function (title, id, opts, cls, pick, extra) {
       var rec = nsec(title, function () { var c = gv(id); if (id === 'cq_cf') c = gv('cq_cf'); return title + ' : ' + lc((opts.filter(function (x) { return x[0] === c; })[0] || ['', ''])[1]); });
@@ -97,7 +99,7 @@
     one(N.hem, 'bas', [['revers', N.revers], ['ourlet', N.ourlet]], 'h', function (k) { setS('bas', k); setView('face'); }, hm);
     /* une seule forme de rabat pour toutes les poches : on écrit dans les deux menus */
     one(N.flaps, 'cq_cf', [['c', N.fcc], ['r', N.fa], ['d', N.fd]], 'v', function (k) { setS('cq_cf', k); setS('cq_af', k); });
-    var nm = function (p) { var t = gv('cq_' + p + 't'); return t === '0' ? N.no.toLowerCase() : lc(({ s: N.ps0, l: N.pls, d: N.pd, c: N.pc })[t]) + ', ' + (gv('cq_' + p + 'r') === '1' ? N.wf : N.nf); };
+    var nm = function (p) { var t = gv('cq_' + p + 't'); return t === '0' ? N.no.toLowerCase() : lc(N.sn[t]) + (t === 'c' || t === 'd' ? ', ' + lc(gv('cq_' + p + 'p') === 'e' ? N.fe : N.fi) : '') + ', ' + (gv('cq_' + p + 'r') === '1' ? N.wf : N.nf); };
     var pk = nsec(N.pk, function () { return N.pk + ' : ' + N.cg + ' ' + nm('c') + ' ; ' + N.bk + ' ' + nm('a'); });
     ui.appendChild(pk.d); var b = pk.body;
     var last = { c: gv('cq_ct') !== '0' ? gv('cq_ct') : 'l', a: gv('cq_at') !== '0' ? gv('cq_at') : 's' };
@@ -108,7 +110,7 @@
       nq(g, N.pocket, ON, 'h', function (k) { setS(T_, k === 'n' ? '0' : last[p]); setView(V); }, function () { return gv(T_) === '0' ? 'n' : 'o'; });
       nq(g, N.flap, ON, 'h', function (k) { setS(R_, k === 'o' ? '1' : '0'); setView(V); }, function () { return gv(R_) === '1' ? 'o' : 'n'; }, function () { return gv(T_) !== '0'; });
       nq(g, N.gusset, SOUF, 'v', function (k) { last[p] = k; setS(T_, k); setView(V); }, function () { return gv(T_); }, function () { return gv(T_) !== '0'; },
-        { after: 'c', opts: PLI, pick: function (k) { setS(P_, k); setView(V); }, cur: function () { return gv(P_); }, show: function () { return ['c', 'd'].indexOf(gv(T_)) >= 0; } });
+        { after: ['c', 'd'], opts: PLI, pick: function (k) { setS(P_, k); setView(V); }, cur: function () { return gv(P_); }, show: function (k) { return gv(T_) === k; } });
     });
     NS[0].d.open = true; nuiOn = true; nuiRefresh(); setTimeout(nuiRefresh, 0);
   }

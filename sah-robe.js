@@ -74,7 +74,8 @@
     if (window.SAH_STYLE && window.SAH_STYLE.sea !== undefined) ov['#P_Saison'] = window.SAH_STYLE.sea;
     ov['#P_RatioLongueur'] = (window.SAH_STYLE && window.SAH_STYLE.len === 'midi') ? 1.55 : 1;
     var seam = val('seam'), key = JSON.stringify([ov, seam]), all, supp;
-    if (CACHE.k === key) { all = CACHE.v; supp = CACHE.s; } else {
+    var pk = null;
+    if (CACHE.k === key) { all = CACHE.v; supp = CACHE.s; pk = CACHE.p; } else {
       /* pinces dont l'ouverture est inférieure à 1 cm : supprimées (note 31) */
       var build = function (o) {
         var arr = [], m = {}, d = function (a, b) { return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : null; };
@@ -85,6 +86,11 @@
           if (m.back == null) m.back = d(g('Ddart1'), g('Ddart2'));
           if (m.front == null) m.front = d(g('Fdart1'), g('Fdart2'));
           if (m.side == null) m.side = d(g('Fdart1S'), g('Fdart2S'));
+          /* dimensions des poches d'après les repères du patron (note 40) : bas, poitrine, manche (= ancienne poche de poitrine) */
+          if (m.pk == null && g('FPB2') && g('FPB3') && g('FPH5') && g('FPH4') && g('FPH2')) {
+            var r1_ = function (v) { return Math.round(v * 10) / 10; }, lw = d(g('FPB2'), g('FPB3')), sw = lw * 2 / 3;
+            m.pk = { chest: { w: r1_(d(g('FPH5'), g('FPH4'))), h: r1_(d(g('FPH5'), g('FPH2'))) }, low: { w: r1_(lw), h: r1_(d(g('FPB3'), g('FPB4'))) }, sleeve: { w: r1_(sw), h: r1_(sw * 14 / 13) } };
+          }
           E.computePieces(res, { seamWidth: seam, bevel: {}, miter: {} }).forEach(function (p) { arr.push(p); });
         });
         return { all: arr, m: m };
@@ -98,8 +104,10 @@
       if (sideOff) supp.push('side');
       if (supp.length) { try { r1 = build(ov2); } catch (e) { supp = []; r1 = build(ov); } }
       all = r1.all;
-      CACHE = { k: key, v: all, s: supp };
+      pk = r1.m.pk || null;
+      CACHE = { k: key, v: all, s: supp, p: pk };
     }
+    window.SAH_POCKETS = pk;
     window.PINCES_SUPP = supp;
     { var ps_ = JSON.stringify(window.PINCES_SUPP || []); if (ps_ !== window.PINCES_SEEN) { var first_ = window.PINCES_SEEN === undefined; window.PINCES_SEEN = ps_; if (!first_ || ps_ !== '[]') document.dispatchEvent(new Event('pinces-supp')); } }
     var sel = selected(), out = all.filter(function (p) { return sel.indexOf(p.name) >= 0; });
