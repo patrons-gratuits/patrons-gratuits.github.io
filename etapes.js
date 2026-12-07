@@ -13,7 +13,7 @@
     one: 'Your measurement', kofn: function (k, n) { return 'Measurement ' + k + ' of ' + n; },
     advSum: 'Advanced settings (optional): seam allowance, print calibration', advSumCal: 'Advanced settings (optional): print calibration',
     smTitle: 'Small pieces', smMod: '(edit)', smBtn: 'Small pieces', smBtn1: 'Small pieces', bigBtn: 'Main pieces', bigBtn1: 'Main pieces', dlPat: 'Download the pattern', smNote: 'Parts to design differently (shapes, sizes): see their own pages, in the Pockets, Epaulettes, Sleeve tabs and Pen and glasses holders menus.', smErr: 'unavailable', smPdf: 'Small parts - A4 1:1 pattern', smPdf1: 'Small parts - one-page 1:1 pattern', smFile: 'small-parts.pdf', smFile1: 'small-parts-one-page.pdf',
-    showMes: 'Show my measurements', dlDone: '✓ downloaded', mobSend: 'To print, send yourself this pattern and open it on your computer.',
+    stp: ['Style', 'Measurements', 'Printing'], stpAria: 'Steps', showMes: 'Show my measurements', dlDone: '✓ downloaded', mobSend: 'To print, send yourself this pattern and open it on your computer.',
     b1: '1. Ready-to-wear: your standard size', sizeL: 'Your usual size (French, UK or US)', statL: 'Your height', fill: 'Fill in my measurements',
     b2a: '2. Fitted: %n measurements to check (recommended)', b2ok: '2. Fitted: ✓ measurements checked', b1for: function (n) { return 'Measurements for ' + n; },
     b2: '2. Fitted: the 4 measurements to check first', b2p: 'Pre-filled from your size: correct them if needed.', b3: '3. Made to measure: the other measurements', b3p: 'Also pre-filled: correct those you can take.',
@@ -33,7 +33,7 @@
     one: 'Votre mesure', kofn: function (k, n) { return 'Mesure ' + k + ' sur ' + n; },
     advSum: 'Réglages avancés (facultatif) : marge de couture, étalonnage d’impression', advSumCal: 'Réglages avancés (facultatif) : étalonnage d’impression',
     smTitle: 'Petites pièces', smMod: '(modifier)', smBtn: 'Petites pièces', smBtn1: 'Petites pièces', bigBtn: 'Grandes pièces', bigBtn1: 'Grandes pièces', dlPat: 'Télécharger le patron', smNote: 'Pièces à composer autrement (formes, dimensions) : voir leurs pages, menus Poches, Épaulettes, Pattes de manches, Cartouchières.', smErr: 'indisponible', smPdf: 'Petites pièces - patron A4 1:1', smPdf1: 'Petites pièces - patron en une page 1:1', smFile: 'petites-pieces.pdf', smFile1: 'petites-pieces-une-page.pdf',
-    showMes: 'Voir le détail de mes mesures', dlDone: '✓ téléchargé', mobSend: 'Pour imprimer, envoyez-vous ce patron et ouvrez-le sur votre ordinateur.',
+    stp: ['Style', 'Mesures', 'Impression'], stpAria: 'Étapes', showMes: 'Voir le détail de mes mesures', dlDone: '✓ téléchargé', mobSend: 'Pour imprimer, envoyez-vous ce patron et ouvrez-le sur votre ordinateur.',
     b1: '1. Prêt-à-porter : votre taille standard', sizeL: 'Votre taille habituelle (française)', statL: 'Votre stature', fill: 'Préremplir mes mesures',
     b2a: '2. Ajusté : %n mesures à vérifier (recommandé)', b2ok: '2. Ajusté : ✓ mesures vérifiées', b1for: function (n) { return 'Mesures ' + (window.ALIAS && window.ALIAS.de ? window.ALIAS.de(n) : 'de ' + n); },
     b2: '2. Ajusté : les 4 mesures à vérifier en priorité', b2p: 'Préremplies d’après votre taille : corrigez-les si utile.', b3: '3. Sur-mesure : les autres mesures', b3p: 'Préremplies elles aussi : corrigez celles que vous pouvez prendre.',
@@ -166,6 +166,14 @@
 
   var steps = [];
   var top = document.createElement('div'); top.className = 'wz-top'; top.innerHTML = '<div class="wz-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="wz-bar"></div></div><p class="wz-count" aria-live="polite"></p>';
+  /* note 41 : vêtements (étape « Style » présente) — la barre de progression est remplacée par le repère ① Style › ② Mesures › ③ Impression */
+  var TRK = null;
+  if (window.SAH_STYLE_UI) {
+    top.innerHTML = '<ol class="wz-trk" aria-label="' + L.stpAria + '">' + L.stp.map(function (t, i) { return '<li class="wz-t' + (i + 1) + '"><span class="wz-pt">' + (i + 1) + '</span><span class="wz-tl">' + t + '</span></li>'; }).join('<li class="wz-sep" aria-hidden="true">›</li>') + '</ol>';
+    top.appendChild(document.createElement('div')).className = 'wz-prog'; top.lastChild.hidden = true; top.lastChild.innerHTML = '<div class="wz-bar"></div>';
+    var cntX = document.createElement('p'); cntX.className = 'wz-count'; cntX.hidden = true; top.appendChild(cntX);
+    TRK = top.querySelector('.wz-trk');
+  }
   var stage = document.createElement('div'); stage.className = 'wz-stage';
   var nav = document.createElement('div'); nav.className = 'wz-nav';
   nav.innerHTML = '<button type="button" class="wz-prev">' + L.prev + '</button><button type="button" class="wz-next">' + L.next + '</button>';
@@ -472,6 +480,7 @@
     if (steps[n].dataset.k === 'm0' && window.WZ_ACC) window.WZ_ACC();
     if (sA && steps[n] === sA) updAdv();
     if (bA && steps[n].dataset.k === 'm0') updAdv();
+    if (TRK) { var ph = steps[n].dataset.k === 'style' ? 1 : (n === iR ? 3 : 2); Array.prototype.forEach.call(TRK.querySelectorAll('li[class^="wz-t"]'), function (li, i) { var k = i + 1, on = k === ph, done = k < ph; li.className = 'wz-t' + k + (on ? ' on' : done ? ' done' : ' todo'); if (on) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); li.querySelector('.wz-pt').textContent = done ? '✓' : k; }); }
     var pct = Math.round(100 * n / iR);
     bar.style.width = pct + '%'; prog.setAttribute('aria-valuenow', pct);
     var s = steps[n];
@@ -482,11 +491,12 @@
     var rs = UI && document.querySelector('.wz-resume'); if (rs) rs.hidden = !(n === 0 && rs.dataset.has);
     nav.classList.toggle('single', !UI && n === 0);
     if (!opts || !opts.quiet) { try {
-        var anc = prog || s, hs = 0; Array.prototype.slice.call(document.querySelectorAll('.card.wz-pv')).forEach(function (c) { var cs = getComputedStyle(c); if (cs.position === 'sticky' && c.offsetHeight) hs = Math.max(hs, c.offsetHeight + 10); });
+        var anc = TRK || prog || s, hs = 0; Array.prototype.slice.call(document.querySelectorAll('.card.wz-pv')).forEach(function (c) { var cs = getComputedStyle(c); if (cs.position === 'sticky' && c.offsetHeight) hs = Math.max(hs, c.offsetHeight + 10); });
         var tp = anc.getBoundingClientRect().top + (window.pageYOffset || 0) - hs - 8; window.scrollTo({ top: Math.max(0, tp), behavior: 'smooth' });
       } catch (e) { } var f = s.querySelector('input[type="number"]'); if (f && n > i0 && n <= iM && !s.dataset.std && !(window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) { try { f.focus({ preventScroll: true }); f.select(); } catch (e) { } } }
   }
   window.WZ_RECAP = function () { go(iR); };
+  window.WZ_FIRST = function () { go(0); };
   window.WZ_BUILD_RECAP = function () { buildRecap(); return recap; };
   bNext.addEventListener('click', function () {
     if (steps[cur].dataset.std) {

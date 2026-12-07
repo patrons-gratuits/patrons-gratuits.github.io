@@ -237,3 +237,17 @@ body.th .al-panel .al-ok{width:38px;height:38px;padding:0;border-radius:50%;back
 .al-undo{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 
 html.wz-hasstyle:not([data-wz-step="style"]) h1+.hook{display:none}
+/* note 41 : repère des trois étapes (vêtements) */
+body.th .wz-top:has(.wz-trk){container-type:inline-size}
+body.th .wz-trk{font-size:min(.95rem,4.1cqw)!important;list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:.35em;white-space:nowrap;flex-wrap:nowrap}
+body.th .wz-trk li{display:flex;align-items:center;gap:.4em;margin:0}
+body.th .wz-trk .wz-pt{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:50%;font-size:.85em;line-height:1;box-sizing:border-box}
+body.th .wz-trk .wz-sep{color:#9aa8ad}
+body.th .wz-trk .on .wz-pt{background:#3d6f81;color:#fff}
+body.th .wz-trk .on .wz-tl{font-weight:700}
+body.th .wz-trk .done .wz-pt{background:#d3e1e6;color:#3d6f81}
+body.th .wz-trk .todo{color:#9aa8ad}
+body.th .wz-trk .todo .wz-pt{border:1.5px solid #c4d0d4;background:#fff;color:#9aa8ad}
+@media(prefers-color-scheme:dark){body.th .wz-trk .done .wz-pt{background:#2d4a55;color:#bfe0ea}body.th .wz-trk .todo{color:#7d8c92}body.th .wz-trk .todo .wz-pt{background:transparent;border-color:#52626a;color:#7d8c92}body.th .wz-trk .on .wz-pt{background:#5a9bb0}}
+@media(max-width:420px){body.th .wz-trk{gap:.2em}body.th .wz-trk li{gap:.25em}}
+body.th .wz-trk li,body.th .wz-trk .wz-tl{font-size:1em!important;line-height:1.2}

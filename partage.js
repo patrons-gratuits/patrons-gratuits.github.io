@@ -230,7 +230,8 @@
       return;
     }
     toast(T.loaded);
-    if (window.WZ_RECAP) { try { window.WZ_RECAP(); } catch (e) { } setTimeout(function () { var d = document.querySelector('.wz-dls'); if (d) { try { d.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { } } }, 500); }
+    if (window.ALIAS_RECV && window.ALIAS_RECV.pending && window.SAH_STYLE_UI && window.WZ_FIRST) { try { window.WZ_FIRST(); } catch (e) { } }   /* note 41 : on commence par nommer la personne */
+    else if (window.WZ_RECAP) { try { window.WZ_RECAP(); } catch (e) { } setTimeout(function () { var d = document.querySelector('.wz-dls'); if (d) { try { d.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { } } }, 500); }
     if (window.WZ_FLUSH) setTimeout(window.WZ_FLUSH, 800);
   }
 

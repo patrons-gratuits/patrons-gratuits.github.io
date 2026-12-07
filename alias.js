@@ -81,6 +81,8 @@
     if (H.o.pg && H.o.pg !== pageName()) return;   /* partage.js renvoie vers la bonne page, on traitera le lien à l'arrivée */
     var nm = H.o.n ? String(H.o.n).slice(0, 30).trim() : '';
     if (H.fiche) { nosave = true; recvName = nm; RECV = { fiche: true, name: nm }; window.ALIAS_RECV = RECV; return; }
+    /* note 41 : lien déjà nommé pendant cette session (rechargement) : on retrouve la personne, sans redemander */
+    try { var rn = JSON.parse(sessionStorage.getItem('pg_al_ren') || 'null'); if (rn && rn.h === location.hash) { for (var ri = 0; ri < S.list.length; ri++) if (S.list[ri].id === rn.id) { S.cur = rn.id; wr(S); RECV = { fiche: false, name: S.list[ri].name, replaced: false }; window.ALIAS_RECV = RECV; return; } } } catch (e) { }
     var name = nm || T.recv, a = byName(S, name), replaced = false;
     if (a) {
       var yes = true; try { yes = window.confirm(T.confRepl.replace('{n}', a.name).replace('{de}', deN(a.name))); } catch (e) { }
@@ -88,7 +90,7 @@
     }
     if (!a) { a = { id: uid(), name: name, m: {} }; S.list.push(a); }
     S.cur = a.id; wr(S);
-    RECV = { fiche: false, name: a.name, replaced: replaced }; window.ALIAS_RECV = RECV;
+    RECV = { fiche: false, name: a.name, replaced: replaced, pending: true, id: a.id }; window.ALIAS_RECV = RECV;
   })();
   window.addEventListener('hashchange', function () { if (parseHash()) location.reload(); });
 
@@ -159,13 +161,15 @@
   function mk(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   /* onFirst() : appelé quand le premier alias est enregistré (la page se déverrouille) ; onNext() : passe à l'écran suivant */
+  /* note 41 : seuls les vêtements (écran « Style ») proposent de nommer la personne d'un lien de partage */
+  function recvAsk() { return !!(RECV && RECV.pending && !nosave && cur() && window.SAH_STYLE_UI); }
   function panel(onFirst, onNext, stay) {
     var box = mk('section', 'al-panel'); box.setAttribute('aria-labelledby', 'al-h');
     /* mode « stay » (écran Style) : le choix d'une personne referme le cadre et laisse l'utilisateur sur l'écran, devant les options */
     var wrap = null, line = null, collapsed = false; stayMode = !!stay;
     if (stay) {
       wrap = mk('div', 'al-wrap'); line = mk('p', 'al-for'); wrap.appendChild(line); wrap.appendChild(box);
-      collapsed = !!cur();
+      collapsed = !!cur() && !recvAsk();
       var chg = function () { collapsed = false; sync(); try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { } };
       var sync = function () {
         var c = cur(); box.hidden = collapsed && !!c; line.hidden = !(collapsed && c);
@@ -187,7 +191,28 @@
       else if (!noReload) draw();
     }
     window.addEventListener('pagehide', function () { commit(true); });
+    function nameRecv() {
+      box.innerHTML = '<h2 id="al-h" class="al-h">' + T.who + '</h2>';
+      var f = mk('form', 'al-newf');
+      f.innerHTML = '<input type="text" maxlength="30" autocomplete="off" value="' + esc(RECV.name) + '" aria-label="' + esc(T.ph) + '"><button type="submit" class="al-ok" aria-label="' + esc(T.ok) + '">✓</button>';
+      var inp = f.querySelector('input'); box.appendChild(f);
+      box.insertAdjacentHTML('beforeend', '<p class="al-note">' + T.note + '</p>');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = inp.value.trim().slice(0, 30), c = cur();
+        if (c && v && v !== c.name) { var o = byName(S, v); c.name = (o && o.id !== c.id) ? uniq(S, v) : v; wr(S); }
+        if (c) { RECV.name = c.name; try { sessionStorage.setItem('pg_al_ren', JSON.stringify({ h: location.hash, id: c.id })); } catch (e2) { } }
+        RECV.pending = false; A.refreshTitle(); collapsed = true;
+        if (window.WZ_FLUSH) window.WZ_FLUSH();
+        draw(); if (stay) syncStay(); if (window.WZ_RECAP) { try { window.WZ_RECAP(); } catch (e3) { next(); } } else next();
+      });
+      var tries = 0, tm = setInterval(function () {   /* le panneau est rattaché à la page après coup : on réessaie quelques instants */
+        tries++; try { if (inp.isConnected && inp.offsetParent !== null) { inp.focus({ preventScroll: true }); inp.select(); if (document.activeElement === inp) { clearInterval(tm); return; } } } catch (e) { }
+        if (tries > 30) clearInterval(tm);
+      }, 100);
+    }
     function draw() {
+      if (recvAsk()) { nameRecv(); if (stay) syncStay(); return; }
       var open = box.querySelector('.al-chips .al-newf') && !box.querySelector('.al-newf').hidden, keep = open ? box.querySelector('.al-newf input').value : '';
       box.innerHTML = '<h2 id="al-h" class="al-h">' + T.who + '</h2>';
       var vis = S.list.filter(function (a) { return !pend || a.id !== pend.id; });
