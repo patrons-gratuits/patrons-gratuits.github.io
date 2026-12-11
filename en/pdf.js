@@ -8,6 +8,8 @@
   const f = n => (+n).toFixed(2);
   const HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
   function tw(s, size) { let w = 0; for (const ch of String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')) { const k = ch.charCodeAt(0); w += (k >= 32 && k <= 126 ? HW[k - 32] : 556); } return w * size / 1000 * TS; }
+  /* note 42 : une seule règle, appliquée au dernier moment : séparateur décimal unique (FR : virgule ; EN : point) dans tout le texte du récapitulatif et des pages */
+  function dsep(s) { return String(s).replace(/(\d)[.,](\d)/g, '$1.$2'); }
   function esc(s) { return String(s).replace(/[\u2013\u2014]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\\()]/g, '\\$&').replace(/[^\x20-\x7e\xa0-\xff]/g, '?'); }
   function latin1(str) { const a = new Uint8Array(str.length); for (let i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 255; return a; }
 
@@ -170,7 +172,7 @@
     const VH = PH, wA = PW - 2 * MARGIN;
     let c = '0 G 0 g\n', y = 0;
     const X = v => f(MARGIN + v), Y = v => f(VH - MARGIN - v);
-    const text = (s, x, yy, size) => { c += `BT /F1 ${size} Tf ${X(x)} ${Y(yy)} Td (${esc(s)}) Tj ET\n`; };
+    const text = (s, x, yy, size) => { c += `BT /F1 ${size} Tf ${X(x)} ${Y(yy)} Td (${esc(dsep(s))}) Tj ET\n`; };
     const wrap = (str, sz, maxw) => { const out = []; let cur = ''; String(str || '').split(' ').forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (cur && tw(t, sz) > maxw) { out.push(cur); cur = wd; } else cur = t; }); if (cur) out.push(cur); return out.length ? out : ['']; };
     const rule = (yy, w) => { c += `0.4 w [] 0 d ${X(0)} ${Y(yy)} m ${X(wA)} ${Y(yy)} l S\n`; };
     y += 14; text('Pattern summary', 0, y, 16); y += 14;
@@ -252,7 +254,7 @@
     L.pages.forEach((pg, pi) => {
       let c = sc !== 1 ? `${f(sc)} 0 0 ${f(sc)} 0 0 cm\n` : '';
       const X = v => f(MARGIN + v), Y = v => f(VH - MARGIN - v);
-      const text = (s, x, y, size) => { c += `BT /F1 ${f(size * TS)} Tf ${X(x)} ${Y(y)} Td (${esc(s)}) Tj ET\n`; };
+      const text = (s, x, y, size) => { c += `BT /F1 ${f(size * TS)} Tf ${X(x)} ${Y(y)} Td (${esc(dsep(s))}) Tj ET\n`; };
       const path = (pts, close, ox, oy, x0, y0) => {
         pts.forEach((q, i) => { c += `${X(ox + (q.x - x0) * PT)} ${Y(oy + (q.y - y0) * PT)} ${i ? 'l' : 'm'}\n`; });
         if (close) c += 'h\n';

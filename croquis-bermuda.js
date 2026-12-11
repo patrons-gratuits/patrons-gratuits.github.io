@@ -201,7 +201,9 @@
     waistband(g, back, o);
     if (!back) fly(g, o);
     loops(g, back);
-    var minx = -(g.xo + 6), w = 2 * (g.xo + 6);
+    /* note 42 : échelle fixe : le cadre est calculé sur la coupe confort (la plus large), quelle que soit la coupe choisie, et centré */
+    var gc = gab(Object.assign({}, o, { coupe: 'confort' })); gab(o);
+    var xm = Math.max(gc.xo, gc.hp, g.xo, g.hp), minx = -(xm + 6), w = 2 * (xm + 6);
     sv.setAttribute('viewBox', [X(minx), Y(-2), (w * S).toFixed(0), ((g.yb + 4) * S).toFixed(0)].join(' '));
     var cl = sv.getAttribute('class') || '';
     if (!/\bcq\b/.test(cl)) sv.setAttribute('class', (cl + ' cq').trim());

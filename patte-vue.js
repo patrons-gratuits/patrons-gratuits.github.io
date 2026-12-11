@@ -40,7 +40,7 @@
     // bas de manche vu de face. Manche longue : fente à droite, patte parallèle à l'ourlet, en travers de la fente.
     // Manche courte : pas de fente, patte perpendiculaire à l'ourlet, côté couture en bas.
     var courte = o.manche === 'courte';
-    var H = courte ? Math.max(15, o.L + 7) * S : Math.max(18, o.L + 8) * S, Tb = courte ? 36 : 28, Th = courte ? 36 : 31, kF = courte ? 2.8 : Math.PI, Wb = Tb / kF * S, Wh = Th / kF * S, R = Wb / 2, Wm = Math.max(Wh, Wb);
+    var H = courte ? Math.max(15, o.L + 7) * S : Math.max(18, o.L + 8) * S, Tb = courte ? 40 : 37, Th = courte ? 40 : 40, kF = courte ? 2.8 : Math.PI, Wb = Tb / kF * S, Wh = Th / kF * S, R = Wb / 2, Wm = Math.max(Wh, Wb);
     // contour : haut de manche qui se prolonge (fondu), bas = ouverture de manche légèrement arrondie (tube vu de face)
     var cb = 1.1 * S, sleeve = [[-Wh / 2, -H], [Wh / 2, -H], [Wb / 2, 0]], k2;
     for (k2 = 1; k2 < 16; k2++) { var t2 = k2 / 16; sleeve.push([Wb / 2 - Wb * t2, cb * Math.sin(Math.PI * t2)]); }
@@ -77,8 +77,8 @@
     g.push('<path d="' + path(shp) + '" fill="' + C.ombre + '" opacity=".45"/>');
     g.push('<path d="' + path(PP) + '" fill="' + C.piece + '" stroke="' + C.ombre + '" stroke-opacity=".55"/>');
     g.push('<path d="' + path(QQ) + '" fill="none" stroke="' + C.fil + '" stroke-width="1.4" stroke-dasharray="5 3.5" stroke-linejoin="round"/>');
-    var bx = L - Math.min(1.5, o.L * 0.15) * S - (o.forme === 'biseautee' ? (o.biseau || 0.25) * L * (1 - (o.pointe || 0)) * 0.6 : 0);
-    var hb = (o.lD + (o.lF - o.lD) * bx / L) / 2, br = 0.75 * S, B = pr([bx, 0]);
+    var bx = L - Math.min(2, o.L * 0.2) * S;
+    var hb = (o.lD + (o.lF - o.lD) * bx / L) / 2, br = 1.1 * S, B = pr([bx, 0]);
     var rx = courte ? br : br * Math.max(0.3, B[2]), ry = courte ? br * Math.max(0.3, B[2]) : br;
     if (courte) { rx = br * Math.max(0.3, pr([bx, 0])[2]); ry = br; }
     g.push('<ellipse cx="' + f(B[0] - 1.5) + '" cy="' + f(B[1] + 2) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + C.ombre + '" opacity=".45"/>');

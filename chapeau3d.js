@@ -232,6 +232,15 @@
     var minx = Math.min.apply(null, all.map(function (p) { return p.x; })) - 2, maxx = Math.max.apply(null, all.map(function (p) { return p.x; })) + 2;
     var miny = Math.min.apply(null, all.map(function (p) { return p.y; })) - 2, maxy = 27;
     minx = Math.min(minx, -maxx); maxx = Math.max(maxx, -minx);
+    if (P.petales && o.noms) {                                      // schéma : noms du bouton et du bandeau, repérés par un trait
+      var pb = proj([cx, 0, P.H + P.dome + 0.35]), nj2 = surf[0].length - 1, pf = null;
+      surf.forEach(function (row) { var q = proj(row[nj2]); if (!pf || q.y > pf.y) pf = q; });
+      var lx = maxx + 1;
+      [[pb, o.noms[0], pb.y - 0.6], [pf, o.noms[1], pf.y + 0.4]].forEach(function (n) {
+        out.push('<circle cx="' + n[0].x.toFixed(2) + '" cy="' + n[0].y.toFixed(2) + '" r=".4" fill="' + ink + '"/><polyline points="' + n[0].x.toFixed(2) + ',' + n[0].y.toFixed(2) + ' ' + (lx - 0.4).toFixed(2) + ',' + n[2].toFixed(2) + '" fill="none" stroke="' + ink + '" stroke-width=".12"/>' +
+          '<text x="' + lx.toFixed(2) + '" y="' + (n[2] + 0.45).toFixed(2) + '" font-size="1.3" font-weight="600" fill="' + ink + '">' + n[1] + '</text>'); });
+      maxx += 11; minx = Math.min(minx, -(maxx - 11));
+    }
     sv.setAttribute('viewBox', [minx, miny, maxx - minx, maxy - miny].map(function (v) { return v.toFixed(1); }).join(' '));
     sv.innerHTML = out.join('');
     EL = EL0; AZ = AZ0;

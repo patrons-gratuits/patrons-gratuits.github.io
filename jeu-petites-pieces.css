@@ -1,0 +1,26 @@
+#jeu-pp{margin:14px 0 20px;padding:12px;border:1px solid var(--bd,#ddd6c8);border-radius:10px;background:var(--card,#fff)}
+#jeu-pp .jeu-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:8px}
+#jeu-pp .jeu-pills{display:flex}
+#jeu-pp .jeu-pills button{font:inherit;font-size:.95rem;font-weight:600;padding:7px 14px;border:1px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer;width:auto;margin:0;border-radius:0}
+#jeu-pp .jeu-pills button+button{border-left:0}
+#jeu-pp .jeu-pills button:first-child{border-radius:999px 0 0 999px}
+#jeu-pp .jeu-pills button:last-child{border-radius:0 999px 999px 0}
+#jeu-pp .jeu-pills button[aria-pressed="true"]{background:var(--ac);color:#fff}
+#jeu-pp .jeu-svg{display:block;width:auto;max-width:100%;max-height:300px;height:auto;margin:0 auto}
+#jeu-pp .jeu-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+#jeu-pp .jeu-ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:10px}
+#jeu-pp .jeu-sl{display:flex;flex-direction:column;font-size:.95em}
+#jeu-pp .jeu-sl[hidden]{display:none}
+#jeu-pp .jeu-t{font-weight:600}
+#jeu-pp .jeu-r{display:flex;align-items:center;gap:8px}
+#jeu-pp .jeu-r input{flex:1;margin:0}
+#jeu-pp .jeu-r small{color:var(--mut,#666);min-width:4.5em}
+#jeu-pp .jeu-r small:last-child{text-align:right}
+@media(max-width:600px){#jeu-pp .jeu-ctl{grid-template-columns:1fr}}
+/* note 43 */
+#jeu-pp .jeu-stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+#jeu-pp .jeu-v{display:flex;flex-direction:column;align-items:center;gap:6px;align-self:stretch;min-height:200px}
+#jeu-pp .jeu-v input{writing-mode:vertical-lr;direction:rtl;flex:1;width:28px;min-height:140px;margin:0}
+#jeu-pp .jeu-v small{color:var(--mut,#666);font-size:.85em}
+#jeu-pp .jeu-narrow{grid-template-columns:1fr;max-width:520px;margin:10px auto 0}
+@media(max-width:600px){#jeu-pp .jeu-pills{flex-wrap:wrap;justify-content:center;gap:4px}#jeu-pp .jeu-pills button{padding:7px 12px;font-size:.9rem;border-radius:999px!important;border:1px solid var(--ac)!important}}

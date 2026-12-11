@@ -1,0 +1,6 @@
+#bob-coupe-dyn{margin:12px 0 18px}
+#bob-coupe-dyn .bcd-s{width:100%;height:auto;display:block;background:#fff;border-radius:8px}
+#bob-coupe-dyn .bcd-f{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:8px}
+#bob-coupe-dyn label{display:flex;flex-direction:column;font-size:.95em}
+#bob-coupe-dyn output{font-weight:600}
+@media(max-width:600px){#bob-coupe-dyn .bcd-f{grid-template-columns:1fr}}

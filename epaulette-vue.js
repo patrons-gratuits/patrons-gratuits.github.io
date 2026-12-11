@@ -65,12 +65,15 @@
     g.push('<path d="' + path(P) + '" transform="translate(3,4)" fill="' + C.ombre + '" opacity=".45"/>');
     g.push('<path d="' + path(P) + '" fill="' + C.piece + '" stroke="' + C.ombre + '" stroke-opacity=".55"/>');
     if (o.forme === 'double') {
-      g.push('<path d="' + path(Q.slice(2).concat([Q[0], Q[1]]), false) + '" fill="none" stroke="' + C.fil + '" stroke-width="1.4" stroke-dasharray="5 3.5"/>');
+      /* surpiqûres : ouvertes côté épaule (jusqu'au bout de la pièce), rien autour du pli (note 43) */
+      var qh = function (x) { return o.lE * S / 2 + (o.lC * S / 2 - o.lE * S / 2) * x / L - 0.4 * S; }, xe = L - 2 * S;
+      g.push('<path d="M0,' + f(-qh(0)) + ' L' + f(xe) + ',' + f(-qh(xe)) + ' M0,' + f(qh(0)) + ' L' + f(xe) + ',' + f(qh(xe)) + '" fill="none" stroke="' + C.fil + '" stroke-width="1.4" stroke-dasharray="5 3.5"/>');
       g.push('<line x1="' + f(L - 1.5) + '" y1="' + f(P[1][1] + 1) + '" x2="' + f(L - 1.5) + '" y2="' + f(P[2][1] - 1) + '" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>');
     } else {
-      g.push('<path d="' + path(Q) + '" fill="none" stroke="' + C.fil + '" stroke-width="1.4" stroke-dasharray="5 3.5" stroke-linejoin="round"/>');
+      var Q2 = Q.map(function (p) { return p.slice(); }); Q2[0][0] = 0; Q2[Q2.length - 1][0] = 0;   /* ouverte côté épaule, jusqu'au bout de la pièce, sans ligne en travers */
+      g.push('<path d="' + path(Q2, false) + '" fill="none" stroke="' + C.fil + '" stroke-width="1.4" stroke-dasharray="5 3.5" stroke-linejoin="round"/>');
     }
-    var bx = L - Math.min(1.6, o.L * 0.15) * S - (o.forme === 'biseautee' ? (o.biseau || 0.3) * L * 0.35 : 0), br = 0.75 * S;
+    var bx = L - Math.min(2.4, o.L * 0.2) * S, br = 1.1 * S;   /* bouton de taille fixe */
     g.push('<circle cx="' + f(bx + 1.5) + '" cy="2" r="' + f(br) + '" fill="' + C.ombre + '" opacity=".45"/>');
     g.push('<circle cx="' + f(bx) + '" cy="0" r="' + f(br) + '" fill="#d9c7a4" stroke="#6b5a3e"/>');
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { g.push('<circle cx="' + f(bx + q[0] * br * 0.3) + '" cy="' + f(q[1] * br * 0.3) + '" r="' + f(br * 0.17) + '" fill="#6b5a3e"/>'); });

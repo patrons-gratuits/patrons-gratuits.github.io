@@ -203,3 +203,18 @@ body.th p.cq-cap,body.th p.wz-count,body.th .wz-count,body.th .cq-cap{font-size:
 .photo-row .photo-close{background:transparent;color:var(--ac)}
 .wz-back{margin:.2em 0 .8em;font-size:.95rem}
 .wz-smmod{margin-left:.5em;font-size:.88rem;white-space:nowrap}
+/* note 43 : description + renvoi vers le guide Style = un seul bloc (jamais en colonnes séparées) */
+body.th .desc{display:block;column-count:1;columns:auto;margin:0}
+body.th .desc>p{margin:0 0 .6em}
+body.th .desc>p:last-child{margin-bottom:0}
+body.th .intro-ph>.desc{flex:1 1 auto;min-width:0}
+/* note 43 : un seul dessin en pleine largeur (sans grille, téléphone compris) */
+.onefig{display:block;margin:1rem 0;padding:0;width:100%}
+.onefig img{display:block;width:100%;max-width:100%;height:auto}
+/* note 43 : réglages propres à une forme = curseurs sous le bouton radio de la forme */
+.pc-opts{margin:0 0 .5em 1.7em}
+.pc-opts .fld.shp{margin:.2em 0 .4em}
+.fld.shp .row.sl{display:flex;align-items:center;gap:8px}
+.fld.shp .row.sl input[type=range]{flex:1;min-width:0}
+.fld.shp .row.sl small{color:var(--mut,#666);white-space:nowrap}
+.h1sub{margin:-.2em 0 .4em;font-style:italic;color:var(--mut,#5b6775)}

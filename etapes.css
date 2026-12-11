@@ -210,8 +210,9 @@ input[type=number],input.uin{scroll-margin-top:72px}
 .stp-row .stp-m{order:1}.stp-row input[type=number],.stp-row input.uin{order:2;-moz-appearance:textfield;appearance:textfield}.stp-row .u{order:3}.stp-row .stp-p{order:4}   /* [–] [champ] unité [+] */
 .stp-row input[type=number]::-webkit-inner-spin-button,.stp-row input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 /* mesures en accordéons : le bandeau « 2. Ajusté » attire l'œil (rose tant que les 4 mesures ne sont pas vérifiées) */
-body.th details.wz-acc.wz-b2:not(.wz-ok){background:#f7e1ea;border:2px solid #a8456f}
-body.th details.wz-acc.wz-b2:not(.wz-ok)>summary{color:#8e3560;font-weight:700}
+/* note 42 : plus de rose ; style standard des autres blocs, titre en gras dans la couleur d'accent et trait épais à gauche, tant que les mesures ne sont pas vérifiées */
+body.th details.wz-acc.wz-b2:not(.wz-ok){border-left:5px solid var(--ac,#3d6f81)}
+body.th details.wz-acc.wz-b2:not(.wz-ok)>summary{color:var(--ac,#3d6f81);font-weight:700}
 body.th details.wz-acc.wz-b2 .wz-tick{color:var(--ac,#3d6f81);font-weight:700}
 body.th details.wz-acc>.wz-stdrow{margin-top:.2em}
 body.th .stp-row input[type=number],body.th .stp-row input.uin{flex:1 1 auto;width:auto!important;max-width:150px;min-width:4em}
