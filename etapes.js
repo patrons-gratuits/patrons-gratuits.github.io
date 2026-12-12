@@ -22,8 +22,8 @@
     pinceSupp: { back: 'Waist dart (back)', front: 'Waist dart (front)', side: 'Side dart', bust: 'Bust dart' }, pinceOut: 'removed (under 1 cm)',
     recapStd: function (sz, st, n, lv) { return 'Pattern based on size ' + sz + ', ' + st + ' height, with ' + (n ? n + ' personal measurement' + (n > 1 ? 's' : '') : 'no personal measurement') + ': ' + ['ready-to-wear', 'fitted', 'made to measure'][lv] + '.'; },
     stdAfter: 'Choose your size and height to pre-fill your measurements, then correct any you wish. The pattern updates with every change.',
-    introLv: function (a, b, k) { var w = k === 'robe' ? 'dress' : k === 'berm' ? 'shorts' : 'jacket'; return '<ul class="wz-lv"><li><b>Ready-to-wear:</b> choose your size and height, that\u2019s all.</li><li><b>Fitted:</b> ' + a + ' key measurements fit the ' + w + ' to your figure.</li><li><b>Made to measure:</b> the other ' + b + ' make it truly made to measure.</li></ul>'; },
-    introTape: 'A tape measure and about 10 minutes; help from another person is a plus. Take your measurements in underwear or very thin clothing, with the tape flat against the body, not tight.', introBra: 'For bust measurements, wear a bra.'
+    introLv: function (a, b, k) { var w = k === 'robe' ? 'dress' : k === 'berm' ? 'shorts' : 'jacket'; return '<p class="wz-lvh"><b>3 possible levels:</b></p><ul class="wz-lv"><li><b>Ready-to-wear:</b> choose your size and height, that\u2019s all.</li><li><b>Fitted:</b> ' + a + ' key measurements fit the ' + w + ' to your figure.</li><li><b>Made to measure:</b> the other ' + b + ' for true made-to-measure.</li></ul>'; },
+    introTape: '<b>Each measurement has a diagram.</b><br>A tape measure and about 10 minutes; help from another person is a plus. Measure in underwear or very thin clothing, with the tape flat against the body, not tight.', introBra: 'Bra on for bust measurements.'
   } : {
     prev: 'Précédent', next: 'Suivant', start: 'Commencer', see: 'Voir le récapitulatif', toPrint: 'Suivant : l’impression', back: 'Retour au récapitulatif',
     intro: 'Avant de commencer', recap: 'Récapitulatif', adv: 'Réglages avancés (facultatif)', advB: 'Réglages avancés : longueur et aisances (facultatif)', advLead: 'Rarement modifiés : vous pouvez passer directement à la suite.', advIntro: 'Valeurs calculées d’après vos mesures. Vous pouvez les modifier ci-dessous.', lenCalc: 'Calculée d’après vos mesures', lenAdj: 'Ajustement (+ / −)', lenFinal: 'Longueur finale', lenAdjSuffix: ' : ajustement', prop: 'Proposée', yours: 'Votre valeur',
@@ -42,8 +42,8 @@
     pinceSupp: { back: 'Pince de taille (dos)', front: 'Pince de taille (devant)', side: 'Pince de côté', bust: 'Pince de poitrine' }, pinceOut: 'supprimée (moins de 1 cm)',
     recapStd: function (sz, st, n, lv) { return 'Patron établi à partir de la taille ' + sz + ', stature ' + st + ', ' + (n ? 'avec ' + n + ' mesure' + (n > 1 ? 's' : '') + ' personnalisée' + (n > 1 ? 's' : '') : 'sans mesure personnalisée') + ' : ' + ['prêt-à-porter', 'ajusté', 'sur-mesure'][lv] + '.'; },
     stdAfter: 'Choisissez votre taille et votre stature pour préremplir vos mesures, puis corrigez celles que vous souhaitez. Le patron se modifie à chaque réglage.',
-    introLv: function (a, b, k) { var w = k === 'robe' ? 'la robe' : k === 'berm' ? 'le bermuda' : 'la veste', f = k === 'robe' ? 'une robe' : k === 'berm' ? 'un bermuda' : 'une veste'; return '<ul class="wz-lv"><li><b>Prêt-à-porter :</b> choisissez votre taille et votre stature, c\u2019est tout.</li><li><b>Ajusté :</b> ' + a + ' mesures à vérifier en priorité ajustent ' + w + ' à votre silhouette.</li><li><b>Sur-mesure :</b> les ' + b + ' autres en font ' + f + ' vraiment sur mesure.</li></ul>'; },
-    introTape: 'Un mètre ruban et environ 10 minutes ; l’aide d’une autre personne est un plus. Prenez vos mesures en sous-vêtements ou avec des vêtements très fins, le mètre ruban à plat contre le corps, sans serrer.', introBra: 'Pour les mesures de poitrine, portez un soutien-gorge.'
+    introLv: function (a, b, k) { var w = k === 'robe' ? 'la robe' : k === 'berm' ? 'le bermuda' : 'la veste', f = k === 'robe' ? 'une robe' : k === 'berm' ? 'un bermuda' : 'une veste'; return '<p class="wz-lvh"><b>3 niveaux possibles :</b></p><ul class="wz-lv"><li><b>Prêt-à-porter :</b> choisissez votre taille et votre stature, c\u2019est tout.</li><li><b>Ajusté :</b> ' + a + ' mesures à vérifier en priorité ajustent ' + w + ' à votre silhouette.</li><li><b>Sur-mesure :</b> ' + b + ' autres pour un vrai sur-mesure.</li></ul>'; },
+    introTape: '<b>Un schéma illustre chaque mesure.</b><br>Un mètre ruban et environ 10 minutes ; l’aide d’une autre personne est un plus. Mesures en sous-vêtements ou vêtements très fins, le mètre ruban à plat contre le corps, sans serrer.', introBra: 'Soutien-gorge pour les mesures de poitrine.'
   };
   var $ = function (id) { return document.getElementById(id); };
   var C = window.WZ_CFG;
@@ -195,13 +195,6 @@
   var pth = document.body.getAttribute('data-modele') || location.pathname, gk = /robe/.test(pth) ? 'robe' : /bermuda/.test(pth) ? 'berm' : 'veste';
   var bust = STD && /femme/.test(STD.genre) && C.measures.some(function (id) { return /poitrine|bust/i.test(labelText(id)); });   /* soutien-gorge : seulement si le vêtement femme a une mesure de poitrine */
   s0.insertAdjacentHTML('beforeend', (STD ? L.introLv(STD.prio.length, C.measures.length - STD.prio.length, gk) + '<p>' + L.introTape + (STD.tapeExtra || '') + '</p>' + (bust ? '<p>' + L.introBra + '</p>' : '') : C.intro.lead + ul + C.intro.after) + (UI ? '' : '<div class="wz-resume" hidden></div>'));
-  /* renvoi vers l'onglet Mesures : affiché seulement à l'étape Mesures, au-dessus des champs */
-  var mlinkHTML = '';
-  (function () {
-    var mp = document.querySelector('.tabs a[href*="mesures"]'); if (!mp) return;
-    var href = mp.getAttribute('href');
-    mlinkHTML = ('<p class="wz-mlink">' + (EN ? 'To take your measurements correctly, see the <a href="' + href + '">Measurements</a> tab.' : 'Pour bien prendre vos mesures, consultez l’onglet <a href="' + href + '">Mesures</a>.') + '</p>');
-  })();
   if (UI) sS.insertAdjacentHTML('beforeend', '<div class="wz-resume" hidden></div>');
 
   /* mesures */
@@ -212,7 +205,8 @@
     var GK = T.kind || STD.genre, EQ = (window.TAILLES_STD.equivalences || {})[STD.genre] || {};
     var sizeLabel = function (z) { var q = EN && EQ[z]; if (!q) return z; return GK === 'homme' ? z + ' (UK/US ' + q.UK_US_poitrine_pouces + ')' : z + ' (UK ' + q.UK + ' · US ' + q.US + ')'; };
     var statLabel = function (k) { var nm = (EN && GK === 'homme' && k === 'petite') ? L.stat.short : L.stat[k]; return nm + ' (' + T.statures[k] + ' cm)'; };
-    var h = '<details class="wz-blk wz-adv wz-acc wz-b1" open><summary>' + L.b1 + '</summary><div class="wz-stdrow"><label for="wz-size">' + L.sizeL + '</label><select id="wz-size"><option value="">' + L.pick + '</option>' + sizes.map(function (z) { return '<option value="' + z + '">' + sizeLabel(z) + '</option>'; }).join('') + '</select>' +
+    var chartHref = (/bermuda/.test(STD.genre) ? 'bermuda-mesures.html' : 'saharienne-mesures.html') + '#' + (EN ? (/femme/.test(STD.genre) ? 'size-chart-women' : 'size-chart-men') : (/femme/.test(STD.genre) ? 'tailles-femme' : 'tailles-homme'));
+    var h = '<details class="wz-blk wz-adv wz-acc wz-b1" open><summary>' + L.b1 + '</summary><p class="wz-stdsee">' + (EN ? 'See the <a href="' + chartHref + '">size chart</a>.' : 'Voir le <a href="' + chartHref + '">tableau des tailles</a>.') + '</p><div class="wz-stdrow"><label for="wz-size">' + L.sizeL + '</label><select id="wz-size"><option value="">' + L.pick + '</option>' + sizes.map(function (z) { return '<option value="' + z + '">' + sizeLabel(z) + '</option>'; }).join('') + '</select>' +
       '<label for="wz-stat">' + L.statL + '</label><select id="wz-stat"><option value="">' + L.pick + '</option>' + statKeys.map(function (k) { return '<option value="' + k + '">' + statLabel(k) + '</option>'; }).join('') + '</select></div>' +
       '<p class="wz-stdmsg" id="wz-stdmsg" role="status" aria-live="polite"></p></details>';
     s.insertAdjacentHTML('beforeend', h);
@@ -325,6 +319,31 @@
     wrap.appendChild(side); s.appendChild(wrap);
   });
 
+  /* réglages préremplis repliés (note 46) : libellé + « ✎ modifier » ; un clic ouvre le champ avec ses boutons − et + ; la pince de taille affiche son état en mots */
+  var colUpd = [];
+  function collapseFld(f, id, nm) {
+    if (!f || f.classList.contains('wz-colf')) return;
+    var inp = f.querySelector('input[type=number]'), err = f.querySelector('.err');
+    var cl = document.createElement('p'); cl.className = 'wz-cl';
+    var nmS = document.createElement('span'); nmS.className = 'wz-cln'; nmS.textContent = String(nm).replace(/\s*\([^)]*\)\s*$/, '').trim();
+    var stS = document.createElement('span'); stS.className = 'wz-cls';
+    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'wz-edit'; bt.setAttribute('aria-expanded', 'false'); bt.textContent = EN ? '✎ edit' : '✎ modifier';
+    cl.appendChild(nmS); cl.appendChild(stS); cl.appendChild(document.createTextNode(' ')); cl.appendChild(bt);
+    f.classList.add('wz-colf', 'wz-col'); f.insertBefore(cl, f.firstChild);
+    function open() { f.classList.remove('wz-col'); bt.setAttribute('aria-expanded', 'true'); var i = f.querySelector('input:not([type=hidden])'); var t = inp && inp.offsetParent ? inp : f.querySelector('input.uin'); try { (t && t.offsetParent ? t : inp).focus({ preventScroll: true }); } catch (e) {} }
+    cl.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    function upd() {
+      if (id === 'P_ReductionPinceTaille' && inp) {
+        var v = parseFloat(String(inp.value).replace(',', '.'));
+        var w = !isFinite(v) ? '' : v <= 0 ? (EN ? 'fitted' : 'cintrée') : v >= 1 ? (EN ? 'straight' : 'droite') : (EN ? 'slightly fitted' : 'légèrement cintrée');
+        stS.textContent = w ? (EN ? ': ' : ' : ') + w : '';
+      }
+      if (err && err.textContent.trim()) f.classList.remove('wz-col');
+    }
+    colUpd.push(upd); upd();
+    if (inp) ['input', 'change'].forEach(function (ev) { inp.addEventListener(ev, upd); });
+  }
+
   /* modèle */
   var sM = null;
   if (C.model) {
@@ -332,7 +351,7 @@
     sM.insertAdjacentHTML('beforeend', '<p>' + C.model.text + '</p>');
     C.model.nodes.forEach(function (t) {
       if (t && typeof t === 'object') { sM.insertAdjacentHTML('beforeend', '<h3>' + t.h3 + '</h3>'); return; }
-      var n = nodeOf(t); if (n) sM.appendChild(n);
+      var n = nodeOf(t); if (n) { sM.appendChild(n); if (/^[A-Za-z]/.test(t) && n.classList.contains('fld')) { var lb = n.querySelector('label'), lc = lb ? lb.cloneNode(true) : null; if (lc) lc.querySelectorAll('small,.hint').forEach(function (x) { x.remove(); }); collapseFld(n, t, lc ? lc.textContent.replace(/\s+/g, ' ').trim() : labelText(t)); } }
     });
   }
 
@@ -394,13 +413,13 @@
     if (mStep) {
       bA = document.createElement('details'); bA.className = 'wz-blk wz-adv wz-acc wz-b4';
       bA.innerHTML = '<summary>' + L.advB + '</summary><p class="wz-advintro">' + L.advIntro + '</p>';
-      C.aisances.forEach(function (id) { var a = advField(id); if (a) bA.appendChild(a); });
+      C.aisances.forEach(function (id) { var a = advField(id); if (a) { bA.appendChild(a); if (C.len && C.len.kind === 'bea') collapseFld(a, id, a.querySelector('.wz-advn').textContent); } });
       mStep.appendChild(bA);
       bA.addEventListener('toggle', function () { if (bA.open) updAdv(); });
     } else {
       sA = step('avance', L.adv, L.adv, 'adv');
       sA.insertAdjacentHTML('beforeend', '<p class="wz-advintro">' + L.advIntro + '</p>');
-      C.aisances.forEach(function (id) { var a = advField(id); if (a) sA.appendChild(a); });
+      C.aisances.forEach(function (id) { var a = advField(id); if (a) { sA.appendChild(a); if (C.len && C.len.kind === 'bea') collapseFld(a, id, a.querySelector('.wz-advn').textContent); } });
     }
   }
   /* pour la fiche récapitulative : longueur calculée / ajustement / longueur finale (null si la page n'a pas ce réglage) */
@@ -451,7 +470,6 @@
   form.appendChild(top); form.appendChild(stage); form.appendChild(nav); form.appendChild(priv);
   if (cbx && !document.body.contains(cbx)) form.appendChild(cbx);   /* case cachée « pièce d’épaule » (pages femme et robe) : elle était retirée avec le reste du formulaire */
 
-  if (mlinkHTML) { var sMes = steps.filter(function (x) { return x.dataset.kind === 'mes'; })[0]; if (sMes && sMes.firstElementChild) sMes.firstElementChild.insertAdjacentHTML('afterend', mlinkHTML); }
   var iR = steps.length - 1, iA = iR - 1, iM = C.model ? (sA ? iR - 2 : iR - 1) : iR - 3;
 
   /* --- navigation --- */
@@ -473,6 +491,7 @@
     returnTo = opts && opts.from !== undefined ? opts.from : -1;
     cur = n;
     steps.forEach(function (s, i) { s.classList.toggle('on', i === n); });
+    colUpd.forEach(function (f) { f(); });
     document.documentElement.setAttribute('data-wz-step', steps[n].dataset.k);
     priv.hidden = n !== 0;
     document.documentElement.classList.toggle('wz-first', n === 0);
