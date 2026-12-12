@@ -144,7 +144,7 @@
     var fab = o.fabric || css(sv, '--fabric', '#c1846c'), ink = css(sv, '--ink', '#3b2f22'), head = css(sv, '--head', '#2f3236');
     var NA = o.rapide ? 48 : (P.petales ? 96 : 72), faces = [], out = [], i, j;   // rapide : pendant la rotation
     var cx = -P.d;                                            // la tête est centrée sous l'ouverture : le disque se décale de -d
-    var surf = [], band = [], rr = P.arrondi ? Math.min(P.H * 0.75, 3.6, (P.R - P.r) * 0.42) : Math.min(P.H * 0.45, 2.6, (P.R - P.r) * 0.3);   // rayon de l'arrondi du bord (arrondi : bord plus rond)
+    var surf = [], band = [], zOuv = [], rr = P.arrondi ? Math.min(P.H * 0.75, 3.6, (P.R - P.r) * 0.42) : Math.min(P.H * 0.45, 2.6, (P.R - P.r) * 0.3);   // rayon de l'arrondi du bord (arrondi : bord plus rond)
     for (i = 0; i < NA; i++) {
       var t = 2 * Math.PI * i / NA, c = Math.cos(t), s2 = Math.sin(t), a = [], e = [];
       var rx = cx + P.R * c, ry = P.R * s2, ex = Math.hypot(rx, ry), tomb = (P.tombe || 0.6) * Math.max(0, ex - P.R);   // le côté long tombe
@@ -157,10 +157,11 @@
       // 3. dessous : part à l'horizontale sous l'arrondi et arrive à la verticale sur l'ouverture (pas d'arête)
       var last = a[a.length - 1], z0 = last[2], ox = P.r * c, oy = P.r * s2;
       for (j = 1; j <= 10; j++) { var w = j / 10, q = 1 - w;
-        var bw = w * w * (3 - 2 * w), bz = q * q * q * z0 + 3 * q * q * w * (z0 * 0.75) + 3 * q * w * w * (z0 * 0.2);
+        var bw = w * w * (3 - 2 * w), bz = o.bandeauInterne ? z0 : q * q * q * z0 + 3 * q * q * w * (z0 * 0.75) + 3 * q * w * w * (z0 * 0.2);   // béret basque : le dessous reste à plat jusqu'à l'ouverture, sans paroi verticale
         a.push([last[0] + (ox - last[0]) * bw, last[1] + (oy - last[1]) * bw, bz]); }
+      zOuv.push(z0);
       // 4. bandeau, dans le prolongement
-      for (j = 1; j <= 2; j++) a.push([ox * 0.995, oy * 0.995, -P.Hb * j / 2]);
+      if (!o.bandeauInterne) for (j = 1; j <= 2; j++) a.push([ox * 0.995, oy * 0.995, -P.Hb * j / 2]);   // béret basque : le bandeau est tourné vers l'intérieur, donc invisible
       surf.push(a);
     }
     mesh(surf, fab, fab, faces, [cx * 0.5, 0, P.H * 0.3]);
@@ -174,7 +175,7 @@
     });
     faces.sort(function (a, b) { return b.d - a.d; });
     function poly(S, fill) { out.push('<polygon points="' + S.map(function (p) { return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' ') + '" fill="' + fill + '" stroke="' + fill + '" stroke-width=".08"/>'); }
-    var hz = -P.Hb;                                             // la tête commence sous le bandeau
+    var hz = o.bandeauInterne ? zOuv.reduce(function (u, v) { return u + v; }, 0) / zOuv.length : -P.Hb;   // la tête commence sous le bandeau ; béret basque : le bord de la galette repose directement sur la tête
     out.push('<ellipse cx="0" cy="' + (24 - hz).toFixed(1) + '" rx="' + (P.R * 0.8).toFixed(1) + '" ry="1.6" fill="' + ink + '" opacity=".12"/>');
     var loin = faces.filter(function (f) { return f.d > 0 && !f.ext; }), pres = faces.filter(function (f) { return !(f.d > 0 && !f.ext); });
     loin.forEach(function (f) { poly(f.pts, f.fill); });

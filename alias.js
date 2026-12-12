@@ -150,7 +150,13 @@
     refreshTitle: function () {
       var h = document.querySelector('h1'); if (!h || !h.closest('main')) return;
       if (!h.dataset.base) h.dataset.base = h.textContent.replace(/\s+/g, ' ').trim();
-      var n = name(); h.textContent = A.fullName() + (n ? T.forP + n : '');
+      h.textContent = A.fullName();   /* note 52 : le nom n'est plus dans le titre, il figure dans la ligne « Pour : … (changer) » */
+    },
+    /* ligne « Pour : Moi (changer) » (chapeaux : en tête de la première étape de mesure) ; onChg() ramène à l'écran « Pour qui ? » */
+    forLine: function (onChg) {
+      var w = mk('div', 'al-wrap'), p = mk('p', 'al-for'); w.appendChild(p);
+      w.upd = function () { var c = cur(); p.hidden = !c; p.innerHTML = ''; if (c) { p.innerHTML = esc(T.forL) + ' <b>' + esc(c.name) + '</b> '; var cb = mk('button', 'al-chg'); cb.type = 'button'; cb.textContent = T.chg; cb.addEventListener('click', onChg); p.appendChild(cb); } };
+      w.upd(); return w;
     },
     recv: function () { return RECV; },
     panel: panel

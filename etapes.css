@@ -211,7 +211,7 @@ input[type=number],input.uin{scroll-margin-top:72px}
 .stp-row input[type=number]::-webkit-inner-spin-button,.stp-row input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 /* mesures en accordéons : le bandeau « 2. Ajusté » attire l'œil (rose tant que les 4 mesures ne sont pas vérifiées) */
 /* note 42 : plus de rose ; style standard des autres blocs, titre en gras dans la couleur d'accent et trait épais à gauche, tant que les mesures ne sont pas vérifiées */
-body.th details.wz-acc.wz-b2:not(.wz-ok){border-left:5px solid var(--ac,#3d6f81)}
+body.th details.wz-acc.wz-b2{border-left:5px solid var(--ac,#3d6f81)}
 body.th details.wz-acc.wz-b2:not(.wz-ok)>summary{color:var(--ac,#3d6f81);font-weight:700}
 body.th details.wz-acc.wz-b2 .wz-tick{color:var(--ac,#3d6f81);font-weight:700}
 body.th details.wz-acc>.wz-stdrow{margin-top:.2em}
@@ -259,3 +259,19 @@ body.th .wz-colf:not(.wz-col)>.wz-cl{display:none}
 body.th .wz-cl{margin:.5em 0;cursor:pointer}
 body.th .wz-cln{font-weight:600}
 body.th .wz-edit{width:auto;display:inline-block;margin:0 0 0 .4em;padding:.15em .7em;font:inherit;font-size:.9em;border:1px solid var(--fu,#3d6f81);border-radius:2em;background:var(--fu-soft,#eef6f8);color:var(--fu,#2f5867);cursor:pointer}
+
+body.th .wz-cl.wz-clrow{display:flex;align-items:center;justify-content:space-between;gap:.8em;margin:0;padding:.55em 0;border-bottom:1px solid var(--fu-soft,#eee)}
+body.th .wz-clt{display:flex;flex-direction:column;min-width:0}
+body.th .wz-clv{font-size:.8rem;color:var(--mut);font-weight:400;min-height:1.1em}
+body.th .wz-clv .wz-modd{color:var(--fu);font-weight:700}
+body.th .wz-clrow .wz-edit{margin:0 0 0 auto;flex:0 0 auto}
+body.th #wz-big.wz-nofig{visibility:hidden}
+
+body.th .wz-chk.wz-chk-mod{color:var(--fu);font-weight:700}
+@media(min-width:761px){
+html[data-wz-step="m0"]:has(#wz-big.wz-nofig) #sketchcard{display:block}
+html[data-wz-step="m0"] #wz-big.wz-nofig{display:none}
+html[data-wz-step="m0"]:has(#wz-big.wz-nofig) #sketchcard ~ .card.sticky,html[data-wz-step="m0"]:has(#wz-big.wz-nofig) .wz-pair > .card.sticky:not(#sketchcard){display:none}
+}
+
+body.th .wz-adv.wz-colf.wz-col{margin:0;padding-top:0;border-top:0}
