@@ -84,3 +84,5 @@ build 2026-12-13 16:00 — téléphone : espaces resserrés (titres, sections, p
 build 2026-12-13 17:00 — téléphone : repère des étapes plus grand, espaces des assistants resserrés, sous-titres h3 resserrés
 build 2026-12-13 17:30 — téléphone : bas des assistants et cartouche plus compacts
 build 2026-12-13 18:00 — note 56 : image principale (deux dessins côte à côte) sur 6 vêtements FR/EN + og:image
+build 2026-12-13 18:30 — images principales plafonnées à 520 px sur ordinateur
+build 2026-12-13 18:45 — créer : image à deux dessins sur le croquis jusqu'au premier choix (validation du titulaire ou première option), 6 vêtements FR/EN

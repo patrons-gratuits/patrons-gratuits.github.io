@@ -861,6 +861,21 @@
     if (sk && pc) {
       var pair = document.createElement('div'); pair.className = 'wz-pair'; sk.parentNode.insertBefore(pair, sk); pair.appendChild(sk); pair.appendChild(pc);
       pc.classList.add('folded');
+      /* image d'accueil (deux dessins côte à côte) : affichée sur le croquis jusqu'au premier choix de l'utilisateur */
+      var duo = document.querySelector('figure.duo-hero'), duoSeen = false;
+      try { duoSeen = !!(AL && AL.has()); } catch (er) { }
+      if (duo && !duoSeen) {
+        var dcard = document.createElement('div'); dcard.className = 'wz-duo'; dcard.appendChild(duo);
+        sk.appendChild(dcard); sk.classList.add('wz-duoon');
+        dcard.addEventListener('click', function (ev) { ev.stopPropagation(); });
+        var duoOff = function (ev) {
+          if (!ev.isTrusted || !dcard.parentNode) return;
+          var t = ev.target; if (!t || !t.closest || !t.closest('#form') || !t.closest('input,select,button,summary,label,a')) return;
+          sk.classList.remove('wz-duoon'); dcard.parentNode.removeChild(dcard);
+          document.removeEventListener('click', duoOff, true); document.removeEventListener('change', duoOff, true);
+        };
+        document.addEventListener('click', duoOff, true); document.addEventListener('change', duoOff, true);
+      }
       var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'wz-fold'; fb.textContent = L.showPcs; pc.insertAdjacentElement('afterbegin', fb);
       fb.addEventListener('click', function (ev) { ev.stopPropagation(); var f = pc.classList.toggle('folded'); fb.textContent = f ? L.showPcs : L.hidePcs; });
     }
