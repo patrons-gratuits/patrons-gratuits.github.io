@@ -862,9 +862,8 @@
       var pair = document.createElement('div'); pair.className = 'wz-pair'; sk.parentNode.insertBefore(pair, sk); pair.appendChild(sk); pair.appendChild(pc);
       pc.classList.add('folded');
       /* image d'accueil (deux dessins côte à côte) : affichée sur le croquis jusqu'au premier choix de l'utilisateur */
-      var duo = document.querySelector('figure.duo-hero'), duoSeen = false;
-      try { duoSeen = !!(AL && AL.has()); } catch (er) { }
-      if (duo && !duoSeen) {
+      var duo = document.querySelector('figure.duo-hero');
+      if (duo) {
         var dcard = document.createElement('div'); dcard.className = 'wz-duo'; dcard.appendChild(duo);
         sk.appendChild(dcard); sk.classList.add('wz-duoon');
         dcard.addEventListener('click', function (ev) { ev.stopPropagation(); });

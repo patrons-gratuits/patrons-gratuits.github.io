@@ -86,3 +86,5 @@ build 2026-12-13 17:30 — téléphone : bas des assistants et cartouche plus co
 build 2026-12-13 18:00 — note 56 : image principale (deux dessins côte à côte) sur 6 vêtements FR/EN + og:image
 build 2026-12-13 18:30 — images principales plafonnées à 520 px sur ordinateur
 build 2026-12-13 18:45 — créer : image à deux dessins sur le croquis jusqu'au premier choix (validation du titulaire ou première option), 6 vêtements FR/EN
+build 2026-12-13 18:30 — créer : image à deux dessins toujours affichée à l'arrivée, même avec un profil enregistré
+build 2026-12-13 20:20 — note 57 : cadre compact à l'arrivée (image + légende), image chargée immédiatement (fetchpriority high)
