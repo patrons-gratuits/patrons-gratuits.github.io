@@ -45,8 +45,8 @@ body.th #sketchcard .cq-leg{font-size:.7rem}
 .wz-pair{display:contents}
 .wz-fold{display:none}
 @media(max-width:760px){
- .card.wz-pv .wz-fold{display:block;width:100%;margin:0 0 .3rem;padding:.4rem;font-size:.85rem}
- .card.wz-pv.folded .wz-fold{margin:0}
+ .card.wz-pv.folded{display:none}
+ html[data-wz-step="recap"] .card.wz-pv.folded{display:block}
  .card.wz-pv.folded svg,.card.wz-pv.folded .wz-pvhint{display:none}
  html[data-wz-step="recap"] .card.wz-pv.folded svg{display:block}
  html[data-wz-step="recap"] .card.wz-pv .wz-fold{display:none}

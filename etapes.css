@@ -275,3 +275,25 @@ html[data-wz-step="m0"]:has(#wz-big.wz-nofig) #sketchcard ~ .card.sticky,html[da
 }
 
 body.th .wz-adv.wz-colf.wz-col{margin:0;padding-top:0;border-top:0}
+
+/* Téléphone : assistants — repère des étapes plus grand, espaces resserrés */
+@media(max-width:760px){
+body.th .wz-top{margin-bottom:8px}
+body.th .wz-trk{font-size:min(1.05rem,4.7cqw)!important}
+body.th #form .wz-step>h2{margin-top:6px;margin-bottom:6px;padding-bottom:3px}
+body.th #form .wz-step>p{margin-top:8px;margin-bottom:8px}
+body.th #form .wz-step>.units-line{margin-top:4px;margin-bottom:8px}
+body.th #form .wz-step>p.wz-lvh{margin-top:6px;margin-bottom:2px}
+body.th #form .wz-step>ul.wz-lv{margin-top:6px;margin-bottom:6px}
+body.th #form .wz-step>details.wz-acc{margin-top:6px;margin-bottom:6px}
+body.th .wz-nav{margin-top:10px}
+}
+
+/* Téléphone : assistants — bas de page et cartouche plus compacts */
+@media(max-width:760px){
+body.th main:has(#form)>p,body.th main:has(#form)>.form~p{margin-top:8px;margin-bottom:8px}
+body.th .wz-priv{margin-top:6px}
+body.th footer{padding-top:8px;padding-bottom:12px}
+body.th .form{padding-top:10px;padding-bottom:10px}
+body.th .wz-nav{margin-bottom:2px}
+}

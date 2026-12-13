@@ -8,9 +8,13 @@
     var cta = root && document.getElementById(root.dataset.cta);
     var seg = root && root.querySelector('.mc-ctl .mc-seg');
     if (!root || !txt || !cta || !seg || txt.dataset.gen) return; txt.dataset.gen = 1;
-    var lab = seg.querySelector('.mc-lab'); if (lab) lab.textContent = /^en/i.test(document.documentElement.lang || '') ? 'Jacket for' : 'Saharienne pour';
-    seg.style.cssText = 'align-items:flex-start;margin:18px 0 18px';
-    txt.insertBefore(seg, cta);
+    /* note 54 : un seul cadre pour les choix (Homme/Femme sans intitulé ; Manches + Cartouchière côte à côte ; Rabats), sous le titre ; le dessin reste seul à droite */
+    var lab = seg.querySelector('.mc-lab'); if (lab) lab.remove();
+    var ctl = root.querySelector('.mc-ctl'), others = Array.prototype.filter.call(ctl.querySelectorAll('.mc-seg'), function (x) { return x !== seg; });
+    var frame = document.createElement('div'); frame.className = 'mc-frame';
+    var pair = document.createElement('div'); pair.className = 'mc-pair';
+    frame.appendChild(seg); pair.appendChild(others[0]); pair.appendChild(others[1]); frame.appendChild(pair); frame.appendChild(others[2]);
+    ctl.remove(); txt.insertBefore(frame, cta);
     function fix() {
       var f = seg.querySelector('button[data-v="f"]').getAttribute('aria-pressed') === 'true';
       if (!f) return;

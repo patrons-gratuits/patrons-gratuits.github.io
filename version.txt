@@ -77,3 +77,9 @@ build 2026-12-12 16:10 — note 50 : une seule section ouverte, trois états des
 build 2026-12-12 17:00 — note 51 : Le modèle en lignes (valeur + ✎ modifier à droite, une seule ouverte), retour au dessin du vêtement sans mesure ouverte, états Sur-mesure (vérifiée / modifiée), espacement des réglages avancés, titre de section 1 fixe, EN « to check »
 build 2026-12-12 21:10 — note 52 : nom hors du h1 (ligne « Pour : … (changer) » en tête de la 1re étape, chapeaux compris), épaulettes (Longueur d'épaule avant Longueur de l'épaulette), béret à pétales 3D une seule vue rotative + légende, béret basque bandeau rentré, .htaccess déjà no-cache sur les .html
 build 2026-12-12 22:00 — note 53 : béret basque, bande sous la galette supprimée (dessous à plat jusqu'à l'ouverture, tête posée sous le bord, option bandeauInterne)
+build 2026-12-13 11:30 — note 54 : accueil, bloc « Essayez : votre saharienne » (titre 24 px centré, cadre unique des choix, bouton Créer mon patron hors cadre, 2 colonnes ordinateur / 1 colonne téléphone)
+build 2026-12-13 14:00 — accueil téléphone : espaces resserrés autour du bouton Créer mon patron et du lien bermuda
+build 2026-12-13 15:00 — téléphone : suppression du bouton et de l'aperçu « Voir les pièces du patron » (sauf récapitulatif)
+build 2026-12-13 16:00 — téléphone : espaces resserrés (titres, sections, paragraphes) sur toutes les pages de texte (theme.css)
+build 2026-12-13 17:00 — téléphone : repère des étapes plus grand, espaces des assistants resserrés, sous-titres h3 resserrés
+build 2026-12-13 17:30 — téléphone : bas des assistants et cartouche plus compacts
