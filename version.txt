@@ -88,3 +88,5 @@ build 2026-12-13 18:30 — images principales plafonnées à 520 px sur ordinate
 build 2026-12-13 18:45 — créer : image à deux dessins sur le croquis jusqu'au premier choix (validation du titulaire ou première option), 6 vêtements FR/EN
 build 2026-12-13 18:30 — créer : image à deux dessins toujours affichée à l'arrivée, même avec un profil enregistré
 build 2026-12-13 20:20 — note 57 : cadre compact à l'arrivée (image + légende), image chargée immédiatement (fetchpriority high)
+build 2026-12-14 19:50 — note 59 : légende au-dessus (ordinateur), image d'arrivée sur poches/épaulettes/pattes, cartouchière recadrée, soufflets (revers, double soufflet), bérets
+build 2026-12-14 20:40 — légende de l'image d'arrivée de nouveau sous l'image, petite et sans gras ; aperçu de poche collé en haut (téléphone) 2 fois plus grand

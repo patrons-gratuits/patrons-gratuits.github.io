@@ -15,8 +15,9 @@
     expl: {
       lat: 'Standard: a strip runs around the sides and bottom. One piece: the face and the gusset pleats on the same piece, facing included.',
       dbl: 'Standard: a strip runs around the sides and bottom. Applied: gussets cut separately, longer but neater.',
-      cen: 'The facing is a separate piece, sewn on.'
+      cen: ''
     },
+    rev: 'The facing is a separate piece, sewn on.', pli: 'Pleat',
     lvl: { simple: ['●○○○', 'Beginner'], cen: ['●●○○', 'Easy'], lat: ['●●○○', 'Easy'], sou1: ['●●●○', 'Intermediate'], dbl: ['●●●○', 'Intermediate'], sou2: ['●●●●', 'Advanced'] }
   } : {
     sec: { taille: 'Taille', entree: 'Entrée', souf: 'Soufflet', soufT: { lat: 'Soufflet latéral', cen: 'Soufflet central', dbl: 'Double soufflet' }, revers: 'Revers', bas: 'Bas de poche', rabat: 'Rabat' },
@@ -26,8 +27,9 @@
     expl: {
       lat: 'Standard : une bande fait le tour des côtés et du fond. En une pièce : la face et les plis des soufflets sur la même pièce, revers intégré.',
       dbl: 'Standard : une bande fait le tour des côtés et du fond. Rapportés : soufflets coupés à part, plus long mais plus net.',
-      cen: 'Le revers est rapporté.'
+      cen: ''
     },
+    rev: 'Le revers est rapporté.', pli: 'Pli',
     lvl: { simple: ['●○○○', 'Débutant'], cen: ['●●○○', 'Facile'], lat: ['●●○○', 'Facile'], sou1: ['●●●○', 'Intermédiaire'], dbl: ['●●●○', 'Intermédiaire'], sou2: ['●●●●', 'Confirmé'] }
   };
   var FAM = { simple: 'none', lat: 'lat', sou1: 'lat', cen: 'cen', dbl: 'dbl', sou2: 'dbl' };
@@ -87,6 +89,17 @@
     /* Soufflet : la page est verrouillée sur son type (note 39) ; la section n'existe pas sur la poche simple */
     if (FAM[cur] === 'none' && $('cs_souf')) { var cs = $('cs_souf'); cs.hidden = true; cs.style.display = 'none'; delete secs.souf; ORDER = ORDER.filter(function (x) { return x !== 'souf'; }); }
     var ve = document.createElement('p'); ve.className = 'hint'; ve.id = 'vexpl'; var vb = $('varbox'); if (vb) vb.parentNode.appendChild(ve);
+    /* note 59 : « Le revers est rapporté » se lit dans la section Revers (poches à soufflet central et à double soufflet) */
+    var rvb = $('cs_revers') && $('cs_revers').querySelector('.cp-b');
+    if (rvb && (FAM[cur] === 'cen' || FAM[cur] === 'dbl')) { var rx = document.createElement('p'); rx.className = 'hint'; rx.id = 'rexpl'; rvb.appendChild(rx); }
+    /* note 59 : double soufflet — Soufflet central (pli, profondeur) puis Soufflet latéral (réalisation, profondeur) */
+    var sb = $('cs_souf') && $('cs_souf').querySelector('.cp-b');
+    if (sb && FAM[cur] === 'dbl' && $('plibox') && $('w_Prof_pli_central') && $('w_Prof_soufflet_lat') && $('varbox')) {
+      var h1 = document.createElement('p'); h1.className = 'cp-sub'; h1.textContent = S.sec.soufT.cen || '';
+      var h2 = document.createElement('p'); h2.className = 'cp-sub'; h2.textContent = S.sec.soufT.lat || '';
+      var gl = document.createElement('label'); gl.className = 'gl'; gl.textContent = S.pli; $('plibox').insertBefore(gl, $('plibox').firstChild);
+      [h1, $('plibox'), $('w_Prof_pli_central'), h2, $('varbox'), $('vexpl'), $('w_Prof_soufflet_lat')].forEach(function (n) { if (n) sb.appendChild(n); });
+    }
     document.addEventListener('change', function (ev) { if (ev.target && ev.target.classList && ev.target.classList.contains('vr')) sync(); });
     var o = null; try { o = sessionStorage.getItem('cp_open'); sessionStorage.removeItem('cp_open'); } catch (e) { }
     var first = (o && secs[o.replace(/^cs_/, '')]) ? o.replace(/^cs_/, '') : 'taille';
@@ -104,6 +117,7 @@
     [].forEach.call(document.querySelectorAll('#entbox button.p'), function (b) { var on = (b.dataset.k === 'i') === inc; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     var fam = FAM[cur];
     var ex = $('vexpl'); if (ex) ex.textContent = S.expl[fam] || '';
+    var rxx = $('rexpl'); if (rxx) rxx.textContent = S.rev;
     var lv = S.lvl[cur], lp = document.querySelector('p.lvl'); if (lv && lp) { var sp = lp.querySelector('.lvw'); if (sp) { sp.textContent = lv[1]; if (lp.firstChild && lp.firstChild.nodeType === 3) lp.firstChild.nodeValue = lv[0] + ' '; } }
     ORDER.forEach(upd);
   }

@@ -32,6 +32,10 @@ body.th main .cmp #entbox button.p,body.th main .cmp #varbox .pieces label,body.
  .card.sticky.pcol{padding-top:4px;padding-bottom:4px}
  .card.sticky.pcol .vtitle,.card.sticky.pcol .vnote{display:none}
  html body.th .card.sticky:has(#vue) #vue{max-height:17vh}
- html body.th .card.sticky.pcol:has(#vue) #vue{max-height:8vh}
+ html body.th .card.sticky.pcol:has(#vue) #vue{max-height:16vh}
  .cmp details.cp{scroll-margin-top:90px}
 }
+
+/* note 59 : double soufflet — intertitres Soufflet central / Soufflet latéral */
+.cp-sub{margin:.9em 0 .35em;font-weight:700;color:var(--teal-d,#2f5f73)}
+.cp-sub:first-child{margin-top:.2em}
