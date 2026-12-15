@@ -91,3 +91,7 @@ build 2026-12-13 20:20 — note 57 : cadre compact à l'arrivée (image + légen
 build 2026-12-14 19:50 — note 59 : légende au-dessus (ordinateur), image d'arrivée sur poches/épaulettes/pattes, cartouchière recadrée, soufflets (revers, double soufflet), bérets
 build 2026-12-14 20:40 — légende de l'image d'arrivée de nouveau sous l'image, petite et sans gras ; aperçu de poche collé en haut (téléphone) 2 fois plus grand
 build 2026-12-15 12:00 note 60 : niveaux collés aux boutons (accueil, poches plaquées), cartouchière photo fuchsia, fentes d’aisance, Forme des rabats dans Poches, textes menus (à vérifier, Sur-mesure, Réglages avancés, Le modèle), bermudas : dimensions poches par défaut + lien, poches-plaquees textes
+build 2026-12-15 14:30 note 60 suite : bermudas Forme des rabats dans Poches, valeurs par défaut des poches retirées, (modifier) des petites pièces ramène aux options
+build 2026-12-15 15:00 note 60 suite : repères Style/Mesures/Impression cliquables une fois atteints
+build 2026-12-15 15:20 note 60 suite : repères d'étapes en pastilles plus visibles
+build 2026-12-15 15:45 note 60 suite : repères d'étapes en boutons plus gros

@@ -98,28 +98,20 @@
     var hm = fe('bm-hem');
     one(N.hem, 'bas', [['revers', N.revers], ['ourlet', N.ourlet]], 'h', function (k) { setS('bas', k); setView('face'); }, hm);
     /* une seule forme de rabat pour toutes les poches : on écrit dans les deux menus */
-    one(N.flaps, 'cq_cf', [['c', N.fcc], ['r', N.fa], ['d', N.fd]], 'v', function (k) { setS('cq_cf', k); setS('cq_af', k); });
     var nm = function (p) { var t = gv('cq_' + p + 't'); return t === '0' ? N.no.toLowerCase() : lc(N.sn[t]) + (t === 'c' || t === 'd' ? ', ' + lc(gv('cq_' + p + 'p') === 'e' ? N.fe : N.fi) : '') + ', ' + (gv('cq_' + p + 'r') === '1' ? N.wf : N.nf); };
     var pk = nsec(N.pk, function () { return N.pk + ' : ' + N.cg + ' ' + nm('c') + ' ; ' + N.bk + ' ' + nm('a'); });
     ui.appendChild(pk.d); var b = pk.body;
+    nq(b, N.flaps, [['c', N.fcc], ['r', N.fa], ['d', N.fd]], 'v', function (k) { setS('cq_cf', k); setS('cq_af', k); }, function () { return gv('cq_cf'); });   /* note 60 : Forme des rabats = premier réglage du menu Poches */
     var last = { c: gv('cq_ct') !== '0' ? gv('cq_ct') : 'l', a: gv('cq_at') !== '0' ? gv('cq_at') : 's' };
     [['c', N.cargo, 'face'], ['a', N.back, 'dos']].forEach(function (pt) {
       var p = pt[0], T_ = 'cq_' + p + 't', R_ = 'cq_' + p + 'r', P_ = 'cq_' + p + 'p', V = pt[2];
       NR.push(function () { if (gv(T_) !== '0') last[p] = gv(T_); });
       var g = document.createElement('div'); g.className = 'grp'; var h = document.createElement('h5'); h.textContent = pt[1]; g.appendChild(h); b.appendChild(g);   /* un cadre par groupe (note 29) */
-      var dm = document.createElement('p'); dm.className = 'hint pk-dim'; g.appendChild(dm);   /* note 60 : dimensions par défaut sous le titre */
-      NR.push(function () {
-        var v = window.BERM_VARS || {}, fx = function (x) { return String(Math.round(x * 10) / 10).replace('.', document.documentElement.lang === 'en' ? '.' : ','); };
-        var L = p === 'c' ? v['#P_PocheCargoL'] : 13, H = p === 'c' ? v['#P_PocheCargoH'] : 14;
-        dm.textContent = (L > 0 && H > 0 && gv(T_) !== '0') ? N.dim.replace('%s', fx(L)).replace('%s', fx(H)) : '';
-      });
       nq(g, N.pocket, ON, 'h', function (k) { setS(T_, k === 'n' ? '0' : last[p]); setView(V); }, function () { return gv(T_) === '0' ? 'n' : 'o'; });
       nq(g, N.flap, ON, 'h', function (k) { setS(R_, k === 'o' ? '1' : '0'); setView(V); }, function () { return gv(R_) === '1' ? 'o' : 'n'; }, function () { return gv(T_) !== '0'; });
       nq(g, N.gusset, SOUF, 'v', function (k) { last[p] = k; setS(T_, k); setView(V); }, function () { return gv(T_); }, function () { return gv(T_) !== '0'; },
         { after: ['c', 'd'], opts: PLI, pick: function (k) { setS(P_, k); setView(V); }, cur: function () { return gv(P_); }, show: function (k) { return gv(T_) === k; } });
     });
-    var chg = document.createElement('p'); chg.className = 'hint pk-chg'; chg.innerHTML = N.chg; b.appendChild(chg);   /* note 60 */
-    window.BERM_DIMS_REFRESH = function () { if (nuiOn) nuiRefresh(); };
     NS[0].d.open = true; nuiOn = true; nuiRefresh(); setTimeout(nuiRefresh, 0);
   }
   function nuiRefresh() {
