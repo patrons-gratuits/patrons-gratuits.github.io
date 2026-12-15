@@ -95,3 +95,4 @@ build 2026-12-15 14:30 note 60 suite : bermudas Forme des rabats dans Poches, va
 build 2026-12-15 15:00 note 60 suite : repères Style/Mesures/Impression cliquables une fois atteints
 build 2026-12-15 15:20 note 60 suite : repères d'étapes en pastilles plus visibles
 build 2026-12-15 15:45 note 60 suite : repères d'étapes en boutons plus gros
+build 2026-12-15 16:00 saharienne-mesures : textes sous le tableau clarifiés (tableau / adaptation stature / mesures perso)
