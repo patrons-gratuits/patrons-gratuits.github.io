@@ -139,3 +139,7 @@ body.home .tiles .tile .proj-tag+.go{margin-top:0}
  .hero3 #mc-cta{order:4;align-self:center;margin:14px 0 0}
  .hero3 .hero-new{order:5;align-self:center;margin:8px 0 0}
 }
+
+/* note 60 : le niveau pousse vers le bas ; Projetable et le bouton le suivent */
+body.home .tiles .tile p.lvl{margin-top:auto;margin-bottom:.15em}
+body.home .tiles .tile .proj-tag{margin-top:0;margin-bottom:6px}

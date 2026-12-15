@@ -304,3 +304,4 @@ body.th .wz-nav{margin-bottom:2px}
 .wz-duo figure{margin:0!important;width:100%;text-align:center}
 .wz-duo img{max-width:100%!important;height:auto;display:block;margin:0 auto}
 .wz-duo figcaption{margin-top:6px;font-size:.9rem}
+.wz-chk:empty{display:none}

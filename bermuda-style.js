@@ -35,12 +35,12 @@
      Les menus déroulants d'origine restent la source (masqués) : une pastille change la valeur et envoie input/change,
      donc le croquis, le patron, le partage et les alias suivent sans autre changement. */
   var N = EN ? {
-    cut: 'Cut', pl: 'Front pleats', len: 'Length', hem: 'Hem finish', flaps: 'Flaps', pk: 'Pockets', cargo: 'Cargo pockets (on the thighs)', back: 'Back pockets',
+    cut: 'Cut', pl: 'Front pleats', len: 'Length', hem: 'Hem finish', flaps: 'Flap shape', pk: 'Pockets', cargo: 'Cargo pockets (on the thighs)', dim: 'Default size: %s × %s cm', chg: 'Want to change the pocket size? <a href="poches-plaquees.html">Design a pocket pattern to your own dimensions</a>', back: 'Back pockets',
     pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', yes: 'Yes', no: 'No', ps0: 'None', pls: 'Side', pd: 'Double', pc: 'Centre', fi: 'Inward', fe: 'Outward', sn: { s: 'no gusset', l: 'side', d: 'double', c: 'centre' },
     c0: 'Relaxed', c1: 'Fitted', p0: 'No pleats', p1: '2 folded pleats', l0: 'At the knee', l5: '5 cm above', l10: '10 cm above', revers: 'Cuff', ourlet: 'Hem', fcc: 'Bevelled corners', fa: 'Rounded', fd: 'Straight',
     cg: 'cargo', bk: 'back', locC: 'Cargo pocket', locA: 'Back pocket', wf: 'flap', nf: 'no flap', none: 'none'
   } : {
-    cut: 'Coupe', pl: 'Plis devant', len: 'Longueur', hem: 'Finition du bas', flaps: 'Rabats', pk: 'Poches', cargo: 'Poches cargo (sur les cuisses)', back: 'Poches arrière',
+    cut: 'Coupe', pl: 'Plis devant', len: 'Longueur', hem: 'Finition du bas', flaps: 'Forme des rabats', pk: 'Poches', cargo: 'Poches cargo (sur les cuisses)', dim: 'Dimensions par défaut : %s × %s cm', chg: 'Vous souhaitez modifier la dimension des poches : <a href="poches-plaquees.html">composer un patron de poche à vos dimensions</a>', back: 'Poches arrière',
     pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', yes: 'Oui', no: 'Non', ps0: 'Aucun', pls: 'Latéral', pd: 'Double', pc: 'Central', fi: 'Interne', fe: 'Externe', sn: { s: 'sans soufflet', l: 'latéral', d: 'double', c: 'central' },
     c0: 'Confort', c1: 'Ajusté', p0: 'Sans pli', p1: '2 plis couchés', l0: 'Au genou', l5: '5 cm au-dessus', l10: '10 cm au-dessus', revers: 'Revers', ourlet: 'Ourlet', fcc: 'Angles coupés', fa: 'Arrondi', fd: 'Droit',
     cg: 'cargo', bk: 'arrière', locC: 'Poche cargo', locA: 'Poche arrière', wf: 'rabat', nf: 'sans rabat', none: 'aucun'
@@ -107,11 +107,19 @@
       var p = pt[0], T_ = 'cq_' + p + 't', R_ = 'cq_' + p + 'r', P_ = 'cq_' + p + 'p', V = pt[2];
       NR.push(function () { if (gv(T_) !== '0') last[p] = gv(T_); });
       var g = document.createElement('div'); g.className = 'grp'; var h = document.createElement('h5'); h.textContent = pt[1]; g.appendChild(h); b.appendChild(g);   /* un cadre par groupe (note 29) */
+      var dm = document.createElement('p'); dm.className = 'hint pk-dim'; g.appendChild(dm);   /* note 60 : dimensions par défaut sous le titre */
+      NR.push(function () {
+        var v = window.BERM_VARS || {}, fx = function (x) { return String(Math.round(x * 10) / 10).replace('.', document.documentElement.lang === 'en' ? '.' : ','); };
+        var L = p === 'c' ? v['#P_PocheCargoL'] : 13, H = p === 'c' ? v['#P_PocheCargoH'] : 14;
+        dm.textContent = (L > 0 && H > 0 && gv(T_) !== '0') ? N.dim.replace('%s', fx(L)).replace('%s', fx(H)) : '';
+      });
       nq(g, N.pocket, ON, 'h', function (k) { setS(T_, k === 'n' ? '0' : last[p]); setView(V); }, function () { return gv(T_) === '0' ? 'n' : 'o'; });
       nq(g, N.flap, ON, 'h', function (k) { setS(R_, k === 'o' ? '1' : '0'); setView(V); }, function () { return gv(R_) === '1' ? 'o' : 'n'; }, function () { return gv(T_) !== '0'; });
       nq(g, N.gusset, SOUF, 'v', function (k) { last[p] = k; setS(T_, k); setView(V); }, function () { return gv(T_); }, function () { return gv(T_) !== '0'; },
         { after: ['c', 'd'], opts: PLI, pick: function (k) { setS(P_, k); setView(V); }, cur: function () { return gv(P_); }, show: function (k) { return gv(T_) === k; } });
     });
+    var chg = document.createElement('p'); chg.className = 'hint pk-chg'; chg.innerHTML = N.chg; b.appendChild(chg);   /* note 60 */
+    window.BERM_DIMS_REFRESH = function () { if (nuiOn) nuiRefresh(); };
     NS[0].d.open = true; nuiOn = true; nuiRefresh(); setTimeout(nuiRefresh, 0);
   }
   function nuiRefresh() {

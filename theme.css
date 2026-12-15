@@ -229,3 +229,9 @@ body.th:not(.home) main:not(:has(#form)) h3{line-height:1.25;margin:.7em 0 .3em}
 body.th:not(.home) main:not(:has(#form)) li{margin:.2em 0}
 body.th:not(.home) main:not(:has(#form)) figure{margin:.5rem 0 .3rem}
 }
+
+/* note 60 : niveau collé à « Projetable » et au bouton, en bas de chaque carte */
+body.th .tile p.lvl{margin-top:auto;margin-bottom:.2em}
+body.th .tile p.lvl+.go{margin-top:.2em}
+body.th .tile .proj-tag{margin-top:0}
+body.th .tile .proj-tag+.go,body.th .tile p.lvl+.go{margin-top:.2em}
