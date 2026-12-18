@@ -48,7 +48,7 @@ def.Prof_soufflet_lat=2;const dv=n=>{const T=TYPES[cur];return T&&T.defs&&T.defs
 const PROPCM={Prop_angle_coupe:1,Prop_angle_arrondi:1,Prop_H_rabat:1,Prop_rabat_angle_coupe:2,Prop_rabat_angle_arrondi:2};/* réglages saisis en cm (note 31) ; le calcul interne garde la proportion */
 const curH=()=>{const e=$('v_H_poche'),v=e&&e.value!==''?parseFloat(e.value):(keep.H_poche!==undefined?parseFloat(keep.H_poche):NaN);return v>0?toCm(v):def.H_poche};
 const r05=x=>Math.round(x*2)/2,r01=x=>Math.round(x*10)/10,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
-const flapDef=H=>cl(r05(def.Prop_H_rabat*H),2,7);/* rabat : 25 % de la hauteur de poche, au demi-centimètre (note 32) */
+const flapDef=H=>cl(r01(def.Prop_H_rabat*H),2,7);/* rabat : 1/3 de la hauteur de poche, au millimètre (note 61 ; 25 % au demi-centimètre avant) */
 const dvc=n=>{const H=curH();if(n==='Prop_H_rabat')return flapDef(H);
  if(n==='Prop_angle_coupe'||n==='Prop_angle_arrondi')return cl(r01(def[n]*H),1,4);
  if(n==='Prop_rabat_angle_coupe'||n==='Prop_rabat_angle_arrondi'){const e=$('v_Prop_H_rabat'),t=touched.Prop_H_rabat&&e?toCm(parseFloat(e.value)):flapDef(H);return cl(r01(def[n]*(t>0?t:flapDef(H))),0.5,3)}

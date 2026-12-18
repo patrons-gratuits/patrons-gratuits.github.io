@@ -97,10 +97,10 @@ function pocket(m,xa,ya,w,h,typ,flap,pli,sh){
   if(typ==='l'||typ==='d'){[x1+1.3,x2-1.3].forEach(function(xe){emit(m,[[xe,Math.max(y1+1.8,yr+.2)],[xe,y2-.6]],{sw:.9,closed:false});});}
   if(!flap){emit(m,[[x1,y1],[x2,y1],[x2,yr],[x1,yr]]);
     dash(m,[[x1+.6,yr-.6],[x2-.6,yr-.6]],false);}
-  if(flap){var fh=w>15.7?7.8:(w<10.5?5.4:6.5),fy=y1-2.6;
+  if(flap){var fh=Math.max(2,Math.min(7,h/3)),fy=y1-2.6;   /* note 61 : rabat = 1/3 de la hauteur de poche (bornes 2 à 7 cm, comme le patron) */
     emit(m,flapP(x1-FO,x2+FO,fy,fh,sh));
     emit(m,flapP(x1+.2,x2-.2,fy+.85,fh-1.7,sh),{fill:'none',sw:1,stroke:STC,da:DD});
-    btn(m,cx,fy+fh-(sh==='p'?2.3:2.6));}}
+    btn(m,cx,Math.max(fy+1.2,fy+fh-(sh==='p'?2.3:2.6)));}}
 var VB={face:'172 48 590 664',dos:'172 48 590 664'};
 var VBF={face:'183 46 569 640',dos:'183 46 569 640'};
 /* Fentes : la bande de tissu est foncée pour qu'elle se distingue mieux, surtout sur téléphone (le petit rectangle du bas de la fente de dos garde la couleur du tissu). */

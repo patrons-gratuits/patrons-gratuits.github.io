@@ -19,7 +19,7 @@
     var lat = /lat|dbl|sou1|sou2/.test(t), cen = /cen|dbl|sou2/.test(t);
     box.style.display = cen ? 'none' : '';
     var one = /sou1|sou2/.test(t), std = function (k) { return one ? k : 1; };   /* réalisation en une pièce : valeurs par défaut plus grandes (4 et 3,5) ; le schéma garde l’épaisseur de la réalisation standard */
-    var H0 = g('H_poche', 16), fh0 = g('Prop_H_rabat', 4);   /* les réglages d'angle et de hauteur de rabat sont saisis en cm : le schéma attend des proportions */
+    var H0 = g('H_poche', 16), fh0 = g('Prop_H_rabat', 16 / 3);   /* les réglages d'angle et de hauteur de rabat sont saisis en cm : le schéma attend des proportions */
     PocheVue.draw(svg, {
       forme: r('.pc', 'rect'), H: g('H_poche', 16), L: g('L_poche', 14), biseau: g('A_biseau_entree', 0),
       revers: g('H_revers', 2.4), revType: cen ? 'ext' : r('input[name=revvue]', 'int'),     /* revers rajouté (soufflet central, double) : toujours visible ; revers intégré : au choix, pour l'aperçu */

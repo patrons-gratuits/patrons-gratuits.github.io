@@ -68,10 +68,10 @@
     }
     if (typ === 'l' || typ === 'd') { [x1 + 1.3, x2 - 1.3].forEach(function (xe) { emit(m, [[xe, y1 + 1.8], [xe, y2 - .6]], { sw: .9, closed: false }); }); }
     if (flap) {
-      var fh = w > 15.7 ? 7.8 : (w < 10.5 ? 5.4 : 6.5), fy = y1 - 2.6;
+      var fh = Math.max(2, Math.min(7, h / 3)), fy = y1 - 2.6;   /* note 61 : rabat = 1/3 de la hauteur de poche (bornes 2 à 7 cm, comme le patron) */
       emit(m, flapP(x1 - .65, x2 + .65, fy, fh, sh));
       emit(m, flapP(x1 + .2, x2 - .2, fy + .85, fh - 1.7, sh), { fill: 'none', sw: 1, stroke: STC, da: DD });
-      btn(m, cx, fy + fh - (sh === 'p' ? 2.3 : 2.6));
+      btn(m, cx, Math.max(fy + 1.2, fy + fh - (sh === 'p' ? 2.3 : 2.6)));
     }
   }
 

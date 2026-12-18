@@ -37,7 +37,7 @@
     var cut = (o.coupe || 0.25) * o.L * S, rad = (o.arrondi || 0.2) * o.H * S;
     var P = contour(o.forme, W, H, t, cut, rad);
     var dep = (o.lat || 0) * S * 0.42, dx = dep, dy = dep * 0.75;   // soufflet vu de 3/4, épaisseur modérée (pas d'effet boîte)
-    var rabH = o.rabat ? (o.rabH || 0.25) * o.H * S : 0;
+    var rabH = o.rabat ? (o.rabH || 1 / 3) * o.H * S : 0;
     var top = function (x) { return t * x / W; };
     var g = [];
 
