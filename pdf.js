@@ -48,6 +48,23 @@
   function lblOutside(p, w) { // lignes du nom placé sous la pièce, largeur max w (pt)
     const words = lblWords(p); const nmax = TS > 1 ? 6 : 3; for (let n = 1; n <= nmax; n++) { const ls = lblSplit(words, n); if (ls.every(l => tw(l, LBL_MIN) <= w)) return ls; } return lblSplit(words, Math.min(nmax, words.length));
   }
+  /* note 61 : plan d'assemblage des pièces découpées en plusieurs pages (page 1 du PDF et aperçu « Avant de télécharger »).
+     tiled : [{name, cols, rows, first}] ; renvoie la hauteur du bloc et la position de chaque grille (unités pt, dans une largeur W). */
+  const PLAN_TXT = ['Certaines pièces sont trop grandes pour une page %P : elles sont imprimées en plusieurs pages à assembler.', 'Les numéros des cases sont ceux des pages de ce PDF. Superposez les bandes grises de recouvrement de 1,5 cm sur la page voisine :', 'les lignes de la pièce doivent se prolonger exactement d’une page à l’autre. Collez ou scotchez.'];
+  function planGeom(tiled, W, maxH) {
+    const u = TS;
+    for (const csv of [13, 10, 8, 6.5]) {
+      const cs = csv * u, nh = 9 * u, gap = 10 * u, blocks = [];
+      let x = 0, y = 0, rowH = 0;
+      for (const e of tiled) {
+        const w = Math.max(e.cols * cs, tw(e.name, 7 * u)), h = nh + e.rows * cs;
+        if (x > 0 && x + w > W) { y += rowH + gap; x = 0; rowH = 0; }
+        blocks.push({ e, x, y, w, h }); x += w + gap; rowH = Math.max(rowH, h);
+      }
+      const top = 3 * 11 * u + 4 * u, h = top + y + rowH + 14 * u;
+      if (h <= maxH || csv === 6.5) return { h, cs, nh, top, blocks, u };
+    }
+  }
   function layout(pieces, sc, band) {
     sc = sc || 1; band = band || 0;
     const usableW = PW / sc - 2 * MARGIN, usableH = PH / sc - 2 * MARGIN;
@@ -71,12 +88,15 @@
     newPage(); y = band;
     // le carré d'essai 5x5 cm occupe l'angle haut-gauche de la page 1 : on le réserve en haut
     const big = items.filter(it => it.w > usableW || it.h + head > usableH);
+    /* hauteur réservée en bas de la page 1 pour le plan d'assemblage */
+    const OVc = 1.5 * PT, pre = big.map(it => ({ name: it.p.name, cols: Math.max(1, Math.ceil((it.w - OVc) / (usableW - OVc) - 1e-9)), rows: Math.max(1, Math.ceil((it.h - OVc) / (usableH - 34 - 12 - OVc) - 1e-9)) }));
+    const planG = pre.length ? planGeom(pre, usableW, usableH * 0.4) : null, planH = planG ? planG.h + 6 : 0;
     big.forEach(it => { it.ex = 0; delete it.out; }); // pièces découpées en pages : leur nom reste dans la pièce
     for (const it of items) {
       if (big.includes(it)) continue;
       const need = it.h + head + it.ex;
       if (x > 0 && x + it.w > usableW) { y += rowH + gap; x = 0; rowH = 0; }
-      if (y + need > usableH && (x > 0 || y > 0)) newPage();
+      if (y + need > (pages.length === 1 ? usableH - planH : usableH) && (x > 0 || y > 0)) newPage();
       it.px = x; it.py = y; page.items.push(it);
       x += it.w + gap; rowH = Math.max(rowH, need);
     }
@@ -85,12 +105,12 @@
       if (!pg.items.length) continue;
       let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
       for (const it of pg.items) { bx0 = Math.min(bx0, it.px); by0 = Math.min(by0, it.py); bx1 = Math.max(bx1, it.px + it.w); by1 = Math.max(by1, it.py + it.h + head + it.ex); }
-      const top = pg === pages[0] ? band : 0, dx = (usableW - (bx1 - bx0)) / 2 - bx0, dy = top + (usableH - top - (by1 - by0)) / 2 - by0;
+      const top = pg === pages[0] ? band : 0, dx = (usableW - (bx1 - bx0)) / 2 - bx0, dy = top + ((pg === pages[0] ? usableH - planH : usableH) - top - (by1 - by0)) / 2 - by0;
       for (const it of pg.items) { it.px += Math.max(dx, -it.px); if (!NOVC) it.py += Math.max(dy, top - it.py); }
     }
     // carré d'essai : premier coin libre de la page 1, sinon page supplémentaire
     const S = TSQ, T = { page: 0, x: 0, y: 0 };
-    const cand = [[usableW - S, band], [usableW - S, usableH - S - 12], [0, usableH - S - 12], [0, band]];
+    const cand = [[usableW - S, band], [usableW - S, usableH - planH - S - 12], [0, usableH - planH - S - 12], [0, band]];
     const free = cand.find(([cx, cy]) => pages[0].items.every(it => {
       const ix = it.px, iy = it.py, iw = it.w, ih = it.h + head + it.ex;
       return cx + S <= ix || cx >= ix + iw || cy + S + 12 <= iy || cy >= iy + ih;
@@ -103,12 +123,12 @@
     const TH = 34, OV = 1.5 * PT, winW = usableW, winH = usableH - TH - 12, tiled = [];
     for (const it of big) {
       const cols = Math.max(1, Math.ceil((it.w - OV) / (winW - OV) - 1e-9)), rows = Math.max(1, Math.ceil((it.h - OV) / (winH - OV) - 1e-9));
-      tiled.push({ name: it.p.name, cols, rows });
+      tiled.push({ name: it.p.name, cols, rows, first: pages.length });
       warnings.push(it.p.name + ' est imprimée sur ' + (cols * rows) + ' pages ' + pname() + ' à assembler (' + cols + ' × ' + rows + ').');
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
         pages.push({ items: [], tile: { it, c, r, cols, rows, tx: c * (winW - OV), ty: r * (winH - OV), winW, winH, TH, OV } });
     }
-    return { pages, warnings, test: T, head, tiled };
+    return { pages, warnings, test: T, head, tiled, planH, planUsableH: usableH };
   }
 
   /* Une seule page, à la taille du patron (1:1), pour la vidéoprojection : pas de découpage en A4. */
@@ -281,9 +301,20 @@
         tl.forEach(t => { const w = tw(t[0], t[1]); text(t[0], tx + Math.max(2, (SQ - w) / 2), ty + (12 + t[2]) + sh, t[1]); });
         }
       }
-      if (pi === 0 && !pg.items.length && L.tiled.length) { // page de contrôle seule : explication de l'assemblage
-        const msg = ['Certaines pièces sont trop grandes pour une page ' + pname() + ' : elles sont imprimées en plusieurs pages à assembler.'].concat(L.tiled.map(t => '- ' + t.name + ' : ' + t.cols + ' colonne(s) x ' + t.rows + ' ligne(s), soit ' + (t.cols * t.rows) + ' pages.'), ['Superposez les bandes grises de recouvrement de 1,5 cm sur la page voisine :', 'les lignes de la pièce doivent se prolonger exactement d’une page à l’autre. Collez ou scotchez.']);
-        msg.forEach((m, i) => text(m, 0, (L.test.y || 0) + TSQ + 40 + 12 * i, i ? 8 : 9));
+      if (pi === 0 && L.tiled.length) { /* plan d'assemblage, en bas de la page 1 */
+        const G = planGeom(L.tiled, PW / sc - 2 * MARGIN, 1e9), u = G.u, y0 = L.planUsableH - L.planH + 6;
+        let yy = y0 + 8 * u;
+        PLAN_TXT.forEach((m, i) => { text(m.replace('%P', pname()), 0, yy, i ? 7 : 8); yy += 11 * u; });
+        yy = y0 + G.top;
+        for (const b of G.blocks) {
+          const e = b.e;
+          text(e.name, b.x, yy + b.y + 7 * u, 7);
+          for (let rr = 0; rr < e.rows; rr++) for (let cc = 0; cc < e.cols; cc++) {
+            const gx = b.x + cc * G.cs, gy = yy + b.y + G.nh + rr * G.cs, n = String(e.first + rr * e.cols + cc + 1 + OFFP);
+            c += '0.4 w 0.93 g 0 G ' + `${X(gx)} ${Y(gy + G.cs)} ${f(G.cs)} ${f(G.cs)} re B\n0 g\n`;
+            text(n, gx + (G.cs - tw(n, 6 * u)) / 2, gy + G.cs / 2 + 2.1 * u, 6);
+          }
+        }
       }
       for (const it of (pg.tile ? [pg.tile.it] : pg.items)) {
         const p = it.p, T_ = pg.tile;
@@ -450,9 +481,9 @@
     for (let i = 1; i < total; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
     emit(x + `trailer\n<< /Size ${total} /Root 1 0 R /Info << /Title (${esc(title)}) >> >>\nstartxref\n${xr}\n%%EOF\n`);
     const out = new Uint8Array(len); let o = 0; for (const b of parts) { out.set(b, o); o += b.length; }
-    return { bytes: out, pages: n, warnings: L.warnings };
+    return { bytes: out, pages: n, warnings: L.warnings, plan: L.tiled.map(e => ({ name: e.name, cols: e.cols, rows: e.rows, first: e.first + 1 + OFFP })) };
   }
-  const api = { build, layout, tw, esc, latin1, setPaper };
+  const api = { build, layout, tw, esc, latin1, setPaper, planGeom };
   if (typeof window !== 'undefined') window.PatternPDF = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

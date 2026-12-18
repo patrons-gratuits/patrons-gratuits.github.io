@@ -108,7 +108,7 @@
     var slope = Math.tan(11 * Math.PI / 180);
     var xi = 10.25 * FW, xo = 14.25 * FW, yi = Y0 + xi * slope * 0.35, yo = Y0 + xo * slope * 0.35;
     var out = [];
-    var fab = o.tissu || 'var(--croquis-tissu, #f7a35c)';
+    var fab = o.tissu || 'var(--fabric)';   /* note 61 : couleur du nuancier (couleurs-modeles.css) */
     var deco = (o.deco && o.deco !== 'wax') ? o.deco : 'url(#wax)';
     // contour d'une moitié (côté x>0), du milieu de l'encolure au milieu du bas
     var half = [];
@@ -155,7 +155,7 @@
     var yWaist = Y0 + 40;
     function sideX(y) { var f = (y - yUnder) / (yHem - yUnder); return wUnder + (wHem - wUnder) * f; }
     if (o.poche === 'passepoil' && !back) {
-      var n = o.nbPoches === 2 ? [-1, 1] : [1];
+      var n = o.nbPoches === 2 ? [-1, 1] : [o.cote === 'g' ? 1 : -1];   /* droite/gauche = celles de la personne qui porte la robe : la droite est à gauche du dessin de face */
       var a = Math.max(0, Math.min(90, o.anglePoche == null ? 41.3 : o.anglePoche)) * Math.PI / 180;
       var rise = 14 * Math.sin(a), yBot = yWaist + Math.max(20.2, 11 + rise);
       n.forEach(function (sg) {
@@ -199,7 +199,7 @@
     return DEFS + (nu ? '' : figure(back)) + dress(o, back) + (nu ? '' : arms());
   }
   function describe(o) {
-    var L = { mini: 'mini', moyenne: 'longueur moyenne', longue: 'longue' }[o.longueur] || 'mini';
+    var L = { mini: 'mini', moyenne: 'midi', longue: 'maxi' }[o.longueur] || 'mini';
     var p = o.poche === 'passepoil'
       ? (o.nbPoches === 2 ? 'deux poches passepoilées' : 'une poche passepoilée')
       : 'poches dans les coutures de côté';

@@ -11,9 +11,9 @@
   if (FEM) { try { if ((window.ALIAS ? window.ALIAS.get(VKEY) : localStorage.getItem(VKEY)) === 'd') PV = 'd'; } catch (e) { } }
   var T = EN ? {
     title: 'Your style', lead: 'Build your safari jacket in 3 steps: 1. Style, 2. Measurements, 3. Print.',
-    ver: 'Version', sea: 'Season', se: 'Summer', sd: 'Mid-season', seah: 'Summer: worn over a T-shirt or shirt.<br>Mid-season: a little more room for a shirt and a light sweater.', s: 'Simple', d: 'Lined', hs: 'One layer of fabric: easier to sew and assemble', hd: '',
+    ver: 'Version', sea: 'Season', se: 'Summer', sd: 'Mid-season', seah: 'Mid-season: more room for a shirt and a light sweater', s: 'Simple', d: 'Lined', hs: 'One layer of fabric: easier to sew and assemble', hd: '',
     sleeves: 'Sleeves and ease slits', ml: 'Long sleeves', mc: 'Short sleeves', mcn: 'Short sleeves are available on the simple jacket only.',
-    slits: 'Ease slits', f0: 'None', fc: 'Side', fd: 'Back', soon: 'soon', pvTitle: 'Before downloading', pvSup: 'Stacked pieces', pvSupD: 'Linings, facings and interfacings are drawn on the piece they derive from. Fewer pages, slightly more to read.', pvSep: 'Separate pieces', pvSepD: 'Each piece has its own outline, including linings and interfacings. More pages, easier to read.', pvPlan: 'Assembly plan (page 1 of the PDF)', pvSepCap: 'Each piece is printed on its own pages.', pvCancel: 'Cancel', pvGo: 'Download the PDF', pvWait: 'Calculating…', modeH: 'Pieces on the printed sheets', modeSup: 'Stacked pieces', modeSupD: 'fewer pages; linings, facings and interfacings are traced onto the piece they come from (recommended)', modeSep: 'Separate pieces', modeSepD: 'every piece is cut out directly, nothing to trace', pgw: 'pages',
+    slits: 'Ease slits', f0: 'None', fc: 'Side', fd: 'Back', soon: 'soon', pvTitle: 'Before downloading', pvSup: 'Stacked pieces', pvSupD: 'Linings, facings and interfacings are drawn on the piece they derive from. Fewer pages, slightly more to read.', pvSep: 'Separate pieces', pvSepD: 'Each piece has its own outline, including linings and interfacings. More pages, easier to read.', pvPlan: 'Assembly plan (page 1 of the PDF)', pvSepCap: 'Each piece is printed on its own pages.', pvTiles: 'Pieces too large for one page, to be assembled (numbers = PDF pages):', pvCancel: 'Cancel', pvGo: 'Download the PDF', pvWait: 'Calculating…', modeH: 'Pieces on the printed sheets', modeSup: 'Stacked pieces', modeSupD: 'fewer pages; linings, facings and interfacings are traced onto the piece they come from (recommended)', modeSep: 'Separate pieces', modeSepD: 'every piece is cut out directly, nothing to trace', pgw: 'pages',
     small: 'Small pieces', emp: 'Shoulder yoke', epa: 'Epaulettes', pat: 'Sleeve tabs', pmc: 'Sleeve pockets', empn: 'The shoulder yoke belongs to the lined jacket.',
     cart: 'Pen and glasses holder', cart_h: 'Replaces the chest pocket on that side.', cdg: 'left side', cdd: 'right side', pk: 'Pockets', cartline: 'Pen and glasses holder (chosen in Small pieces)', c0: 'None', cg: 'For right-handers (left side)', cd: 'For left-handers (right side)',
     chest: 'Chest pockets', same: 'Same choice on both sides', right: 'Right side, as worn', left: 'Left side, as worn', low: 'Lower pockets',
@@ -32,9 +32,9 @@
     nu: { sleevesT: 'Sleeves', yes: 'Yes', no: 'No', pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', ps0: 'None', pl: 'Side', pd: 'Double', pc: 'Centre', fi: 'Inward', fe: 'Outward', hold: 'Pen and glasses holder', none: 'None', rside: 'Right side', lside: 'Left side', chest: 'Chest pockets', low: 'Lower pockets', sleeve: 'Sleeve pockets', slB: 'Back', slS: 'Sides', cm: 'Short', cl: 'Long', ch: 'chest', lo: 'lower', sl: 'sleeves', wf: 'flap', nf: 'no flap' }
   } : {
     title: 'Votre style', lead: 'Composez votre saharienne en 3 étapes : 1. Style, 2. Mesures, 3. Impression.',
-    ver: 'Version', sea: 'Saison', se: 'Été', sd: 'Demi-saison', seah: 'Été : se porte sur un T-shirt ou une chemise.<br>Demi-saison : un peu plus d’ampleur pour une chemise et un pull léger.', s: 'Simple', d: 'Doublée', hs: 'Une épaisseur de tissu : plus facile à coudre et à assembler', hd: '',
+    ver: 'Version', sea: 'Saison', se: 'Été', sd: 'Mi-saison', seah: 'Mi-saison : plus d’ampleur pour une chemise et un pull léger', s: 'Simple', d: 'Doublée', hs: 'Une épaisseur de tissu : plus facile à coudre et à assembler', hd: '',
     sleeves: 'Manches et fentes d’aisance', ml: 'Manches longues', mc: 'Manches courtes', mcn: 'Les manches courtes sont proposées pour la saharienne simple.',
-    slits: 'Fentes d’aisance', f0: 'Aucune', fc: 'De côté', fd: 'De dos', soon: 'bientôt', pvTitle: 'Avant de télécharger', pvSup: 'Pièces superposées', pvSupD: 'Les doublures et entoilages sont tracés sur la pièce dont ils dérivent. Moins de pages, un peu plus de lecture.', pvSep: 'Pièces séparées', pvSepD: 'Chaque pièce a son propre tracé, y compris doublures et entoilages. Plus de pages, lecture simple.', pvPlan: 'Plan d’assemblage (page 1 du PDF)', pvSepCap: 'Chaque pièce est imprimée sur ses propres pages.', pvCancel: 'Annuler', pvGo: 'Télécharger le PDF', pvWait: 'Calcul en cours…', modeH: 'Pièces sur les pages imprimées', modeSup: 'Pièces superposées', modeSupD: 'moins de pages ; doublures, parementures et entoilages sont à décalquer sur la pièce dont elles dérivent (conseillé)', modeSep: 'Pièces séparées', modeSepD: 'chaque pièce est à découper directement, rien à décalquer', pgw: 'pages',
+    slits: 'Fentes d’aisance', f0: 'Aucune', fc: 'De côté', fd: 'De dos', soon: 'bientôt', pvTitle: 'Avant de télécharger', pvSup: 'Pièces superposées', pvSupD: 'Les doublures et entoilages sont tracés sur la pièce dont ils dérivent. Moins de pages, un peu plus de lecture.', pvSep: 'Pièces séparées', pvSepD: 'Chaque pièce a son propre tracé, y compris doublures et entoilages. Plus de pages, lecture simple.', pvPlan: 'Plan d’assemblage (page 1 du PDF)', pvSepCap: 'Chaque pièce est imprimée sur ses propres pages.', pvTiles: 'Pièces trop grandes pour une page, à assembler (numéros = pages du PDF) :', pvCancel: 'Annuler', pvGo: 'Télécharger le PDF', pvWait: 'Calcul en cours…', modeH: 'Pièces sur les pages imprimées', modeSup: 'Pièces superposées', modeSupD: 'moins de pages ; doublures, parementures et entoilages sont à décalquer sur la pièce dont elles dérivent (conseillé)', modeSep: 'Pièces séparées', modeSepD: 'chaque pièce est à découper directement, rien à décalquer', pgw: 'pages',
     small: 'Petites pièces', emp: 'Pièce d’épaule', epa: 'Épaulettes', pat: 'Pattes de manches', pmc: 'Poches de manches', empn: 'La pièce d’épaule est propre à la saharienne doublée.',
     cart: 'Cartouchière', cart_h: 'Remplace la poche de poitrine de ce côté.', cdg: 'côté gauche', cdd: 'côté droit', pk: 'Poches', cartline: 'Cartouchière (choisie dans Petites pièces)', c0: 'Aucune', cg: 'Pour droitier (à gauche)', cd: 'Pour gaucher (à droite)',
     chest: 'Poches de poitrine', same: 'Même choix des deux côtés', right: 'Côté droit, une fois la veste portée', left: 'Côté gauche, une fois la veste portée', low: 'Poches basses',
@@ -61,14 +61,14 @@
     Object.assign(T, EN ? {
       lead: 'Build your dress in 3 steps: 1. Style, 2. Measurements, 3. Print.',
       len: 'Length', mini: 'Mini', midi: 'Midi', hs: 'One layer of fabric: easier to sew and assemble', hd: 'The top is lined down to the hips.',
-      seah: 'Summer: worn on its own, in a light fabric.<br>Mid-season: a little more room for a long-sleeved T-shirt or a thin jumper underneath.',
+      seah: 'Mid-season: a little more room for a long-sleeved T-shirt or a thin jumper underneath',
       empn: 'The shoulder yoke belongs to the lined dress.', belt: 'Belt', b0: 'Without', b1: 'Tie belt', hfen: 'For the midi, an ease slit makes walking easier.',
       alt: 'Sketch of the safari dress', sum: 'Your dress:', beltTxt: 'tie belt', rlen: 'Length',
       smTitle: 'Going further: customise each piece', smIntro: T.smIntro.replace(/your jacket/g, 'your dress')
     } : {
       lead: 'Composez votre robe en 3 étapes : 1. Style, 2. Mesures, 3. Impression.',
       len: 'Longueur', mini: 'Mini', midi: 'Midi', hs: 'Une épaisseur de tissu : plus facile à coudre et à assembler', hd: 'Le haut est doublé jusqu’aux hanches.',
-      seah: 'Été : se porte seule, en tissu léger.<br>Demi-saison : un peu plus d’ampleur pour un T-shirt à manches longues ou un pull fin dessous.',
+      seah: 'Mi-saison : un peu plus d’ampleur pour un T-shirt à manches longues ou un pull fin dessous',
       empn: 'La pièce d’épaule est propre à la robe doublée.', belt: 'Ceinture', b0: 'Sans', b1: 'À nouer', hfen: 'Pour la midi, une fente d’aisance aide à marcher.',
       alt: 'Croquis de la robe saharienne', sum: 'Votre robe :', beltTxt: 'ceinture à nouer', rlen: 'Longueur',
       smIntro: T.smIntro.replace(/votre saharienne/g, 'votre robe')
@@ -81,9 +81,9 @@
   var TYPES = [['0', T.t0], ['p', T.tp], ['c', T.tc], ['l', T.tl], ['d', T.td]];
   var PAGES = { p: 'poches-simple.html', c: 'poches-soufflet-central.html', l: 'poches-soufflets-lateraux.html', d: 'poches-double-soufflet.html' };
 
-  var DEF = { sea: '', man: 'l', fen: '0', emp: PV === 'd', epa: true, pat: true, pmc: true, pmr: false, cart: '0', same: true, ps: 'c', psr: true, pss: 'i', pd: 'c', pdr: true, pds: 'i', pg: 'c', pgr: true, pgs: 'i', pb: 'l', pbr: true, pbs: 'i', rab: 'c' };
-  DEF.belt = FEM ? '1' : '0';   /* ceinture à nouer : choisie par défaut pour la saharienne femme et la robe */
-  if (ROBE) Object.assign(DEF, { len: 'mini', belt: '1', man: 'c', emp: false, epa: true, pat: false, pmc: false, ps: 'p', pss: 'e', pd: 'p', pds: 'e', pg: 'p', pgs: 'e', pb: 'p', pbs: 'e' });
+  var DEF = { sea: '', man: 'l', fen: '0', emp: false, epa: false, pat: false, pmc: false, pmr: false, cart: '0', same: true, ps: '0', psr: true, pss: 'i', pd: '0', pdr: true, pds: 'i', pg: '0', pgr: true, pgs: 'i', pb: '0', pbr: true, pbs: 'i', rab: 'c' };   /* note 61 : on part d'un vêtement vierge (ni poches ni petites pièces) */
+  DEF.belt = '0';   /* note 61 : pas de ceinture au départ (saharienne femme et robe) */
+  if (ROBE) Object.assign(DEF, { len: 'mini', belt: '0', man: 'l', emp: false, epa: false, pat: false, pmc: false, ps: '0', pss: 'e', pd: '0', pds: 'e', pg: '0', pgs: 'e', pb: '0', pbs: 'e' });
   function lsGet() { try { var s = window.ALIAS ? window.ALIAS.get(KEY) : localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }   /* mémoire propre à l'alias en cours (alias.js) */
   function lsSet(o) { try { if (window.ALIAS) window.ALIAS.set(KEY, JSON.stringify(o)); else localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } }
   function lsDel() { try { if (window.ALIAS) window.ALIAS.del(KEY); else localStorage.removeItem(KEY); } catch (e) { } }
@@ -102,7 +102,6 @@
   function unify(o) {
     if (o.cart === '0') { if (!o.same) { o.ps = (o.pd && o.pd !== 'k') ? o.pd : o.ps; o.psr = o.pdr; o.pss = o.pds; } o.same = true; }
     else { var f = o.cart === 'g' ? 'pd' : 'pg'; if (o[f] && o[f] !== 'k') { o.ps = o[f]; o.psr = o[f + 'r']; o.pss = o[f + 's']; } o.same = false; }
-    if (o.pb === '0') o.pb = 'l';
     return o;
   }
   normCart(st); unify(st);
@@ -224,11 +223,41 @@
     var hint = function (body, id, txt) { var p = document.createElement('p'); p.className = 'hint'; p.id = id; p.textContent = txt || ''; body.appendChild(p); return p; };
     var one = function (title, opts, pick, cur, extra) { var rec = nsec(title, true, function () { return title + ' : ' + lc((opts.filter(function (x) { return x[0] === cur(); })[0] || ['', ''])[1]); }, extra && extra.show);
       var b = add(rec); nq(b, title, opts, extra && extra.cls || 'h', pick, cur, null, null, true); if (extra && extra.hint) extra.hint(b); return rec; };
-    if (ROBE) one(T.len, [['mini', T.mini], ['midi', T.midi]], function (k) { clickIn('len-' + k); }, function () { return val('len'); });
-    one(T.ver, [['s', T.s], ['d', T.d]], function (k) { clickIn('ver-' + k); }, function () { return PV; }, { hint: function (b) { hint(b, 'nu-verhint'); } });
-    one(T.sea, [['0', T.se], ['1', T.sd]], function (k) { clickIn('sea-' + k); }, function () { return seaVal(); }, { hint: function (b) { var p = hint(b, 'nu-seahint'); p.innerHTML = T.seah; } });
-    one(N.sleevesT, [['c', N.cm, function () { return PV === 'd' && !FEM; }], ['l', N.cl]], function (k) { clickIn('man-' + k); }, function () { return val('man'); }, { hint: function (b) { hint(b, 'nu-manhint'); } });
-    one(T.slits, [['0', N.none], ['d', N.slB], ['c', N.slS]], function (k) { clickIn('fen-' + k); }, function () { return val('fen'); }, { cls: 'v', hint: function (b) { if (ROBE) hint(b, 'nu-fenhint'); } });
+    /* menu « Version » : version, saison, manches (et longueur pour la robe) dans un seul menu, sans résumé (note 61) */
+    var vr = nsec(T.ver, false, function () { return T.ver; });
+    var vb = add(vr);
+    var q1 = nq(vb, T.ver, [['s', T.s], ['d', T.d]], 'h', function (k) { clickIn('ver-' + k); }, function () { return PV; }); q1.querySelector('.ql').textContent = '';
+    nq(vb, T.sea, [['0', T.se], ['1', T.sd]], 'h', function (k) { clickIn('sea-' + k); }, function () { return seaVal(); });
+    hint(vb, 'nu-seahint').innerHTML = T.seah;
+    nq(vb, N.sleevesT, [['c', N.cm, function () { return PV === 'd' && !FEM; }], ['l', N.cl]], 'h', function (k) { clickIn('man-' + k); }, function () { return val('man'); });
+    hint(vb, 'nu-manhint');
+    if (ROBE) nq(vb, T.len, [['mini', T.mini], ['midi', T.midi]], 'h', function (k) { clickIn('len-' + k); }, function () { return val('len'); });
+    /* poches */
+    var pkRec = nsec(T.pk, false, function () {
+      var o = readDom(); if (o.ps === '0' && o.pd === '0' && o.pg === '0' && o.pb === '0' && !o.pmc) return T.pk + ' : ' + lc(N.none);
+      var nm = function (t, r, sn) { return t === '0' ? lc(N.none) : lc(NAMES[t]) + (t === 'c' || t === 'd' ? ', ' + (sn === 'e' ? T.ge : T.gi) : '') + (r ? ', ' + N.wf : ''); };
+      return T.pk + ' : ' + N.ch + ' ' + nm(o.ps, o.psr, o.pss) + ' ; ' + N.lo + ' ' + nm(o.pb, o.pbr, o.pbs) + ' ; ' + N.sl + ' ' + (o.pmc ? (o.pmr ? N.wf : N.nf) : lc(N.none));
+    });
+    var b = add(pkRec);
+    var g = b;
+    var h5 = function (t) { g = document.createElement('div'); g.className = 'grp'; var h = document.createElement('h5'); h.textContent = t; g.appendChild(h); b.appendChild(g); };   /* un cadre par groupe (note 29) */
+    var lastPs = ROBE ? 'p' : 'c', lastPb = ROBE ? 'p' : 'l';
+    NR.push(function () { if (val('ps') && val('ps') !== '0') lastPs = val('ps'); });   /* « Oui » après « Non » retrouve le dernier type choisi */
+    nq(g, T.flaps, [['c', T.fcc], ['a', T.fa], ['d', T.fdr]], 'v', function (k) { clickIn('rab-' + k); }, function () { return val('rab'); }, function () { var o = readDom(), f = function (k) { return o[k] !== '0' && o[k] !== 'k' && o[k + 'r']; }; return f('pb') || (o.same ? f('ps') : (f('pd') || f('pg'))) || o.pmr; });   /* le rabat n'apparaît qu'avec une poche à rabat */   /* note 60 : Forme des rabats = premier réglage du menu Poches */
+    h5(N.chest);
+    nq(g, N.pocket, ON, 'h', function (k) { clickIn('ps-' + (k === 'n' ? '0' : lastPs)); }, function () { return val('ps') === '0' ? 'n' : 'o'; });
+    nq(g, N.flap, ON, 'h', function (k) { setCb('ps-rab', k === 'o'); }, function () { return I('ps-rab').checked ? 'o' : 'n'; }, function () { return val('ps') !== '0'; });
+    nq(g, N.gusset, SOUF, 'v', function (k) { lastPs = k; clickIn('ps-' + k); }, function () { return val('ps'); }, function () { return val('ps') !== '0'; },
+      { after: ['c', 'd'], opts: PLI, pick: function (k) { clickIn('ps-souf-' + k); }, cur: function () { return val('ps-souf'); }, show: function (k) { return val('ps') === k; } });
+    h5(N.low);
+    NR.push(function () { if (val('pb') && val('pb') !== '0') lastPb = val('pb'); });
+    nq(g, N.pocket, ON, 'h', function (k) { clickIn('pb-' + (k === 'n' ? '0' : lastPb)); }, function () { return val('pb') === '0' ? 'n' : 'o'; });
+    nq(g, N.flap, ON, 'h', function (k) { setCb('pb-rab', k === 'o'); }, function () { return I('pb-rab').checked ? 'o' : 'n'; }, function () { return val('pb') !== '0'; });
+    nq(g, N.gusset, SOUF, 'v', function (k) { lastPb = k; clickIn('pb-' + k); }, function () { return val('pb'); }, function () { return val('pb') !== '0'; },
+      { after: ['c', 'd'], opts: PLI, pick: function (k) { clickIn('pb-souf-' + k); }, cur: function () { return val('pb-souf'); }, show: function (k) { return val('pb') === k; } });
+    h5(N.sleeve);
+    nq(g, N.pocket, ON, 'h', function (k) { clickIn('pm-' + (k === 'o' ? 'p' : '0')); }, function () { return val('pm') === '0' ? 'n' : 'o'; });
+    nq(g, N.flap, ON, 'h', function (k) { setCb('pmr', k === 'o'); }, function () { return I('pmr').checked ? 'o' : 'n'; }, function () { return val('pm') !== '0'; });
     /* petites pièces */
     var sm = nsec(T.small, false, function () {
       var o = readDom(), l = [o.epa ? T.epa : '', o.pat ? T.pat : '', (o.emp && PV === 'd') ? T.emp : '', o.cart !== '0' ? T.cart + ' ' + (o.cart === 'g' ? T.cdg : T.cdd) : ''].filter(Boolean);
@@ -243,30 +272,8 @@
       function () { return I('cartc').checked ? (val('cart') || 'g') : '0'; });
     var lkp = document.createElement('p'); lkp.className = 'hint'; lkp.id = 'nu-links'; b.appendChild(lkp);   /* note 60 : en bas du menu Petites pièces */
     var stl = $('st-links'); if (stl) stl.style.display = 'none';
+    one(T.slits, [['0', N.none], ['d', N.slB], ['c', N.slS]], function (k) { clickIn('fen-' + k); }, function () { return val('fen'); }, { cls: 'v', hint: function (b) { if (ROBE) hint(b, 'nu-fenhint'); } });
     if (FEM) one(T.belt, [['0', T.b0], ['1', T.b1]], function (k) { clickIn('belt-' + k); }, function () { return val('belt'); });
-    /* poches */
-    var pkRec = nsec(T.pk, false, function () {
-      var o = readDom(), nm = function (t, r, sn) { return t === '0' ? lc(N.none) : lc(NAMES[t]) + (t === 'c' || t === 'd' ? ', ' + (sn === 'e' ? T.ge : T.gi) : '') + (r ? ', ' + N.wf : ''); };
-      return T.pk + ' : ' + N.ch + ' ' + nm(o.ps, o.psr, o.pss) + ' ; ' + N.lo + ' ' + nm(o.pb, o.pbr, o.pbs) + ' ; ' + N.sl + ' ' + (o.pmc ? (o.pmr ? N.wf : N.nf) : lc(N.none));
-    });
-    b = add(pkRec);
-    var g = b;
-    var h5 = function (t) { g = document.createElement('div'); g.className = 'grp'; var h = document.createElement('h5'); h.textContent = t; g.appendChild(h); b.appendChild(g); };   /* un cadre par groupe (note 29) */
-    var lastPs = 'c';
-    NR.push(function () { if (val('ps') !== '0') lastPs = val('ps'); });   /* « Oui » après « Non » retrouve le dernier type choisi */
-    nq(g, T.flaps, [['c', T.fcc], ['a', T.fa], ['d', T.fdr]], 'v', function (k) { clickIn('rab-' + k); }, function () { return val('rab'); });   /* note 60 : Forme des rabats = premier réglage du menu Poches */
-    h5(N.chest);
-    nq(g, N.pocket, ON, 'h', function (k) { clickIn('ps-' + (k === 'n' ? '0' : lastPs)); }, function () { return val('ps') === '0' ? 'n' : 'o'; });
-    nq(g, N.flap, ON, 'h', function (k) { setCb('ps-rab', k === 'o'); }, function () { return I('ps-rab').checked ? 'o' : 'n'; }, function () { return val('ps') !== '0'; });
-    nq(g, N.gusset, SOUF, 'v', function (k) { lastPs = k; clickIn('ps-' + k); }, function () { return val('ps'); }, function () { return val('ps') !== '0'; },
-      { after: ['c', 'd'], opts: PLI, pick: function (k) { clickIn('ps-souf-' + k); }, cur: function () { return val('ps-souf'); }, show: function (k) { return val('ps') === k; } });
-    h5(N.low);   /* toujours présentes : pas de Oui / Non */
-    nq(g, N.flap, ON, 'h', function (k) { setCb('pb-rab', k === 'o'); }, function () { return I('pb-rab').checked ? 'o' : 'n'; });
-    nq(g, N.gusset, SOUF, 'v', function (k) { clickIn('pb-' + k); }, function () { return val('pb'); }, null,
-      { after: ['c', 'd'], opts: PLI, pick: function (k) { clickIn('pb-souf-' + k); }, cur: function () { return val('pb-souf'); }, show: function (k) { return val('pb') === k; } });
-    h5(N.sleeve);
-    nq(g, N.pocket, ON, 'h', function (k) { clickIn('pm-' + (k === 'o' ? 'p' : '0')); }, function () { return val('pm') === '0' ? 'n' : 'o'; });
-    nq(g, N.flap, ON, 'h', function (k) { setCb('pmr', k === 'o'); }, function () { return I('pmr').checked ? 'o' : 'n'; }, function () { return val('pm') !== '0'; });
     NS[0].d.open = true;   /* à l'arrivée : la première section est ouverte, les autres fermées avec leur résumé */
     nuiOn = true; nuiRefresh();
   }
@@ -274,7 +281,6 @@
     if (!nuiOn) return;
     NR.forEach(function (f) { f(); });
     var nl = $('nu-links'); if (nl) nl.textContent = lastSmall.length ? T.links : '';
-    var vh = $('nu-verhint'); if (vh) vh.textContent = PV === 's' ? T.hs : T.hd;
     var mh = $('nu-manhint'); if (mh) { mh.textContent = T.mcn; mh.hidden = FEM || PV !== 'd'; }
     var fh = $('nu-fenhint'); if (fh) { fh.textContent = T.hfen || ''; fh.hidden = val('len') !== 'midi'; }
     NS.forEach(function (x) { nuiSum(x); x.d.style.display = (!x.show || x.show()) ? '' : 'none'; });
@@ -306,7 +312,7 @@
     var key = (t.name || t.id || '').replace(/^st-/, '');
     if (key === 'fen' && t.value === 'd') { if (view !== 'dos') setView('dos'); }
     else if (/^(ps|pd|pg|pb|cart|cartc|rab|same|belt|pm|pmr)/.test(key) && view !== 'face') setView('face');
-    if (t.name === 'st-ver' && FEM) { PV = t.value; try { if (window.ALIAS) window.ALIAS.set(VKEY, PV); else localStorage.setItem(VKEY, PV); } catch (e) { } I('emp').checked = PV === 'd' && !ROBE; render(); return; }
+    if (t.name === 'st-ver' && FEM) { PV = t.value; try { if (window.ALIAS) window.ALIAS.set(VKEY, PV); else localStorage.setItem(VKEY, PV); } catch (e) { } I('emp').checked = false; render(); return; }
     if (t.name === 'st-ver') { if (t.value !== PV) { persist(readDom()); location.href = t.value === 'd' ? 'saharienne-doublee.html' : 'saharienne.html'; } return; }
     if (t.name === 'st-cart' || t.id === 'st-cartc') {
       var c = I('cartc').checked ? (val('cart') || 'g') : '0', base = val('ps') || 'c', set = function (k, v) { I(k + '-' + v).checked = true; };
@@ -344,7 +350,6 @@
   }
   document.addEventListener('pinces-supp', function () { if (root) render(); });   /* pince supprimée ou rétablie par un changement de mesure : le croquis est redessiné (note 32) */
   function render() {
-    if (val('pb') === '0') I('pb-l').checked = true;
     mirrorFree();
     var o = readDom(); curRab = o.rab;
     /* cohérence cartouchière / poches de poitrine */
@@ -352,7 +357,6 @@
     I('cartc').checked = cs; $('st-cartsub').hidden = !cs; if (cs) I('cart-' + o.cart).checked = true;
     var sameI = I('same'); if (cs) sameI.checked = false; sameI.disabled = cs; $('st-samel').style.opacity = cs ? '.5' : '';
     ['pd', 'pg'].forEach(function (k) { var isK = o[k] === 'k'; $('st-g-' + k).hidden = isK; $('st-cl-' + k).hidden = !isK; });
-    I('pb-0').closest('label').hidden = true;
     ['ps', 'pd', 'pg', 'pb'].forEach(function (k) { var t = val(k), isK = o[k] === 'k'; I(k + '-rab').disabled = (t === '0' || isK); var sb = I(k + '-soufbox'); sb.hidden = !(t === 'c' || t === 'd'); if (!sb.hidden) { var lab = I(k + '-' + t).closest('label'); if (lab.nextSibling !== sb) lab.after(sb); } });
     I('pmr').disabled = !o.pmc;
     var eff = function (k) { var t = val(k); return I(k + '-rab').checked && t !== '0' && o[k] !== 'k'; };
@@ -380,7 +384,7 @@
     persist(o);
     nuiRefresh(o);
     if (FEM) o.genre = 'f';
-    if (ROBE) window.SahCroquis.drawDress($('st-svg'), o, o.rab, view, Object.assign({}, RLEN[o.len], { belt: +o.belt, legs: 1, floor: 137, knee: 93 }));
+    if (ROBE) window.SahCroquis.drawDress($('st-svg'), o, o.rab, view, Object.assign({}, RLEN[o.len], { belt: +o.belt, legs: 0, vbExt: RLEN.midi.ext, floor: 137, knee: 93 }));
     else window.SahCroquis.draw($('st-svg'), o, o.rab, view);
     $('st-leg').innerHTML = '<small>' + T.leg + '</small>';
     /* résumé */
@@ -512,11 +516,24 @@
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
     ov.querySelector('#pv-x').onclick = close;
     ov.querySelector('#pv-go').onclick = function () { window.SAH_MODE = cur; close(); o.go(); };
+    /* note 61 : plan d'assemblage des pièces trop grandes pour une page (mode « pièces séparées ») ; numéros = pages du PDF (1 page de récapitulatif en tête) */
+    function tilesHtml() {
+      var tl = []; try { tl = (o.tiles && o.tiles()) || []; } catch (e) { }
+      if (!tl.length) return '';
+      var h = '<div style="text-align:left;font-size:.85rem"><p style="margin:0 0 8px"><b>' + T.pvTiles + '</b></p><div style="display:flex;flex-wrap:wrap;gap:14px">';
+      tl.forEach(function (e) {
+        h += '<div><div style="margin-bottom:3px">' + e.name + '</div><div style="display:grid;grid-template-columns:repeat(' + e.cols + ',28px);gap:2px">';
+        for (var i = 0; i < e.cols * e.rows; i++) h += '<span style="border:1px solid currentColor;border-radius:2px;text-align:center;line-height:24px;font-size:.75rem;opacity:.9">' + (e.first + i + 2) + '</span>';
+        h += '</div></div>';
+      });
+      return h + '</div></div>';
+    }
     var plan = null;
     function show() {
       var im = ov.querySelector('#pv-img');
-      im.innerHTML = cur === 'sup' ? (plan ? plan.svg : T.pvWait) : '';
-      im.style.display = cur === 'sup' ? '' : 'none';
+      var th = cur === 'sep' ? tilesHtml() : '';
+      im.innerHTML = cur === 'sup' ? (plan ? plan.svg : T.pvWait) : th;
+      im.style.display = (cur === 'sup' || th) ? '' : 'none';
       ov.querySelector('#pv-cap').textContent = cur === 'sup' ? T.pvPlan : T.pvSepCap;
     }
     ov.querySelectorAll('input[name=pv-m]').forEach(function (r) { r.checked = r.value === cur; r.onchange = function () { cur = r.value; show(); }; });

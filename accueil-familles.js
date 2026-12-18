@@ -51,9 +51,10 @@
     var ph = document.querySelector('a[href$="robes.html"] .ph');
     if (ph && window.CroquisRobe && window.SahCroquis && SahCroquis.drawDress) {
       ph.innerHTML = '';
-      var bea = svg(ph, T.bea, null);
-      var rs = svg(ph, T.rs, '--fabric:#cf7f9c;--fabric2:#b9688a;--ink:#3b2f22;--stitch:#7d3d58'); // fuchsia de la page Robes
-      CroquisRobe.draw(bea, { vue: 'face', longueur: 'moyenne', poche: 'passepoil', nbPoches: 1, silhouette: false });
+      var bea = svg(ph, T.bea, '--fabric:#f0c978;--fabric2:#ddb96e;--ink:#3b2f22;--stitch:#846f42');
+      bea.setAttribute('data-modele', 'robe-bea');   /* texture plus fine (toile.js) */
+      var rs = svg(ph, T.rs, '--fabric:#c8766b;--fabric2:#b86d62;--ink:#3b2f22;--stitch:#6e413b'); // fuchsia de la page Robes
+      CroquisRobe.draw(bea, { vue: 'face', longueur: 'moyenne', poche: 'passepoil', nbPoches: 2, silhouette: false });
       bea.querySelectorAll('text').forEach(function (t) { t.remove(); });
       bea.setAttribute('aria-label', T.bea);   /* CroquisRobe.draw remet un texte alternatif français : on rétablit celui de la langue de la page */
       SahCroquis.drawDress(rs,
@@ -73,8 +74,8 @@
     if (ps && window.SahCroquis) {
       ps.innerHTML = '';
       var base = { man: 'l', epa: true, pat: true, pmc: false, emp: 0, fen: '0', same: 1, ps: 'c', psr: 1, pss: 'i', pb: 'l', pbr: 1, pbs: 'i' };
-      var h = svg(ps, T.h, '--fabric:#498195;--fabric2:#417385;--ink:#3b2f22;--stitch:#2a4b56');   // bleu de la page homme
-      var f = svg(ps, T.f, '--fabric:#9dab72;--fabric2:#8c9a63;--ink:#3b2f22;--stitch:#55622f');   // vert sauge (nouvelle couleur femme)
+      var h = svg(ps, T.h, '--fabric:#ae9e8a;--fabric2:#a0917f;--ink:#3b2f22;--stitch:#60574c');   // couleur de la page homme (note 61)
+      var f = svg(ps, T.f, '--fabric:#688f95;--fabric2:#608489;--ink:#3b2f22;--stitch:#394f52');   // couleur de la page femme (note 61)
       SahCroquis.draw(h, Object.assign({}, base, { genre: 'h' }), 'p', 'face');
       SahCroquis.draw(f, Object.assign({}, base, { genre: 'f', ps: 'p', pss: 'e', pb: 'p', pbs: 'e' }), 'p', 'face');
       duo(ps, h, f, fit(h), fit(f));      // même échelle pour les deux (croquis.js)

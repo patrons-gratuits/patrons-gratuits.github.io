@@ -1,4 +1,4 @@
-/* Étape « Style » du bermuda : coupe, plis, longueur, bas des jambes et poches, avec le croquis.
+/* Étape « Style » du bermuda : coupe, longueur, poches, pinces, bas des jambes et poches, avec le croquis.
    Fournit window.SAH_STYLE_UI (lu par etapes.js). Les champs restent des <select id="v_…"> :
    etapes.js les mémorise et partage.js les met dans le lien de partage. Les textes viennent de window.BERM_UI. */
 (function () {
@@ -40,9 +40,9 @@
     c0: 'Relaxed', c1: 'Fitted', p0: 'No pleats', p1: '2 folded pleats', l0: 'At the knee', l5: '5 cm above', l10: '10 cm above', revers: 'Cuff', ourlet: 'Hem', fcc: 'Bevelled corners', fa: 'Rounded', fd: 'Straight',
     cg: 'cargo', bk: 'back', locC: 'Cargo pocket', locA: 'Back pocket', wf: 'flap', nf: 'no flap', none: 'none'
   } : {
-    cut: 'Coupe', pl: 'Plis devant', len: 'Longueur', hem: 'Finition du bas', flaps: 'Forme des rabats', pk: 'Poches', cargo: 'Poches cargo (sur les cuisses)', dim: 'Dimensions par défaut : %s × %s cm', chg: 'Vous souhaitez modifier la dimension des poches : <a href="poches-plaquees.html">composer un patron de poche à vos dimensions</a>', back: 'Poches arrière',
+    cut: 'Coupe', pl: 'Pinces', len: 'Longueur', hem: 'Finition du bas', flaps: 'Forme des rabats', pk: 'Poches', cargo: 'Poches cargo (sur les cuisses)', dim: 'Dimensions par défaut : %s × %s cm', chg: 'Vous souhaitez modifier la dimension des poches : <a href="poches-plaquees.html">composer un patron de poche à vos dimensions</a>', back: 'Poches arrière',
     pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', yes: 'Oui', no: 'Non', ps0: 'Aucun', pls: 'Latéral', pd: 'Double', pc: 'Central', fi: 'Interne', fe: 'Externe', sn: { s: 'sans soufflet', l: 'latéral', d: 'double', c: 'central' },
-    c0: 'Confort', c1: 'Ajusté', p0: 'Sans pli', p1: '2 plis couchés', l0: 'Au genou', l5: '5 cm au-dessus', l10: '10 cm au-dessus', revers: 'Revers', ourlet: 'Ourlet', fcc: 'Angles coupés', fa: 'Arrondi', fd: 'Droit',
+    c0: 'Confort', c1: 'Ajusté', p0: 'Sans pince', p1: '2 pinces couchées', l0: 'Au genou', l5: '5 cm au-dessus', l10: '10 cm au-dessus', revers: 'Revers', ourlet: 'Ourlet', fcc: 'Angles coupés', fa: 'Arrondi', fd: 'Droit',
     cg: 'cargo', bk: 'arrière', locC: 'Poche cargo', locA: 'Poche arrière', wf: 'rabat', nf: 'sans rabat', none: 'aucun'
   };
   var NR = [], NS = [], nuiOn = false, busy = false, ROOT = null;
@@ -93,15 +93,12 @@
       ui.appendChild(rec.d); nq(rec.body, title, opts, cls, pick, function () { return gv(id); }, null, null, true); if (extra) rec.body.appendChild(extra); return rec;
     };
     one(N.cut, 'P_Coupe', [['0', N.c0], ['1', N.c1]], 'h', function (k) { setS('P_Coupe', k); setView('face'); });
-    one(N.pl, 'P_Plis', [['0', N.p0], ['1', N.p1]], 'h', function (k) { setS('P_Plis', k); setView('face'); });
     one(N.len, 'P_AuDessusGenou', [['0', N.l0], ['5', N.l5], ['10', N.l10]], 'v', function (k) { setS('P_AuDessusGenou', k); setView('face'); });
-    var hm = fe('bm-hem');
-    one(N.hem, 'bas', [['revers', N.revers], ['ourlet', N.ourlet]], 'h', function (k) { setS('bas', k); setView('face'); }, hm);
     /* une seule forme de rabat pour toutes les poches : on écrit dans les deux menus */
     var nm = function (p) { var t = gv('cq_' + p + 't'); return t === '0' ? N.no.toLowerCase() : lc(N.sn[t]) + (t === 'c' || t === 'd' ? ', ' + lc(gv('cq_' + p + 'p') === 'e' ? N.fe : N.fi) : '') + ', ' + (gv('cq_' + p + 'r') === '1' ? N.wf : N.nf); };
-    var pk = nsec(N.pk, function () { return N.pk + ' : ' + N.cg + ' ' + nm('c') + ' ; ' + N.bk + ' ' + nm('a'); });
+    var pk = nsec(N.pk, function () { if (gv('cq_ct') === '0' && gv('cq_at') === '0') return N.pk + ' : ' + (EN ? 'none' : 'aucune'); return N.pk + ' : ' + N.cg + ' ' + nm('c') + ' ; ' + N.bk + ' ' + nm('a'); });
     ui.appendChild(pk.d); var b = pk.body;
-    nq(b, N.flaps, [['c', N.fcc], ['r', N.fa], ['d', N.fd]], 'v', function (k) { setS('cq_cf', k); setS('cq_af', k); }, function () { return gv('cq_cf'); });   /* note 60 : Forme des rabats = premier réglage du menu Poches */
+    nq(b, N.flaps, [['c', N.fcc], ['r', N.fa], ['d', N.fd]], 'v', function (k) { setS('cq_cf', k); setS('cq_af', k); }, function () { return gv('cq_cf'); }, function () { return (gv('cq_ct') !== '0' && gv('cq_cr') === '1') || (gv('cq_at') !== '0' && gv('cq_ar') === '1'); });   /* note 60 : Forme des rabats = premier réglage du menu Poches */
     var last = { c: gv('cq_ct') !== '0' ? gv('cq_ct') : 'l', a: gv('cq_at') !== '0' ? gv('cq_at') : 's' };
     [['c', N.cargo, 'face'], ['a', N.back, 'dos']].forEach(function (pt) {
       var p = pt[0], T_ = 'cq_' + p + 't', R_ = 'cq_' + p + 'r', P_ = 'cq_' + p + 'p', V = pt[2];
@@ -112,6 +109,9 @@
       nq(g, N.gusset, SOUF, 'v', function (k) { last[p] = k; setS(T_, k); setView(V); }, function () { return gv(T_); }, function () { return gv(T_) !== '0'; },
         { after: ['c', 'd'], opts: PLI, pick: function (k) { setS(P_, k); setView(V); }, cur: function () { return gv(P_); }, show: function (k) { return gv(T_) === k; } });
     });
+    one(N.pl, 'P_Plis', [['0', N.p0], ['1', N.p1]], 'h', function (k) { setS('P_Plis', k); setView('face'); });
+    var hm = fe('bm-hem');
+    one(N.hem, 'bas', [['revers', N.revers], ['ourlet', N.ourlet]], 'h', function (k) { setS('bas', k); setView('face'); }, hm);
     NS[0].d.open = true; nuiOn = true; nuiRefresh(); setTimeout(nuiRefresh, 0);
   }
   function nuiRefresh() {

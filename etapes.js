@@ -158,7 +158,7 @@
   var STD = (C.std && window.TAILLES_STD && window.TAILLES_STD[C.std.genre]) ? C.std : null, stdState = null;
   if (STD) C.measures.forEach(function (id) { defaults['v_' + id] = ''; });
   var defGroups = {}; form.querySelectorAll('.grp').forEach(function (c) { defGroups[c.value] = c.checked; });
-  var cbx = $('opt_epaule'), defCbx = cbx ? cbx.checked : null;
+  var cbx = $('opt_epaule'), defCbx = cbx ? false : null;   /* note 61 : pièce d'épaule absente au départ (la remise à zéro la décoche) */
   var rad = form.querySelector('input[type="radio"][name="np"]'), defRad = rad ? form.querySelector('input[name="np"]:checked').value : null;
 
   var dl = $('dl'), dl1 = $('dl1'), npg = $('npg'), msg = $('msg');

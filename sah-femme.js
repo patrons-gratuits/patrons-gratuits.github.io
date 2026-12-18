@@ -175,7 +175,7 @@
   function openPrev() {
     var r; try { r = compute(); } catch (e) { $('msg').textContent = e.fieldErrors ? CFG.t.err_fix : e.message; return; }
     var ps = prepare(r); if (!ps.length) { $('msg').textContent = CFG.t.err_none; return; }
-    window.SAH_PREVIEW({ sep: function () { return PatternPDF.layout(ps, 1).pages.length + 1; }, sup: function () { return PatternSheet.plan(ps, { lang: L }); }, go: function () { build(false); } });
+    window.SAH_PREVIEW({ sep: function () { return PatternPDF.layout(ps, 1).pages.length + 1; }, tiles: function () { return PatternPDF.layout(ps, 1).tiled; }, sup: function () { return PatternSheet.plan(ps, { lang: L }); }, go: function () { build(false); } });
   }
 
   /* ---------- étape « Style » du formulaire ---------- */

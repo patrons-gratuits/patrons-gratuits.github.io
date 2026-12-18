@@ -9,28 +9,28 @@
     title: 'Your style', lead: 'Build your dress in 3 steps: 1. Style, 2. Measurements, 3. Print.',
     len: 'Length', mini: 'Mini', moy: 'Midi', lon: 'Maxi',
     rall: 'Starting length (no adjustment): %b, from the top of the shoulder to the hem. With your setting: %t.', rall0: 'no adjustment',
-    lenInfo: '%n: %d, from the top of the shoulder to the hem', lenHint: 'To check, measure a dress you like, or measure on yourself from the top of the shoulder, next to the neck, down to where you want the hem, then adjust with the length setting.',
+    lenInfo: '%n: %d, from the top of the shoulder to the hem', lenHint: 'In the advanced measurement settings, you will be able to change the length of your dress.',
     neck: 'Necklines', ed: 'Front neckline', eb: 'Back neckline', orig: 'as designed', low: 'lowered by %d', rai: 'raised by %d',
     bra: 'If you wear a bra, do not lower the back neckline by more than about 6 cm, or the strap will show.',
-    poc: 'Pockets', pc: 'In the side seams', pp: 'Welt pockets', nb: 'Number', n1: 'One', n2: 'Two',
+    poc: 'Pockets', pc: 'In the side seams', pp: 'Welt pockets', nb: 'Number', n1: 'One', n2: 'Two', cote: 'Side', cd: 'Right', cg: 'Left',
     ang: 'Opening', a0: 'Horizontal', a1: 'Slanted', a2: 'Steeply slanted', a3: 'Vertical', ppHint: 'Trickier to sew: a video guides you step by step.', ppTxt: 'Welt pockets are cut and sewn with the Welt pocket pattern. This button opens it already set for your dress: single welt, 14 cm opening angled at %a°, %c, 14 cm deep. On the dress front, the pattern marks where the opening goes: place the frame template there, with both ends of its window on the two short marks.', ppBtn: 'Create the pocket pattern', ppPair: 'a pair', ppOne: 'one pocket, on the right side when worn',
     face: 'Front', dos: 'Back', leg: 'Dynamic schematic drawing: it follows the options you choose.', alt: 'Sketch of the dress',
     nf: 'Front', nbk: 'Back', dec: 'Decrease', inc: 'Increase', rl_: 'Length', re: 'Front neckline', rb: 'Back neckline', rp: 'Pockets', cm: 'cm'
   } : {
     title: 'Votre style', lead: 'Composez votre robe en 3 étapes : 1. Style, 2. Mesures, 3. Impression.',
-    len: 'Longueur', mini: 'Mini', moy: 'Moyenne', lon: 'Longue',
+    len: 'Longueur', mini: 'Mini', moy: 'Midi', lon: 'Maxi',
     rall: 'Longueur de départ (sans rallonge) : %b, du haut de l’épaule au bas de la robe. Avec votre réglage : %t.', rall0: 'sans rallonge',
-    lenInfo: '%n : %d, du haut de l’épaule au bas de la robe', lenHint: 'Pour vérifier, mesurez une robe que vous aimez, ou mesurez sur vous du haut de l’épaule, au ras du cou, jusqu’à l’endroit voulu, puis corrigez avec la rallonge.',
+    lenInfo: '%n : %d, du haut de l’épaule au bas de la robe', lenHint: 'Dans les réglages de mesures avancés, vous aurez la possibilité de modifier la hauteur de votre robe.',
     neck: 'Encolures', ed: 'Encolure devant', eb: 'Encolure dos', orig: 'd’origine', low: 'descendue de %d', rai: 'remontée de %d',
     bra: 'Si vous portez un soutien-gorge, ne descendez pas l’encolure dos de plus de 6 cm environ : l’attache deviendrait visible.',
-    poc: 'Poches', pc: 'Dans les coutures de côté', pp: 'Passepoilées', nb: 'Nombre', n1: 'Une', n2: 'Deux',
+    poc: 'Poches', pc: 'Dans les coutures de côté', pp: 'Passepoilées', nb: 'Nombre', n1: 'Une', n2: 'Deux', cote: 'Côté', cd: 'Droite', cg: 'Gauche',
     ang: 'Ouverture', a0: 'Horizontale', a1: 'Inclinée', a2: 'Très inclinée', a3: 'Verticale', ppHint: 'Plus délicates à coudre : une vidéo vous guide pas à pas.', ppTxt: 'Les poches passepoilées se coupent et se cousent avec le patron Poches passepoilées. Ce bouton l’ouvre déjà réglé pour votre robe : un passepoil, ouverture de 14 cm inclinée à %a°, %c, profondeur 14 cm. Sur le devant de la robe, le patron marque l’emplacement de l’ouverture : posez-y le cache du cadre, les deux bouts de sa fenêtre sur les deux petits traits.', ppBtn: 'Créer le patron des poches', ppPair: 'une paire', ppOne: 'une poche, côté droit une fois la robe portée',
     face: 'Face', dos: 'Dos', leg: 'Dessin schématique dynamique : il suit vos choix d’options.', alt: 'Croquis de la robe',
     nf: 'Devant', nbk: 'Dos', dec: 'Diminuer', inc: 'Augmenter', rl_: 'Longueur', re: 'Encolure devant', rb: 'Encolure dos', rp: 'Poches', cm: 'cm'
   };
   var K = { mini: 1, moyenne: 1.55, longue: 2.3 };
   var ANG = { 0: T.a0, 41.3: T.a1, 65: T.a2, 90: T.a3 };
-  var DEF = { longueur: 'mini', ed: 0, eb: 0, poche: 'cote', nb: 1, ang: 41.3 };
+  var DEF = { longueur: 'mini', ed: 0, eb: 0, poche: 'cote', nb: 1, ang: 41.3, cote: 'd' };
   function lsGet() { try { var s = window.ALIAS ? window.ALIAS.get(KEY) : localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }   /* mémoire propre à l'alias en cours (alias.js) */
   function lsSet(o) { try { if (window.ALIAS) window.ALIAS.set(KEY, JSON.stringify(o)); else localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } }
   function lsDel() { try { if (window.ALIAS) window.ALIAS.del(KEY); else localStorage.removeItem(KEY); } catch (e) { } }
@@ -68,7 +68,7 @@
     var o = document.getElementById('st-rallhint'); if (o) o.remove();
   }
   var sk = document.createElement('div');
-  sk.className = 'card sticky cq'; sk.id = 'sketchcard';
+  sk.className = 'card sticky cq'; sk.id = 'sketchcard'; sk.setAttribute('data-modele', 'robe-bea');   /* couleur du modèle : couleurs-modeles.css */
   sk.innerHTML = '<div class="cq-views" role="group"><button type="button" id="st-vf" aria-pressed="true">' + T.face + '</button><button type="button" id="st-vd" aria-pressed="false">' + T.dos + '</button></div>' +
     '<svg id="st-svg" class="cq-svg rb-svg" viewBox="230 -10 340 720" role="img" aria-label="' + T.alt + '"></svg><div class="cq-leg" id="st-leg"></div>';
   var prevCard = document.querySelector('.grid > .card.sticky');
@@ -79,7 +79,7 @@
       '<fieldset><legend>' + T.len + '</legend>' + chips('long', [['mini', T.mini], ['moyenne', T.moy], ['longue', T.lon]]) + '<p class="hint" id="st-lenv"></p><p class="hint">' + T.lenHint + '</p></fieldset>' +
       '<fieldset><legend>' + T.neck + '</legend>' + slider('ed', T.ed, -5, 4) + slider('eb', T.eb, -12, 8) + '<p class="hint">' + T.bra + '</p></fieldset>' +
       '<fieldset><legend>' + T.poc + '</legend>' + chips('poc', [['cote', T.pc], ['passepoil', T.pp]]) +
-      '<div id="st-pp"><p class="hint">' + T.ppHint + '</p><h3>' + T.nb + '</h3>' + chips('nb', [['1', T.n1], ['2', T.n2]]) +
+      '<div id="st-pp"><p class="hint">' + T.ppHint + '</p><h3>' + T.nb + '</h3>' + chips('nb', [['1', T.n1], ['2', T.n2]]) + '<h3>' + T.cote + '</h3>' + chips('cote', [['d', T.cd], ['g', T.cg]]) +
       '<h3>' + T.ang + '</h3>' + chips('ang', [['0', T.a0], ['41.3', T.a1], ['65', T.a2], ['90', T.a3]]) + '</div></fieldset></div>';
     root = sec;
     sec.insertAdjacentHTML('beforeend', h);
@@ -142,13 +142,13 @@
     var r1 = nsec(T.len, true, function () { return T.len + ' : ' + lc(({ mini: T.mini, moyenne: T.moy, longue: T.lon })[st.longueur]); });
     ui.appendChild(r1.d);
     nq(r1.body, T.len, LON, 'v', function (k) { click('st-long-' + k); }, function () { return st.longueur; }, null, true, r1);
-    r1.body.appendChild(hintEl('nu-lenv')); r1.body.appendChild(hintEl('', T.lenHint));
+    r1.body.appendChild(hintEl('', T.lenHint));   /* note 61 : plus de longueur en cm ici */
     var r2 = nsec(T.neck, false, function () { return T.neck + ' : ' + lc(T.nf) + ' ' + sgn(st.ed) + ', ' + lc(T.nbk) + ' ' + sgn(st.eb); });
     ui.appendChild(r2.d);
     stepper(r2.body, T.nf, 'ed', -5, 4); stepper(r2.body, T.nbk, 'eb', -12, 8);
     r2.body.appendChild(hintEl('', T.bra));
     var r3 = nsec(T.poc, false, function () {
-      return T.poc + ' : ' + (st.poche === 'cote' ? lc(T.pc) : lc(T.pp) + ', ' + lc(st.nb === 2 ? T.n2 : T.n1) + ', ' + lc(ANG[st.ang] || ''));
+      return T.poc + ' : ' + (st.poche === 'cote' ? lc(T.pc) : lc(T.pp) + ', ' + lc(st.nb === 2 ? T.n2 : T.n1 + ' ' + (st.cote === 'g' ? lc(T.cg) : lc(T.cd))) + ', ' + lc(ANG[st.ang] || ''));
     });
     ui.appendChild(r3.d);
     var pph = hintEl('nu-pph', T.ppHint); pph.style.gridColumn = '1 / -1';
@@ -156,6 +156,7 @@
     NR.push(function () { pph.hidden = st.poche !== 'passepoil'; });
     var isPP = function () { return st.poche === 'passepoil'; };
     nq(r3.body, T.nb, [['1', T.n1], ['2', T.n2]], 'h', function (k) { click('st-nb-' + k); }, function () { return st.nb; }, isPP);
+    nq(r3.body, T.cote, [['d', T.cd], ['g', T.cg]], 'h', function (k) { click('st-cote-' + k); }, function () { return st.cote; }, function () { return isPP() && st.nb === 1; });   /* note 61 : côté de la poche unique */
     nq(r3.body, T.ang, [['0', T.a0], ['41.3', T.a1], ['65', T.a2], ['90', T.a3]], 'v', function (k) { click('st-ang-' + k); }, function () { return st.ang; }, isPP);
     r1.d.open = true; nuiOn = true; nuiRefresh();
   }
@@ -169,18 +170,18 @@
   function setView(v) { view = v; $('st-vf').setAttribute('aria-pressed', String(v === 'face')); $('st-vd').setAttribute('aria-pressed', String(v === 'dos')); render(); }
   function rad(n, v) { var e = $('st-' + n + '-' + v); if (e) e.checked = true; }
   function applyDom() {
-    rad('long', st.longueur); rad('poc', st.poche); rad('nb', String(st.nb)); rad('ang', String(st.ang));
+    rad('long', st.longueur); rad('poc', st.poche); rad('nb', String(st.nb)); rad('cote', st.cote); rad('ang', String(st.ang));
     $('st-ed').value = st.ed; $('st-eb').value = st.eb;
   }
   function checked(n) { var e = root.querySelector('input[name="st-' + n + '"]:checked'); return e ? e.value : null; }
   function readDom() {
     st.longueur = checked('long') || 'mini'; st.poche = checked('poc') || 'cote';
-    st.nb = +(checked('nb') || 1); st.ang = +(checked('ang') || 41.3);
+    st.nb = +(checked('nb') || 1); st.cote = checked('cote') || 'd'; st.ang = +(checked('ang') || 41.3);
     st.ed = +$('st-ed').value; st.eb = +$('st-eb').value;
   }
   function onChange(e) {
     var t = e.target, n = t.name || '';
-    if (n === 'st-poc' || n === 'st-nb' || n === 'st-ang' || n === 'st-long') view = 'face';
+    if (n === 'st-poc' || n === 'st-nb' || n === 'st-cote' || n === 'st-ang' || n === 'st-long') view = 'face';
     render(true);
   }
   function onInput(e) {
@@ -191,7 +192,7 @@
   /* encadré : lien vers le patron Poches passepoilées, déjà réglé (un passepoil, ouverture de 14 cm) */
   function ppHref() {
     var sm = document.getElementById('v_seam'), seam = sm && sm.value !== '' && !isNaN(parseFloat(sm.value)) ? parseFloat(sm.value) : 1;
-    return 'poches-passepoilees.html?type=simple&L=14&ang=' + st.ang + '&cote=' + (st.nb === 2 ? 'paire' : 'droite') + '&lev=1.5&prof=14&seam=' + seam;
+    return 'poches-passepoilees.html?type=simple&L=14&ang=' + st.ang + '&cote=' + (st.nb === 2 ? 'paire' : (st.cote === 'g' ? 'gauche' : 'droite')) + '&lev=1.5&prof=14&seam=' + seam;
   }
   document.addEventListener('pinces-supp', function () { if (root) render(); });   /* pince supprimée ou rétablie par un changement de mesure : le croquis est redessiné (note 32) */
   function render(fromUser) {
@@ -202,7 +203,7 @@
     $('st-lenv').textContent = lenLabel(); rallHint(); nuiRefresh();
     $('st-vf').setAttribute('aria-pressed', String(view === 'face')); $('st-vd').setAttribute('aria-pressed', String(view === 'dos'));
     lsSet(st);
-    window.CroquisRobe.draw($('st-svg'), { vue: view, longueur: st.longueur, encolureDevant: st.ed, encolureDos: st.eb, poche: st.poche, nbPoches: st.nb, anglePoche: st.ang });
+    window.CroquisRobe.draw($('st-svg'), { vue: view, longueur: st.longueur, encolureDevant: st.ed, encolureDos: st.eb, poche: st.poche, nbPoches: st.nb, cote: st.cote, anglePoche: st.ang });
     var s = $('st-svg'); s.setAttribute('aria-label', T.alt + ' : ' + s.getAttribute('aria-label'));
     $('st-leg').innerHTML = '<small>' + T.leg + '</small>';
     if (fromUser) window.dispatchEvent(new Event('sah-style'));
@@ -219,7 +220,7 @@
       var rows = [];
       rows.push([T.rl_, lenLabel().split(',')[0]]);
       rows.push([T.re, neckTxt(st.ed)]); rows.push([T.rb, neckTxt(st.eb)]);
-      var p = st.poche === 'cote' ? T.pc : T.pp + ' : ' + (st.nb === 2 ? T.n2 : T.n1).toLowerCase() + ', ' + (ANG[st.ang] || '').toLowerCase();
+      var p = st.poche === 'cote' ? T.pc : T.pp + ' : ' + (st.nb === 2 ? T.n2 : T.n1 + ' ' + (st.cote === 'g' ? T.cg : T.cd)).toLowerCase() + ', ' + (ANG[st.ang] || '').toLowerCase();
       rows.push([T.rp, p]);
       return rows;
     },

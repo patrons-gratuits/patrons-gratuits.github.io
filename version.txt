@@ -96,3 +96,9 @@ build 2026-12-15 15:00 note 60 suite : repères Style/Mesures/Impression cliquab
 build 2026-12-15 15:20 note 60 suite : repères d'étapes en pastilles plus visibles
 build 2026-12-15 15:45 note 60 suite : repères d'étapes en boutons plus gros
 build 2026-12-15 16:00 saharienne-mesures : textes sous le tableau clarifiés (tableau / adaptation stature / mesures perso)
+build 2026-12-15 20:35 saharienne-mesures : précision tours (poitrine, taille)
+build 2026-12-18 11:30 note 61 : schémas vierges, menu Version, Pinces (bermuda), Béa (Midi/Maxi, côté poche), nuancier + texture lin, textes EN, Epaulettes
+build 2026-12-18 13:00 note 61 point 10 : plan d'assemblage des pièces découpées (PDF pièces séparées + aperçu Avant de télécharger)
+build 2026-12-18 14:15 texture atténuée (Béa plus fin), pas de pièce d'épaule/ceinture au départ, images duo des pages création régénérées
+build 2026-12-18 15:00 robe Béa : texture atténuée seule (force 0,35)
+build 2026-12-18 15:15 robe Béa : texture encore atténuée (sans effet de taches), image d'en-tête régénérée
