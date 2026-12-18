@@ -74,7 +74,7 @@
     if (window.SAH_STYLE && window.SAH_STYLE.sea !== undefined) ov['#P_Saison'] = window.SAH_STYLE.sea;
     var seam = val('seam'), key = JSON.stringify([ov, seam]), all, supp;
     var pk = null;
-    if (CACHE.k === key) { all = CACHE.v; supp = CACHE.s; pk = CACHE.p; } else {
+    if (CACHE.k === key) { all = CACHE.v; supp = CACHE.s; pk = CACHE.p; window.SAH_SHOULDER = CACHE.h; } else {
       /* pinces dont l'ouverture est inférieure à 1 cm : supprimées (note 31) */
       var build = function (o) {
         var arr = [], m = {}, d = function (a, b) { return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : null; };
@@ -82,6 +82,7 @@
           if (!b.pieces.length) return;
           var res = E.computeBlock(D, bi, o, { chain: true });
           var g = function (k) { return res.names.get(k); };
+          if (m.sh == null && g('Fhps') && g('Fshoulder')) m.sh = d(g('Fhps'), g('Fshoulder'));   /* ligne d'épaule du devant (note 60 : longueur des épaulettes) */
           if (m.back == null) m.back = d(g('Ddart1'), g('Ddart2'));
           if (m.front == null) m.front = d(g('Fdart1'), g('Fdart2'));
           if (m.side == null) m.side = d(g('Fdart1S'), g('Fdart2S'));
@@ -103,8 +104,8 @@
       if (sideOff) supp.push('side');
       if (supp.length) { try { r1 = build(ov2); } catch (e) { supp = []; r1 = build(ov); } }
       all = r1.all;
-      pk = r1.m.pk || null;
-      CACHE = { k: key, v: all, s: supp, p: pk };
+      pk = r1.m.pk || null; window.SAH_SHOULDER = r1.m.sh || null;
+      CACHE = { k: key, v: all, s: supp, p: pk, h: window.SAH_SHOULDER };
     }
     window.SAH_POCKETS = pk;
     window.PINCES_SUPP = supp;

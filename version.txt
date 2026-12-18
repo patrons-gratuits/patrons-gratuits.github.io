@@ -102,3 +102,4 @@ build 2026-12-18 13:00 note 61 point 10 : plan d'assemblage des pièces découp�
 build 2026-12-18 14:15 texture atténuée (Béa plus fin), pas de pièce d'épaule/ceinture au départ, images duo des pages création régénérées
 build 2026-12-18 15:00 robe Béa : texture atténuée seule (force 0,35)
 build 2026-12-18 15:15 robe Béa : texture encore atténuée (sans effet de taches), image d'en-tête régénérée
+build 2026-12-18 16:00 note 60 collègue : longueur des épaulettes = ligne d'épaule du devant (HPS–A5 / Fhps–Fshoulder) − 5 cm

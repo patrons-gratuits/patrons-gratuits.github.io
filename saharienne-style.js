@@ -469,12 +469,11 @@
     var t = g('M_TourPoignet'), a = g('A_Poignet'); if (!(t > 0) || !isFinite(a)) return 10;
     return Math.round(Math.max(8, 8 + (t + a - 26) * 2 / 3) * 10) / 10;
   }
+  /* note 60 (collègue) : longueur de l'épaulette = ligne d'épaule du devant sur le patron calculé (HPS–A5 homme ; Fhps–Fshoulder femme/robe,
+     avec ou sans pièce d'épaule) moins 5 cm (partie du col qui retombe sur l'épaule). Arrondi à 2 décimales. */
   function epaQ() {
-    var v = window.SAH_OV; if (!v) return '';
-    var t = v['#M_TourCou'], a = v['#A_Cou'], w = v['#M_LargeurEpaules'];
-    if (!(t > 0) || !(w > 0) || !isFinite(a)) return '';
-    var ae = v['#A_Epaule']; if (!isFinite(ae)) return '';
-    var L = (w - (t + a) / Math.PI) / 2 + ae; if (!(L > 0)) return '';
+    var sh = window.SAH_SHOULDER; if (!(sh > 0)) return '';
+    var L = sh - 5; if (!(L > 0)) return '';
     return '?LongEp=' + (Math.round(L * 100) / 100);
   }
   function pocketDims() {
