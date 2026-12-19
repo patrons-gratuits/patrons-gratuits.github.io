@@ -2,7 +2,7 @@
 (function () {
   const PT = 72 / 2.54, MARGIN = 10 / 25.4 * 72;
   const PAPERS = { a4: [595.276, 841.89], letter: [612, 792] };
-  let PW = 595.276, PH = 841.89, NOVC = false, PAPER = 'a4', TSQ = 5 * PT, TS = 1;   /* TS: text scale (3 for the 1-page PDF, 1 for the A4 PDF) */
+  let PW = 595.276, PH = 841.89, NOVC = false, PAPER = 'a4', TSQ = 5 * PT, TS = 1; let FOOT = 0;   /* note 67 : réserve du pied de page (PDF 1 page) : hors de la zone utile des pièces et du carré de contrôle */   /* TS: text scale (3 for the 1-page PDF, 1 for the A4 PDF) */
   function setPaper(p) { PAPER = p === 'letter' ? 'letter' : 'a4'; PW = PAPERS[PAPER][0]; PH = PAPERS[PAPER][1]; TSQ = PAPER === 'letter' ? 144 : 5 * PT; }
   const pname = () => PAPER === 'letter' ? 'Letter' : 'A4';
   const f = n => (+n).toFixed(2);
@@ -10,8 +10,11 @@
   function tw(s, size) { let w = 0; for (const ch of String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')) { const k = ch.charCodeAt(0); w += (k >= 32 && k <= 126 ? HW[k - 32] : 556); } return w * size / 1000 * TS; }
   /* note 42 : une seule règle, appliquée au dernier moment : séparateur décimal unique (FR : virgule ; EN : point) dans tout le texte du récapitulatif et des pages */
   function dsep(s) { return String(s).replace(/(\d)[.,](\d)/g, '$1.$2'); }
-  function esc(s) { return String(s).replace(/[\u2013\u2014]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\\()]/g, '\\$&').replace(/[^\x20-\x7e\xa0-\xff]/g, '?'); }
-  function latin1(str) { const a = new Uint8Array(str.length); for (let i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 255; return a; }
+  function esc(s) { return String(s).replace(/[\u2013\u2014]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\\()]/g, '\\$&').replace(/[^\x20-\x7e\xa0-\xff]/g, ch => { const c = ch.codePointAt(0); if (WIN[c]) return String.fromCharCode(WIN[c]); if (SUBST[ch]) return SUBST[ch]; try { (window.PDF_BADCHARS = window.PDF_BADCHARS || {})[ch] = 1; } catch (e) { } return '?'; }); }
+  /* WinAnsi : les caractères hors Latin-1 courants (« … », tirets, guillemets typographiques, puce, œ, €) ont leur propre octet ; tout autre caractère devient « ? » (et est noté dans window.PDF_BADCHARS pour les tests) */
+  const WIN = { 0x2026: 0x85, 0x2013: 0x96, 0x2014: 0x97, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x20AC: 0x80, 0x153: 0x9C, 0x152: 0x8C, 0x2122: 0x99, 0x201A: 0x82, 0x201E: 0x84, 0x2020: 0x86 };
+  const SUBST = { '→': '->', '←': '<-', '≈': '~', '−': '-', '‒': '-', '\u2009': ' ', '\u202f': ' ', '\u00a0': '\u00a0', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8', '×': '\u00d7', '≥': '>=', '≤': '<=' };
+  function latin1(str) { const o = []; for (const ch of String(str)) { const c = ch.codePointAt(0); if (c < 256) o.push(c); else if (WIN[c]) o.push(WIN[c]); else if (SUBST[ch]) { for (let k = 0; k < SUBST[ch].length; k++) o.push(SUBST[ch].charCodeAt(k) & 255); } else { o.push(63); try { (window.PDF_BADCHARS = window.PDF_BADCHARS || {})[ch] = 1; } catch (e) { } } } return Uint8Array.from(o); }
 
   /* Range les pièces en rayonnage sur des pages A4. pieces: [{name,poly,sa,internal,note}] (cm, y vers le bas) */
   const HMIN = 8 * PT;
@@ -50,7 +53,7 @@
   }
   function layout(pieces, sc, band) {
     sc = sc || 1; band = band || 0;
-    const usableW = PW / sc - 2 * MARGIN, usableH = PH / sc - 2 * MARGIN;
+    const usableW = PW / sc - 2 * MARGIN, usableH = PH / sc - 2 * MARGIN - FOOT;
     const gap = 0.8 * PT;
     const items = pieces.map(p => {
       const outline = p.sa || p.poly;
@@ -63,7 +66,7 @@
       if (p.lbl) { const g = grainCtr(p); if (!lblBest(p, g[0], g[1])) { it.out = lblOutside(p, it.w); it.ex = it.out.length * (LBL_MIN * 1.2) * TS + 4; } }
       return it;
     });
-    const head = items.reduce((m, it) => Math.max(m, hdr(it.p, Math.min(it.w, 15 * PT * TS), '00/00/0000').h), 30);
+    const head = items.reduce((m, it) => Math.max(m, hdr(it.p, Math.min(it.w, 15 * PT * TS), '00/00/0000').h), 30) + (TS > 1 ? 5 * TS : 0);   /* note 67 : PDF 1 page : espace entre le cartouche et le trait de coupe */
     items.sort((a, b) => b.h - a.h);
     const pages = [], warnings = [];
     let page = null, x = 0, y = 0, rowH = 0;
@@ -125,16 +128,18 @@
       PW = Math.max(PW, Math.max(wmax, HMIN) + 2 * (TSQ + 6) + 2 * MARGIN); // place pour le carré d'essai à côté d'une petite pièce
       PH = 1e5; NOVC = true;
       const L1 = layout(pieces, 1);
-      let ymax = 0; L1.pages.forEach(pg => pg.items.forEach(it => { ymax = Math.max(ymax, it.py + it.h + L1.head); }));
+      let ymax = 0; L1.pages.forEach(pg => pg.items.forEach(it => { ymax = Math.max(ymax, it.py + it.h + L1.head + it.ex); }));
       ymax = Math.max(ymax, TSQ + 40);
       const wA0 = PW - 2 * MARGIN, rows0 = legendRows(legendE(pieces, opts), wA0, wA0 - tw((opts.title || 'Patron de poche') + ' - page 1/2', 7) - 20, 22, 10), ml0 = measWrap(opts.lines, 6.5, wA0);
       const extra = (rows0.length - 1) * 6 * TS * 1.4 + (ml0.length ? ml0.length * 6.5 * TS * 1.3 + 10 * TS : 0);   /* place pour la légende sur plusieurs lignes et la liste des mesures */
-      NOVC = false; PH = ymax + 2 * MARGIN + 24 + 14 * TS + extra;
+      NOVC = false; FOOT = 24 + 14 * TS + extra + 24 * TS; PH = ymax + 2 * MARGIN + FOOT + 12;   /* note 67 : marge basse : noms de pièces et carré de contrôle ne touchent plus le pied de page */
       return build1(pieces, Object.assign({}, opts, { single: false, scale: 1, proj: true, recapEnd: true, recapDims: [A, B] }));
-    } finally { PW = A; PH = B; NOVC = false; TS = 1; }
+    } finally { PW = A; PH = B; NOVC = false; TS = 1; FOOT = 0; }
   }
   /* Tissu d'une pièce, déduit de sa consigne (« Couper 2 : tissu principal et doublure », « Tissu principal ou fantaisie - … »), sinon de ses lignes. */
-  function fabOf(q) {
+  /* note 65 : le métrage compte la parementure en tissu secondaire ; dans le PDF elle peut être coupée dans le principal ou le secondaire */
+  function fabOf(q) { const f = fabOf0(q); return (/parement|facing/i.test(String(q.rlabel || q.name || '')) && /^(tissu principal|main fabric)$/i.test(f.trim())) ? 'Main or secondary fabric' : f; }
+  function fabOf0(q) {
     if (q.rfab !== undefined) return q.rfab;
     const ann = q.ann || '', dflt = (q.lines && q.lines[0] && q.lines[0] !== 'Tissu principal' ? q.lines[0] : 'Main fabric');
     let m = /\s?: (.+)$/.exec(ann);
@@ -302,8 +307,9 @@
         } else {
         // étiquette : nom de la pièce + date de création + paramètres, sur plusieurs lignes si besoin
         const bw = Math.min(it.w, 15 * PT * TS), H = hdr(p, bw, opts.date);
-        c += '0.4 w [] 0 d\n' + `${X(ox)} ${Y(oy - 2)} ${f(bw)} ${f(H.h)} re S\n`;
-        { let yy = oy - 2 - H.h + 3; H.lines.forEach(([t, sz]) => { yy += sz * 1.2 * TS; text(t, ox + Math.max(2, (bw - tw(t, sz)) / 2), yy - sz * 0.25 * TS, sz); }); }
+        const gH = TS > 1 ? 5 * TS : 0;
+        c += '0.4 w [] 0 d\n' + `${X(ox)} ${Y(oy - 2 - gH)} ${f(bw)} ${f(H.h)} re S\n`;
+        { let yy = oy - 2 - gH - H.h + 3; H.lines.forEach(([t, sz]) => { yy += sz * 1.2 * TS; text(t, ox + Math.max(2, (bw - tw(t, sz)) / 2), yy - sz * 0.25 * TS, sz); }); }
         }
         // ligne de coupe
         if (p.sa) { c += '0.62 0.106 0.07 RG 1.2 w [] 0 d\n'; path(p.sa, true, ox, oy, it.x0, it.y0); c += 'S\n0 G\n'; }

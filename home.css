@@ -143,3 +143,6 @@ body.home .tiles .tile .proj-tag+.go{margin-top:0}
 /* note 60 : le niveau pousse vers le bas ; Projetable et le bouton le suivent */
 body.home .tiles .tile p.lvl{margin-top:auto;margin-bottom:.15em}
 body.home .tiles .tile .proj-tag{margin-top:0;margin-bottom:6px}
+/* note 68 : réserve la hauteur du mini-configurateur de l'accueil (rempli par script) pour supprimer le décalage de mise en page */
+.hero3 .hero2-mc .mc{min-height:368px}
+@media(max-width:600px){.hero3 .hero2-mc .mc{min-height:calc((100vw - 48px)*1.04)}}

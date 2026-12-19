@@ -6,13 +6,14 @@
   var ROBE = !!window.SAH_ROBE;   /* robe saharienne : même composeur, avec longueur, ceinture et croquis de robe */
   var FEM = !!window.SAH_FEMME || ROBE;   /* saharienne femme (aperçu privé) : une seule page, version simple / doublée choisie ici, croquis femme */
   var PV = window.SAH_PAGE_VER === 'd' ? 'd' : 's';
+  var NOSHORT = !FEM || ROBE;   /* note 67 : en version doublée, « Courtes » est indisponible (sahariennes, robe) ; seule la saharienne femme les garde */
   var KEY = ROBE ? 'robesah_style_v1' : FEM ? 'sahariennes_style_femme_v1' : 'sahariennes_style_v1';
   var VKEY = ROBE ? 'robesah_ver' : 'sahariennes_femme_ver';
   if (FEM) { try { if ((window.ALIAS ? window.ALIAS.get(VKEY) : localStorage.getItem(VKEY)) === 'd') PV = 'd'; } catch (e) { } }
   var T = EN ? {
     title: 'Your style', lead: 'Build your safari jacket in 3 steps: 1. Style, 2. Measurements, 3. Print.',
-    ver: 'Version', sea: 'Season', se: 'Summer', sd: 'Mid-season', seah: 'Mid-season: more room for a shirt and a light sweater', s: 'Simple', d: 'Lined', hs: 'One layer of fabric: easier to sew and assemble', hd: '',
-    sleeves: 'Sleeves and ease slits', ml: 'Long sleeves', mc: 'Short sleeves', mcn: 'Short sleeves are available on the simple jacket only.',
+    ver: 'Version', sea: 'Season', se: 'Summer', sd: 'Mid-season', seah: 'Mid-season: more room for a shirt and a light sweater', s: 'Plain', d: 'Lined', hs: 'One layer of fabric: easier to sew and assemble', hd: '',
+    sleeves: 'Sleeves and ease slits', ml: 'Long sleeves', mc: 'Short sleeves', mcn: 'Short sleeves are available on the plain jacket only.',
     slits: 'Ease slits', f0: 'None', fc: 'Side', fd: 'Back', soon: 'soon', pvTitle: 'Before downloading', pvSup: 'Stacked pieces', pvSupD: 'Linings, facings and interfacings are drawn on the piece they derive from. Fewer pages, slightly more to read.', pvSep: 'Separate pieces', pvSepD: 'Each piece has its own outline, including linings and interfacings. More pages, easier to read.', pvPlan: 'Assembly plan (page 1 of the PDF)', pvSepCap: 'Each piece is printed on its own pages.', pvTiles: 'Pieces too large for one page, to be assembled (numbers = PDF pages):', pvCancel: 'Cancel', pvGo: 'Download the PDF', pvWait: 'Calculating…', modeH: 'Pieces on the printed sheets', modeSup: 'Stacked pieces', modeSupD: 'fewer pages; linings, facings and interfacings are traced onto the piece they come from (recommended)', modeSep: 'Separate pieces', modeSepD: 'every piece is cut out directly, nothing to trace', pgw: 'pages',
     small: 'Small pieces', emp: 'Shoulder yoke', epa: 'Epaulettes', pat: 'Sleeve tabs', pmc: 'Sleeve pockets', empn: 'The shoulder yoke belongs to the lined jacket.',
     cart: 'Pen and glasses holder', cart_h: 'Replaces the chest pocket on that side.', cdg: 'left side', cdd: 'right side', pk: 'Pockets', cartline: 'Pen and glasses holder (chosen in Small pieces)', c0: 'None', cg: 'For right-handers (left side)', cd: 'For left-handers (right side)',
@@ -21,7 +22,7 @@
     gus: 'Centre gusset', gi: 'inward', ge: 'outward',
     flaps: 'Flap shape', fdr: 'Straight', fa: 'Rounded', fcc: 'Cut corners', flaps_h: 'Flap shape when the flap option is selected below.',
     face: 'Front', dos: 'Back', leg: 'Dynamic schematic drawing: it follows the options you choose.', alt: 'Sketch of the safari jacket',
-    sum: 'Your jacket:', simple: 'Simple jacket', lined: 'Lined jacket', long: 'long sleeves', short: 'short sleeves', noslit: 'no ease slits', sslit: 'side ease slits', bslit: 'back ease slit',
+    sum: 'Your jacket:', simple: 'Plain jacket', lined: 'Lined jacket', long: 'long sleeves', short: 'short sleeves', noslit: 'no ease slits', sslit: 'side ease slits', bslit: 'back ease slit',
     yoke: 'shoulder yoke', epaul: 'epaulettes', tabs: 'sleeve tabs', spock: 'sleeve pockets', flapsOf: 'flaps ', fdn: 'straight', fan: 'rounded', fcn: 'with cut corners', rfl: { d: 'with straight flap', a: 'with rounded flap', c: 'with cut-corner flap' }, spockP: 'sleeve pockets: ', gP: 'Pockets', gO: 'Other small pieces',
     chestP: 'chest pockets: ', rchest: 'right chest: ', lchest: 'left chest: ', lowP: 'lower pockets: ', none: 'none', holder: 'pen and glasses holder', wflap: ' with flap', nflap: ' without flap', rflap: 'with flap', nrflap: 'without flap', facing: ', ', rRight: 'Right: ', rLeft: 'left: ',
     inw: ' inward', outw: ' outward',
@@ -229,7 +230,7 @@
     var q1 = nq(vb, T.ver, [['s', T.s], ['d', T.d]], 'h', function (k) { clickIn('ver-' + k); }, function () { return PV; }); q1.querySelector('.ql').textContent = '';
     nq(vb, T.sea, [['0', T.se], ['1', T.sd]], 'h', function (k) { clickIn('sea-' + k); }, function () { return seaVal(); });
     hint(vb, 'nu-seahint').innerHTML = T.seah;
-    nq(vb, N.sleevesT, [['c', N.cm, function () { return PV === 'd' && !FEM; }], ['l', N.cl]], 'h', function (k) { clickIn('man-' + k); }, function () { return val('man'); });
+    nq(vb, N.sleevesT, [['c', N.cm, function () { return PV === 'd' && NOSHORT; }], ['l', N.cl]], 'h', function (k) { clickIn('man-' + k); }, function () { return val('man'); });
     hint(vb, 'nu-manhint');
     /* note 62 : saharienne femme, coupe cintrée (pince de taille du devant = 0) ou droite (= 1) ; le réglage fin reste dans « Le modèle » */
     if (FEM && !ROBE && $('v_P_ReductionPinceTaille')) {
@@ -237,7 +238,7 @@
       nq(vb, N.cutT, [['c', N.cin], ['d', N.dro]], 'h', function (k) { pf.value = k === 'c' ? '0' : '1'; pf.dispatchEvent(new Event('input', { bubbles: true })); pf.dispatchEvent(new Event('change', { bubbles: true })); },
         function () { var v = parseFloat(String(pf.value).replace(',', '.')); return v === 0 ? 'c' : (v === 1 ? 'd' : ''); });
       hint(vb, 'nu-cuthint', N.cuth);
-      pf.addEventListener('input', function () { nuiRefresh(); });
+      pf.addEventListener('input', function () { render(); });
     }
     if (ROBE) nq(vb, T.len, [['mini', T.mini], ['midi', T.midi]], 'h', function (k) { clickIn('len-' + k); }, function () { return val('len'); });
     /* poches */
@@ -289,7 +290,8 @@
     if (!nuiOn) return;
     NR.forEach(function (f) { f(); });
     var nl = $('nu-links'); if (nl) nl.textContent = lastSmall.length ? T.links : '';
-    var mh = $('nu-manhint'); if (mh) { mh.textContent = T.mcn; mh.hidden = FEM || PV !== 'd'; }
+    if (ROBE) { var lv = document.querySelector('p.lvl'), lw = lv && lv.querySelector('.lvw'); if (lv && lw) { var dbl = PV === 'd'; lv.firstChild.nodeValue = (dbl ? '●●●● ' : '●●●○ '); lw.textContent = EN ? (dbl ? 'Advanced' : 'Intermediate') : (dbl ? 'Confirmé' : 'Intermédiaire'); } }   /* note 67 : le niveau suit la version */
+    var mh = $('nu-manhint'); if (mh) { mh.textContent = T.mcn; mh.hidden = !NOSHORT || PV !== 'd'; if (ROBE) mh.textContent = EN ? 'Short sleeves are available on the plain dress only.' : 'Les manches courtes sont proposées pour la robe simple.'; }
     var fh = $('nu-fenhint'); if (fh) { fh.textContent = T.hfen || ''; fh.hidden = val('len') !== 'midi'; }
     NS.forEach(function (x) { nuiSum(x); x.d.style.display = (!x.show || x.show()) ? '' : 'none'; });
   }
@@ -373,7 +375,7 @@
     /* version : simple / doublée */
     $('st-verhint').textContent = PV === 's' ? T.hs : T.hd;
     I('man-c').closest('label').hidden = PV === 'd' && !FEM; $('st-manhint').hidden = FEM || PV !== 'd';
-    if (!FEM && PV === 'd' && o.man === 'c') { I('man-l').checked = true; o.man = 'l'; }
+    if (NOSHORT && PV === 'd' && o.man === 'c') { I('man-l').checked = true; o.man = 'l'; }
     I('emp').closest('label').hidden = PV === 's'; $('st-emphint').hidden = true;
     if (PV === 's' && o.emp) { I('emp').checked = false; o.emp = false; }
     var o2 = readDom(); o2.cart = o.cart; o = o2;
@@ -382,7 +384,7 @@
     var changed = window.SAH_STYLE.man !== o.man || window.SAH_STYLE.fen !== o.fen;
     var sv = seaVal(); I('sea-' + sv).checked = true;
     var seaChanged = window.SAH_STYLE.sea !== +sv; window.SAH_STYLE.sea = +sv; window.SAH_STYLE.seaTxt = sv === '0' ? T.se : T.sd;
-    window.SAH_STYLE.man = o.man; window.SAH_STYLE.fen = o.fen; window.SAH_STYLE.ver = PV; if (FEM) { document.querySelectorAll('.tabs a[data-s]').forEach(function (a) { a.setAttribute('href', PV === 'd' ? a.getAttribute('data-d') : a.getAttribute('data-s')); }); }
+    window.SAH_STYLE.man = o.man; window.SAH_STYLE.fen = o.fen; window.SAH_STYLE.ver = PV; if (FEM) { document.querySelectorAll('.tabs a[data-s], .see a[data-s]').forEach(function (a) { a.setAttribute('href', PV === 'd' ? a.getAttribute('data-d') : a.getAttribute('data-s')); var tt = a.getAttribute(PV === 'd' ? 'data-td' : 'data-ts'); if (tt) a.textContent = tt; }); }
     if (FEM) window.SAH_STYLE.belt = o.belt;
     if (ROBE) { window.SAH_STYLE.len = o.len; $('st-hfen').hidden = o.len !== 'midi'; }
     if (seaChanged && !FEM) { var g0 = document.querySelector('.grp'); if (g0) setTimeout(function () { g0.dispatchEvent(new Event('change', { bubbles: true })); }, 0); }
@@ -392,12 +394,13 @@
     persist(o);
     nuiRefresh(o);
     if (FEM) o.genre = 'f';
+    if (FEM && !ROBE) { var pf_ = $('v_P_ReductionPinceTaille'), cv_ = pf_ ? parseFloat(String(pf_.value).replace(',', '.')) : NaN; o.cut = isFinite(cv_) ? Math.max(0, Math.min(1, cv_)) : 0.6; }   /* note 65 : le dessin suit la pince de taille (0 = cintrée, 1 = droite) */
     if (ROBE) window.SahCroquis.drawDress($('st-svg'), o, o.rab, view, Object.assign({}, RLEN[o.len], { belt: +o.belt, legs: 0, vbExt: RLEN.midi.ext, floor: 137, knee: 93 }));
     else window.SahCroquis.draw($('st-svg'), o, o.rab, view);
     $('st-leg').innerHTML = '<small>' + T.leg + '</small>';
     /* résumé */
     var RB = { d: T.fdn, a: T.fan, c: T.fcn };
-    var parts = [ROBE ? (EN ? (PV === 's' ? 'Simple ' : 'Lined ') + o.len + ' dress' : 'Robe ' + o.len + (PV === 's' ? ' simple' : ' doublée')) : PV === 's' ? T.simple : T.lined, (sv === '0' ? T.se : T.sd).toLowerCase(), o.man === 'l' ? T.long : T.short, o.fen === '0' ? T.noslit : (o.fen === 'c' ? T.sslit : T.bslit)];
+    var parts = [ROBE ? (EN ? (PV === 's' ? 'Plain ' : 'Lined ') + o.len + ' dress' : 'Robe ' + o.len + (PV === 's' ? ' simple' : ' doublée')) : PV === 's' ? T.simple : T.lined, (sv === '0' ? T.se : T.sd).toLowerCase(), o.man === 'l' ? T.long : T.short, o.fen === '0' ? T.noslit : (o.fen === 'c' ? T.sslit : T.bslit)];
     if (o.emp) parts.push(T.yoke); if (o.epa) parts.push(T.epaul); if (o.pat) parts.push(T.tabs);
     if (FEM && o.belt === '1') parts.push(T.beltTxt);
     if (anyFlap) parts.push(T.flapsOf + RB[o.rab]);

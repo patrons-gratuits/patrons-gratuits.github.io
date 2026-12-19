@@ -252,7 +252,7 @@
       items.forEach(it => { const a = it.o.poly; let sx = 0, sy = 0; a.forEach(q => { sx += q[0]; sy += q[1]; }); o += '<circle cx="' + (sx / a.length).toFixed(2) + '" cy="' + (sy / a.length).toFixed(2) + '" r="2.1" fill="#fff" stroke="#222" stroke-width="0.1"/><text x="' + (sx / a.length).toFixed(2) + '" y="' + (sy / a.length + 0.9).toFixed(2) + '" font-size="2.8" text-anchor="middle" fill="#222" font-family="sans-serif">' + it.n + '</text>'; });
       return { pages: cells.length + 1, svg: o + '</svg>' };
     }
-    const fabOf = q => { const a = (q.ann || '').split(' - ')[0] || (T === TXT.en ? 'Main fabric' : 'Tissu principal'); return a + (q.fold ? T.fabPli : ''); };
+    const fabOf = q => { let a = (q.ann || '').split(' - ')[0] || (T === TXT.en ? 'Main fabric' : 'Tissu principal'); if (/parement|facing/i.test(String(q.rlabel || q.name || '')) && /^(tissu principal|main fabric)$/i.test(a.trim())) a = T === TXT.en ? 'Main or secondary fabric' : 'Tissu principal ou secondaire'; return a + (q.fold ? T.fabPli : ''); };
     const title = opts.title || 'Patron';
     const pagesC = [];
     // ---------- page 1

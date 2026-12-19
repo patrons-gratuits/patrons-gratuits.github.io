@@ -132,7 +132,7 @@ body.th .wz-small input{width:18px;height:18px;min-height:0;margin:0;transform:n
 body.th .wz-smdl{margin:.3rem 0 0}
 
 /* note 9 : bloc de présentation et difficulté seulement à la première étape ; petites pièces sans gras */
-html:not(.wz-first) body.th .below>p.sub,html:not(.wz-first) body.th main>p.lvl.pg{display:none}
+html[data-wz-step]:not(.wz-first) body.th .below>p.sub,html[data-wz-step]:not(.wz-first) body.th main>p.lvl.pg{display:none}   /* CLS : tant que l'assistant n'est pas construit, rien n'est masqué */
 body.th .wz-small .wz-smn,body.th .wz-small label{font-weight:400}
 body.th .wz-rech3{margin-top:1.6em}
 
@@ -247,8 +247,8 @@ body.th .wz-trk .wz-sep{color:#9aa8ad}
 body.th .wz-trk .on .wz-pt{background:#3d6f81;color:#fff}
 body.th .wz-trk .on .wz-tl{font-weight:700}
 body.th .wz-trk .done .wz-pt{background:#d3e1e6;color:#3d6f81}
-body.th .wz-trk .todo{color:#9aa8ad}
-body.th .wz-trk .todo .wz-pt{border:1.5px solid #c4d0d4;background:#fff;color:#9aa8ad}
+body.th .wz-trk .todo{color:#5f6f75}
+body.th .wz-trk .todo .wz-pt{border:1.5px solid #c4d0d4;background:#fff;color:#5f6f75}
 @media(prefers-color-scheme:dark){body.th .wz-trk .done .wz-pt{background:#2d4a55;color:#bfe0ea}body.th .wz-trk .todo{color:#7d8c92}body.th .wz-trk .todo .wz-pt{background:transparent;border-color:#52626a;color:#7d8c92}body.th .wz-trk .on .wz-pt{background:#5a9bb0}}
 @media(max-width:420px){body.th .wz-trk{gap:.2em}body.th .wz-trk li{gap:.25em}}
 body.th .wz-trk li,body.th .wz-trk .wz-tl{font-size:1em!important;line-height:1.2}
@@ -336,3 +336,9 @@ body.th .wz-trk li:not(.wz-sep){padding:.55em .3em;gap:.3em;min-width:0}
 @media(max-width:420px){body.th .wz-trk{font-size:min(1.05rem,4.3cqw)!important}}
 body.th .wz-trk li:not(.wz-sep){flex:1 1 auto}
 body.th .wz-trk .wz-pt{width:1.4em;height:1.4em}
+/* note 65 : sur téléphone, à l'étape Mesures des vêtements, le dessin ne reste plus collé en haut (il défile avec la page) ; il reste fixé aux étapes Style et Impression */
+@media(max-width:760px){html.wz-hasstyle[data-wz-step="m0"] body.th .card.wz-pv{position:static;box-shadow:none}}
+/* CLS : avant que l'assistant soit construit (html[data-wz-step] absent), le formulaire brut n'est pas montré ; sa place est réservée. Filet de sécurité : visible après 3 s. */
+html:not([data-wz-step]) .card#form{max-height:560px;overflow:hidden;visibility:hidden;animation:wzrv 0s 3s forwards}
+@keyframes wzrv{to{max-height:none;overflow:visible;visibility:visible}}
+html:not([data-wz-step]) .card#cqcard{display:none}

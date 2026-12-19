@@ -83,9 +83,10 @@
     var single = /(^|-)(une-page|one-page)(\.pdf)?$/.test(orig.replace(/\.pdf$/, '')) || /(une-page|one-page)/.test(orig);
     var key = orig.replace(/\.pdf$/i, '').replace(/-(une-page|one-page)$/, '');
     key = EN2FR[key] || key;
+    var isFiche = key === 'fiche'; if (isFiche) { var pgk = (location.pathname.split('/').pop() || '').replace(/\.html$/, ''); key = PAGE[pgk] || slug(pgk); }   /* note 67 : fiche récapitulative = même modèle de nom que les autres PDF */
     var small = key === 'petites-pieces';
     var m = MAP[key], base = m ? m[EN ? 1 : 0] : slug(key.replace(/^patron-/, '').replace(/^pattern-|-pattern$/g, ''));
-    var fmt = single ? '1-page' : 'A4', parts;
+    var fmt = isFiche ? 'fiche' : single ? '1-page' : 'A4', parts;
     if (hint && hint.piece) {
       base = hint.piece;
       parts = [base]; if (hint.h && hint.l) parts.push(num(hint.h) + 'x' + num(hint.l) + 'cm'); else if (hint.l) parts.push(num(hint.l) + 'cm');

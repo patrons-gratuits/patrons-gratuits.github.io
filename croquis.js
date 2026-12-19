@@ -119,7 +119,9 @@ var DRESS=false;
 function draw(sv,o,rab,view){
   genre(o.genre);
   var back=view==='dos',k=(back?'b':'f')+(o.man==='c'?'c':'l'),D=dePince(L[k],back);
-  if(o.genre==='f'&&o.belt==='1'){var cx0=Xp(a3x),D3={};for(var q in D)D3[q]=D[q];var pin=function(x,y){var yc2=(y-60)/S+OY,kk=1-0.06*Math.exp(-Math.pow((yc2-41)/9,2));return [cx0+(x-cx0)*kk,y];};['body0','body1','mask'].forEach(function(q){if(D[q])D3[q]=xf(D[q],pin);});D=D3;}
+  if(o.genre==='f'&&!DRESS&&o.cut!=null&&o.cut>=0.995&&!back&&!(window.PINCES_SUPP||[]).length){var D0={};for(var q0 in D)D0[q0]=D[q0];['body0','body1'].forEach(function(kk){if(D0[kk])D0[kk]=D0[kk].replace(/<polyline data-pn="w"[^>]*\/>/g,'');});D=D0;}
+  var pinA=(o.genre==='f'&&o.belt==='1'?0.06:0)+(o.genre==='f'&&o.cut!=null&&!DRESS?(o.cut>0.6?0.2:0.1)*(0.6-o.cut):0);   /* coupe : 0,6 = dessin de référence ; 0 = taille resserrée, 1 = côté droit */
+  if(pinA!==0){var cx0=Xp(a3x),D3={};for(var q in D)D3[q]=D[q];var pin=function(x,y){var yc2=(y-60)/S+OY,kk=1-pinA*Math.exp(-Math.pow((yc2-41)/9,2));return [cx0+(x-cx0)*kk,y];};['body0','body1','mask'].forEach(function(q){if(D[q])D3[q]=xf(D[q],pin);});D=D3;}
   var _unused=0,out=[],sh=(rab==='p'?'c':rab)||'c',Wp=C.Wp,Hp=C.Hp;
   if(!back){
     [1,0].forEach(function(mi){var m=!!mi;

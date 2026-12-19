@@ -109,3 +109,8 @@ build 2026-12-18 18:20 note 62 (partie 1) : menus et noms FR/EN, titres EN, alt 
 build 2026-12-18 19:30 note 62 : liens homme/femme (contexte des onglets), onglets renommés, page Sahariennes homme/femme, onglets Poches/Petites pièces/Vidéoprojection, menu 1 ligne, H1/H2/meta SEO, Cintrée/Droite, Béa jaune
 build 2026-12-18 21:30 onglets de la saharienne doublée homme : Mesures et Style ramènent à la doublée
 build 2026-12-19 09:40 note 63 : titres et descriptions (en/beret-guide, pattes-manches-options FR+EN)
+build 2026-12-19 09:55 note 64 : H1 de en/beret-guide.html
+build 2026-12-19 notes 65-66 (dessin cintree/droite, PDF …/parementure, chapeaux 3 etapes, poches mobile)
+build 2026-12-19 note 67-68 (PDF 1 page, fiche QR, robe doublee, Plain, langbar fixe, CLS accueil)
+build 2026-12-19 CLS pages de patron (formulaire reserve, niveau, vignettes chapeaux)
+build 2026-12-19 contraste des etapes a venir (accessibilite)
