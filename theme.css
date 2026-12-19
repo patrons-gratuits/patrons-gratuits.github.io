@@ -235,3 +235,5 @@ body.th .tile p.lvl{margin-top:auto;margin-bottom:.2em}
 body.th .tile p.lvl+.go{margin-top:.2em}
 body.th .tile .proj-tag{margin-top:0}
 body.th .tile .proj-tag+.go,body.th .tile p.lvl+.go{margin-top:.2em}
+/* note 62 : « Bermudas » (+1 lettre) et la rubrique active en gras : on resserre un cran de plus entre 1001 et 1100 px */
+@media(min-width:1001px) and (max-width:1100px){body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 4px;font-size:.9rem}body.th header nav>a.marque span{font-size:1.1rem}}

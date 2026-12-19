@@ -81,4 +81,19 @@
       duo(ps, h, f, fit(h), fit(f));      // même échelle pour les deux (croquis.js)
     }
   } catch (e) {}
+  // ---------- Page Sahariennes : une vignette par coupe (note 62), data-fam-sah="h|f" ----------
+  try {
+    var cards = document.querySelectorAll('.ph[data-fam-sah]');
+    if (cards.length && window.SahCroquis) {
+      var b0 = { man: 'l', epa: true, pat: true, pmc: false, emp: 0, fen: '0', same: 1, ps: 'c', psr: 1, pss: 'i', pb: 'l', pbr: 1, pbs: 'i' };
+      [].forEach.call(cards, function (c) {
+        var fem = c.getAttribute('data-fam-sah') === 'f';
+        c.innerHTML = '';
+        var sv = svg(c, fem ? T.f : T.h, fem ? '--fabric:#688f95;--fabric2:#608489;--ink:#3b2f22;--stitch:#394f52'
+                                             : '--fabric:#ae9e8a;--fabric2:#a0917f;--ink:#3b2f22;--stitch:#60574c');
+        SahCroquis.draw(sv, Object.assign({}, b0, fem ? { genre: 'f', ps: 'p', pss: 'e', pb: 'p', pbs: 'e' } : { genre: 'h' }), 'p', 'face');
+        fit(sv); c.style.position = 'relative'; c.style.width = '100%'; sv.style.position = 'absolute'; sv.style.left = sv.style.top = '8px'; sv.style.width = sv.style.height = 'calc(100% - 16px)';
+      });
+    }
+  } catch (e) {}
 })();

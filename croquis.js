@@ -97,7 +97,7 @@ function pocket(m,xa,ya,w,h,typ,flap,pli,sh){
   if(typ==='l'||typ==='d'){[x1+1.3,x2-1.3].forEach(function(xe){emit(m,[[xe,Math.max(y1+1.8,yr+.2)],[xe,y2-.6]],{sw:.9,closed:false});});}
   if(!flap){emit(m,[[x1,y1],[x2,y1],[x2,yr],[x1,yr]]);
     dash(m,[[x1+.6,yr-.6],[x2-.6,yr-.6]],false);}
-  if(flap){var fh=Math.max(2,Math.min(7,h/3)),fy=y1-2.6;   /* note 61 : rabat = 1/3 de la hauteur de poche (bornes 2 à 7 cm, comme le patron) */
+  if(flap){var fy=y1-2.6,fh=2.6+Math.max(2,Math.min(7,h/3));   /* note 61 : partie du rabat sur la poche = 1/3 de la hauteur de poche (bornes 2 à 7 cm, comme le patron) ; +2,6 cm au-dessus du haut de poche */
     emit(m,flapP(x1-FO,x2+FO,fy,fh,sh));
     emit(m,flapP(x1+.2,x2-.2,fy+.85,fh-1.7,sh),{fill:'none',sw:1,stroke:STC,da:DD});
     btn(m,cx,Math.max(fy+1.2,fy+fh-(sh==='p'?2.3:2.6)));}}

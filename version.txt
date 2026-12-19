@@ -104,3 +104,8 @@ build 2026-12-18 15:00 robe Béa : texture atténuée seule (force 0,35)
 build 2026-12-18 15:15 robe Béa : texture encore atténuée (sans effet de taches), image d'en-tête régénérée
 build 2026-12-18 16:00 note 60 collègue : longueur des épaulettes = ligne d'épaule du devant (HPS–A5 / Fhps–Fshoulder) − 5 cm
 build 2026-12-18 17:00 note 61 collègue : rabat par défaut = 1/3 de la hauteur de poche, au millimètre (patron + croquis)
+build 2026-12-18 17:30 dessins : partie du rabat sur la poche = 1/3 de la hauteur de poche (rabat dessiné = 2,6 cm + 1/3), note 61
+build 2026-12-18 18:20 note 62 (partie 1) : menus et noms FR/EN, titres EN, alt du logo, lang en-GB
+build 2026-12-18 19:30 note 62 : liens homme/femme (contexte des onglets), onglets renommés, page Sahariennes homme/femme, onglets Poches/Petites pièces/Vidéoprojection, menu 1 ligne, H1/H2/meta SEO, Cintrée/Droite, Béa jaune
+build 2026-12-18 21:30 onglets de la saharienne doublée homme : Mesures et Style ramènent à la doublée
+build 2026-12-19 09:40 note 63 : titres et descriptions (en/beret-guide, pattes-manches-options FR+EN)
