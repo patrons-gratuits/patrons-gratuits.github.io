@@ -30,7 +30,7 @@
     lEpa: 'Epaulettes', nLoc: { chest: 'Chest pocket', low: 'Lower pocket', pmc: 'Sleeve pocket', epa: 'Epaulette', pat: 'Sleeve tab', cart: 'Pen and glasses holder' }, lPat: 'Sleeve tabs', lPmc: 'Sleeve pockets', lCart: 'Pen and glasses holder', lCh: 'Chest pockets', lChR: 'Right chest pocket', lChL: 'Left chest pocket', lLow: 'Lower pockets',
     rv: 'Version', rm: 'Sleeves', rf: 'Ease slits', rs: 'Small pieces', rr: 'Flaps', rch: 'Chest pockets', rlo: 'Lower pockets', rc: 'Pen and glasses holder',
     sep: 'To download separately:',
-    nu: { cutT: 'Fit', cin: 'Fitted', dro: 'Straight', cuth: 'For an in-between fit, adjust “Front waist dart” in “The model”.', sleevesT: 'Sleeves', yes: 'Yes', no: 'No', pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', ps0: 'None', pl: 'Side', pd: 'Double', pc: 'Centre', fi: 'Inward', fe: 'Outward', hold: 'Pen and glasses holder', none: 'None', rside: 'Right side', lside: 'Left side', chest: 'Chest pockets', low: 'Lower pockets', sleeve: 'Sleeve pockets', slB: 'Back', slS: 'Sides', cm: 'Short', cl: 'Long', ch: 'chest', lo: 'lower', sl: 'sleeves', wf: 'flap', nf: 'no flap' }
+    nu: { cutT: 'Fit', cin: 'Fitted', dro: 'Straight', con: 'Comfort', amp: 'Relaxed', cuthR: 'To set the exact ease at the waist and bust, see “The model”.', cuth: 'For an in-between fit, adjust “Front waist dart” in “The model”.', sleevesT: 'Sleeves', yes: 'Yes', no: 'No', pocket: 'Pocket', flap: 'Flap', gusset: 'Gusset', ps0: 'None', pl: 'Side', pd: 'Double', pc: 'Centre', fi: 'Inward', fe: 'Outward', hold: 'Pen and glasses holder', none: 'None', rside: 'Right side', lside: 'Left side', chest: 'Chest pockets', low: 'Lower pockets', sleeve: 'Sleeve pockets', slB: 'Back', slS: 'Sides', cm: 'Short', cl: 'Long', ch: 'chest', lo: 'lower', sl: 'sleeves', wf: 'flap', nf: 'no flap' }
   } : {
     title: 'Votre style', lead: 'Composez votre saharienne en 3 étapes : 1. Style, 2. Mesures, 3. Impression.',
     ver: 'Version', sea: 'Saison', se: 'Été', sd: 'Mi-saison', seah: 'Mi-saison : plus d’ampleur pour une chemise et un pull léger', s: 'Simple', d: 'Doublée', hs: 'Une épaisseur de tissu : plus facile à coudre et à assembler', hd: '',
@@ -51,7 +51,7 @@
     lEpa: 'Épaulettes', nLoc: { chest: 'Poche de poitrine', low: 'Poche basse', pmc: 'Poche de manche', epa: 'Épaulette', pat: 'Patte de manche', cart: 'Cartouchière' }, lPat: 'Pattes de manches', lPmc: 'Poches de manches', lCart: 'Cartouchière', lCh: 'Poches de poitrine', lChR: 'Poche de poitrine droite', lChL: 'Poche de poitrine gauche', lLow: 'Poches basses',
     rv: 'Version', rm: 'Manches', rf: 'Fentes d’aisance', rs: 'Petites pièces', rr: 'Rabats', rch: 'Poches de poitrine', rlo: 'Poches basses', rc: 'Cartouchière',
     sep: 'À télécharger séparément :',
-    nu: { cutT: 'Coupe', cin: 'Cintrée', dro: 'Droite', cuth: 'Pour une coupe intermédiaire, réglez « Pince de taille du devant » dans « Le modèle ».', sleevesT: 'Manches', yes: 'Oui', no: 'Non', pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', ps0: 'Aucun', pl: 'Latéral', pd: 'Double', pc: 'Central', fi: 'Interne', fe: 'Externe', hold: 'Cartouchière', none: 'Aucune', rside: 'Côté droit', lside: 'Côté gauche', chest: 'Poches de poitrine', low: 'Poches basses', sleeve: 'Poches de manches', slB: 'Dos', slS: 'Côtés', cm: 'Courtes', cl: 'Longues', ch: 'poitrine', lo: 'basses', sl: 'manches', wf: 'rabat', nf: 'sans rabat' }
+    nu: { cutT: 'Coupe', cin: 'Cintrée', dro: 'Droite', con: 'Confort', amp: 'Ample', cuthR: 'Pour régler l’aisance exacte à la taille et à la poitrine, voir « Le modèle ».', cuth: 'Pour une coupe intermédiaire, réglez « Pince de taille du devant » dans « Le modèle ».', sleevesT: 'Manches', yes: 'Oui', no: 'Non', pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', ps0: 'Aucun', pl: 'Latéral', pd: 'Double', pc: 'Central', fi: 'Interne', fe: 'Externe', hold: 'Cartouchière', none: 'Aucune', rside: 'Côté droit', lside: 'Côté gauche', chest: 'Poches de poitrine', low: 'Poches basses', sleeve: 'Poches de manches', slB: 'Dos', slS: 'Côtés', cm: 'Courtes', cl: 'Longues', ch: 'poitrine', lo: 'basses', sl: 'manches', wf: 'rabat', nf: 'sans rabat' }
   };
 
   /* textes propres à la robe (les autres intitulés sont ceux de la saharienne) */
@@ -230,16 +230,20 @@
     var q1 = nq(vb, T.ver, [['s', T.s], ['d', T.d]], 'h', function (k) { clickIn('ver-' + k); }, function () { return PV; }); q1.querySelector('.ql').textContent = '';
     nq(vb, T.sea, [['0', T.se], ['1', T.sd]], 'h', function (k) { clickIn('sea-' + k); }, function () { return seaVal(); });
     hint(vb, 'nu-seahint').innerHTML = T.seah;
-    nq(vb, N.sleevesT, [['c', N.cm, function () { return PV === 'd' && NOSHORT; }], ['l', N.cl]], 'h', function (k) { clickIn('man-' + k); }, function () { return val('man'); });
-    hint(vb, 'nu-manhint');
     /* note 62 : saharienne femme, coupe cintrée (pince de taille du devant = 0) ou droite (= 1) ; le réglage fin reste dans « Le modèle » */
-    if (FEM && !ROBE && $('v_P_ReductionPinceTaille')) {
-      var pf = $('v_P_ReductionPinceTaille');
-      nq(vb, N.cutT, [['c', N.cin], ['d', N.dro]], 'h', function (k) { pf.value = k === 'c' ? '0' : '1'; pf.dispatchEvent(new Event('input', { bubbles: true })); pf.dispatchEvent(new Event('change', { bubbles: true })); },
-        function () { var v = parseFloat(String(pf.value).replace(',', '.')); return v === 0 ? 'c' : (v === 1 ? 'd' : ''); });
+    if (FEM && window.COUPE_UI) {   /* robe et veste : trois niveaux ; les aisances en cm sont dans « Le modèle » */
+      nq(vb, N.cutT, [['c', N.cin], ['m', N.con], ['a', N.amp]], 'h', function (k) { window.COUPE_UI.set(k); }, function () { return window.COUPE_UI.level(); });
+      hint(vb, 'nu-cuthint', N.cuthR);
+      document.addEventListener('coupe-change', function () { render(); });
+    } else if (FEM && $('v_P_ReductionPinceTaille')) {
+      var pf = $('v_P_ReductionPinceTaille'), CMAX = ROBE ? 0.6 : 1;   /* robe : l'échelle va de 0 (cintrée) à 0,6 (droite), défaut 0,2 ; saharienne : 0 à 1, défaut 0,6 */
+      nq(vb, N.cutT, [['c', N.cin], ['d', N.dro]], 'h', function (k) { pf.value = k === 'c' ? '0' : String(CMAX); pf.dispatchEvent(new Event('input', { bubbles: true })); pf.dispatchEvent(new Event('change', { bubbles: true })); },
+        function () { var v = parseFloat(String(pf.value).replace(',', '.')); return v === 0 ? 'c' : (v === CMAX ? 'd' : ''); });
       hint(vb, 'nu-cuthint', N.cuth);
       pf.addEventListener('input', function () { render(); });
     }
+    nq(vb, N.sleevesT, [['c', N.cm, function () { return PV === 'd' && NOSHORT; }], ['l', N.cl]], 'h', function (k) { clickIn('man-' + k); }, function () { return val('man'); });
+    hint(vb, 'nu-manhint');
     if (ROBE) nq(vb, T.len, [['mini', T.mini], ['midi', T.midi]], 'h', function (k) { clickIn('len-' + k); }, function () { return val('len'); });
     /* poches */
     var pkRec = nsec(T.pk, false, function () {
@@ -394,7 +398,7 @@
     persist(o);
     nuiRefresh(o);
     if (FEM) o.genre = 'f';
-    if (FEM && !ROBE) { var pf_ = $('v_P_ReductionPinceTaille'), cv_ = pf_ ? parseFloat(String(pf_.value).replace(',', '.')) : NaN; o.cut = isFinite(cv_) ? Math.max(0, Math.min(1, cv_)) : 0.6; }   /* note 65 : le dessin suit la pince de taille (0 = cintrée, 1 = droite) */
+    if (FEM) { var pf_ = $('v_P_ReductionPinceTaille'), cv_ = pf_ ? parseFloat(String(pf_.value).replace(',', '.')) : NaN, cm_ = ROBE ? 0.6 : 1, cr_ = ROBE ? 0.2 : 0.6; o.cutRef = cr_; o.cutMax = cm_; o.cut = isFinite(cv_) ? Math.max(0, Math.min(cm_, cv_)) : cr_; if (window.COUPE_UI) { o.cutRef = 0.2; o.cutMax = 0.6; o.cut = window.COUPE_UI.pseudo(); } }   /* note 65 : le dessin suit la pince de taille (0 = cintrée, 1 = droite) */
     if (ROBE) window.SahCroquis.drawDress($('st-svg'), o, o.rab, view, Object.assign({}, RLEN[o.len], { belt: +o.belt, legs: 0, vbExt: RLEN.midi.ext, floor: 137, knee: 93 }));
     else window.SahCroquis.draw($('st-svg'), o, o.rab, view);
     $('st-leg').innerHTML = '<small>' + T.leg + '</small>';

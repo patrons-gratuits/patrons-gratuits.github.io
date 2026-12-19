@@ -59,6 +59,13 @@
   function segX(a, b, c, d) { var o = function (p, q, r) { return (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x); }; return o(a, b, c) * o(a, b, d) < -1e-9 && o(c, d, a) * o(c, d, b) < -1e-9; }
   function selfX(P) { var n = P.length, s = Math.max(1, Math.floor(n / 300)), q = []; for (var i = 0; i < n; i += s) q.push(P[i]); var m = q.length; for (var a = 0; a < m; a++) for (var j = a + 5; j < m; j++) { if (a + m - j < 5) continue; if (segX(q[a], q[(a + 1) % m], q[j], q[(j + 1) % m])) return true; } return false; }
 
+  /* réglages du patron d'après le formulaire (aussi utilisé par coupe-ui.js) */
+  function ovNow() {
+    var ov = {}; F.forEach(function (f) { var v = val(f[0]); ov['#' + f[0]] = f[7] ? v / 100 : v; });
+    if (window.SAH_STYLE && window.SAH_STYLE.sea !== undefined) ov['#P_Saison'] = window.SAH_STYLE.sea;
+    return ov;
+  }
+  window.SAHF_OV = ovNow;
   var CACHE = { k: null, v: null };
   function compute() {
     var bad = check();
@@ -70,8 +77,7 @@
     else if (mHD < 0.42 * mT) cm = EN ? 'The high bust front looks too small compared with the full high bust: check these two measurements.' : 'La partie devant de la poitrine haute paraît trop petite par rapport au tour complet : vérifiez ces deux mesures.';
     else if (mLD < mLB - 2) cm = EN ? 'The front waist length looks too short compared with the back waist length: check these two measurements (the tape goes over the bust).' : 'La longueur devant paraît trop courte par rapport à la longueur dos : vérifiez ces deux mesures (le ruban passe sur la poitrine).';
     if (cm) throw new Error(cm);
-    var ov = {}; F.forEach(function (f) { var v = val(f[0]); ov['#' + f[0]] = f[7] ? v / 100 : v; });
-    if (window.SAH_STYLE && window.SAH_STYLE.sea !== undefined) ov['#P_Saison'] = window.SAH_STYLE.sea;
+    var ov = ovNow();
     var seam = val('seam'), key = JSON.stringify([ov, seam]), all, supp;
     var pk = null;
     if (CACHE.k === key) { all = CACHE.v; supp = CACHE.s; pk = CACHE.p; window.SAH_SHOULDER = CACHE.h; } else {

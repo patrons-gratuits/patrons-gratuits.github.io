@@ -114,3 +114,10 @@ build 2026-12-19 notes 65-66 (dessin cintree/droite, PDF …/parementure, chapea
 build 2026-12-19 note 67-68 (PDF 1 page, fiche QR, robe doublee, Plain, langbar fixe, CLS accueil)
 build 2026-12-19 CLS pages de patron (formulaire reserve, niveau, vignettes chapeaux)
 build 2026-12-19 contraste des etapes a venir (accessibilite)
+build 2026-12-19 robe saharienne : boutons Cintree/Droite (0 a 0,6, defaut 0,2) + dessin
+build 2026-12-19 robe saharienne : coupe en 3 niveaux (cintree, confortable, ample) + aisances taille et poitrine en cm (coupe.js, coupe-ui.js)
+build 2026-12-19 robe : coupe avant manches, niveau Confort
+build 2026-12-19 saharienne femme : coupe en 3 niveaux + aisances en cm (memes valeurs que la robe)
+build 2026-12-19 coupe : niveau choisi avant les mesures, protection erreurs
+build 2026-12-19 croquis robe : une seule ceinture, qui suit la coupe
+build 2026-12-19 images d'introduction robes (saharienne, Bea) FR/EN alignees sur le haut du vetement

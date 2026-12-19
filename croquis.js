@@ -116,12 +116,15 @@ function dePince(D,back){
   return D2;}
 
 var DRESS=false;
+/* coupe : t = écart normalisé à la valeur de référence (veste : 0,6 sur 0..1 ; robe : 0,2 sur 0..0,6) ; 0 = taille resserrée, valeur max = côté droit */
+function cutPin(o){var ref=o.cutRef!=null?o.cutRef:0.6,mx=o.cutMax||1,u=o.cut-ref,t=u>=0?u/(mx-ref):u/ref;return t<0?-t*0.06:-t*0.08;}
+var LASTPIN=null;
 function draw(sv,o,rab,view){
-  genre(o.genre);
+  genre(o.genre);LASTPIN=null;
   var back=view==='dos',k=(back?'b':'f')+(o.man==='c'?'c':'l'),D=dePince(L[k],back);
-  if(o.genre==='f'&&!DRESS&&o.cut!=null&&o.cut>=0.995&&!back&&!(window.PINCES_SUPP||[]).length){var D0={};for(var q0 in D)D0[q0]=D[q0];['body0','body1'].forEach(function(kk){if(D0[kk])D0[kk]=D0[kk].replace(/<polyline data-pn="w"[^>]*\/>/g,'');});D=D0;}
-  var pinA=(o.genre==='f'&&o.belt==='1'?0.06:0)+(o.genre==='f'&&o.cut!=null&&!DRESS?(o.cut>0.6?0.2:0.1)*(0.6-o.cut):0);   /* coupe : 0,6 = dessin de référence ; 0 = taille resserrée, 1 = côté droit */
-  if(pinA!==0){var cx0=Xp(a3x),D3={};for(var q in D)D3[q]=D[q];var pin=function(x,y){var yc2=(y-60)/S+OY,kk=1-pinA*Math.exp(-Math.pow((yc2-41)/9,2));return [cx0+(x-cx0)*kk,y];};['body0','body1','mask'].forEach(function(q){if(D[q])D3[q]=xf(D[q],pin);});D=D3;}
+  if(o.genre==='f'&&o.cut!=null&&o.cut>=(o.cutMax||1)-0.005&&!back&&!(window.PINCES_SUPP||[]).length){var D0={};for(var q0 in D)D0[q0]=D[q0];['body0','body1'].forEach(function(kk){if(D0[kk])D0[kk]=D0[kk].replace(/<polyline data-pn="w"[^>]*\/>/g,'');});D=D0;}
+  var pinA=(o.genre==='f'&&o.belt==='1'?0.06:0)+(o.genre==='f'&&o.cut!=null?cutPin(o):0);   /* coupe : 0,6 = dessin de référence ; 0 = taille resserrée, 1 = côté droit */
+  if(pinA!==0){var cx0=Xp(a3x),D3={};for(var q in D)D3[q]=D[q];var pin=function(x,y){var yc2=(y-60)/S+OY,kk=1-pinA*Math.exp(-Math.pow((yc2-41)/9,2));return [cx0+(x-cx0)*kk,y];};LASTPIN=pin;['body0','body1','mask'].forEach(function(q){if(D[q])D3[q]=xf(D[q],pin);});D=D3;}
   var _unused=0,out=[],sh=(rab==='p'?'c':rab)||'c',Wp=C.Wp,Hp=C.Hp;
   if(!back){
     [1,0].forEach(function(mi){var m=!!mi;
@@ -135,7 +138,7 @@ function draw(sv,o,rab,view){
       pocket(m,C.x0,ct,cw,ch,cp[0],cp[1],cp[2],sh);
       out.push(buf.join(''));});
   }else{out.push(D.body0);if(o.emp)out.push(D.yoke0);}
-  if(o.genre==='f'&&o.belt==='1')out.push(xf(beltSvg(back),pin));
+  if(o.genre==='f'&&o.belt==='1'&&!DRESS)out.push(xf(beltSvg(back),pin));
   out.push(D.sleeve);if(o.pmc)out.push(window.SahPocheManche?SahPocheManche(D.spocket,o.pmr?sh:'0',o.genre==='f'?'f':'h',o.man==='c'):D.spocket);if(o.pat)out.push(D.tabs);
   if(D.mask)out.push(D.mask);if(o.epa)out.push(D.epa);out.push(D.collar);
   if(o.fen==='c')out.push(dkSlit(D.slits),dkSlit(D.slitsHem));else{out.push(D.hem0);if(back&&o.fen==='d')out.push(dkSlit(D.slitD));}
@@ -187,7 +190,7 @@ function drawDress(sv,o,rab,view,R){
       buf.push('<polygon points="'+P([[kx-.6,yw+h*.6],[kx+1.6,yw+h*.6],[kx+3.6,yw+h+20],[kx+0.4,yw+h+20.6]])+'" fill="'+FAB+'" stroke="'+INK+'" stroke-width="1.6" stroke-linejoin="round"/>');
       buf.push('<polygon points="'+P([[kx-1.4,yw+h*.6],[kx+.6,yw+h*.6],[kx-1.2,yw+h+16],[kx-4.2,yw+h+15.2]])+'" fill="'+FAB+'" stroke="'+INK+'" stroke-width="1.6" stroke-linejoin="round"/>');
       buf.push('<polygon points="'+P([[kx-2,yw-.5],[kx+2,yw-.5],[kx+2.3,yw+h+.5],[kx-2.3,yw+h+.5]])+'" fill="'+FAB+'" stroke="'+INK+'" stroke-width="1.8" stroke-linejoin="round"/>');}}
-  sv.insertAdjacentHTML('beforeend',xf(buf.join(''),g));
+  var pinF=LASTPIN;sv.insertAdjacentHTML('beforeend',xf(buf.join(''),pinF?function(x,y){var a=pinF(x,y);return g(a[0],a[1]);}:g));
   if(R.legs){var SK='#e9e3dc',SL='#b9aea3',DY=25.4,FWb=0.9,lg='';
     function sm(a,closed){var p=a.map(function(q){return [Xp(a3x+q[0]*FWb),Yp(q[1]-DY)];});var n=p.length,d='M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1),last=closed?n:n-1;
       for(var i=0;i<last;i++){var p0=p[(i-1+n)%n],p1=p[i],p2=p[(i+1)%n],p3=p[(i+2)%n];if(!closed){if(i===0)p0=p1;if(i+2>=n)p3=p2;}
