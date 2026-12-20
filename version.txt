@@ -121,3 +121,5 @@ build 2026-12-19 saharienne femme : coupe en 3 niveaux + aisances en cm (memes v
 build 2026-12-19 coupe : niveau choisi avant les mesures, protection erreurs
 build 2026-12-19 croquis robe : une seule ceinture, qui suit la coupe
 build 2026-12-19 images d'introduction robes (saharienne, Bea) FR/EN alignees sur le haut du vetement
+build 2026-12-19 note 69 : evenements GoatCounter anonymes pour les telechargements (menu.js)
+build 2026-12-20 CLS bureau : contenu masque tant que l'assistant n'est pas construit (etapes.css/js)

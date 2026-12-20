@@ -342,3 +342,8 @@ body.th .wz-trk .wz-pt{width:1.4em;height:1.4em}
 html:not([data-wz-step]) .card#form{max-height:560px;overflow:hidden;visibility:hidden;animation:wzrv 0s 3s forwards}
 @keyframes wzrv{to{max-height:none;overflow:visible;visibility:visible}}
 html:not([data-wz-step]) .card#cqcard{display:none}
+
+/* Pas d'affichage intermédiaire : le contenu de la page reste invisible tant que l'assistant n'est pas construit (évite le décalage de mise en page).
+   Sans script, ou si le script tarde plus de 3 s, la page s'affiche quand même. */
+html.js:not(.wz-ready) main,html.js:not(.wz-ready) footer{visibility:hidden;animation:wzshow 0s 3s forwards}
+@keyframes wzshow{to{visibility:visible}}

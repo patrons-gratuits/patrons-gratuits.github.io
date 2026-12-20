@@ -102,6 +102,23 @@
     }
     return parts.filter(function (x) { return x; }).join('_') + '.pdf';
   }
+  /* note 69 : compter les téléchargements dans GoatCounter (événement anonyme : ni mesure ni option, seulement le nom).
+     nom : pdf/<patron>/<format>[/en] ; format : a4, projection, petites-pieces ou fiche ; patron : nom de la page « Créer » sans .html. */
+  function count(orig) {
+    try {
+      var single = /(une-page|one-page)/.test(orig), key = orig.replace(/\.pdf$/i, '').replace(/-(une-page|one-page)$/, '');
+      key = EN2FR[key] || key;
+      var pg = (location.pathname.split('/').pop() || '').replace(/\.html$/, ''), fmt;
+      if (key === 'fiche') fmt = 'fiche';
+      else if (key === 'petites-pieces') { fmt = 'petites-pieces'; pg = pg.replace(/-(couture|mesures|guide|options|styles|mode-emploi)$/, ''); }
+      else fmt = single ? 'projection' : 'a4';
+      var patron = pg;
+      if (/^cartouchiere/.test(key) || pg === 'cartouchiere') patron = key === 'cartouchiere-simplifiee' ? 'cartouchiere-simplifiee' : 'cartouchiere-poche';
+      var lib = { a4: 'A4', projection: EN ? 'projection' : 'projection', 'petites-pieces': EN ? 'small pieces' : 'petites pièces', fiche: EN ? 'summary sheet' : 'fiche' }[fmt];
+      var path = 'pdf/' + patron + '/' + fmt + (EN ? '/en' : '');
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: (EN ? 'Download – ' : 'Téléchargement – ') + patron + ' – ' + lib, event: true });
+    } catch (e) {}
+  }
   window.PGNAME = { build: build, slug: slug };
   var orig = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
@@ -109,6 +126,7 @@
       var n = this.getAttribute('download');
       if (n && /\.pdf$/i.test(n) && /^blob:/.test(this.href) && !/_patrons-gratuits\.pdf$/.test(n)) {
         var h = window.PGHINT; window.PGHINT = null;
+        count(n);   /* note 69 : événement GoatCounter anonyme, un par téléchargement */
         this.setAttribute('download', build(n, h));
       }
     } catch (e) {}
