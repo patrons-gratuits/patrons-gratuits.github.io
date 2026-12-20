@@ -123,3 +123,5 @@ build 2026-12-19 croquis robe : une seule ceinture, qui suit la coupe
 build 2026-12-19 images d'introduction robes (saharienne, Bea) FR/EN alignees sur le haut du vetement
 build 2026-12-19 note 69 : evenements GoatCounter anonymes pour les telechargements (menu.js)
 build 2026-12-20 CLS bureau : contenu masque tant que l'assistant n'est pas construit (etapes.css/js)
+build 2026-12-20 liens de partage 3x plus courts (p3, dictionnaire) ; QR code dans la fenetre Partager (affichage, PNG, envoi mobile en piece jointe)
+build 2026-12-20 dictionnaire p3 gele dans lien-dict-p3.js + empreinte de controle (repli p2 si altere) + test de non-regression

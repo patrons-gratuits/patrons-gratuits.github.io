@@ -17,7 +17,7 @@
     b2: 'I want the same design for myself', s2a: 'Only the design and options are used, without {n}’s measurements; the pattern takes the measurements already saved on this device, to check before downloading.', s2b: 'Only the design and options are used, without {n}’s measurements; your own measurements are then entered.', thisp: 'this person',
     bo: 'Open this design', so: 'The pattern opens with the same design and options.', ct: 'Copy as text',
     ft: 'Share and keep a record', sh1: 'Send this pattern as set up, with or without your measurements, by email, WhatsApp or text message.', sh2: 'A summary sheet in A4 format with your sketch, measurements, options and a link to reopen this pattern.', sh3: 'To paste them into your notes or a message.', cutxt: 'Copy my settings as text', longMail: 'Your e-mail program might cut this long message: use “Copy as text” instead.', intro: 'Whoever receives the link opens this pattern already set up, ready to download.', nameh: 'Shown to the recipient: ‘Claire’s measurements’.', fx: 'One printable page (A4) with your sketch, measurements, options and a link to reopen this pattern: ideal to archive or to give to your tailor. In the print window choose “Save as PDF”.',
-    fiche: 'Summary sheet (PDF)', fsm: 'Small pieces', fpk: 'Pockets', fcut: 'Fit', fcin: 'Fitted', fdro: 'Straight', fmid: 'In between', fcon: 'Comfort', famp: 'Relaxed', fcus: 'Custom', fqr: 'Scan to reopen this pattern with the same settings (measurements included)', fh: 'Summary sheet', fm2: 'Measurements of', fv: 'Your measurements', fmod: 'The model', fd: 'Date', fl: 'Link to reopen this pattern with the same settings (measurements included)', fn: 'Notes', fs: 'Free pattern – patrons-gratuits.fr', fm: 'Tip: in the print window choose “Save as PDF” to archive.',
+    qrT: 'To open it on a phone: scan this code with the camera.', qrS: 'Save the QR code (PNG)', qrAlt: 'QR code of the link', fiche: 'Summary sheet (PDF)', fsm: 'Small pieces', fpk: 'Pockets', fcut: 'Fit', fcin: 'Fitted', fdro: 'Straight', fmid: 'In between', fcon: 'Comfort', famp: 'Relaxed', fcus: 'Custom', fqr: 'Scan to reopen this pattern with the same settings (measurements included)', fh: 'Summary sheet', fm2: 'Measurements of', fv: 'Your measurements', fmod: 'The model', fd: 'Date', fl: 'Link to reopen this pattern with the same settings (measurements included)', fn: 'Notes', fs: 'Free pattern – patrons-gratuits.fr', fm: 'Tip: in the print window choose “Save as PDF” to archive.',
     m: 'Here are {a}’s measurements and the options of the “{p}” pattern, made on patrons-gratuits.fr.\n\nOpen the pattern with their measurements and options:\n{l1}\n\nDownload the summary sheet (PDF):\n{l2}', mo: 'Here are the options of {a}’s “{p}” pattern, made on patrons-gratuits.fr.\n\nOpen the pattern with their options:\n{l1}\n\nDownload the summary sheet (PDF):\n{l2}', mm: 'Here are my measurements and the options of my “{p}” pattern, made on patrons-gratuits.fr.\n\nOpen the pattern with my measurements and options:\n{l1}\n\nDownload the summary sheet (PDF):\n{l2}', mmo: 'Here are the options of my “{p}” pattern, made on patrons-gratuits.fr.\n\nOpen the pattern with my options:\n{l1}\n\nDownload the summary sheet (PDF):\n{l2}', suba: '{a}: “{p}” pattern', fdone: 'Summary sheet downloaded.', fbusy: 'Preparing the summary sheet…', loaded: 'Settings loaded. The summary is above; the PDF download buttons and the sheet to archive are right here.',
     introSelf: 'The link reopens this pattern already set up, ready to download.', self: 'My “{p}” pattern, made on patrons-gratuits.fr:\n{l1}', sh1p: 'Send this pattern as set up by email, WhatsApp or text message.', dm: '{name}’s measurements', dm0: 'measurements', pat: 'pattern', v: { s: 'plain', d: 'lined' }, sea: ['summer', 'mid-season'], len: { mini: 'mini', midi: 'midi' }
   } : {
@@ -31,7 +31,7 @@
     b2: 'Je veux le même modèle pour moi', s2a: 'Seuls le modèle et les options sont repris, sans les mesures de {n} ; le patron prend les mesures déjà enregistrées sur cet appareil, à vérifier avant de télécharger.', s2b: 'Seuls le modèle et les options sont repris, sans les mesures de {n} ; il reste à saisir ses propres mesures.', thisp: 'cette personne',
     bo: 'Ouvrir ce modèle', so: 'Le patron s’ouvre avec le même modèle et les mêmes options.', ct: 'Copier en texte',
     ft: 'Partager et garder une trace', sh1: 'Envoyez ce patron réglé, avec ou sans vos mesures, par e-mail, WhatsApp ou SMS.', sh2: 'Une fiche au format A4 avec votre croquis, vos mesures, vos options et un lien pour rouvrir ce patron.', sh3: 'Pour les coller dans vos notes ou un message.', cutxt: 'Copier mes réglages en texte', longMail: 'Votre messagerie pourrait couper ce long message : utilisez plutôt « Copier en texte ».', intro: 'La personne qui reçoit le lien ouvre ce patron déjà réglé, prêt à télécharger.', nameh: 'Affiché chez le destinataire : « Mesures de Claire ».', fx: 'Une page imprimable (A4) avec votre croquis, vos mesures, vos options et un lien pour rouvrir ce patron : idéale pour archiver, ou pour la remettre à votre couturière ou à votre tailleur. Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF ».',
-    fiche: 'Fiche récapitulative (PDF)', fsm: 'Petites pièces', fpk: 'Poches', fcut: 'Coupe', fcin: 'Cintrée', fdro: 'Droite', fmid: 'Intermédiaire', fcon: 'Confort', famp: 'Ample', fcus: 'Personnalisée', fqr: 'Scannez pour rouvrir ce patron avec les mêmes réglages (mesures comprises)', fh: 'Fiche récapitulative', fm2: 'Mesures de', fv: 'Vos mesures', fmod: 'Le modèle', fd: 'Date', fl: 'Lien pour rouvrir ce patron avec les mêmes réglages (mesures comprises)', fn: 'Notes', fs: 'Patron gratuit – patrons-gratuits.fr', fm: 'Astuce : dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour archiver.',
+    qrT: 'Pour l’ouvrir sur un téléphone : scannez ce code avec l’appareil photo.', qrS: 'Enregistrer le QR code (PNG)', qrAlt: 'QR code du lien', fiche: 'Fiche récapitulative (PDF)', fsm: 'Petites pièces', fpk: 'Poches', fcut: 'Coupe', fcin: 'Cintrée', fdro: 'Droite', fmid: 'Intermédiaire', fcon: 'Confort', famp: 'Ample', fcus: 'Personnalisée', fqr: 'Scannez pour rouvrir ce patron avec les mêmes réglages (mesures comprises)', fh: 'Fiche récapitulative', fm2: 'Mesures de', fv: 'Vos mesures', fmod: 'Le modèle', fd: 'Date', fl: 'Lien pour rouvrir ce patron avec les mêmes réglages (mesures comprises)', fn: 'Notes', fs: 'Patron gratuit – patrons-gratuits.fr', fm: 'Astuce : dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour archiver.',
     m: 'Voici les mesures {de} et les options de son patron « {p} », réalisé sur patrons-gratuits.fr.\n\nOuvrir le patron avec ses mesures et ses options :\n{l1}\n\nTélécharger la fiche récapitulative (PDF) :\n{l2}', mo: 'Voici les options du patron « {p} » {de}, réalisé sur patrons-gratuits.fr.\n\nOuvrir le patron avec ses options :\n{l1}\n\nTélécharger la fiche récapitulative (PDF) :\n{l2}', mm: 'Voici mes mesures et les options de mon patron « {p} », réalisé sur patrons-gratuits.fr.\n\nOuvrir le patron avec mes mesures et mes options :\n{l1}\n\nTélécharger la fiche récapitulative (PDF) :\n{l2}', mmo: 'Voici les options de mon patron « {p} », réalisé sur patrons-gratuits.fr.\n\nOuvrir le patron avec mes options :\n{l1}\n\nTélécharger la fiche récapitulative (PDF) :\n{l2}', suba: '{a} : patron « {p} »', fdone: 'Fiche récapitulative téléchargée.', fbusy: 'Préparation de la fiche récapitulative…', loaded: 'Réglages chargés. Le récapitulatif est au-dessus ; les boutons de téléchargement du PDF et la fiche à archiver sont ici.',
     introSelf: 'Le lien rouvre ce patron déjà réglé, prêt à télécharger.', self: 'Mon patron « {p} », réalisé sur patrons-gratuits.fr :\n{l1}', sh1p: 'Envoyez ce patron réglé par e-mail, WhatsApp ou SMS.', dm: 'mesures {de}', dm0: 'des mesures', pat: 'patron', v: { s: 'simple', d: 'doublée' }, sea: ['été', 'demi-saison'], len: { mini: 'mini', midi: 'midi' }
   };
@@ -58,6 +58,7 @@
     var P = {};
     [].forEach.call(document.querySelectorAll('input[id^="v_"], select[id^="v_"]'), function (e) {
       var id = e.id.slice(2); if (id === 'meas' || meas.indexOf(id) > -1) return;
+      if (window.COUPE_UI && /^(B_AisanceTaille|B_AisancePoitrine|P_ReductionPinceTaille)$/.test(id)) return;   /* déduits de l'aisance en cm */
       P[id] = e.value;   /* tous les réglages avancés, pas seulement ceux qui diffèrent de la valeur par défaut */
     });
     if (Object.keys(P).length) o.P = P;
@@ -108,6 +109,7 @@
     '.shx-fbox h3{margin:0 0 8px;font-size:1rem}.shx-row{margin:0 0 10px}.shx-row:last-of-type{margin-bottom:0}.shx-row p{margin:4px 0 0;font-size:14px}.shx-row .cpuser{margin:0}' +
     '.shx-fbox .shx-row button{width:100%!important;background:#fff!important;color:#2f5867!important;border:2px solid #3d6f81!important;font-weight:600}.shx-fbox .shx-row button:hover{background:#e4eef1!important}.shx-fbox h3{margin-top:2px!important}' +
     '.shx-who{margin:0 0 .8rem;padding:6px 10px;background:var(--sand,#f3ede4);border-radius:8px;font-size:.95rem}.cpuser:empty{display:none}body #cpset,body.th #cpset{width:auto!important;display:inline!important;background:none!important;border:0!important;padding:0!important;margin:0!important;color:var(--ac,#3d6f81)!important;text-decoration:underline;font:inherit!important;font-size:14px!important;cursor:pointer;box-shadow:none!important}body.th .shx-fbox #cpuser,.shx-fbox #cpuser{width:100%!important;background:#fff!important;color:#2f5867!important;border:2px solid #3d6f81!important;font-weight:600!important}' +
+    '.shx-qr{display:flex;gap:12px;align-items:center;margin:10px 0 2px;padding:8px 10px;border:1px solid var(--bd,#cbd5dc);border-radius:10px}.shx-qr canvas{width:112px;height:112px;flex:none;background:#fff;border-radius:4px}.shx-qr p{margin:0 0 6px;font-size:.88rem}.shx-qr button{width:auto;margin:0}@media(max-width:760px){.shx-qr canvas{width:96px;height:96px}}' +
     '.shx-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;background:#2b2b2b;color:#fff;padding:10px 16px;border-radius:10px;max-width:90vw;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}' +
     '@media(max-width:760px){.shx-ov{align-items:flex-end;padding:0}.shx-dlg{border-radius:14px 14px 0 0;max-width:none}}';
   var ICON = '<svg class="shx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
@@ -119,14 +121,34 @@
     var ov = document.createElement('div'); ov.id = 'shx'; ov.className = 'shx-ov';
     ov.innerHTML = '<div class="shx-dlg" role="dialog" aria-modal="true" aria-labelledby="shx-t"><h2 id="shx-t">' + ICON + T.share + '</h2><p class="shx-intro">' + esc(SELF ? T.introSelf : T.intro) + '</p>' +
       (inc ? '<label class="chk"><input type="checkbox" id="shx-inc" checked> ' + T.inc + '</label><p class="shx-warn" id="shx-warn">' + T.warn + '</p>' : '') +
-      '<label for="shx-txt">' + T.msgl + '</label><textarea id="shx-txt"></textarea><div class="shx-btns" id="shx-btns"></div><p class="shx-ct"><button type="button" id="shx-ct" class="shx-lnk">' + esc(T.ct) + '</button></p><p class="shx-msg" id="shx-m" role="status"></p>' +
+      '<label for="shx-txt">' + T.msgl + '</label><textarea id="shx-txt"></textarea><div class="shx-btns" id="shx-btns"></div><div class="shx-qr" id="shx-qr" hidden><canvas id="shx-qrc" role="img" aria-label="' + T.qrAlt + '"></canvas><div><p>' + T.qrT + '</p><button type="button" id="shx-qrs">' + T.qrS + '</button></div></div><p class="shx-ct"><button type="button" id="shx-ct" class="shx-lnk">' + esc(T.ct) + '</button></p><p class="shx-msg" id="shx-m" role="status"></p>' +
       '<div class="shx-foot"><button type="button" id="shx-x">' + T.close + '</button></div></div>';
     document.body.appendChild(ov);
     var txt = $('shx-txt'), m = $('shx-m');
     var AL = window.ALIAS && window.ALIAS.name() ? window.ALIAS : null;   /* pages de vêtements et de chapeaux : le message vient de l'alias en cours */
     function cur() { var i = $('shx-inc'); return link(!!(i ? i.checked : false), AL ? AL.name() : ''); }
     function cur2() { return cur() + '&fiche=1'; }   /* lien 2 : même contenu, plus l'indicateur qui fait télécharger la fiche récapitulative */
+    /* QR code du lien : affiché dans la fenêtre, enregistrable en PNG, et joint à l'envoi sur téléphone */
+    var QRB = null;
+    function qrPaint(cv, text, px) {
+      var q = qrOf(text); if (!q) return false;
+      var mg = 4, sc = Math.max(2, Math.floor(px / (q.n + 2 * mg))), size = (q.n + 2 * mg) * sc; cv.width = cv.height = size;
+      var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
+      for (var r = 0; r < q.n; r++) for (var k = 0; k < q.n; k++) if (q.rows[r].charAt(k) === '1') g.fillRect((k + mg) * sc, (r + mg) * sc, sc, sc);
+      return true;
+    }
+    function qrRefresh() {
+      var box = $('shx-qr'), cv = $('shx-qrc'); if (!box || !cv) return;
+      loadQR().then(function (ok) {
+        if (!ok || !$('shx-qr')) return;
+        var l = cur(); if (!qrPaint(cv, l, 224)) return;
+        box.hidden = false; QRB = null;
+        var big = document.createElement('canvas'); if (qrPaint(big, l, 800) && big.toBlob) big.toBlob(function (bl) { QRB = bl; }, 'image/png');
+      });
+    }
+    function qrFile() { return QRB && window.File ? new File([QRB], 'qr-' + pageName() + '.png', { type: 'image/png' }) : null; }
     function fill() {
+      qrRefresh();
       if (touched) return;
       var i = $('shx-inc'), w = i ? i.checked : false, t;
       if (SELF) t = T.self.replace('{p}', AL ? AL.fullName() : patron()).replace('{l1}', cur());
@@ -144,7 +166,11 @@
     function add(label, fn) { var x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.addEventListener('click', fn); b.appendChild(x); }
     var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     function subj() { return AL ? T.suba.replace('{a}', AL.name()).replace('{p}', AL.fullName()) : T.sub.replace('{patron}', patron()).replace('{pattern}', patron()); }
-    if (navigator.share) add(T.send, function () { navigator.share({ title: subj(), text: txt.value }).catch(function () { }); });
+    if (navigator.share) add(T.send, function () {
+      var d = { title: subj(), text: txt.value }, f = qrFile();
+      if (f && navigator.canShare) { var d2 = { title: d.title, text: d.text, files: [f] }; if (navigator.canShare(d2)) d = d2; }   /* le QR code part en image jointe quand l'appareil l'accepte */
+      navigator.share(d).catch(function () { });
+    });
     else {
       add(T.mail, function () {
         var u = URLS.mail(subj(), txt.value);
@@ -161,6 +187,11 @@
       function ok() { m.textContent = S.ok; }
       function ko() { m.textContent = S.ko; txt.value = t; txt.focus(); txt.select(); touched = true; }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ko); else ko();
+    });
+    $('shx-qrs').addEventListener('click', function () {
+      if (!QRB) return;
+      var a = document.createElement('a'); a.href = URL.createObjectURL(QRB); a.download = 'qr-' + pageName() + '.png'; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
     });
     txt.addEventListener('input', function () { touched = true; });
     ['shx-inc'].forEach(function (id) { var e = $(id); if (e) e.addEventListener('change', fill); });
