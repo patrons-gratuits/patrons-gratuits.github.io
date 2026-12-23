@@ -1,4 +1,4 @@
-/* Choix d'impression (note 15) : « 1 page (vidéoprojection ou grand format) » ou « Pages à assembler » (+ format A4 / Letter, sans présélection).
+/* Choix d'impression (note 15) : « 1 page à taille réelle (vidéoprojection ou grand format) » ou « Pages à assembler » (+ format A4 / Letter, sans présélection).
    Le bloc est fabriqué ici (PRINT.build) et placé par etapes.js sous la marge de couture ; il pilote les boutons de téléchargement et transmet le format aux
    générateurs PDF. Choix et format sont mémorisés (stockage local). Le PDF d'une page n'est pas concerné par le format. Les calculs restent en cm. */
 (function () {
@@ -44,10 +44,10 @@
   window.addEventListener('load', install);
 
   var T = EN
-    ? { lab: 'Format', a4: 'A4', letter: 'Letter (US, Canada)', none: '— choose A4 or Letter —', hint: '(leave %v if exact)', title: 'Print option', one: '1 page (projector or large format)', tile: 'Pages to assemble', need: 'Choose the paper size first (A4 or Letter).',
-        how: '<a href="videoprojection.html"><u>How to project?</u></a> This PDF can also be printed as is in <b>large format</b> (A0, plotter) by a <a href="imprimer.html#large-format"><u>print service</u></a>.' }
-    : { lab: 'Format', a4: 'A4', letter: 'Letter (États-Unis, Canada)', none: '— choisissez A4 ou Letter —', hint: '(laisser %v si exact)', title: 'Choix d’impression', one: '1 page (vidéoprojection ou grand format)', tile: 'Pages à assembler', need: 'Choisissez d’abord le format (A4 ou Letter).',
-        how: '<a href="videoprojection.html"><u>Comment projeter ?</u></a> Ce PDF peut aussi être imprimé tel quel en <b>grand format</b> (A0, traceur) par un <a href="imprimer.html#grand-format"><u>service d’impression</u></a>.' };
+    ? { lab: 'Format', a4: 'A4', letter: 'Letter (US, Canada)', none: '— choose A4 or Letter —', hint: '(leave %v if exact)', title: 'Print option', one: '1 full-size page (projector or large format)', tile: 'Pages to assemble', need: 'Choose the paper size first (A4 or Letter).',
+        how: '<a href="videoprojection.html"><u>How to project?</u></a> This PDF can also be printed as is in <b>large format</b> (plotter, on roll paper) by a <a href="imprimer.html#large-format"><u>print service</u></a>.' }
+    : { lab: 'Format', a4: 'A4', letter: 'Letter (États-Unis, Canada)', none: '— choisissez A4 ou Letter —', hint: '(laisser %v si exact)', title: 'Choix d’impression', one: '1 page à taille réelle (vidéoprojection ou grand format)', tile: 'Pages à assembler', need: 'Choisissez d’abord le format (A4 ou Letter).',
+        how: '<a href="videoprojection.html"><u>Comment projeter ?</u></a> Ce PDF peut aussi être imprimé tel quel en <b>grand format</b> (traceur, sur rouleau) par un <a href="imprimer.html#grand-format"><u>service d’impression</u></a>.' };
   window.PRINT_T = T;
   var nodes = []; // {n: nœud texte, t: texte d'origine}
   function pn() { return cur === 'letter' ? 'Letter' : 'A4'; }

@@ -237,3 +237,38 @@ body.th .tile .proj-tag{margin-top:0}
 body.th .tile .proj-tag+.go,body.th .tile p.lvl+.go{margin-top:.2em}
 /* note 62 : « Bermudas » (+1 lettre) et la rubrique active en gras : on resserre un cran de plus entre 1001 et 1100 px */
 @media(min-width:1001px) and (max-width:1100px){body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 4px;font-size:.9rem}body.th header nav>a.marque span{font-size:1.1rem}}
+
+/* Note 73 : mode sombre -- encadres restes clairs / textes fonces / boutons selectionnes (contraste >= 4,5:1). Aucun effet en mode clair. */
+@media(prefers-color-scheme:dark){
+body.th .al-panel{background:var(--card)}
+body.th .al-panel h2.al-h,body.th #form .al-panel h2.al-h{color:var(--fg,#eee);border-bottom-color:#4f8a9e}
+body.th .al-panel p.al-note{color:#c3ced2}
+body.th .al-panel input[type=text]{background:#0e1416;color:#eee;border-color:#4a5d65}
+body.th .al-wrap>.al-for,body.th .al-for b{color:var(--ac2)}
+body.th .al-chg{color:var(--ac)}
+body.th .al-chip{background:#223c46;color:#dff1f6;border-color:#4f7a89}
+body.th .al-chip.on{background:#2d4a55}
+body.th .wz-duo{background:var(--card)}
+body.th .wz-duo figcaption,body.th figure.duo-hero figcaption{color:var(--fg,#eee)}
+body.th .cmp details.cp{background:var(--card);border-color:#3b4d55}
+body.th .cmp details.cp>summary{color:var(--ac2)}
+body.th .cmp details.cp[open]>summary{border-bottom-color:#33434a}
+body.th .cmp .fld label,body.th .cmp label.chk,body.th .cmp p.units-line label,body.th .cmp select,body.th .cmp select option{color:var(--fg,#eee)}
+body.th .cmp small.hint,body.th .cmp span.u.ucm,body.th .cmp div.cp-b p.hint,body.th .cmp p small{color:#c3ced2}
+body.th .cmp select,body.th .cmp select option{background:#0e1416}
+body.th .ct th,body.th tr th,body.th tr.sh th{background:#223036;color:var(--fg,#eee)}
+body.th #nui .ql{color:var(--ac2)}
+body.th #nui .nu-val,body.th .stp-row output.nu-val{color:var(--ac2)}
+body.th .stp-b{color:var(--fu)}
+body.th .cq-views button,body.th #jeu-pp .jeu-pills button,body.th .mc-row button,body.th .rb-sel button{color:var(--ac)}
+body.th .cq-views button[aria-pressed="true"],body.th #jeu-pp .jeu-pills button[aria-pressed="true"],body.th .mc-row button[aria-pressed="true"],body.th .mc-row button.on,body.th .rb-sel button[aria-pressed="true"],body.th .rb-sel button.on,body.th .cq-form .chip input:checked+span{color:#06222b}
+body.th #nui .sub2 button.p.on{background:#8cbccb;border-color:#8cbccb;color:#06222b}
+body.th li.wz-t1.on span.wz-tl,body.th .wz-trk li.on span.wz-tl{color:#fff}
+body.th .wz-trk li.on{background:#3a7389;border-color:#3a7389}
+body.th .lb button{color:#fff}
+body.th figure.rb-fig figcaption{color:#b3c2c2}
+body.th #bob-coupe-dyn .bcd-s{color:#222}
+body.th #nui .grp{background:#1b2a30;border-color:#3b4d55}
+body.th #nui .grp .ql{color:var(--ac2)}
+body.th #nui .grp h5{color:var(--ac2)}
+}
