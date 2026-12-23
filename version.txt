@@ -129,3 +129,6 @@ build 2026-12-21 note 70 : GoatCounter ajoute sur 18 pages (robes, saharienne fe
 build 2026-12-22 note 71 : robe Bea, image principale sans poches de cote sur la robe de gauche (FR+EN)
 build 2026-12-23 note 72 : « 1 page a taille reelle », plus d'A0 (paper.js, imprimer, videoprojection FR/EN)
 build 2026-12-23 note 73 : mode sombre, contrastes >= 4,5:1 (encadres Partage, Pour qui, poches, tableaux, boutons selectionnes) ; mode clair inchange
+build 2026-12-23 note 74 : jeu Machine a nerfs / Sewing Rage (4 pages, sons, polices, images), liens accueil, sitemap
+build 2026-12-23 note 75 : jeu annonce en tete de Nouveautes (accueil FR/EN)
+build 2026-12-23 note 76 : punching-ball.html (page cachee, QR, noindex, aucun lien, hors sitemap)
