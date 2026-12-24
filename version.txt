@@ -132,3 +132,6 @@ build 2026-12-23 note 73 : mode sombre, contrastes >= 4,5:1 (encadres Partage, P
 build 2026-12-23 note 74 : jeu Machine a nerfs / Sewing Rage (4 pages, sons, polices, images), liens accueil, sitemap
 build 2026-12-23 note 75 : jeu annonce en tete de Nouveautes (accueil FR/EN)
 build 2026-12-23 note 76 : punching-ball.html (page cachee, QR, noindex, aucun lien, hors sitemap)
+build 2026-12-23 note 77 : punching-ball-fr.html + punching-bag-en.html (pages cachees), punching-ball.html supprime
+build 2026-12-23 note 78 : punching-ball FR/EN, encadre fenetre bridee = copier l'adresse (plus de lien intent)
+build 2026-12-24 note 79 : bob reversible, 2 photos portees (page Creer, vignette rouge retiree) + section « Un chapeau ete / hiver ? » (page Style) FR/EN
