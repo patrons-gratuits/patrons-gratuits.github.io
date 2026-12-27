@@ -347,3 +347,17 @@ html:not([data-wz-step]) .card#cqcard{display:none}
    Sans script, ou si le script tarde plus de 3 s, la page s'affiche quand même. */
 html.js:not(.wz-ready) main,html.js:not(.wz-ready) footer{visibility:hidden;animation:wzshow 0s 3s forwards}
 @keyframes wzshow{to{visibility:visible}}
+
+/* Note 81 : chapeaux — réglages du modèle toujours ouverts (curseur pleine largeur, titre + valeur en direct) */
+body.th .wz-hat .wz-hatf{margin:0 0 .9em}
+body.th .wz-hat .wz-cl.wz-clfree{cursor:default;border-bottom:0;padding:.3em 0 0;margin:0;display:block}
+body.th .wz-hat .wz-clfree .wz-clt{flex-direction:row;justify-content:space-between;align-items:baseline;gap:.8em;width:100%}
+body.th .wz-hat .wz-clfree .wz-clv{font-size:.95rem;color:var(--fu,#2f5867);font-weight:600;min-height:0;white-space:nowrap}
+body.th .wz-hat .wz-hatf .row{display:block;margin:.25em 0 0}
+body.th .wz-hat .wz-hatf .row input[type=range]{display:block;width:100%;max-width:none;flex:none}
+body.th .wz-hat .wz-hatf .row select{width:100%;max-width:none}
+body.th .wz-hat .wz-scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);margin-top:.1em}
+body.th .wz-hat .wz-aid{margin:.2rem 0 0}
+body.th .wz-resetw{margin:.4em 0 1.2em}
+body.th .wz-reset{font:inherit;font-size:.9rem;padding:.3em .9em;border:1px solid var(--fu,#3d6f81);border-radius:2em;background:transparent;color:var(--fu,#2f5867);cursor:pointer}
+body.th .wz-reset:hover,body.th .wz-reset:focus-visible{background:var(--fu-soft,#eef6f8)}

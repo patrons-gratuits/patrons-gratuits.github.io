@@ -129,7 +129,7 @@
     // polygone complet
     var right = [neck[0], neck[1]].concat([[xi, yi]]).concat(arm).concat(side.slice(1)).concat(hemCurve.slice(1));
     var full = right.concat(mirror(right).reverse().slice(1, -1));
-    out.push(poly(full, fab, INK, 1.6));
+    out.push('<g data-cq="body" data-h="0">' + poly(full, fab, INK, 1.6) + '</g>');
     // ourlet (surpiqûre)
     out.push(line([[-wHem + 0.6, yHem - 2.4], [0, yHem - 0.8], [wHem - 0.6, yHem - 2.4]], INK, 0.7, ' stroke-dasharray="3 2.4" opacity="0.6"'));
     // décor de l'encolure
@@ -166,7 +166,7 @@
         var nx = -dy, ny = dx;            // normale ; on prend celle qui descend (ou va vers le côté si verticale)
         if (ny < 0 || (Math.abs(ny) < 1e-6 && nx < 0)) { nx = -nx; ny = -ny; }
         var lip = [[sg * xb, yBot], [sg * xt, yt], [sg * (xt + nx * w), yt + ny * w], [sg * (xb + nx * w), yBot + ny * w]];
-        out.push(poly(lip, deco, INK, 1.1));
+        out.push('<g data-cq="pk" data-h="0" data-d="0">' + poly(lip, deco, INK, 1.1) + '</g>');
       });
     }
     if (o.poche === 'cote') {
@@ -214,6 +214,7 @@
       svg.setAttribute('role', 'img');
       svg.setAttribute('aria-label', describe(o || {}));
       svg.innerHTML = render(o);
+      if (window.CqRelief) CqRelief.apply(svg, { sc: 0.5, nobtn: true });
     }
   };
 })();

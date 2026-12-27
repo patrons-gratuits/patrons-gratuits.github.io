@@ -135,3 +135,7 @@ build 2026-12-23 note 76 : punching-ball.html (page cachee, QR, noindex, aucun l
 build 2026-12-23 note 77 : punching-ball-fr.html + punching-bag-en.html (pages cachees), punching-ball.html supprime
 build 2026-12-23 note 78 : punching-ball FR/EN, encadre fenetre bridee = copier l'adresse (plus de lien intent)
 build 2026-12-24 note 79 : bob reversible, 2 photos portees (page Creer, vignette rouge retiree) + section « Un chapeau ete / hiver ? » (page Style) FR/EN
+build 2026-12-24b note80 relief croquis (ombres poches/rabats, degrades bords, bermudas entrejambe, poches suivant la silhouette, boutons dores/corne) - croquis-relief.js
+build 2026-12-24c images de partage/duo des croquis regenerees avec le relief note 80 (bermuda h/f, robe saharienne, saharienne h/f, robe Bea)
+build 2026-12-27 note 81 : chapeaux (bob, beret a petales, beret basque) - curseurs toujours ouverts + bouton de remise a zero, textes d'aide et lignes de dimensions supprimes, bob angle calotte max 85, beret basque bandeau max 3,5 et decalage en cm, 3D sans tete (vue dessous -35), profil lentille, ruban, couture et raccord (chapeau3d.js, etapes.js/css)
+build 2026-12-27b note 82 : ruban du beret a petales complet vu de dessous (chapeau3d.js), ruban du beret basque plus sombre a droite, bob sans tete et sans bouton Retourner (page Creer), guide Style du bob angle calotte max 85, carte Chapeaux de l'accueil : nouvelle image 3D 4:3 (bob, beret a petales, beret basque, toile de lin) images/famille-chapeaux-3d.svg

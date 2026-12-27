@@ -1,7 +1,18 @@
+/* Rendu « 3D » des chapeaux du site (patrons-gratuits.fr) — version du 27/12/2026 (note 81).
+   Options de beret() ajoutées (béret à pétales et béret basque) :
+   o.sansTete        : pas de tête ni d'ombre ; cadrage serré sur le béret
+   o.opaque          : vu de dessous, ni bouton ni coutures du dessus (coutures tracées seulement sur les facettes visibles)
+   o.dessousClair    : dessous des pétales éclairci en dégradé doux (à partir de la rangée 17, sous le bord)
+   o.demiCercle      : profil « lentille » du béret à pétales (dessus parabolique, bord en arc de cercle de diamètre P.E, dessous en miroir)
+   o.couturePourtour : béret basque, couture du pourtour (jonction dessus / côté), sur la partie visible
+   o.raccordTombe    : béret basque, raccord sans à-coup entre le dessus et l'arrondi du bord (tient compte de la « tombée »)
+   o.bordSerre       : béret basque, facteur sur le rayon de l'arrondi du bord (0,25 : bord pincé, forme de galette)
+   o.montrerBandeau + o.hbReel : ruban intérieur du béret basque, découpé sur le contour de l'ouverture (clipPath)
+   Côté page : P.Hb = hauteur réelle du bandeau (béret à pétales), P.E = épaisseur du bord ; V3.e0 = −35° (vue de dessous). */
 /* Rendu « 3D » des chapeaux du site (patrons-gratuits.fr) : surface de révolution ombrée, en couleur, posée sur une tête de mannequin.
    Chapeau3D.bob(svg, M, opts)
      M : le modèle calculé par la page du bob ({A, B, Cd, H, drop}, en cm : diamètre de la couronne, de la tête, du bord ; hauteur de calotte ; chute du bord)
-     opts : { retourne: false|true }   // true : le côté doublure passe à l'extérieur (bob réversible)
+     opts : { retourne: false|true, sansTete: true (sans mannequin, cadrage serré) }   // true : le côté doublure passe à l'extérieur (bob réversible)
    Couleurs par variables CSS (palette des modèles) : --fabric (tissu), --lining (doublure), --ink (contours), --head (mannequin).
    Valeurs par défaut : couleurs des sahariennes (bleu-vert dehors, terre cuite dedans). */
 (function () {
@@ -92,12 +103,14 @@
     var out = [];
     function poly(S, fill, extra) { out.push('<polygon points="' + S.map(function (p) { return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' ') + '" fill="' + fill + '" stroke="' + fill + '" stroke-width=".08"' + (extra || '') + '/>'); }
     // ombre portée douce sous le mannequin
-    out.push('<ellipse cx="0" cy="' + (23).toFixed(1) + '" rx="' + (M.Cd * 0.42).toFixed(1) + '" ry="1.6" fill="' + ink + '" opacity=".12"/>');
+    if (!o.sansTete) out.push('<ellipse cx="0" cy="' + (23).toFixed(1) + '" rx="' + (M.Cd * 0.42).toFixed(1) + '" ry="1.6" fill="' + ink + '" opacity=".12"/>');   // absente sans tête
     // facettes lointaines (intérieur du chapeau), puis la tête, puis le reste
     var loin = faces.filter(function (f) { return f.d > 0 && !f.ext; }), pres = faces.filter(function (f) { return !(f.d > 0 && !f.ext); });
     loin.forEach(function (f) { poly(f.pts, f.fill); });
-    tete(M.B, M.A, M.H).forEach(function (d) { out.push('<path d="' + d + '" fill="' + head + '"/>'); });
-    out.push('<ellipse cx="' + (-M.B * 0.16).toFixed(2) + '" cy="4" rx="' + (M.B * 0.09).toFixed(2) + '" ry="5" fill="#fff" opacity=".07"/>');
+    if (!o.sansTete) {   // note 82 : page « Créer » du bob, sans tête de mannequin (option opt-in)
+      tete(M.B, M.A, M.H).forEach(function (d) { out.push('<path d="' + d + '" fill="' + head + '"/>'); });
+      out.push('<ellipse cx="' + (-M.B * 0.16).toFixed(2) + '" cy="4" rx="' + (M.B * 0.09).toFixed(2) + '" ry="5" fill="#fff" opacity=".07"/>');
+    }
     pres.forEach(function (f) { poly(f.pts, f.fill); });
     if (EL < 0) poly(top, shade(ext, 1.0));      // dessus de la couronne (visible seulement vu d'en haut)
     // contour et surpiqûres du bord (cercles de la calotte et du bord)
@@ -112,6 +125,8 @@
     trait(anneau(M.Cd / 2, -M.drop), ink, .16, null, true);                                                                         // bord extérieur
     // cadrage
     var minx = -M.Cd / 2 - 2, maxx = M.Cd / 2 + 2, miny = -M.H - 3, maxy = 24;
+    if (o.sansTete) { var X = [], Y = []; faces.forEach(function (f) { f.pts.forEach(function (p) { X.push(p.x); Y.push(p.y); }); });   // cadrage serré sur le chapeau seul
+      minx = Math.min.apply(0, X) - 1.5; maxx = Math.max.apply(0, X) + 1.5; miny = Math.min.apply(0, Y) - 1.5; maxy = Math.max.apply(0, Y) + 1.5; }
     sv.setAttribute('viewBox', [minx, miny, maxx - minx, maxy - miny].map(function (v) { return v.toFixed(1); }).join(' '));
     sv.innerHTML = out.join('');
     EL = EL0; AZ = AZ0;
@@ -145,26 +160,33 @@
     var NA = o.rapide ? 48 : (P.petales ? 96 : 72), faces = [], out = [], i, j;   // rapide : pendant la rotation
     var cx = -P.d;                                            // la tête est centrée sous l'ouverture : le disque se décale de -d
     var surf = [], band = [], zOuv = [], rr = P.arrondi ? Math.min(P.H * 0.75, 3.6, (P.R - P.r) * 0.42) : Math.min(P.H * 0.45, 2.6, (P.R - P.r) * 0.3);   // rayon de l'arrondi du bord (arrondi : bord plus rond)
+    if (o.bordSerre) rr *= o.bordSerre;
     for (i = 0; i < NA; i++) {
       var t = 2 * Math.PI * i / NA, c = Math.cos(t), s2 = Math.sin(t), a = [], e = [];
       var rx = cx + P.R * c, ry = P.R * s2, ex = Math.hypot(rx, ry), tomb = (P.tombe || 0.6) * Math.max(0, ex - P.R);   // le côté long tombe
-      var Rt = P.R - rr, m = -2 * P.dome / Rt, ph0 = Math.atan2(1, -m);
-      // 1. dessus bombé, du centre jusqu'au début de l'arrondi
+      var Rt = P.R - rr, m = -(2 * P.dome + (o.raccordTombe ? 3 * tomb : 0)) / Rt, ph0 = Math.atan2(1, -m); if (o.raccordTombe) { Rt = P.R - rr + rr * Math.cos(ph0); m = -(2 * P.dome + 3 * tomb) / Rt; ph0 = Math.atan2(1, -m); }
+      if (o.demiCercle) { var E=P.E, rc=E/2, D=P.dome, Cx0=P.R-rc, Tx=Cx0, m=-0.5, a0=1.1; for (var it=0; it<4; it++){ m=-2*D/Tx; a0=Math.atan2(1,-m); Tx=Cx0+rc*Math.cos(a0); }
+      var Du = (-m)*(Tx-P.r)/2, zbot=0.3, Cz0 = zbot + Du + rc*Math.sin(a0), zT = Cz0 + rc*Math.sin(a0); P.H = zT;
+      for (j = 0; j <= 8; j++) { var u = j / 8; a.push([cx + Tx * u * c, Tx * u * s2, zT + D * (1 - u * u)]); }
+      for (j = 1; j <= 8; j++) { var al = a0 - 2*a0 * j / 8, rho = Cx0 + rc*Math.cos(al); a.push([cx + rho * c, rho * s2, Cz0 + rc*Math.sin(al)]); }
+      var z0 = zbot, ox = P.r * c, oy = P.r * s2;
+      for (j = 1; j <= 10; j++) { var w = j / 10, rr2 = Tx - (Tx - P.r) * w, v=(rr2-P.r)/(Tx-P.r), zz = zbot + Du * v * v; a.push([cx + rr2 * c, rr2 * s2, zz]); }
+       } else { // 1. dessus bombé, du centre jusqu'au début de l'arrondi
       for (j = 0; j <= 8; j++) { var u = j / 8; a.push([cx + Rt * u * c, Rt * u * s2, P.H + P.dome * (1 - u * u) - tomb * Math.pow(u, 3)]); }
       // 2. bord arrondi, tangent au dessus
       var ez = P.H - tomb, Cx = Rt - rr * Math.cos(ph0), Cz = ez - rr * Math.sin(ph0);
-      for (j = 1; j <= 8; j++) { var ph = ph0 - (ph0 + Math.PI / 2) * j / 8, rho = Cx + rr * Math.cos(ph) + rr * Math.cos(ph0); a.push([cx + rho * c, rho * s2, Cz + rr * Math.sin(ph)]); }
+      for (j = 1; j <= 8; j++) { var ph = ph0 - (ph0 + Math.PI / 2) * j / 8, rho = o.raccordTombe ? Cx + rr * Math.cos(ph) : Cx + rr * Math.cos(ph) + rr * Math.cos(ph0); a.push([cx + rho * c, rho * s2, Cz + rr * Math.sin(ph)]); }
       // 3. dessous : part à l'horizontale sous l'arrondi et arrive à la verticale sur l'ouverture (pas d'arête)
       var last = a[a.length - 1], z0 = last[2], ox = P.r * c, oy = P.r * s2;
       for (j = 1; j <= 10; j++) { var w = j / 10, q = 1 - w;
         var bw = w * w * (3 - 2 * w), bz = o.bandeauInterne ? z0 : q * q * q * z0 + 3 * q * q * w * (z0 * 0.75) + 3 * q * w * w * (z0 * 0.2);   // béret basque : le dessous reste à plat jusqu'à l'ouverture, sans paroi verticale
         a.push([last[0] + (ox - last[0]) * bw, last[1] + (oy - last[1]) * bw, bz]); }
-      zOuv.push(z0);
+       } zOuv.push(z0);
       // 4. bandeau, dans le prolongement
       if (!o.bandeauInterne) for (j = 1; j <= 2; j++) a.push([ox * 0.995, oy * 0.995, -P.Hb * j / 2]);   // béret basque : le bandeau est tourné vers l'intérieur, donc invisible
       surf.push(a);
     }
-    mesh(surf, fab, fab, faces, [cx * 0.5, 0, P.H * 0.3]);
+    mesh(surf, fab, fab, faces, [cx * 0.5, 0, P.H * 0.3]); var BAND=[], CLIP=null; if (o.bandeauInterne && o.montrerBandeau && (o.elev==null||o.elev<0)) { var hb=hex(fab).map(function(v){return Math.round(v*0.62)}), dk='#'+hb.map(function(v){return ('0'+v.toString(16)).slice(-2)}).join(''); var G=[]; for (i=0;i<NA;i++){ var tt=2*Math.PI*i/NA, cc=Math.cos(tt), ss=Math.sin(tt); G.push([[P.r*0.985*cc,P.r*0.985*ss,zOuv[i]+o.hbReel],[P.r*0.985*cc,P.r*0.985*ss,zOuv[i]]]); } mesh(G, dk, dk, BAND, [0,0,zOuv[0]+o.hbReel/2]); BAND.sort(function(a,b){return b.d-a.d}); CLIP=[]; for(i=0;i<NA;i++){ var tt2=2*Math.PI*i/NA; CLIP.push(proj([P.r*Math.cos(tt2),P.r*Math.sin(tt2),zOuv[i]])); } } if (o.dessousClair) { var njj=surf[0].length-1; faces.forEach(function(f){ if (f.j<njj-2) { var w=Math.max(0,Math.min(1,(f.j-17)/6)); w=w*w*(3-2*w); var L0=f.ext?f.lum:f.lum*0.8; var w2=Math.max(0,Math.min(1,(f.j-21)/4)); var target=0.72-0.12*w2; var L=L0+(Math.max(L0,target)-L0)*w; if(!f.ext) L=Math.min(Math.max(L, target*0.95), 1); f.lum=f.ext?L:L/0.8; f.fill=shade(fab,L); } }); }
     if (P.petales && o.unPetale) faces.forEach(function (f) {         // schéma : un pétale d'une autre couleur pour montrer les parties du béret
       var k = Math.round(((f.i + .5) / NA) * P.petales) % P.petales, nj = surf[0].length - 1;
       if (k === 0 && f.j < nj - 2) f.fill = shade(o.unPetale, f.ext ? f.lum : f.lum * 0.8);
@@ -176,8 +198,11 @@
     faces.sort(function (a, b) { return b.d - a.d; });
     function poly(S, fill) { out.push('<polygon points="' + S.map(function (p) { return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' ') + '" fill="' + fill + '" stroke="' + fill + '" stroke-width=".08"/>'); }
     var hz = o.bandeauInterne ? zOuv.reduce(function (u, v) { return u + v; }, 0) / zOuv.length : -P.Hb;   // la tête commence sous le bandeau ; béret basque : le bord de la galette repose directement sur la tête
-    out.push('<ellipse cx="0" cy="' + (24 - hz).toFixed(1) + '" rx="' + (P.R * 0.8).toFixed(1) + '" ry="1.6" fill="' + ink + '" opacity=".12"/>');
-    var loin = faces.filter(function (f) { return f.d > 0 && !f.ext; }), pres = faces.filter(function (f) { return !(f.d > 0 && !f.ext); });
+    if (!o.sansTete) out.push('<ellipse cx="0" cy="' + (24 - hz).toFixed(1) + '" rx="' + (P.R * 0.8).toFixed(1) + '" ry="1.6" fill="' + ink + '" opacity=".12"/>');   // ombre au sol (absente sans tête)
+    var EXT={}; faces.forEach(function(f){ EXT[f.i+'_'+f.j]=f.ext; });
+    var nj0 = surf[0].length - 1, belowBand = !!(P.petales && !o.bandeauInterne && EL > 0);   // béret à pétales vu de dessous : le bandeau pend sous le dessous du disque, il est donc devant lui sur toute sa circonférence
+    var bandF = belowBand ? faces.filter(function (f) { return f.j >= nj0 - 2; }) : [], restF = belowBand ? faces.filter(function (f) { return f.j < nj0 - 2; }) : faces;
+    var loin = restF.filter(function (f) { return f.d > 0 && !f.ext; }), pres = restF.filter(function (f) { return !(f.d > 0 && !f.ext); }).concat(bandF);   // bandF est déjà trié du plus loin au plus proche
     loin.forEach(function (f) { poly(f.pts, f.fill); });
     var motifId = null;
     if (P.petales && o.motif && !o.rapide) {                       // écossais posé dans le plan du dessus, tourné à 45° de l'axe de chaque pétale :
@@ -198,7 +223,7 @@
     var AZt = AZ; if (o.teteDeFace) AZ = 0;                      // schéma : la tête reste de face quand on tourne le béret
     var T = tete(2 * P.r, 2 * P.r * 0.8, P.H + P.dome); AZ = AZt;
     var ty = (-P.Hb + 2).toFixed(2);
-    T.forEach(function (dd) { out.push('<path d="' + dd + '" fill="' + head + '" transform="translate(0,' + (-hz * Math.cos(EL)).toFixed(2) + ')"/>'); });
+    if (!o.sansTete) T.forEach(function (dd) { out.push('<path d="' + dd + '" fill="' + head + '" transform="translate(0,' + (-hz * Math.cos(EL)).toFixed(2) + ')"/>'); });
     pres.forEach(function (f) {
       if (motifId && f.ext && f.j < 16) {
         var k = Math.round(((f.i + .5) / NA) * P.petales) % P.petales;
@@ -216,12 +241,16 @@
         out.push('<polygon points="' + f.pts.map(function (p) { return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' ') + '" fill="#000" stroke="#000" stroke-width=".06" stroke-opacity="' + (0.7 * (1 - f.lum)).toFixed(3) + '" opacity="' + (0.7 * (1 - f.lum)).toFixed(3) + '"/>');
       } else poly(f.pts, f.fill);
     });
+    if (o.couturePourtour) {                                      // béret basque : couture du pourtour (dessus / côté), sur la partie visible
+      var r0 = surf[0], jm = 0; for (var q = 0; q < r0.length - 2; q++) { if (Math.hypot(r0[q][0] - cx, r0[q][1]) > Math.hypot(r0[jm][0] - cx, r0[jm][1])) jm = q; }
+      var runP = []; function flushP() { if (runP.length > 1) out.push('<polyline points="' + runP.map(function (p) { return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' ') + '" fill="none" stroke="' + shade(fab, .6) + '" stroke-width=".14" stroke-linecap="round"/>'); runP = []; }
+      for (var ii2 = 0; ii2 <= NA; ii2++) { var iq = ii2 % NA, vv = EXT[iq + '_' + jm] || EXT[iq + '_' + (jm - 1)]; if (vv) runP.push(proj(surf[iq][jm])); else flushP(); } flushP();
+    }
     // coutures des pétales, sur le dessus (vu d'en haut)
     if (P.petales) for (var k = 0; k < P.petales; k++) {            // coutures (indices exacts seulement si NA est un multiple de 2 × pétales) des pétales : dessus et arrondi du bord
-      var S = surf[Math.round((k + .5) * NA / P.petales) % NA].slice(0, 13).map(proj);
-      out.push('<polyline points="' + S.map(function (p) { return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' ') + '" fill="none" stroke="' + shade(fab, .6) + '" stroke-width=".14" stroke-linecap="round"/>');
+      var ii=Math.round((k + .5) * NA / P.petales) % NA, S = surf[ii].slice(0, 13).map(proj); var vis=S.map(function(p,jj){ if(!o.opaque) return true; var ff=EXT[ii+'_'+Math.min(jj,11)], fg=EXT[((ii-1+NA)%NA)+'_'+Math.min(jj,11)]; return ff||fg; }); var run=[]; function flush(){ if(run.length>1) out.push('<polyline points="' + run.map(function (p) { return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' ') + '" fill="none" stroke="' + shade(fab, .6) + '" stroke-width=".14" stroke-linecap="round"/>'); run=[]; } S.forEach(function(p,jj){ if(vis[jj]) run.push(p); else flush(); }); flush();
     }
-    if (P.petales) {                                               // bouton uni au centre du dessus
+    if (P.petales && !(o.opaque && o.elev < -1)) {                                               // bouton uni au centre du dessus
       var BR = (o.boutonD || 3) / 2;                               // bouton : 3 cm de diamètre par défaut
       var c0 = proj([cx, 0, P.H + P.dome + 0.35]), bc = o.bouton || shade(fab, .55), sy = Math.abs(Math.sin(EL)) * 0.9 + 0.1;
       out.push('<ellipse cx="' + c0.x.toFixed(2) + '" cy="' + (c0.y + 0.3).toFixed(2) + '" rx="' + (BR + 0.12).toFixed(2) + '" ry="' + ((BR + 0.12) * sy).toFixed(2) + '" fill="#000" opacity=".25"/>');
@@ -242,7 +271,9 @@
           '<text x="' + lx.toFixed(2) + '" y="' + (n[2] + 0.45).toFixed(2) + '" font-size="1.3" font-weight="600" fill="' + ink + '">' + n[1] + '</text>'); });
       maxx += 11; minx = Math.min(minx, -(maxx - 11));
     }
-    sv.setAttribute('viewBox', [minx, miny, maxx - minx, maxy - miny].map(function (v) { return v.toFixed(1); }).join(' '));
+    if (CLIP) { var cid='cb'+(UID++); out.push('<clipPath id="'+cid+'"><polygon points="'+CLIP.map(function(p){return p.x.toFixed(2)+','+p.y.toFixed(2)}).join(' ')+'"/></clipPath><g clip-path="url(#'+cid+')">'); var cxs=CLIP.map(function(p){return p.x}), cx0=Math.min.apply(0,cxs), cx1=Math.max.apply(0,cxs);
+      BAND.forEach(function(f){ var xm=f.pts.reduce(function(u,p){return u+p.x},0)/f.pts.length, tt=(xm-cx0)/((cx1-cx0)||1), w=Math.max(0,Math.min(1,(tt-0.3)/0.65)); w=w*w*(3-2*w); var k=1-0.22*w;   // ruban : la partie droite s'assombrit progressivement (elle se distingue mieux du dessous), la gauche reste inchangée
+        var fl=f.fill.replace(/rgb\((\d+),(\d+),(\d+)\)/,function(m,a,b,c){return 'rgb('+Math.round(a*k)+','+Math.round(b*k)+','+Math.round(c*k)+')'}); out.push('<polygon points="'+f.pts.map(function(p){return p.x.toFixed(2)+','+p.y.toFixed(2)}).join(' ')+'" fill="'+fl+'" stroke="'+fl+'" stroke-width=".08"/>'); }); out.push('</g>'); } if (o.sansTete) { var X=[],Y=[]; faces.forEach(function(f){f.pts.forEach(function(p){X.push(p.x);Y.push(p.y)})}); var mx=(Math.min.apply(0,X)+Math.max.apply(0,X))/2, my=(Math.min.apply(0,Y)+Math.max.apply(0,Y))/2, hw=(Math.max.apply(0,X)-Math.min.apply(0,X))/2*1.12; minx=mx-hw; maxx=mx+hw; miny=my-hw*0.75; maxy=my+hw*0.75; } sv.setAttribute('viewBox', [minx, miny, maxx - minx, maxy - miny].map(function (v) { return v.toFixed(1); }).join(' '));
     sv.innerHTML = out.join('');
     EL = EL0; AZ = AZ0;
   }

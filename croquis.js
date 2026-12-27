@@ -97,10 +97,10 @@ function pocket(m,xa,ya,w,h,typ,flap,pli,sh){
   if(typ==='l'||typ==='d'){[x1+1.3,x2-1.3].forEach(function(xe){emit(m,[[xe,Math.max(y1+1.8,yr+.2)],[xe,y2-.6]],{sw:.9,closed:false});});}
   if(!flap){emit(m,[[x1,y1],[x2,y1],[x2,yr],[x1,yr]]);
     dash(m,[[x1+.6,yr-.6],[x2-.6,yr-.6]],false);}
-  if(flap){var fy=y1-2.6,fh=2.6+Math.max(2,Math.min(7,h/3));   /* note 61 : partie du rabat sur la poche = 1/3 de la hauteur de poche (bornes 2 à 7 cm, comme le patron) ; +2,6 cm au-dessus du haut de poche */
+  if(flap){buf.push('<g data-cq="flap">');var fy=y1-2.6,fh=2.6+Math.max(2,Math.min(7,h/3));   /* note 61 : partie du rabat sur la poche = 1/3 de la hauteur de poche (bornes 2 à 7 cm, comme le patron) ; +2,6 cm au-dessus du haut de poche */
     emit(m,flapP(x1-FO,x2+FO,fy,fh,sh));
     emit(m,flapP(x1+.2,x2-.2,fy+.85,fh-1.7,sh),{fill:'none',sw:1,stroke:STC,da:DD});
-    btn(m,cx,Math.max(fy+1.2,fy+fh-(sh==='p'?2.3:2.6)));}}
+    btn(m,cx,Math.max(fy+1.2,fy+fh-(sh==='p'?2.3:2.6)));buf.push('</g>');}}
 var VB={face:'172 48 590 664',dos:'172 48 590 664'};
 var VBF={face:'183 46 569 640',dos:'183 46 569 640'};
 /* Fentes : la bande de tissu est foncée pour qu'elle se distingue mieux, surtout sur téléphone (le petit rectangle du bas de la fente de dos garde la couleur du tissu). */
@@ -128,22 +128,22 @@ function draw(sv,o,rab,view){
   var _unused=0,out=[],sh=(rab==='p'?'c':rab)||'c',Wp=C.Wp,Hp=C.Hp;
   if(!back){
     [1,0].forEach(function(mi){var m=!!mi;
-      out.push(D['body'+mi]);if(o.emp)out.push(D['yoke'+mi]);
+      out.push('<g data-cq="body" data-h="'+mi+'">'+D['body'+mi]+'</g>');if(o.emp)out.push(D['yoke'+mi]);
       buf=[];
       var cp=o.same?[o.ps,o.psr,o.pss]:(m?[o.pd,o.pdr,o.pds]:[o.pg,o.pgr,o.pgs]);
       /* note 40 : poches basses décalées de 3 cm vers le côté ; poche de poitrine agrandie de 18 % (bord intérieur inchangé),
          descendue de 3 cm (homme) ou dont le haut est à 4 cm au-dessus de la ligne des pointes de seins (femme, robe) */
       var kc=1.18,cw=Wp*2/3*kc,ch=Hp*2/3*kc,ct=o.genre==='f'?C.cy+Hp*2/3+(DRESS?0:2)-4:C.cy+3;
-      pocket(m,C.x0+3,C.yb-Hp,Wp,Hp,o.pb,o.pbr,o.pbs,sh);
-      pocket(m,C.x0,ct,cw,ch,cp[0],cp[1],cp[2],sh);
+      buf.push('<g data-cq="pk" data-h="'+mi+'" data-d="4.6">');pocket(m,C.x0+3,C.yb-Hp,Wp,Hp,o.pb,o.pbr,o.pbs,sh);buf.push('</g><g data-cq="pk" data-h="'+mi+'" data-d="2.3">');
+      pocket(m,C.x0,ct,cw,ch,cp[0],cp[1],cp[2],sh);buf.push('</g>');
       out.push(buf.join(''));});
-  }else{out.push(D.body0);if(o.emp)out.push(D.yoke0);}
+  }else{out.push('<g data-cq="body" data-h="0">'+D.body0+'</g>');if(o.emp)out.push(D.yoke0);}
   if(o.genre==='f'&&o.belt==='1'&&!DRESS)out.push(xf(beltSvg(back),pin));
-  out.push(D.sleeve);if(o.pmc)out.push(window.SahPocheManche?SahPocheManche(D.spocket,o.pmr?sh:'0',o.genre==='f'?'f':'h',o.man==='c'):D.spocket);if(o.pat)out.push(D.tabs);
+  out.push('<g data-cq="sl">'+(D.sleeve||'')+'</g>');if(o.pmc)out.push(window.SahPocheManche?SahPocheManche(D.spocket,o.pmr?sh:'0',o.genre==='f'?'f':'h',o.man==='c'):D.spocket);if(o.pat)out.push(D.tabs);
   if(D.mask)out.push(D.mask);if(o.epa)out.push(D.epa);out.push(D.collar);
   if(o.fen==='c')out.push(dkSlit(D.slits),dkSlit(D.slitsHem));else{out.push(D.hem0);if(back&&o.fen==='d')out.push(dkSlit(D.slitD));}
   var vb=o.genre==='f'?VBF:VB;sv.setAttribute('viewBox',vb[view]||vb.face);
-  sv.innerHTML=out.join('');}
+  sv.innerHTML=out.join('');if(!DRESS&&window.CqRelief)CqRelief.apply(sv,{gold:o.genre==='f'});}
 /* Ceinture à nouer de la saharienne femme : même dessin que celui de la robe saharienne (drawDress), à la taille de la veste. */
 function beltSvg(back){var yw=C.yWaist||39.3,h=3.4;buf=[];
   [0,1].forEach(function(mi){emit(!!mi,[[a3x,yw],[a3x+40,yw],[a3x+40,yw+h],[a3x,yw+h]],{sw:1.6});dash(!!mi,[[a3x,yw+.55],[a3x+40,yw+.55]],false);dash(!!mi,[[a3x,yw+h-.55],[a3x+40,yw+h-.55]],false);});
@@ -208,6 +208,7 @@ function drawDress(sv,o,rab,view,R){
     lg+='<circle cx="'+Xp(a3x)+'" cy="'+Yp(-2.6-DY)+'" r="'+(4*S)+'" fill="#4a3b31"/>';
     sv.insertAdjacentHTML('afterbegin',lg);}
   var vb=sv.getAttribute('viewBox').split(' ').map(Number);if(R.legs){vb[1]=Yp(-2.6-25.4-5);vb[0]-=60;vb[2]+=120;vb[3]=Yp(168-25.4+2)-vb[1];}else vb[3]+=(R.vbExt||R.ext)*S+10;sv.setAttribute('viewBox',vb.join(' '));
+  if(window.CqRelief)CqRelief.apply(sv,{gold:true});
 }
 window.SahCroquis.drawDress=drawDress;
 

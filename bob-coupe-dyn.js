@@ -4,7 +4,7 @@ var host=document.getElementById('bob-coupe-dyn'); if(!host) return;
 var NS='http://www.w3.org/2000/svg';
 var EN=/^en/.test(document.documentElement.lang||''),TT=EN?{DC:'Sidewall width',ANA:'Sidewall angle',EB:'Brim width',ANB:'Brim angle',tt:'Head circumference',l1:'Sidewall',l2:'width',a1:'Sidewall',a2:'angle',lb:'Brim width',ab:'Brim angle'}:{DC:'Largeur de la calotte',ANA:'Angle de la calotte',EB:'Largeur du bord',ANB:'Angle du bord',tt:'Tour de tête',l1:'Largeur',l2:'de la calotte',a1:'Angle',a2:'de la calotte',lb:'Largeur du bord',ab:'Angle du bord'};
 function dec(x){x=String(x);return EN?x:x.replace('.',',');}
-var R=[['DC',TT.DC,3,15,0.5,12,' cm'],['ANA',TT.ANA,70,80,1,76,'°'],['EB',TT.EB,1.5,9,0.1,6.2,' cm'],['ANB',TT.ANB,30,60,1,53,'°']];
+var R=[['DC',TT.DC,3,15,0.5,12,' cm'],['ANA',TT.ANA,70,85,1,76,'°'],['EB',TT.EB,1.5,9,0.1,6.2,' cm'],['ANB',TT.ANB,30,60,1,53,'°']];
 var v={};
 var f=document.createElement('div'); f.className='bcd-f';
 R.forEach(function(r){v[r[0]]=r[5];

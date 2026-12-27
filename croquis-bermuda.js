@@ -68,10 +68,12 @@
     }
     if (typ === 'l' || typ === 'd') { [x1 + 1.3, x2 - 1.3].forEach(function (xe) { emit(m, [[xe, y1 + 1.8], [xe, y2 - .6]], { sw: .9, closed: false }); }); }
     if (flap) {
+      buf.push('<g data-cq="flap">');
       var fy = y1 - 2.6, fh = 2.6 + Math.max(2, Math.min(7, h / 3));   /* note 61 : partie du rabat sur la poche = 1/3 de la hauteur de poche (bornes 2 à 7 cm, comme le patron) ; +2,6 cm au-dessus du haut de poche */
       emit(m, flapP(x1 - .65, x2 + .65, fy, fh, sh));
       emit(m, flapP(x1 + .2, x2 - .2, fy + .85, fh - 1.7, sh), { fill: 'none', sw: 1, stroke: STC, da: DD });
       btn(m, cx, Math.max(fy + 1.2, fy + fh - (sh === 'p' ? 2.3 : 2.6)));
+      buf.push('</g>');
     }
   }
 
@@ -115,7 +117,9 @@
 
   function half(m, o, g, back) {
     // corps
+    buf.push('<g data-cq="body" data-h="' + (m ? 1 : 0) + '" data-fork="' + Y(g.yk) + '">');
     emit(m, outline(g));
+    buf.push('</g>');
     // couture d'enfourchure (milieu) : dos jusqu'à la fourche ; devant sous la braguette
     // bas : revers ou ourlet
     var yb = g.yb;
@@ -137,7 +141,9 @@
       var BO = 1.1; // la poche dépasse légèrement de la couture de côté : effet de volume
       var clip = [[xa - 3, y0], [sideX(g, y0) + BO, y0], [sideX(g, (y0 + y1) / 2) + BO, (y0 + y1) / 2], [sideX(g, y1) + BO, y1], [xa - 3, y1]];
       buf.push('<clipPath id="' + cid + '"><polygon points="' + pts(clip, m) + '"/></clipPath><g clip-path="url(#' + cid + ')">');
+      buf.push('<g data-cq="pk" data-h="' + (m ? 1 : 0) + '" data-d="0">');
       pocket(m, xa, cy, cw, ch, o.cargo);
+      buf.push('</g>');
       buf.push('</g>');
       var ytop = o.cargo.rabat ? cy - 2.6 : cy, ed = [];
       for (var yy = ytop; yy <= cy + ch + .01; yy += .5) ed.push([sideX(g, yy) + BO, yy]);
@@ -150,7 +156,9 @@
       // poche arrière
       if (o.arriere && o.arriere.type && o.arriere.type !== '0') {
         var by = g.HB + 6 + (o.arriere.rabat ? 2.6 : 0);
+        buf.push('<g data-cq="pk" data-h="' + (m ? 1 : 0) + '" data-d="0">');
         pocket(m, g.wt * .5 - 6.5 + .5, by, 13, 14, o.arriere);
+        buf.push('</g>');
       }
     } else {
       // plis devant (option) : couchés vers la braguette
@@ -209,6 +217,7 @@
     if (!/\bcq\b/.test(cl)) sv.setAttribute('class', (cl + ' cq').trim());
     sv.setAttribute('data-modele', o.genre === 'f' ? 'bermuda-femme' : 'bermuda-homme');
     sv.innerHTML = buf.join('');
+    if (window.CqRelief) CqRelief.apply(sv, { gold: o.genre === 'f', bermuda: true });
   }
   window.CroquisBermuda = { draw: draw };
 })();

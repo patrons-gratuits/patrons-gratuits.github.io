@@ -421,10 +421,57 @@
   var sM = null;
   if (C.model) {
     sM = step('modele', C.model.title, C.model.title, 'model');
-    sM.insertAdjacentHTML('beforeend', '<p>' + C.model.text + '</p>');
+    if (C.model.text) sM.insertAdjacentHTML('beforeend', '<p>' + C.model.text + '</p>');
+    var FREE = !!C.model.free, freeRows = [], freeIds = [];   /* note 81 : chapeaux, curseurs toujours ouverts, sans « ✎ modifier » ni textes d'aide */
+    if (FREE) sM.classList.add('wz-hat');
+    /* un réglage « libre » : titre + valeur en direct, curseur pleine largeur, repères éventuels aux extrémités (window.HAT_SCALE) */
+    function freeFld(f, id, nm) {
+      if (!f || f.classList.contains('wz-hatf')) return;
+      var inp = f.querySelector('input[type=range]'), sel = f.querySelector('select'), lb = f.querySelector('label'), aid = f.querySelector('.wz-aid');
+      var keep = C.model.aid && Object.prototype.hasOwnProperty.call(C.model.aid, id) ? C.model.aid[id] : undefined;   /* null : garder l'aide existante ; texte : la remplacer */
+      var cl = document.createElement('p'); cl.className = 'wz-cl wz-clrow wz-clfree';
+      var tx = document.createElement('span'); tx.className = 'wz-clt';
+      var nmS = document.createElement('span'); nmS.className = 'wz-cln'; nmS.textContent = nm;
+      var vS = document.createElement('small'); vS.className = 'wz-clv'; tx.appendChild(nmS); if (inp) tx.appendChild(vS);
+      cl.appendChild(tx); f.classList.add('wz-hatf'); f.insertBefore(cl, f.firstChild);
+      if (lb) lb.className = 'wz-sr';
+      if (aid) { if (keep === undefined) aid.parentNode.removeChild(aid); else if (keep) { aid.innerHTML = ''; var sp = document.createElement('span'); sp.className = 'wz-rg'; sp.textContent = keep; aid.appendChild(sp); } }
+      var sc = null;
+      if (inp && window.HAT_SCALE && window.HAT_SCALE[id]) {
+        sc = document.createElement('div'); sc.className = 'wz-scale'; sc.innerHTML = '<span></span><span></span>';
+        var rw2 = f.querySelector('.row'); if (rw2) rw2.parentNode.insertBefore(sc, rw2.nextSibling);
+      }
+      function upd() {
+        if (!inp) return;
+        var t = '';
+        try { t = window.HAT_VAL && window.HAT_VAL[id] ? window.HAT_VAL[id]() : ''; } catch (e) { t = ''; }
+        if (!t) { var oo = document.getElementById('o_' + id); t = (oo ? oo.textContent.replace(/\s+/g, ' ').trim() : '') || curVal(id); }
+        vS.textContent = t;
+        if (sc) { var q = null; try { q = window.HAT_SCALE[id](); } catch (e) {} if (q) { sc.firstChild.textContent = q[0]; sc.lastChild.textContent = q[1]; } }
+      }
+      freeRows.push(upd); colUpd.push(upd); upd();
+      if (inp) ['input', 'change'].forEach(function (ev) { inp.addEventListener(ev, function () { upd(); setTimeout(upd, 0); }); });
+    }
+    function refreshFree() { freeRows.forEach(function (u) { u(); }); }
+    if (FREE) { ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(refreshFree, 0); }); }); }
     C.model.nodes.forEach(function (t) {
+      if (t && typeof t === 'object' && t.reset) {   /* bouton « Revenir aux réglages par défaut » : remet les réglages placés avant lui */
+        var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'wz-reset'; rb.textContent = t.reset;
+        var ids = freeIds.slice();
+        rb.addEventListener('click', function () {
+          ids.forEach(function (id) { var e = $('v_' + id); if (e && defaults['v_' + id] !== undefined) { e.value = defaults['v_' + id]; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); } });
+          if (window.HatReset) { try { window.HatReset(); } catch (e) {} }
+          refreshFree(); setTimeout(refreshFree, 0);
+        });
+        var wr = document.createElement('div'); wr.className = 'wz-resetw'; wr.appendChild(rb); sM.appendChild(wr); return;
+      }
       if (t && typeof t === 'object') { sM.insertAdjacentHTML('beforeend', '<h3>' + t.h3 + '</h3>'); return; }
-      var n = nodeOf(t); if (n) { sM.appendChild(n); if (/^[A-Za-z]/.test(t) && n.classList.contains('fld')) { var lb = n.querySelector('label'), lc = lb ? lb.cloneNode(true) : null; if (lc) lc.querySelectorAll('small,.hint,output').forEach(function (x) { x.remove(); }); collapseFld(n, t, lc ? lc.textContent.replace(/\s+/g, ' ').trim() : labelText(t), { row: true, badge: false, val: function () { if (t === 'P_ReductionPinceTaille') return pinceWord(t); var oo = document.getElementById('o_' + t), ot = oo ? oo.textContent.replace(/\s+/g, ' ').trim() : ''; return ot || curVal(t); } }); } }   /* note 65 : valeur affichée une seule fois, avec son unité */
+      var n = nodeOf(t);
+      if (n && FREE && /^[A-Za-z]/.test(t) && n.classList.contains('fld')) {
+        sM.appendChild(n); var lb0 = n.querySelector('label'), lc0 = lb0 ? lb0.cloneNode(true) : null; if (lc0) lc0.querySelectorAll('small,.hint,output').forEach(function (x) { x.remove(); });
+        freeIds.push(t); freeFld(n, t, lc0 ? lc0.textContent.replace(/\s+/g, ' ').trim() : labelText(t)); return;
+      }
+      if (n) { sM.appendChild(n); if (/^[A-Za-z]/.test(t) && n.classList.contains('fld')) { var lb = n.querySelector('label'), lc = lb ? lb.cloneNode(true) : null; if (lc) lc.querySelectorAll('small,.hint,output').forEach(function (x) { x.remove(); }); collapseFld(n, t, lc ? lc.textContent.replace(/\s+/g, ' ').trim() : labelText(t), { row: true, badge: false, val: function () { if (t === 'P_ReductionPinceTaille') return pinceWord(t); var oo = document.getElementById('o_' + t), ot = oo ? oo.textContent.replace(/\s+/g, ' ').trim() : ''; return ot || curVal(t); } }); } }   /* note 65 : valeur affichée une seule fois, avec son unité */
     });
   }
 
@@ -939,10 +986,14 @@
   Array.prototype.slice.call(document.querySelectorAll('.wz-step .fld')).forEach(function (f) {
     var lb = f.querySelector('label'), row = f.querySelector('.row'); if (!lb || !row) return;
     var h = lb.querySelector('small.hint'), c = lb.querySelector('small.wz-chk'); if (!h && !c) return;
+    var kA, hatF = f.classList.contains('wz-hatf');   /* note 81 : chapeaux, pas d'aide sous les curseurs sauf celles listées dans model.aid (null : texte d'origine ; texte : remplacé) */
+    if (hatF) { var i0 = f.id.replace(/^w_/, ''); if (C.model && C.model.aid && Object.prototype.hasOwnProperty.call(C.model.aid, i0)) kA = C.model.aid[i0]; else { if (h) h.parentNode.removeChild(h); if (c) c.parentNode.removeChild(c); return; } }
     var d = document.createElement('div'); d.className = 'wz-aid';
     if (h) { var sp = document.createElement('span'); sp.className = 'wz-rg'; sp.textContent = h.textContent.replace(/^\s*[—–-]\s*/, ''); d.appendChild(sp); h.parentNode.removeChild(h); }
     if (c) { d.appendChild(c); }
-    row.parentNode.insertBefore(d, row.nextSibling);
+    var anc = hatF && f.querySelector('.wz-scale') || row;
+    anc.parentNode.insertBefore(d, anc.nextSibling);
+    if (hatF && typeof kA === 'string') { var sp0 = d.querySelector('.wz-rg'); if (sp0) sp0.textContent = kA; }
     if (/PenteEpaule$/.test(f.id)) { var t = document.createElement('div'); t.className = 'wz-aid wz-aid2'; t.textContent = EN ? 'If you are not sure, keep the suggested value.' : 'Si vous ne savez pas, gardez la valeur proposée.'; d.parentNode.insertBefore(t, d.nextSibling); }
   });
   go(0, { quiet: true });
