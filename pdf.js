@@ -127,7 +127,7 @@
     for (const it of big) {
       const cols = Math.max(1, Math.ceil((it.w - OV) / (winW - OV) - 1e-9)), rows = Math.max(1, Math.ceil((it.h - OV) / (winH - OV) - 1e-9));
       tiled.push({ name: it.p.name, cols, rows, first: pages.length });
-      warnings.push(it.p.name + ' est imprimée sur ' + (cols * rows) + ' pages ' + pname() + ' à assembler (' + cols + ' × ' + rows + ').');
+      warnings.push('Pièce « ' + it.p.name + ' » : imprimée sur ' + (cols * rows) + ' pages ' + pname() + ' à assembler (' + cols + ' × ' + rows + ').');
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
         pages.push({ items: [], tile: { it, c, r, cols, rows, tx: c * (winW - OV), ty: r * (winH - OV), winW, winH, TH, OV } });
     }
@@ -487,7 +487,7 @@
     for (let i = 1; i < total; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
     emit(x + `trailer\n<< /Size ${total} /Root 1 0 R /Info << /Title (${esc(title)}) >> >>\nstartxref\n${xr}\n%%EOF\n`);
     const out = new Uint8Array(len); let o = 0; for (const b of parts) { out.set(b, o); o += b.length; }
-    return { bytes: out, pages: n, warnings: L.warnings, plan: L.tiled.map(e => ({ name: e.name, cols: e.cols, rows: e.rows, first: e.first + 1 + OFFP })) };
+    return { bytes: out, pages: n, sheets: L.pages.length, warnings: L.warnings, plan: L.tiled.map(e => ({ name: e.name, cols: e.cols, rows: e.rows, first: e.first + 1 + OFFP })) };
   }
   const api = { build, layout, tw, esc, latin1, setPaper, planGeom };
   if (typeof window !== 'undefined') window.PatternPDF = api;

@@ -21,3 +21,5 @@
 .view3d .duo2{align-items:flex-start}
 .view3d .duo2 svg{cursor:default;touch-action:auto}
 @media(max-width:760px){.view3d .duo.duo2{flex-direction:row}.view3d .duo2 svg{max-height:none}body.th .card.wz-prof .prof.view3d .duo2 svg{max-height:15vh!important}body.th .card.wz-prof.zoom .prof.view3d .duo2 svg{max-height:27vh!important}}
+/* note 84 : sur grand écran, la vue 3D du chapeau reste visible pendant qu'on fait défiler les réglages ; le patron dessous défile normalement */
+@media(min-width:761px){body.th .card.rc>.prof.view3d{position:sticky;top:8px;z-index:5;box-shadow:0 3px 12px rgba(0,0,0,.14)}}

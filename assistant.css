@@ -20,5 +20,5 @@ h2{font-size:1rem;margin:.8em 0 .2em}
 select.units-sel,select.paper-sel{width:auto}
 
 #cpset,#cpuser{width:100%;background:var(--ac)!important;color:#fff!important;border:0!important}
-#msg:empty{display:none;min-height:0}
+#msg:empty{display:none;min-height:0}#msg.ok,.cmsg.ok{color:var(--ac)}
 p.hook{margin:.2em 0 .9em;font-size:1.05rem;color:var(--ac)}

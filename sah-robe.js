@@ -177,7 +177,7 @@
     var info = ((window.SAH_STYLE && window.SAH_STYLE.len) ? CFG.t[window.SAH_STYLE.len] + ((window.SAH_STYLE.seaTxt) ? ' · ' + window.SAH_STYLE.seaTxt : '') + ', ' : ((window.SAH_STYLE && window.SAH_STYLE.seaTxt) ? window.SAH_STYLE.seaTxt + ', ' : '')) + CFG.info.map(function (n) { var q = F.filter(function (z) { return z[0] === n; })[0]; return q[1].toLowerCase() + ' ' + f(o['#' + n]); }).join(', ');
     var title = CFG.t.pdf, res = (!single && window.SAH_MODE !== 'sep') ? PatternSheet.build(ps, { title: title, lines: [info], scale: sc, date: dt, lang: L })
       : PatternPDF.build(ps, { title: single ? CFG.t.pdf1 : title, lines: [info], scale: sc, date: dt, single: single, recap: { title: CFG.t.title, params: [['', info]], mode: 'auto' } });
-    $('msg').textContent = res.warnings.join(' ');
+    window.PRINT.done(res,single);
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([res.bytes], { type: 'application/pdf' })); a.download = single ? CFG.t.file1 : CFG.t.file; a.click();
   }
   function openPrev() {

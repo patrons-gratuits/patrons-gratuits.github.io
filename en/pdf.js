@@ -451,7 +451,7 @@
     for (let i = 1; i < total; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
     emit(x + `trailer\n<< /Size ${total} /Root 1 0 R /Info << /Title (${esc(title)}) >> >>\nstartxref\n${xr}\n%%EOF\n`);
     const out = new Uint8Array(len); let o = 0; for (const b of parts) { out.set(b, o); o += b.length; }
-    return { bytes: out, pages: n, warnings: L.warnings };
+    return { bytes: out, pages: n, sheets: L.pages.length, warnings: L.warnings };
   }
   const api = { build, layout, tw, esc, latin1, setPaper };
   if (typeof window !== 'undefined') window.PatternPDF = api;

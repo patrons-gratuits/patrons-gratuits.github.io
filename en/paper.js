@@ -114,7 +114,26 @@
     setTimeout(function () { apply(); }, 0);
     return bx;
   }
-  window.PRINT = { build: build, apply: apply, gated: gated, mode: function () { return mode; }, paper: function () { return cur; } };
+
+  /* note 84 : message d'information après téléchargement (style neutre, jamais rouge) ; effacé dès qu'un réglage change */
+  var M = EN ? { one: 'Pattern downloaded: 1 full-size page, followed by the summary.', tile: 'Pattern downloaded: %N %P pages to assemble.', tile1: 'Pattern downloaded: 1 %P page.' }
+             : { one: 'Patron téléchargé : 1 page à taille réelle, suivie du récapitulatif.', tile: 'Patron téléchargé : %N pages %P à assembler.', tile1: 'Patron téléchargé : 1 page %P.' };
+  var okText = null;
+  function msgEl() { return document.getElementById('msg') || document.querySelector('.cmsg'); }
+  function done(res, single) {
+    var el = msgEl(); if (!el) return;
+    var P = window.PAPER_CHOICE === 'letter' ? 'Letter' : 'A4', n = (res && (res.sheets != null ? res.sheets : res.pages)) || 1;
+    var t = single ? M.one : (n > 1 ? M.tile : M.tile1).replace('%N', n).replace('%P', P);
+    var w = (res && res.warnings) || []; if (w.length) t += ' ' + w.join(' ');
+    el.classList.add('ok'); okText = t; el.textContent = t;
+  }
+  function clearMsg() { var el = msgEl(); if (el && el.classList.contains('ok')) { el.classList.remove('ok'); okText = null; el.textContent = ''; } }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, clearMsg, true); });
+  document.addEventListener('printchange', clearMsg); document.addEventListener('paperchange', clearMsg);
+  /* un texte posé par la page (erreur) retire le style neutre */
+  function watch() { var el = msgEl(); if (!el || el.__w) return; el.__w = 1; new MutationObserver(function () { if (el.classList.contains('ok') && el.textContent !== okText) el.classList.remove('ok'); }).observe(el, { childList: true, characterData: true, subtree: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  window.PRINT = { build: build, apply: apply, gated: gated, done: done, mode: function () { return mode; }, paper: function () { return cur; } };
   function ui() {
     collect(document.querySelector('main') || document.body);
     render(); apply(); applyMeas(cur || 'a4', 'norm'); setTimeout(function () { applyMeas(cur || 'a4', 'norm'); apply(); }, 600); window.addEventListener('load', function () { applyMeas(cur || 'a4', 'norm'); apply(); });
