@@ -1,6 +1,15 @@
 #bob-coupe-dyn{margin:12px 0 18px}
-#bob-coupe-dyn .bcd-s{width:100%;height:auto;display:block;background:#fff;border-radius:8px}
+#bob-coupe-dyn .bcd-s{width:100%;height:auto;aspect-ratio:1000/310;display:block;background:#fff;border-radius:8px}
 #bob-coupe-dyn .bcd-f{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:8px}
 #bob-coupe-dyn label{display:flex;flex-direction:column;font-size:.95em}
 #bob-coupe-dyn output{font-weight:600}
 @media(max-width:600px){#bob-coupe-dyn .bcd-f{grid-template-columns:1fr}}
+#bob-coupe-dyn input[type=range]{accent-color:var(--ac)}
+/* note 83 : six formes de départ (page Style) */
+.formes-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 18px}
+.forme-c{margin:0;padding:10px 12px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card,#fff);min-width:0}
+.forme-c h3{margin:.5em 0 .2em;font-size:1.05rem}
+.forme-c p{margin:.25em 0;font-size:.93rem}
+.forme-s{display:block;width:100%;height:auto;aspect-ratio:38/26.5;background:#fff;border-radius:8px;--fabric:#498195;--lining:#c1846c}
+@media(max-width:760px){.formes-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.formes-g{grid-template-columns:1fr}}

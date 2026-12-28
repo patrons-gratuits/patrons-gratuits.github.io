@@ -433,7 +433,9 @@
       var tx = document.createElement('span'); tx.className = 'wz-clt';
       var nmS = document.createElement('span'); nmS.className = 'wz-cln'; nmS.textContent = nm;
       var vS = document.createElement('small'); vS.className = 'wz-clv'; tx.appendChild(nmS); if (inp) tx.appendChild(vS);
-      cl.appendChild(tx); f.classList.add('wz-hatf'); f.insertBefore(cl, f.firstChild);
+      cl.appendChild(tx);
+      if (C.model.sub && C.model.sub[id]) { var cs = document.createElement('small'); cs.className = 'wz-cls'; cs.textContent = C.model.sub[id]; cl.appendChild(cs); }   /* note 83 : une ligne explicative sous le nom du réglage */
+      f.classList.add('wz-hatf'); f.insertBefore(cl, f.firstChild);
       if (lb) lb.className = 'wz-sr';
       if (aid) { if (keep === undefined) aid.parentNode.removeChild(aid); else if (keep) { aid.innerHTML = ''; var sp = document.createElement('span'); sp.className = 'wz-rg'; sp.textContent = keep; aid.appendChild(sp); } }
       var sc = null;
@@ -464,6 +466,11 @@
           refreshFree(); setTimeout(refreshFree, 0);
         });
         var wr = document.createElement('div'); wr.className = 'wz-resetw'; wr.appendChild(rb); sM.appendChild(wr); return;
+      }
+      if (t && typeof t === 'object' && t.formes) {   /* note 83 : boutons des formes de départ ; la page les dessine (window.HatFormes) */
+        var fw = document.createElement('div'); fw.className = 'wz-formesw'; fw.innerHTML = '<h3>' + t.formes + '</h3><div class="wz-formes" role="group" aria-label="' + t.formes.replace(/"/g, '') + '"></div>'; sM.appendChild(fw);
+        if (window.HatFormes) { try { window.HatFormes(fw.querySelector('.wz-formes')); } catch (e) {} }
+        return;
       }
       if (t && typeof t === 'object') { sM.insertAdjacentHTML('beforeend', '<h3>' + t.h3 + '</h3>'); return; }
       var n = nodeOf(t);
@@ -829,9 +836,14 @@
     var sp = window.PINCES_SUPP || [];
     return sp.length ? '<ul class="wz-pinces">' + sp.map(function (k) { return '<li>' + L.pinceSupp[k] + ' : ' + L.pinceOut + '</li>'; }).join('').replace(/ : /g, EN ? ': ' : ' : ') + '</ul>' : '';
   }
+  function formeRow() {   /* note 83 : chapeaux à formes de départ : « Forme : nom » ou « personnalisée » */
+    if (!(C.model && C.model.formeLabel && window.HAT_FORME)) return '';
+    var nm = ''; try { nm = window.HAT_FORME(); } catch (e) { }
+    return nm ? '<tr><th scope="row">' + C.model.formeLabel + '</th><td>' + nm + '</td><td><button type="button" class="wz-mod" data-s="' + iM + '" aria-label="' + L.edit + ' : ' + C.model.formeLabel.replace(/"/g, '') + '">' + L.edit + '</button></td></tr>' : '';
+  }
   function buildRecap() {
     var html = '<h3 class="wz-rech3">' + L.recap + '</h3>' + (UI ? styleRecap() : '') + pincesLine() + stdLine() + '<details class="wz-mesd"><summary>' + L.showMes + '</summary><table class="wz-t"><tbody>' + steps.slice(i0 + 1, i0 + 1 + nM).map(function (s, k) { return rowsOf(s, i0 + 1 + k); }).join('') + '</tbody></table></details>' +
-      (C.model ? '<h3>' + C.model.title + '</h3><table class="wz-t"><tbody>' + rowsOf(sM, iM) + '</tbody></table>' : '') +
+      (C.model ? '<h3>' + C.model.title + '</h3><table class="wz-t"><tbody>' + formeRow() + rowsOf(sM, iM) + '</tbody></table>' : '') +
       (sA ? '<h3>' + L.adv.replace(/ \(.*\)$/, '') + '</h3><table class="wz-t"><tbody>' + rowsOf(sA, iA) + '</tbody></table>' : '') +
       (bA ? '<h3>' + L.adv.replace(/ \(.*\)$/, '') + '</h3><table class="wz-t"><tbody>' + rowsOf(bA, steps.indexOf(bA.closest('.wz-step'))).replace(/class="wz-mod"/g, 'class="wz-mod" data-open="b4"') + '</tbody></table>' : '');
     var wasOpen = recap.querySelector('.wz-mesd[open]');

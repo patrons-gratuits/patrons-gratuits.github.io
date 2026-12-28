@@ -4,7 +4,7 @@ var host=document.getElementById('bob-coupe-dyn'); if(!host) return;
 var NS='http://www.w3.org/2000/svg';
 var EN=/^en/.test(document.documentElement.lang||''),TT=EN?{DC:'Sidewall width',ANA:'Sidewall angle',EB:'Brim width',ANB:'Brim angle',tt:'Head circumference',l1:'Sidewall',l2:'width',a1:'Sidewall',a2:'angle',lb:'Brim width',ab:'Brim angle'}:{DC:'Largeur de la calotte',ANA:'Angle de la calotte',EB:'Largeur du bord',ANB:'Angle du bord',tt:'Tour de tête',l1:'Largeur',l2:'de la calotte',a1:'Angle',a2:'de la calotte',lb:'Largeur du bord',ab:'Angle du bord'};
 function dec(x){x=String(x);return EN?x:x.replace('.',',');}
-var R=[['DC',TT.DC,3,15,0.5,12,' cm'],['ANA',TT.ANA,70,85,1,76,'°'],['EB',TT.EB,1.5,9,0.1,6.2,' cm'],['ANB',TT.ANB,30,60,1,53,'°']];
+var R=[['DC',TT.DC,3,15,0.5,9,' cm'],['ANA',TT.ANA,70,85,1,76,'°'],['EB',TT.EB,1.5,9,0.1,6.2,' cm'],['ANB',TT.ANB,30,60,1,53,'°']];
 var v={};
 var f=document.createElement('div'); f.className='bcd-f';
 R.forEach(function(r){v[r[0]]=r[5];
@@ -12,7 +12,7 @@ R.forEach(function(r){v[r[0]]=r[5];
  var i=l.querySelector('input'),o=l.querySelector('output');
  function u(){v[r[0]]=+i.value;o.textContent=dec(i.value)+r[6];draw();}
  i.addEventListener('input',u); o.textContent=dec(r[5])+r[6]; f.appendChild(l);});
-var W=1000,H=520,svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('class','bcd-s');svg.setAttribute('role','img');svg.setAttribute('aria-label',EN?'Bucket hat cut: crown width and angle, brim width and angle':'Coupe du bob : largeur et angle de la calotte, largeur et angle du bord');
+var W=1000,H=520,svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 135 1000 310');svg.setAttribute('class','bcd-s');svg.setAttribute('role','img');svg.setAttribute('aria-label',EN?'Bucket hat cut: crown width and angle, brim width and angle':'Coupe du bob : largeur et angle de la calotte, largeur et angle du bord');
 host.appendChild(svg);host.appendChild(f);
 var C=60,R0=C/2/Math.PI,k=17,cx=470,y0=330,rad=Math.PI/180;
 function X(r){return cx+r*k}function Y(h){return y0-h*k}
@@ -36,6 +36,8 @@ function draw(){
   return '<path d="M'+p0+' A'+r+','+r+' 0 0 '+(t1>t0?0:1)+' '+p1+'" fill="none" stroke="'+(c||A)+'" stroke-width="3.5"/>';}
  s+=arc(62,0,v.ANA)+'<text x="'+(px+48)+'" y="'+(py-80)+'" style="'+T+'fill:'+A+'">'+TT.a1+'</text><text x="'+(px+48)+'" y="'+(py-50)+'" style="'+T+'fill:'+A+'">'+TT.a2+'</text>';
  s+=arc(70,180,180+v.ANB,K)+'<text x="'+(px-70)+'" y="'+(py+58)+'" text-anchor="end" style="'+T+'fill:'+K+'">'+TT.ab+'</text>';
- svg.innerHTML=s;}
+ svg.innerHTML=s;
+ var bb=svg.getBBox(),vy0=Math.min(135,bb.y-14),vy1=Math.max(445,bb.y+bb.height+14),vh=vy1-vy0,vw=vh*1000/310;
+ svg.setAttribute('viewBox',[500-vw/2,vy0,vw,vh].join(' '));}
 draw();
 })();

@@ -16,3 +16,8 @@
 .view3d button{margin-top:8px}
 @media(max-width:760px){.view3d .duo{flex-direction:column}.view3d .duo svg{max-height:300px}}
 @media(max-width:760px){body.th .card.wz-prof .prof.view3d .duo svg{max-height:15vh!important}body.th .card.wz-prof.zoom .prof.view3d .duo svg{max-height:27vh!important}body.th .card.wz-prof .view3d .incl input{min-height:60px}}
+/* note 83 : bob, deux vues côte à côte (dessus / dessous), aussi sur téléphone */
+#bv1,#bv2{--fabric:#498195;--lining:#c1846c}
+.view3d .duo2{align-items:flex-start}
+.view3d .duo2 svg{cursor:default;touch-action:auto}
+@media(max-width:760px){.view3d .duo.duo2{flex-direction:row}.view3d .duo2 svg{max-height:none}body.th .card.wz-prof .prof.view3d .duo2 svg{max-height:15vh!important}body.th .card.wz-prof.zoom .prof.view3d .duo2 svg{max-height:27vh!important}}
