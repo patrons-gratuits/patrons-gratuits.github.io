@@ -25,3 +25,11 @@
 @media(min-width:761px){body.th .card.rc>.prof.view3d{position:sticky;top:8px;z-index:5;box-shadow:0 3px 12px rgba(0,0,0,.14)}}
 /* note 85 : bloc de droite entier épinglé (3D + patron) quand il tient dans la fenêtre (classe posée par le script de la page) */
 @media(min-width:761px){body.th .card.rc.rc-pin{position:sticky;top:8px;align-self:start}body.th .card.rc.rc-pin>.prof.view3d{position:static;box-shadow:none}}
+/* note 86 : béret basque, 3D plus basse et coupe sous la 3D */
+#v3{height:250px}
+#v3~.incl,.view3d .stage:has(#v3) .incl{height:250px}
+.view3d .stage:has(#v3) .incl input{height:210px;min-height:0;flex:none}
+.view3d .rot3,.view3d .cptitle{margin:4px 0 0;font-size:.8rem;color:#5b6775;text-align:center}
+.view3d .cptitle{margin-top:8px}
+.view3d svg#coupe{flex:none;height:auto;max-height:none;cursor:default;touch-action:auto;margin-top:2px}
+@media(max-width:760px){#v3{height:auto;max-height:220px}.view3d .stage:has(#v3) .incl input{height:auto;min-height:100px}.view3d .stage:has(#v3) .incl{height:auto}}

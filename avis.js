@@ -61,11 +61,14 @@
       if (/^H[23]$/.test(e.tagName)) break;
       if (e.matches && e.matches('nav.toc')) { toc = e; break; }
     }
-    if (toc) { toc.parentNode.insertBefore(box, toc); return; }
+    if (toc) {   /* figure flottante placée juste avant le sommaire (note 86) : l'encadré passe au-dessus d'elle */
+      var ref = toc; while (ref.previousElementSibling && ref.previousElementSibling.matches('figure.sfig, div.gal')) ref = ref.previousElementSibling;
+      ref.parentNode.insertBefore(box, ref); return;
+    }
     for (; n; n = n.nextElementSibling) {
       var tg = n.tagName;
       if (tg === 'SCRIPT' || tg === 'STYLE') continue;
-      if (tg === 'P' || (n.classList && n.classList.contains('desc'))) { last = n; continue; }
+      if (tg === 'P' || (n.classList && (n.classList.contains('desc') || n.classList.contains('intro-ph')))) { last = n; continue; }
       break;
     }
     last.parentNode.insertBefore(box, last.nextSibling);
