@@ -963,10 +963,10 @@
     var mn = document.querySelector('main') || form.parentNode, gridEl = form.closest ? form.closest('.grid') : null; mn.insertBefore(box, gridEl && gridEl.parentNode === mn ? gridEl : mn.firstChild);   /* note 65 : après onglets, titre, niveau et introduction (puis collé en haut pendant les réglages) */
     var mq = window.matchMedia('(max-width:760px)');
     var place = function () {
-      if (mq.matches) { if (prof.parentNode !== box) { box.appendChild(prof); box.insertAdjacentHTML('afterbegin', '<p class="wz-pvhint"><small>' + L.hint + '</small></p>'); } }
+      if (mq.matches) { if (prof.parentNode !== box) { box.appendChild(prof); if (!prof.querySelector('#coupe')) box.insertAdjacentHTML('afterbegin', '<p class="wz-pvhint"><small>' + L.hint + '</small></p>'); }   /* note 88 : bérets, une seule taille d'aperçu, pas de phrase d'agrandissement */ }
       else if (prof.parentNode === box) { home.insertBefore(prof, nextSib); box.innerHTML = ''; box.classList.remove('zoom'); }
     };
-    box.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('button,.incl')) return; if (mq.matches) box.classList.toggle('zoom'); });
+    box.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('button,.incl')) return; if (mq.matches && !prof.querySelector('#coupe')) box.classList.toggle('zoom'); });
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     place();
   }
@@ -976,7 +976,7 @@
     var cards = Array.prototype.slice.call(document.querySelectorAll('.card.wz-pv')); if (!cards.length) return;
     function upd() {
       var small = window.innerWidth <= 760, y = window.pageYOffset || 0;
-      cards.forEach(function (c) { var on = c.classList.contains('shrunk'); if (!small) { if (on) c.classList.remove('shrunk'); return; } if (!on && y > 140) c.classList.add('shrunk'); else if (on && y < 40) c.classList.remove('shrunk'); });
+      cards.forEach(function (c) { if (c.querySelector('#coupe')) return; var on = c.classList.contains('shrunk'); if (!small) { if (on) c.classList.remove('shrunk'); return; } if (!on && y > 140) c.classList.add('shrunk'); else if (on && y < 40) c.classList.remove('shrunk'); });
     }
     window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
   })();

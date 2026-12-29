@@ -19,6 +19,7 @@
     ids.forEach(function (id) {
       var sv = document.getElementById(id), p = null, moved = false;
       if (!sv) return;
+      if (st.nodrag) { sv.style.touchAction = 'auto'; sv.style.cursor = 'default'; return; }   /* note 88 : bérets, plus de rotation à la souris ni au doigt */
       sv.style.touchAction = 'none'; sv.style.cursor = 'grab';
       sv.addEventListener('pointerdown', function (e) { p = [e.clientX, e.clientY, st.az, st.el]; moved = false; try { sv.setPointerCapture(e.pointerId); } catch (x) {} sv.style.cursor = 'grabbing'; });
       sv.addEventListener('pointermove', function (e) {

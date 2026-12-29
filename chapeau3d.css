@@ -22,7 +22,7 @@
 .view3d .duo2 svg{cursor:default;touch-action:auto}
 @media(max-width:760px){.view3d .duo.duo2{flex-direction:row}.view3d .duo2 svg{max-height:none}body.th .card.wz-prof .prof.view3d .duo2 svg{max-height:15vh!important}body.th .card.wz-prof.zoom .prof.view3d .duo2 svg{max-height:27vh!important}}
 /* note 84 : sur grand écran, la vue 3D du chapeau reste visible pendant qu'on fait défiler les réglages ; le patron dessous défile normalement */
-@media(min-width:761px){body.th .card.rc>.prof.view3d{position:sticky;top:8px;z-index:5;box-shadow:0 3px 12px rgba(0,0,0,.14)}}
+@media(min-width:761px){body.th .card.rc>.prof.view3d:not(:has(#coupe)){position:sticky;top:8px;z-index:5;box-shadow:0 3px 12px rgba(0,0,0,.14)}}
 /* note 85 : bloc de droite entier épinglé (3D + patron) quand il tient dans la fenêtre (classe posée par le script de la page) */
 @media(min-width:761px){body.th .card.rc.rc-pin{position:sticky;top:8px;align-self:start}body.th .card.rc.rc-pin>.prof.view3d{position:static;box-shadow:none}}
 /* note 86 : béret basque, 3D plus basse et coupe sous la 3D */
@@ -33,3 +33,17 @@
 .view3d .cptitle{margin-top:8px}
 .view3d svg#coupe{flex:none;height:auto;max-height:none;cursor:default;touch-action:auto;margin-top:2px}
 @media(max-width:760px){#v3{height:auto;max-height:220px}.view3d .stage:has(#v3) .incl input{height:auto;min-height:100px}.view3d .stage:has(#v3) .incl{height:auto}}
+/* note 88 : bérets – aperçu allégé ; ordinateur : 3D non épinglée, coupe sous la 3D */
+.view3d svg#v3~.incl input,.view3d .incl input{margin:0}
+.view3d:has(#coupe) .stage{align-items:flex-start}
+@media(min-width:761px){.view3d svg#coupe{display:block;max-width:none}}
+/* téléphone (aperçu épinglé) : une seule taille, disposition en escalier : curseur à gauche, 3D en haut, coupe plus bas à droite, sans texte */
+@media(max-width:760px){
+ body.th .card.wz-pv.wz-prof:has(#coupe){padding:6px 8px}
+ body.th .card.wz-pv .prof.view3d:has(#coupe){position:relative;height:128px;padding:0;margin:0;box-shadow:none}
+ body.th .card.wz-pv .prof.view3d:has(#coupe) .stage{display:block;position:static;gap:0}
+ body.th .card.wz-pv .prof.view3d:has(#coupe) .incl{position:absolute;left:0;top:0;width:30px;height:105px;padding:0}
+ body.th .card.wz-pv .prof.view3d:has(#coupe) .incl input{height:105px;width:24px;min-height:0;margin:0}
+ body.th .card.wz-pv .prof.view3d:has(#coupe) svg#v3{position:absolute;left:34px;top:0;width:54%;height:115px;max-height:115px!important;margin:0}
+ body.th .card.wz-pv .prof.view3d:has(#coupe) svg#coupe{position:absolute;right:0;bottom:0;width:42%;height:auto;max-height:60px!important;margin:0}
+}

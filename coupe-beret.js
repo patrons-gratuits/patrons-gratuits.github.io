@@ -9,6 +9,7 @@
    Les deux longueurs affichées sont les largeurs de la pièce « Côté » dans l'axe du décalage. */
 function drawCoupeBeret(svg, p, o) {
   o = o || {};
+  const bare = !!o.bare;   // note 88 : téléphone, silhouette seule (ni cotes, ni axe, ni pointillés)
   const en = o.lang === 'en', compact = !!o.compact;
   const L = en ? { D: 'Diameter', H: 'Height', O: 'Offset', B: 'Headband' }
                : { D: 'Diamètre', H: 'Hauteur', O: 'Décalage', B: 'Bandeau' };
@@ -32,10 +33,11 @@ function drawCoupeBeret(svg, p, o) {
   for (let i = iL + nL + 1; i < iR - nR; i++) path += ` L${pts[i][0]},${Y(pts[i][1])}`;
   path += ` L${pR1[0]},${Y(pR1[1])} Q${pts[iR][0]},${Y(pts[iR][1])} ${pR0[0]},${Y(pR0[1])} L${xs},${Y(0)}`;
   const t = (x, y, s, a, c, w, fs) => `<text x="${x}" y="${y}" text-anchor="${a || 'middle'}" font-size="${(fs || 1.15) * K}" font-weight="${w || 400}" fill="${c || G}" font-family="Arial, sans-serif">${s}</text>`;
-  let s = `<line x1="0" y1="0.6" x2="0" y2="${Y(H + dome + 0.6)}" stroke="${G}" stroke-width=".07" stroke-dasharray=".4 .3"/>`;
+  let s = bare ? '' : `<line x1="0" y1="0.6" x2="0" y2="${Y(H + dome + 0.6)}" stroke="${G}" stroke-width=".07" stroke-dasharray=".4 .3"/>`;
   s += `<path d="${path} Z" fill="${F}"/><path d="${path}" fill="none" stroke="${C}" stroke-width=".4" stroke-linejoin="round" stroke-linecap="round"/>`;
-  s += `<line x1="${xl}" y1="0" x2="${xs}" y2="0" stroke="${B}" stroke-width=".12" stroke-dasharray=".5 .4"/>`;
+  if (!bare) s += `<line x1="${xl}" y1="0" x2="${xs}" y2="0" stroke="${B}" stroke-width=".12" stroke-dasharray=".5 .4"/>`;
   s += `<rect x="${xl}" y="${Y(Hb)}" width=".45" height="${Hb}" rx=".2" fill="${C}"/><rect x="${xs - .45}" y="${Y(Hb)}" width=".45" height="${Hb}" rx=".2" fill="${C}"/>`;
+  if (!bare) {
   // cotes
   s += t(0, Y(H + dome) - 0.9 * K, `${L.D} ${fmt(2 * R)} cm`, 'middle', A, 700);
   const hx = -R - (compact ? 1.3 : 4.5);
@@ -49,9 +51,11 @@ function drawCoupeBeret(svg, p, o) {
   const zy = 1.6;
   s += `<path d="M0,${zy - .4} v.8 M0,${zy} H${d} M${d},${zy - .4} v.8" stroke="${A}" stroke-width=".09" fill="none"/>`;
   s += t(d + .7, zy + .4 * K, `${L.O} ${fmt(d)} cm`, 'start', A, 700);
+  }
   svg.innerHTML = s;
   // cadrage : échelle fixe sur ordinateur (une coupe plus grande s'affiche plus grande) ;
   // sur mobile, cadrage serré sur le dessin pour garder les textes lisibles
-  if (compact) { const b = svg.getBBox(); svg.setAttribute('viewBox', `${b.x - .8} ${b.y - .8} ${b.width + 1.6} ${b.height + 1.6}`); }
+  if (bare) { const b = svg.getBBox(); svg.setAttribute('viewBox', `${b.x - .5} ${b.y - .5} ${b.width + 1} ${b.height + 1}`); }
+  else if (compact) { const b = svg.getBBox(); svg.setAttribute('viewBox', `${b.x - .8} ${b.y - .8} ${b.width + 1.6} ${b.height + 1.6}`); }
   else svg.setAttribute('viewBox', '-31 -12.5 59 17');
 }
