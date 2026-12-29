@@ -40,10 +40,10 @@
 /* téléphone (aperçu épinglé) : une seule taille, disposition en escalier : curseur à gauche, 3D en haut, coupe plus bas à droite, sans texte */
 @media(max-width:760px){
  body.th .card.wz-pv.wz-prof:has(#coupe){padding:6px 8px}
- body.th .card.wz-pv .prof.view3d:has(#coupe){position:relative;height:128px;padding:0;margin:0;box-shadow:none}
+ body.th .card.wz-pv .prof.view3d:has(#coupe){position:relative;height:136px;padding:0;margin:0;box-shadow:none}
  body.th .card.wz-pv .prof.view3d:has(#coupe) .stage{display:block;position:static;gap:0}
  body.th .card.wz-pv .prof.view3d:has(#coupe) .incl{position:absolute;left:0;top:0;width:30px;height:105px;padding:0}
  body.th .card.wz-pv .prof.view3d:has(#coupe) .incl input{height:105px;width:24px;min-height:0;margin:0}
  body.th .card.wz-pv .prof.view3d:has(#coupe) svg#v3{position:absolute;left:34px;top:0;width:54%;height:115px;max-height:115px!important;margin:0}
- body.th .card.wz-pv .prof.view3d:has(#coupe) svg#coupe{position:absolute;right:0;bottom:0;width:42%;height:auto;max-height:60px!important;margin:0}
+ body.th .card.wz-pv .prof.view3d:has(#coupe) svg#coupe{position:absolute;right:0;bottom:8px;width:42%;height:auto;max-height:60px!important;margin:0}
 }
