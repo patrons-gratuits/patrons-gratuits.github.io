@@ -25,8 +25,8 @@
     sum: { none: 'aucun', std: ', standard', one: ', en une pièce', rap: ', soufflets rapportés', ext: 'externe', int: 'interne', lat: 'latéral', pli: 'pli' },
     sans: 'sans rabat', cm: 'cm', inch: 'in',
     expl: {
-      lat: 'Standard : une bande fait le tour des côtés et du fond. En une pièce : la face et les plis des soufflets sur la même pièce, revers intégré.',
-      dbl: 'Standard : une bande fait le tour des côtés et du fond. Rapportés : soufflets coupés à part, plus long mais plus net.',
+      lat: 'Standard\u00a0: une bande fait le tour des côtés et du fond. En une pièce\u00a0: la face et les plis des soufflets sur la même pièce, revers intégré.',
+      dbl: 'Standard\u00a0: une bande fait le tour des côtés et du fond. Rapportés\u00a0: soufflets coupés à part, plus long mais plus net.',
       cen: ''
     },
     rev: 'Le revers est rapporté.', pli: 'Pli',

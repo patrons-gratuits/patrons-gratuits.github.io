@@ -12,7 +12,7 @@ R.forEach(function(r){v[r[0]]=r[5];
  var i=l.querySelector('input'),o=l.querySelector('output');
  function u(){v[r[0]]=+i.value;o.textContent=dec(i.value)+r[6];draw();}
  i.addEventListener('input',u); o.textContent=dec(r[5])+r[6]; f.appendChild(l);});
-var W=1000,H=520,svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 135 1000 310');svg.setAttribute('class','bcd-s');svg.setAttribute('role','img');svg.setAttribute('aria-label',EN?'Bucket hat cut: crown width and angle, brim width and angle':'Coupe du bob : largeur et angle de la calotte, largeur et angle du bord');
+var W=1000,H=520,svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 135 1000 310');svg.setAttribute('class','bcd-s');svg.setAttribute('role','img');svg.setAttribute('aria-label',EN?'Bucket hat cut: crown width and angle, brim width and angle':'Coupe du bob\u00a0: largeur et angle de la calotte, largeur et angle du bord');
 host.appendChild(svg);host.appendChild(f);
 var C=60,R0=C/2/Math.PI,k=17,cx=470,y0=330,rad=Math.PI/180;
 function X(r){return cx+r*k}function Y(h){return y0-h*k}

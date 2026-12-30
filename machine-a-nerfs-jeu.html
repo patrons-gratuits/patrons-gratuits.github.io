@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>Machine à nerfs : le jeu défouloir des couturiers</title>
+<title>Machine à nerfs&nbsp;: le jeu défouloir des couturiers</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="description" content="Votre machine à coudre est cruelle ? Vengez-vous, sans la casser. Petit jeu gratuit et drôle, sur téléphone, tablette ou ordinateur.">
 <meta name="robots" content="noindex,follow"><link rel="canonical" href="https://patrons-gratuits.fr/machine-a-nerfs.html"><link rel="alternate" hreflang="fr" href="https://patrons-gratuits.fr/machine-a-nerfs.html"><link rel="alternate" hreflang="en" href="https://patrons-gratuits.fr/en/sewing-rage.html"><link rel="alternate" hreflang="x-default" href="https://patrons-gratuits.fr/machine-a-nerfs.html">
@@ -63,15 +63,15 @@ details{margin-top:12px;text-align:left;font-size:14px}summary{cursor:pointer;mi
 #psons #fermer{background:var(--rouge);color:#fff}
 </style></head><body>
 <main id="jeu">
-<canvas id="scene" aria-label="Machine à coudre : touchez à gauche ou à droite pour frapper"></canvas>
+<canvas id="scene" aria-label="Machine à coudre : touchez à gauche ou à droite pour frapper"></canvas>
 <div id="afficheur"><canvas id="dmd" width="768" height="192" aria-hidden="true"></canvas></div>
 <nav>
 <div id="coups"></div>
 <div><button id="b-ballon" hidden>Ballon</button><button id="b-sac" hidden>Sac</button><button id="sons">Sons</button><button id="menu">Menu</button></div>
 </nav>
 <div id="panneau" hidden><section><h1 id="titre"></h1><div id="gagne"></div><p id="texte"></p><div id="noms"><label>Joueur 1<input id="nom1" maxlength="12" autocomplete="off" placeholder="Prénom ou surnom"></label><label>Joueur 2<input id="nom2" maxlength="12" autocomplete="off" placeholder="Prénom ou surnom"></label></div><button id="partir"></button><button id="quitter">Menu</button></section></div>
-<div id="pmenu" hidden><section><h1>Machine à nerfs</h1><p>Elle a encore avalé le tissu ? Vengez-vous.</p><div id="niveaux"></div>
-<button class="g" id="libre">Défouloir libre</button><button class="g" id="duel">Duel à deux</button><button class="g" id="reprendre">Reprendre la partie</button><p class="fin">Aucune machine à coudre n’a été blessée.<br>N’essayez pas sur la vôtre, surtout branchée !<br><a href="index.html">Ça va mieux ? Reprenez votre patron.</a><br><a href="machine-a-nerfs.html" hreflang="fr" lang="fr">Quitter le jeu</a><br><a href="en/sewing-rage-game.html" hreflang="en" lang="en">Play in English</a></p><details><summary>Crédits des sons</summary><p>Sons du domaine public (CC0).<br>Wilhelm et cris 1 à 5 : séance d’origine de 1951, USC, mise en ligne par craigsmith, Freesound n° 675810.<br>« Vengeance ! » : Eric, l’auteur du site.<br>Pleurs : SnowFightStudios, Freesound n° 643669.<br>« Argh » : Dorian Clair, LaSonotheque n° 2361.<br>Ruban et coussin : Joseph Sardin, LaSonotheque n° 597 et 2462.<br>Chocs et « Tiens » : charlesdu76, LaSonotheque n° 105.<br>Fer : sifflet par GlaneurDeSons, LaSonotheque n° 227.<br>Court-circuit : Joseph Sardin, LaSonotheque n° 952.<br>Machine à coudre : Joseph Sardin, LaSonotheque n° 1116.<br>Rire du plumeau : Joseph Sardin, LaSonotheque n° 1420.<br>Fouet : JayRom01, Freesound n° 615761.<br>Autres sons : créés pour ce jeu.</p></details></section></div>
+<div id="pmenu" hidden><section><h1>Machine à nerfs</h1><p>Elle a encore avalé le tissu&nbsp;? Vengez-vous.</p><div id="niveaux"></div>
+<button class="g" id="libre">Défouloir libre</button><button class="g" id="duel">Duel à deux</button><button class="g" id="reprendre">Reprendre la partie</button><p class="fin">Aucune machine à coudre n’a été blessée.<br>N’essayez pas sur la vôtre, surtout branchée&nbsp;!<br><a href="index.html">Ça va mieux&nbsp;? Reprenez votre patron.</a><br><a href="machine-a-nerfs.html" hreflang="fr" lang="fr">Quitter le jeu</a><br><a href="en/sewing-rage-game.html" hreflang="en" lang="en">Play in English</a></p><details><summary>Crédits des sons</summary><p>Sons du domaine public (CC0).<br>Wilhelm et cris 1 à 5&nbsp;: séance d’origine de 1951, USC, mise en ligne par craigsmith, Freesound n° 675810.<br>« Vengeance&nbsp;! »&nbsp;: Eric, l’auteur du site.<br>Pleurs&nbsp;: SnowFightStudios, Freesound n° 643669.<br>« Argh »&nbsp;: Dorian Clair, LaSonotheque n° 2361.<br>Ruban et coussin&nbsp;: Joseph Sardin, LaSonotheque n° 597 et 2462.<br>Chocs et « Tiens »&nbsp;: charlesdu76, LaSonotheque n° 105.<br>Fer&nbsp;: sifflet par GlaneurDeSons, LaSonotheque n° 227.<br>Court-circuit&nbsp;: Joseph Sardin, LaSonotheque n° 952.<br>Machine à coudre&nbsp;: Joseph Sardin, LaSonotheque n° 1116.<br>Rire du plumeau&nbsp;: Joseph Sardin, LaSonotheque n° 1420.<br>Fouet&nbsp;: JayRom01, Freesound n° 615761.<br>Autres sons&nbsp;: créés pour ce jeu.</p></details></section></div>
 </main>
 <script src="machine-a-nerfs-sons.js?v=202612231630"></script>
 <script>{
@@ -81,12 +81,12 @@ const lire=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},ecrire
 // scores à atteindre pour une, deux et trois étoiles
 const BUTS=[[15e3,35e3,65e3],[3e4,6e4,11e4],[45e3,75e3,13e4],[1e5,15e4,2e5],[15e4,26e4,4e5],[1e5,17e4,24e4]];
 const COUPS={
- plume:{nom:'Plumeau',v:.7,f:1.9,pts:50,av:.1,ret:.2,mots:['GUILI !','ATCHOUM !','HI HI !']},
- claque:{nom:'Ruban',v:.6,f:5.6,pts:100,av:.15,ret:.18,mots:['CLAC !','SCHLAC !','ZIP !']},
- poing:{nom:'Coussin',v:.75,f:6.4,pts:100,av:.06,ret:.15,mots:['PIQUE !','OUILLE !','TOC !']},
- pied:{nom:'Pédale',v:1.05,f:9.5,pts:250,av:.13,ret:.42,mots:['CHTONK !','VROUM !','TACATAC !']},
- geant:{nom:'Fer',v:1.2,f:11,pts:400,av:.27,ret:.46,mots:['PSCHHH !','KABOUM !','REPASSÉE !']},
- decoud:{nom:'Découd-vite',v:1,f:8,pts:300,av:.1,ret:.24,mots:['SCRIIITCH !','CRAC !','DÉCOUSUE !']}};
+ plume:{nom:'Plumeau',v:.7,f:1.9,pts:50,av:.1,ret:.2,mots:['GUILI\u00a0!','ATCHOUM\u00a0!','HI HI\u00a0!']},
+ claque:{nom:'Ruban',v:.6,f:5.6,pts:100,av:.15,ret:.18,mots:['CLAC\u00a0!','SCHLAC\u00a0!','ZIP\u00a0!']},
+ poing:{nom:'Coussin',v:.75,f:6.4,pts:100,av:.06,ret:.15,mots:['PIQUE\u00a0!','OUILLE\u00a0!','TOC\u00a0!']},
+ pied:{nom:'Pédale',v:1.05,f:9.5,pts:250,av:.13,ret:.42,mots:['CHTONK\u00a0!','VROUM\u00a0!','TACATAC\u00a0!']},
+ geant:{nom:'Fer',v:1.2,f:11,pts:400,av:.27,ret:.46,mots:['PSCHHH\u00a0!','KABOUM\u00a0!','REPASSÉE\u00a0!']},
+ decoud:{nom:'Découd-vite',v:1,f:8,pts:300,av:.1,ret:.24,mots:['SCRIIITCH\u00a0!','CRAC\u00a0!','DÉCOUSUE\u00a0!']}};
 const CLES=Object.keys(COUPS),NIV=[
  ['Canette vide','le plumeau',.75],['Fil cassé','le mètre ruban',.85],['Aiguille tordue','le coussin à épingles',1],['Bourrage','le coup de pédale',1.15],['Coup de chaud','le fer géant',1.3],['Tout à découdre','le découd-vite',1.5]].map(([nom,neuf,vit],i)=>({nom,neuf,vit,but:BUTS[i]}));
 let e={score:0,coup:'claque',son:lire('mn-son','1')!=='0',cible:'ballon',voix:'vrai'},record=+lire('mn-record',0)||0;
@@ -199,11 +199,11 @@ function impact(m){
  vol=Math.min(1.35,q.v*(.6+.06*(mult()-1))*(contre?1.3:1)*(av_()?.75+duel.niv*.07:1))*(vengeance>.7?.3:1);bruitage(m.c,contre);try{navigator.vibrate?.(Math.round(12+vol*45))}catch{}vol=1;
  const x=b.x+m.s*b.r*.9,y=b.y;
  for(let i=0;i<(m.c==='geant'?22:contre?13:rire?7:8);i++){const a=Math.random()*TAU,v=120+Math.random()*260;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,t:.6,r:5+Math.random()*7,k:m.c==='decoud'?(i%3?'point':'duvet'):m.c==='geant'&&i%2?'vapeur':m.c==='plume'?'duvet':i%4===3?'etoile':'bouton',f:['#e23b2e','#1f9ad6','#ffe14d','#fff1d6'][i%4],a})}
- mots.push({x:Math.max(90,Math.min(310,x+m.s*15)),y:y-95-Math.random()*45,t:.65,s:usure<.6?'ALTERNEZ !':contre?'CONTRE !':q.mots[Math.random()*3|0],a:(Math.random()-.5)*.35,g,contre});if(mots.length>3)mots.shift();
+ mots.push({x:Math.max(90,Math.min(310,x+m.s*15)),y:y-95-Math.random()*45,t:.65,s:usure<.6?'ALTERNEZ\u00a0!':contre?'CONTRE\u00a0!':q.mots[Math.random()*3|0],a:(Math.random()-.5)*.35,g,contre});if(mots.length>3)mots.shift();
  if(combo%40===0){e.score+=5000;ko=4.9;vengeance=2.1;annonce('VENGEANCE!',2.6);setTimeout(fanfare,1150);{const q=vol;vol=1;parler('vengeance',2.6);vol=q;if(voix_)voix_.p=1.7}setTimeout(pleurs,3900);if(tampon.mko)setTimeout(()=>{if(ko>0)moteur('mko',1,1.2)},1200)}
- else if(e.score>=palier){while(e.score>=palier)palier*=2;if(!av_()){annonce('BRAVO !',1.4);fanfare()}}
+ else if(e.score>=palier){while(e.score>=palier)palier*=2;if(!av_()){annonce('BRAVO\u00a0!',1.4);fanfare()}}
  eclat=.12;
- if(av_()){const n=NIV[duel.niv].but.filter(x=>e.score>=x).length;if(n>duel.et){duel.et=n;annonce(['ETOILE !','2 ETOILES','3 ETOILES'][n-1],1.4);cloche(1319);cloche(1568,.1);cloche(2093,.2)}}
+ if(av_()){const n=NIV[duel.niv].but.filter(x=>e.score>=x).length;if(n>duel.et){duel.et=n;annonce(['ETOILE\u00a0!','2 ETOILES','3 ETOILES'][n-1],1.4);cloche(1319);cloche(1568,.1);cloche(2093,.2)}}
  if(!duel&&e.score>record){record=e.score;ecrire('mn-record',record)}}
 
 /* ---------- duel ---------- */
@@ -220,26 +220,26 @@ function menu(){
  $('reprendre').hidden=!(duel?duel.phase==='jeu':nb>0);$('panneau').hidden=true;$('pmenu').hidden=false}
 function niveau(i){
  const n=NIV[i];remise();duel={type:'aventure',niv:i,phase:'attente',duree:45,reste:45,et:0};e.coup=CLES[i];e.cible='ballon';th=.12;om=0;boutons();decor();$('pmenu').hidden=true;
- panneau('Niveau '+(i+1)+'\n'+n.nom,(etoiles[i]?'':'Nouveau : '+n.neuf+'.\n')+'45 secondes, à partir du premier coup.\nPremière étoile à '+fr(n.but[0])+' points.','Frapper !')}
+ panneau('Niveau '+(i+1)+'\n'+n.nom,(etoiles[i]?'':'Nouveau\u00a0: '+n.neuf+'.\n')+'45 secondes, à partir du premier coup.\nPremière étoile à '+fr(n.but[0])+' points.','Frapper\u00a0!')}
 function libre(){duel=null;remise();boutons();decor();$('pmenu').hidden=$('panneau').hidden=true}
 function lancerDuel(){remise();duel={type:'duel',j:1,phase:'attente',s:[0,0],duree:30,reste:30};boutons();decor();$('pmenu').hidden=true;
- panneau('Duel','30 secondes chacun, à partir du premier coup. Le joueur 1 commence, puis laisse la place au joueur 2.','Frapper !',{noms:true})}
+ panneau('Duel','30 secondes chacun, à partir du premier coup. Le joueur 1 commence, puis laisse la place au joueur 2.','Frapper\u00a0!',{noms:true})}
 function finTour(){
  duel.phase='attente';
  if(av_()){
   const i=duel.niv,b=NIV[i].but,n=duel.et,neuf=n&&!etoiles[i]&&i<NIV.length-1;if(n>etoiles[i]){etoiles[i]=n;ecrire('mn-etoiles',JSON.stringify(etoiles))}
   if(n)fanfare();else pleurs();
-  const t=fr(e.score)+' points.\n'+(n<3?(n?'Étoile suivante':'Première étoile')+' à '+fr(b[n])+'.':'Toutes les étoiles !')+(neuf?'\nVous débloquez : '+NIV[i+1].neuf+'.':'');
-  if(n&&i<NIV.length-1)panneau('Niveau réussi !',t,'Niveau suivant',{et:n,go:()=>niveau(i+1)});
-  else panneau(n?'Quel défouloir !':'Presque !',t,'Rejouer',{et:n,go:()=>niveau(i)});return}
+  const t=fr(e.score)+' points.\n'+(n<3?(n?'Étoile suivante':'Première étoile')+' à '+fr(b[n])+'.':'Toutes les étoiles\u00a0!')+(neuf?'\nVous débloquez\u00a0: '+NIV[i+1].neuf+'.':'');
+  if(n&&i<NIV.length-1)panneau('Niveau réussi\u00a0!',t,'Niveau suivant',{et:n,go:()=>niveau(i+1)});
+  else panneau(n?'Quel défouloir\u00a0!':'Presque\u00a0!',t,'Rejouer',{et:n,go:()=>niveau(i)});return}
  duel.s[duel.j-1]=e.score;fanfare();
- if(duel.j===1){duel.j=2;panneau(duel.n[1]+', à vous !','Score à battre : '+fr(duel.s[0])+' points.','Frapper !')}
- else{const[a,b]=duel.s;panneau(a===b?'Égalité !':duel.n[a>b?0:1]+' gagne !',duel.n[0]+' : '+fr(a)+' points\n'+duel.n[1]+' : '+fr(b)+' points','La revanche',{go:lancerDuel});setTimeout(pleurs,900)}}
+ if(duel.j===1){duel.j=2;panneau(duel.n[1]+', à vous\u00a0!','Score à battre\u00a0: '+fr(duel.s[0])+' points.','Frapper\u00a0!')}
+ else{const[a,b]=duel.s;panneau(a===b?'Égalité\u00a0!':duel.n[a>b?0:1]+' gagne\u00a0!',duel.n[0]+' : '+fr(a)+' points\n'+duel.n[1]+' : '+fr(b)+' points','La revanche',{go:lancerDuel});setTimeout(pleurs,900)}}
 $('partir').onclick=()=>{audio();auClic()};
 for(const i of['quitter','menu'])$(i).onclick=()=>{audio();menu()};
 $('libre').onclick=()=>{audio();libre()};$('duel').onclick=()=>{audio();lancerDuel()};$('reprendre').onclick=()=>$('pmenu').hidden=true;
 $('coups').innerHTML=Object.entries(COUPS).map(([i,q])=>`<button id="c-${i}">${q.nom}</button>`).join('');
-const boutons=()=>{CLES.forEach((i,n)=>{$('c-'+i).setAttribute('aria-pressed',i===e.coup);$('c-'+i).disabled=av_()&&n>duel.niv});$('b-sac').disabled=av_()&&duel.niv<4;$('sons').textContent=e.son?'Son : oui':'Son : non';for(const i of['ballon','sac'])$('b-'+i).setAttribute('aria-pressed',i===e.cible)};
+const boutons=()=>{CLES.forEach((i,n)=>{$('c-'+i).setAttribute('aria-pressed',i===e.coup);$('c-'+i).disabled=av_()&&n>duel.niv});$('b-sac').disabled=av_()&&duel.niv<4;$('sons').textContent=e.son?'Son\u00a0: oui':'Son\u00a0: non';for(const i of['ballon','sac'])$('b-'+i).setAttribute('aria-pressed',i===e.cible)};
 const viser=i=>{e.cible=i;if(i==='sac')e.coup='pied';th=.12;om=0;boutons();audio()};$('b-ballon').onclick=()=>viser('ballon');$('b-sac').onclick=()=>viser('sac');
 $('sons').onclick=()=>{e.son=!e.son;ecrire('mn-son',e.son?1:0);if(e.son){audio();setTimeout(()=>pret()&&cloche(988),60)}else A?.suspend();boutons()};
 for(const i in COUPS)$('c-'+i).onclick=()=>{e.coup=i;boutons();audio();cloche2()};
@@ -450,7 +450,7 @@ const souris=matchMedia('(hover:hover) and (pointer:fine)').matches;
 function crierVengeance(){
  if(vengeance<=0)return;const q=2.1-vengeance,z=Math.min(1,q*6)*(1+Math.max(0,.35-q)*1.2),b=calme?0:Math.sin(T*42)*Math.max(0,1.3-q)*2.4;
  c.save();c.globalAlpha=Math.min(1,vengeance*4);c.translate(200+b,H-480);c.rotate(-.07);c.scale(z,z);etoile(0,0,178,T*.25,'#e23b2e',18,.74,7);etoile(0,0,140,-T*.2,'#ffe14d',16,.8,4);
- c.textAlign='center';c.lineJoin='round';const t='VENGEANCE !';let f=68;c.font=f+'px Bangers,Impact';f=Math.min(68,f*318/c.measureText(t).width);c.font=f+'px Bangers,Impact';c.lineWidth=15;c.strokeStyle=N;c.strokeText(t,0,16);c.fillStyle='#fff';c.fillText(t,0,16);
+ c.textAlign='center';c.lineJoin='round';const t='VENGEANCE\u00a0!';let f=68;c.font=f+'px Bangers,Impact';f=Math.min(68,f*318/c.measureText(t).width);c.font=f+'px Bangers,Impact';c.lineWidth=15;c.strokeStyle=N;c.strokeText(t,0,16);c.fillStyle='#fff';c.fillText(t,0,16);
  c.font='32px Bangers,Impact';c.lineWidth=7;c.strokeText('+5000',0,58);c.fillStyle='#ffe14d';c.fillText('+5000',0,58);c.restore()}
 function indices(){
  if(nb>3||pause()||(duel&&duel.phase!=='jeu'))return;const y=H-262;

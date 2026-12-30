@@ -54,8 +54,8 @@
     ep: 'Interactive diagram: epaulette placed on the shoulder, between the sleeve and the collar',
     pl: 'Interactive diagram: sleeve tab on a long sleeve', pc: 'Interactive diagram: sleeve tab on a short sleeve'
   } : {
-    ep: 'Schéma interactif : épaulette posée sur l’épaule, entre la manche et le col',
-    pl: 'Schéma interactif : patte de manche sur une manche longue', pc: 'Schéma interactif : patte de manche sur une manche courte'
+    ep: 'Schéma interactif\u00a0: épaulette posée sur l’épaule, entre la manche et le col',
+    pl: 'Schéma interactif\u00a0: patte de manche sur une manche longue', pc: 'Schéma interactif\u00a0: patte de manche sur une manche courte'
   };
   var svg = mk(piece === 'patte' ? A.pl : A.ep), svg2 = piece === 'patte' ? mk(A.pc) : null;   /* pattes : manche longue et manche courte côte à côte */
   var duo = document.createElement('div'); duo.className = svg2 ? 'jeu-duo' : 'jeu-solo'; duo.appendChild(svg); if (svg2) duo.appendChild(svg2);

@@ -13,11 +13,11 @@
     confDel: 'Delete {n} and their measurements from this device?', confRepl: 'Replace {n}’s measurements with the ones received?', mine: 'My measurements', recv: 'Received measurements',
     undo: 'Deleted', undoB: 'Undo', newB: '+ New person', ok: 'Confirm', forL: 'For:', chg: '(change)', forP: ' — for ', locked: 'Choose who this pattern is for to begin.'
   } : {
-    who: 'Pour qui ?', introFirst: 'Pour qui composez-vous ce patron ? Ses mesures et ses options seront gardées sous ce nom.', introMany: 'Choisissez la personne : ses mesures et ses options sont reprises.',
+    who: 'Pour qui\u00a0?', introFirst: 'Pour qui composez-vous ce patron\u00a0? Ses mesures et ses options seront gardées sous ce nom.', introMany: 'Choisissez la personne\u00a0: ses mesures et ses options sont reprises.',
     first: 'Votre prénom ou un alias', me: 'Moi', go: 'Continuer', newP: 'Ou nouvelle personne (sur cet appareil)', ph: 'Prénom ou alias', create: 'Créer',
     note: 'Reste sur cet appareil, rien n’est envoyé. Sert à retrouver ses mesures et à les partager.', del: 'Supprimer', needName: 'Indiquez un prénom ou un alias.',
-    confDel: 'Supprimer {n} et ses mesures de cet appareil ?', confRepl: 'Remplacer les mesures {de} par celles reçues ?', mine: 'Mes mesures', recv: 'Mesures reçues',
-    undo: 'Supprimé', undoB: 'Annuler', newB: '+ Nouvelle personne', ok: 'Valider', forL: 'Pour :', chg: '(changer)', forP: ' — pour ', locked: 'Choisissez d’abord pour qui est ce patron.'
+    confDel: 'Supprimer {n} et ses mesures de cet appareil\u00a0?', confRepl: 'Remplacer les mesures {de} par celles reçues\u00a0?', mine: 'Mes mesures', recv: 'Mesures reçues',
+    undo: 'Supprimé', undoB: 'Annuler', newB: '+ Nouvelle personne', ok: 'Valider', forL: 'Pour\u00a0:', chg: '(changer)', forP: ' — pour ', locked: 'Choisissez d’abord pour qui est ce patron.'
   };
   /* mémoires de chaque patron (l'ancien stockage, une seule mémoire par vêtement) : repris à la première ouverture */
   var PAT = ['beret_basque_mesures_v1', 'beret_mesures_v1', 'bermuda_femme_mesures_v1', 'bermuda_homme_mesures_v1', 'bob_mesures_v1', 'robe_bea_v1', 'robesah_v1', 'sahariennes_mesures_v1', 'sahariennes_femme_v1'];

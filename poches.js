@@ -9,19 +9,19 @@ const TYPES={
   {id:'cut',label:'Angles coupés',pieces:[['II.2.a','Poche'],['II.2.b','Soufflet 1 (côté poche)','À coudre sur la poche.'],['II.2.c','Soufflet 2 (côté vêtement)','À coudre sur le soufflet 1 et sur le vêtement.']]},
   {id:'round',label:'Angles arrondis',pieces:[['II.3.a','Poche'],['II.3.b','Soufflet 1 (côté poche)','À coudre sur la poche.'],['II.3.c','Soufflet 2 (côté vêtement)','À coudre sur le soufflet 1 et sur le vêtement.']]}]},
  cen:{label:'Poche avec soufflet central',block:2,title:'Poche plaquée à soufflet central',extra:['Prof_pli_central'],forms:[
-  {id:'rect',label:'Rectangulaire',pieces:[['III.1','Poche','Pas de revers dans la pièce : utiliser le revers.']]},
-  {id:'cut',label:'Angles coupés',pieces:[['III.2','Poche','Pas de revers dans la pièce : utiliser le revers.']]},
-  {id:'round',label:'Angles arrondis',pieces:[['III.3','Poche','Pas de revers dans la pièce : utiliser le revers.']]}],
+  {id:'rect',label:'Rectangulaire',pieces:[['III.1','Poche','Pas de revers dans la pièce\u00a0: utiliser le revers.']]},
+  {id:'cut',label:'Angles coupés',pieces:[['III.2','Poche','Pas de revers dans la pièce\u00a0: utiliser le revers.']]},
+  {id:'round',label:'Angles arrondis',pieces:[['III.3','Poche','Pas de revers dans la pièce\u00a0: utiliser le revers.']]}],
   common:[['Revers rapporté','Revers','À coudre sur le haut de la poche.',0]]},
  dbl:{label:'Poche avec soufflet latéral et soufflet central',block:2,title:'Poche plaquée à double soufflet',extra:['Prof_soufflet_lat','Prof_pli_central'],forms:[
-  {id:'rect',label:'Rectangulaire',pieces:[['III.1','Poche','Pas de revers dans la pièce : utiliser le revers.'],['II.1.b','Soufflet 1 (côté poche)','À coudre sur la poche.',1],['II.1.c','Soufflet 2 (côté vêtement)','À coudre sur le soufflet 1 et sur le vêtement.',1]]},
-  {id:'cut',label:'Angles coupés',pieces:[['III.2','Poche','Pas de revers dans la pièce : utiliser le revers.'],['II.2.b','Soufflet 1 (côté poche)','À coudre sur la poche.',1],['II.2.c','Soufflet 2 (côté vêtement)','À coudre sur le soufflet 1 et sur le vêtement.',1]]},
-  {id:'round',label:'Angles arrondis',pieces:[['III.3','Poche','Pas de revers dans la pièce : utiliser le revers.'],['II.3.b','Soufflet 1 (côté poche)','À coudre sur la poche.',1],['II.3.c','Soufflet 2 (côté vêtement)','À coudre sur le soufflet 1 et sur le vêtement.',1]]}],
+  {id:'rect',label:'Rectangulaire',pieces:[['III.1','Poche','Pas de revers dans la pièce\u00a0: utiliser le revers.'],['II.1.b','Soufflet 1 (côté poche)','À coudre sur la poche.',1],['II.1.c','Soufflet 2 (côté vêtement)','À coudre sur le soufflet 1 et sur le vêtement.',1]]},
+  {id:'cut',label:'Angles coupés',pieces:[['III.2','Poche','Pas de revers dans la pièce\u00a0: utiliser le revers.'],['II.2.b','Soufflet 1 (côté poche)','À coudre sur la poche.',1],['II.2.c','Soufflet 2 (côté vêtement)','À coudre sur le soufflet 1 et sur le vêtement.',1]]},
+  {id:'round',label:'Angles arrondis',pieces:[['III.3','Poche','Pas de revers dans la pièce\u00a0: utiliser le revers.'],['II.3.b','Soufflet 1 (côté poche)','À coudre sur la poche.',1],['II.3.c','Soufflet 2 (côté vêtement)','À coudre sur le soufflet 1 et sur le vêtement.',1]]}],
   common:[['Revers rapporté','Revers','À coudre sur le haut de la poche.',0]]},
  sou1:{label:'Poche avec soufflet latéral – variante en une pièce',block:5,title:'Poche à soufflets latéraux (une pièce)',extra:['Prof_soufflet_lat'],defs:{Prof_soufflet_lat:4},forms:[
   {id:'rect',label:'Rectangulaire',pieces:[['Poche à soufflets latéraux (une pièce)','Poche (devant et soufflets)']]}]},
  sou2:{label:'Poche avec soufflet latéral et soufflet central – variante à soufflets rapportés',block:5,title:'Poche à double soufflet (soufflets rapportés)',extra:['Prof_soufflet_lat','Prof_pli_central'],defs:{Prof_soufflet_lat:4,Prof_pli_central:3.5},forms:[
-  {id:'rect',label:'Rectangulaire',pieces:[['Devant de poche','Poche','Pas de revers dans la pièce : utiliser le revers.'],['Soufflet côté gauche','Soufflet côté haut de l’entrée','Du côté où l’entrée est la plus haute.'],['Soufflet côté droit','Soufflet côté bas de l’entrée','Image en miroir du soufflet côté haut, plus court quand l’entrée est biseautée.'],['Soufflet bas','Soufflet de fond']]}],
+  {id:'rect',label:'Rectangulaire',pieces:[['Devant de poche','Poche','Pas de revers dans la pièce\u00a0: utiliser le revers.'],['Soufflet côté gauche','Soufflet côté haut de l’entrée','Du côté où l’entrée est la plus haute.'],['Soufflet côté droit','Soufflet côté bas de l’entrée','Image en miroir du soufflet côté haut, plus court quand l’entrée est biseautée.'],['Soufflet bas','Soufflet de fond']]}],
   common:[['Revers rapporté','Revers','À coudre sur le haut de la poche.',0]]}};
 const FIELDS=[
  ['H_poche','Hauteur de la poche','cm',1,null],['L_poche','Largeur de la poche','cm',1,null],
@@ -129,23 +129,23 @@ function cutFeasible(ov,seam,m){const L=ov.L_poche,H=ov.H_poche;
  const ps=[];for(let p=1;p<=Math.min(4,L/4)+1e-9;p+=0.1){const q=Math.round(p*10)/10;if(cutOK(Object.assign({},ov,{Prof_soufflet_lat:q}),seam))ps.push(q)}
  if(ps.length){const [a,b]=span(ps);m.Prof_soufflet_lat='Avec ces angles coupés, la profondeur de soufflet doit être comprise entre '+fm(a)+' et '+fm(b)+' cm (ou réduisez les angles coupés).';return}
  const cs=[];for(let c=1/H;c<=Math.min(4/H,0.4501)+1e-9;c+=0.1/H){const q=Math.round(c*1000)/1000;if(q*H<=L/2&&cutOK(Object.assign({},ov,{Prop_angle_coupe:q}),seam))cs.push(q)}
- m.Prop_angle_coupe=cs.length?'Avec cette profondeur de soufflet, la taille des angles coupés doit être comprise entre '+fm(cs[0]*H)+' et '+fm(cs[cs.length-1]*H)+' cm.':'Cette combinaison de dimensions n\u2019est pas réalisable : modifiez la profondeur du soufflet ou les dimensions.'}
+ m.Prop_angle_coupe=cs.length?'Avec cette profondeur de soufflet, la taille des angles coupés doit être comprise entre '+fm(cs[0]*H)+' et '+fm(cs[cs.length-1]*H)+' cm.':'Cette combinaison de dimensions n\u2019est pas réalisable\u00a0: modifiez la profondeur du soufflet ou les dimensions.'}
 function check(ov,seam,forms){const m={},H=ov.H_poche,L=ov.L_poche,ty=cur,s=ty!=='simple',ids=forms.map(f=>f.id);
  const hmin=7,lmin=7;
  if(!(H>=hmin&&H<=30))m.H_poche='Entre '+hmin+' et 30 cm.';
  if(!(L>=lmin&&L<=28))m.L_poche='Entre '+lmin+' et 28 cm.';
  if(!(ov.A_biseau_entree>=0&&ov.A_biseau_entree<=25))m.A_biseau_entree='Entre 0 et 25°.';
- else if(H>=5&&L>=5&&L*Math.tan(ov.A_biseau_entree*Math.PI/180)>0.5*H+1e-9)m.A_biseau_entree='Trop forte pour une poche de '+fm(H)+' × '+fm(L)+' cm : '+fm(Math.min(25,Math.floor(Math.atan(0.5*H/L)*180/Math.PI*10)/10))+'° au maximum.';
+ else if(H>=5&&L>=5&&L*Math.tan(ov.A_biseau_entree*Math.PI/180)>0.5*H+1e-9)m.A_biseau_entree='Trop forte pour une poche de '+fm(H)+' × '+fm(L)+' cm\u00a0: '+fm(Math.min(25,Math.floor(Math.atan(0.5*H/L)*180/Math.PI*10)/10))+'° au maximum.';
  if(!m.A_biseau_entree&&ty!=='simple'&&ty!=='sou1'&&ov.A_biseau_entree>0){const okA=a=>{try{const o=Object.assign({},ov,{A_biseau_entree:a});const {list}=chosen();return ![...new Set(list.map(x=>x.blk))].some(b=>{const res=PatternEngine.computeBlock(DATA,b,o);const only=list.filter(x=>x.blk===b).map(x=>x.n);return PatternEngine.computePieces(res,{seamWidth:0,only}).filter(p=>only.includes(p.name)).some(p=>selfX(p.poly))})}catch(e){return false}};
-  if(!okA(ov.A_biseau_entree)){let a=Math.floor(ov.A_biseau_entree*2)/2;while(a>0&&!okA(a))a-=0.5;m.A_biseau_entree='Trop forte pour cette poche et ce revers : '+fm(Math.max(0,a))+'° au maximum.'}}
+  if(!okA(ov.A_biseau_entree)){let a=Math.floor(ov.A_biseau_entree*2)/2;while(a>0&&!okA(a))a-=0.5;m.A_biseau_entree='Trop forte pour cette poche et ce revers\u00a0: '+fm(Math.max(0,a))+'° au maximum.'}}
  if(s){const lo=ty==='sou1'?1.5:Math.max(1.5,(ov.Val_repli_poche||0)+0.3),hi=Math.min(H/2,5);
-  if(!(ov.H_revers>=lo-1e-9&&ov.H_revers<=hi+1e-9))m.H_revers=lo<=hi?'Entre '+fm(Math.ceil(lo*10)/10)+' cm et '+fm(hi)+' cm.':'Impossible avec cette hauteur de poche : augmentez la hauteur.'}
+  if(!(ov.H_revers>=lo-1e-9&&ov.H_revers<=hi+1e-9))m.H_revers=lo<=hi?'Entre '+fm(Math.ceil(lo*10)/10)+' cm et '+fm(hi)+' cm.':'Impossible avec cette hauteur de poche\u00a0: augmentez la hauteur.'}
  else if(!(ov.H_revers>=1.5&&ov.H_revers<=Math.min(5,H/2)))m.H_revers='Entre 1,5 cm et '+fm(Math.min(5,H/2))+' cm.';
  const rmax=ty==='lat'?0.45*L:(ty==='cen'||ty==='dbl')?0.3*L:L/2;
  {const cc=ov.Prop_angle_coupe*H,mx=Math.min(4,0.45*H,L/2);if(ids.includes('cut')&&!(cc>=1-1e-9&&cc<=mx+1e-9))m.Prop_angle_coupe='Entre 1 et '+fm(Math.floor(mx*10)/10)+' cm pour cette poche.'}
  {const cr=ov.Prop_angle_arrondi*H,mx=Math.min(4,0.45*H,rmax);if(ids.includes('round')&&!(cr>=1-1e-9&&cr<=mx+1e-9))m.Prop_angle_arrondi='Entre 1 et '+fm(Math.floor(mx*10)/10)+' cm pour cette poche.'}
  if(ty==='lat'||ty==='dbl'){const pm=Math.min(4,L/4);let lim=pm;if(ids.includes('round'))lim=Math.min(lim,0.8*ov.Prop_angle_arrondi*H);
-  if(!(ov.Prof_soufflet_lat>=1-1e-9&&ov.Prof_soufflet_lat<=lim+1e-9))m.Prof_soufflet_lat=lim>=1?'Entre 1 et '+fm(Math.floor(lim*10)/10)+' cm pour cette poche.':'Impossible avec ce rayon : augmentez le rayon ou la hauteur.'}
+  if(!(ov.Prof_soufflet_lat>=1-1e-9&&ov.Prof_soufflet_lat<=lim+1e-9))m.Prof_soufflet_lat=lim>=1?'Entre 1 et '+fm(Math.floor(lim*10)/10)+' cm pour cette poche.':'Impossible avec ce rayon\u00a0: augmentez le rayon ou la hauteur.'}
  if((ty==='sou1'||ty==='sou2')&&!(ov.Prof_soufflet_lat>=1-1e-9&&ov.Prof_soufflet_lat<=Math.min(4,L/2)+1e-9))m.Prof_soufflet_lat='Entre 1 et '+fm(Math.floor(Math.min(4,L/2)*10)/10)+' cm pour cette poche.';
  if((ty==='cen'||ty==='dbl'||ty==='sou2')&&!(ov.Prof_pli_central>=1-1e-9&&ov.Prof_pli_central<=Math.min(4,L/3)+1e-9))m.Prof_pli_central='Entre 1 et '+fm(Math.floor(Math.min(4,L/3)*10)/10)+' cm pour cette largeur.';
  {const rb=rabId();if(rb){const fh=H*ov.Prop_H_rabat,fw=L+ov.Add_L_rabat;
@@ -161,14 +161,14 @@ function showErrors(m){document.querySelectorAll('.err').forEach(e=>{e.textConte
 function chosen(){const T=TYPES[cur];const forms=[...document.querySelectorAll('.pc:checked')].map(c=>T.forms.find(f=>f.id===c.value)).filter(Boolean);
  const list=[];forms.forEach(f=>f.pieces.forEach(([n,part,ann,blk])=>list.push({n,form:f.label.replace(/ \(.*\)$/,''),part,ann,blk:blk===undefined?T.block:blk})));
  if(forms.length)(T.common||[]).forEach(([n,part,ann,blk])=>{if(!list.some(x=>x.n===n))list.push({n,form:'',part,ann,blk:blk===undefined?T.block:blk})});
- const rb=rabId();if(rb)list.push({n:RAB[rb][0],form:'Rabat',part:'Rabat',ann:'Couper sur le pli du tissu. Ne pas coudre entre les crans (ouverture pour retourner). Forme : '+RAB[rb][1].toLowerCase()+'.',blk:4});
+ const rb=rabId();if(rb)list.push({n:RAB[rb][0],form:'Rabat',part:'Rabat',ann:'Couper sur le pli du tissu. Ne pas coudre entre les crans (ouverture pour retourner). Forme\u00a0: '+RAB[rb][1].toLowerCase()+'.',blk:4});
  return{forms,list}}
 function compute(){const {ov,seam}=inputs();const T=TYPES[cur];const {forms,list}=chosen();
  const bad=check(ov,seam,forms);if(showErrors(bad)){const e=new Error('');e.fieldErrors=true;throw e}
  if(ov.A_biseau_entree>0)list.forEach(x=>{if(/^III\.|^Devant de poche$/.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'Après avoir plissé et fixé le pli, couper le haut suivant la ligne noire, prolongée jusqu’à la croix rouge.'});
  if(ov.A_biseau_entree>0)list.forEach(x=>{if(/^Poche à soufflets latéraux|^Soufflet côté (gauche|droit)$/.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'Le haut est en miroir sur chaque ligne de pli. Après avoir plissé et fixé les soufflets, égaliser le haut en suivant le biseau de la poche (coupe finale).'});
 if(!(ov.A_biseau_entree>0))list.forEach(x=>{if(/^Soufflet côté (gauche|droit)$/.test(x.n)){x.part='Soufflet de côté';x.ann=''}});
-if(ov.A_biseau_entree>0&&pliId()==='i')list.forEach(x=>{if(FRONT.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'Interne : couper cette pièce envers du tissu visible.'});
+if(ov.A_biseau_entree>0&&pliId()==='i')list.forEach(x=>{if(FRONT.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'Interne\u00a0: couper cette pièce envers du tissu visible.'});
  if(ov.A_biseau_entree>0&&sideId()==='gd')list.forEach(x=>{if(SIDED.test(x.n))x.ann=(x.ann?x.ann+' ':'')+'(a) = poche gauche, (b) = poche droite. Couper les deux pièces endroit du tissu visible.'});
  const sel=list.map(x=>x.n);
  const build=sw=>{let pcs=[];[...new Set(list.map(x=>x.blk))].forEach(b=>{const res=PatternEngine.computeBlock(DATA,b,ov);const only=list.filter(x=>x.blk===b).map(x=>x.n);
@@ -183,8 +183,8 @@ if(ov.A_biseau_entree>0&&pliId()==='i')list.forEach(x=>{if(FRONT.test(x.n))x.ann
  pcs.forEach(p=>{if(!/^Rabat /.test(p.name))return;const r=gapRuns(p);if(r)p.seamRuns=[r];if(pairR){p.tagL='×2';const it=list.find(x=>x.n===p.name);if(it)it.ann='Couper 2 rabats, sur le pli du tissu. Ne pas coudre entre les crans (ouverture pour retourner).'}});
  pcs.forEach(p=>{if(p.name.startsWith('Poche à soufflets latéraux (une pièce)')&&p.internal){const bb=PatternEngine.bbox(p.poly);p.internal=p.internal.filter(l=>!(l.length===2&&Math.abs(l[0].x-l[1].x)<1e-6&&Math.abs(l[0].x-(bb.x0+bb.w/2))<0.05))}});
  if(isBad(pcs)){let mx=-1;for(let k=Math.ceil(seam*10)-1;k>=0;k--){if(!isBad(build(k/10))){mx=k/10;break}}
-  if(mx>=0)showErrors({seam:'Marge de couture trop grande pour cette poche : '+fm(mx)+' cm au maximum.'});else $('msg').textContent='';
-  const e=new Error(mx>=0?'':'Cette combinaison de valeurs ne donne pas un patron réalisable : modifiez les dimensions.');e.fieldErrors=mx>=0;throw e}
+  if(mx>=0)showErrors({seam:'Marge de couture trop grande pour cette poche\u00a0: '+fm(mx)+' cm au maximum.'});else $('msg').textContent='';
+  const e=new Error(mx>=0?'':'Cette combinaison de valeurs ne donne pas un patron réalisable\u00a0: modifiez les dimensions.');e.fieldErrors=mx>=0;throw e}
  return{pcs,seam,ov,list,T}}
 function fracStr(x){if(!(x>=0))return '';const q=Math.round(x*16),w=Math.floor(q/16);let n=q%16,d=16;while(n&&n%2===0){n/=2;d/=2}
  const f=n?n+'/'+d:'';const s=w&&f?w+' '+f:(f||String(w));return (Math.abs(x*16-q)<0.02?'= ':'≈ ')+s+' in'}
@@ -226,7 +226,7 @@ function exportPieces(single){let r=compute();if(!r.pcs.length){const e=new Erro
  const multiF2=new Set(r.list.map(x=>x.form).filter(f=>f&&f!=='Rabat')).size>1;
  const named=r.pcs.map(p=>{const it=r.list.find(x=>x.n===p.name)||{};const pt=it.part||p.name,sfx=(p.tagP?' - '+p.tagP:'')+(p.tagL&&p.tagL!=='×2'?' '+p.tagL:(p.tag?' '+p.tag:''));return Object.assign({},p,{name:r.T.title+' - '+pt+(p.tagP?' - '+p.tagP:'')+(p.tagL?' '+p.tagL:''),note:info[0],ann:it.ann||'',lbl:pt+(p.tag?' '+p.tag:'')+(p.tagL==='×2'?' ×2':''),rlabel:pt+sfx,rqty:(p.quantity||1)*(p.tagL==='×2'?2:1),rfab:'Tissu principal',fold:!!p.onFold,nograin:!(it.form!=='Rabat'&&/^(I\.\d|II\.\d\.a|III\.\d|Devant de poche|Poche à soufflets latéraux)/.test(it.n||''))})});
  const A_=r.ov.A_biseau_entree,prm=[['Modèle',r.T.title],['Dimensions',info[0]]];
- if(A_>0){prm.push(['Entrée','biseautée, '+A_+' degrés']);prm.push(['Côté du biseau',{d:'poche droite',g:'poche gauche',gd:'les deux (une paire) : (a) poche gauche, (b) poche droite'}[sideId()]])}else prm.push(['Entrée','droite']);
+ if(A_>0){prm.push(['Entrée','biseautée, '+A_+' degrés']);prm.push(['Côté du biseau',{d:'poche droite',g:'poche gauche',gd:'les deux (une paire)\u00a0: (a) poche gauche, (b) poche droite'}[sideId()]])}else prm.push(['Entrée','droite']);
  if(cur==='cen'||cur==='dbl'||cur==='sou2'){if(A_>0)prm.push(['Pli central',pliId()==='i'?'interne (pièces du devant coupées envers du tissu visible)':'externe'])}
  const fl=r.list.filter(x=>x.form&&x.form!=='Rabat').map(x=>x.form).filter((v,i,a)=>a.indexOf(v)===i);if(fl.length)prm.push(['Formes choisies',fl.join(', ')]);
  return {named,info,prm,sc,dt,title:r.T.title,h:r.ov.H_poche,l:r.ov.L_poche,opt:(rabId()?RAB[rabId()][0]:(A_>0?'biseautee':(fl.length?fl[0]:'droite'))),dim:'H '+fu(r.ov.H_poche).replace(/ \S+$/,'')+' × L '+fu(r.ov.L_poche)}}

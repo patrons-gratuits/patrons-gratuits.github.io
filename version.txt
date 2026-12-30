@@ -153,3 +153,5 @@ build 2026-12-30a : béret à pétales (bandeau 2,5 cm par défaut), béret basq
 build 2026-12-30b : l'aide « maximum 4 cm » de l'aisance suit l'unité (cm / pouces) : units.js (convAid) + etapes.js
 build 2026-12-30c note 90 : accueil FR/EN, bloc « Par un amateur, pour des amateurs » (photo d'Eric, texte, cadre d'avis) ; cadre d'essai de la saharienne et ligne « Gratuits, sans publicité ni inscription » supprimés ; avis.js sur l'accueil
 build 2026-12-30d : accueil, scripts et feuille de style du mini-croquis (ancien cadre saharienne) retirés
+build 2026-12-30e note 91 : vignettes petites pièces en toile (SVG en ligne, accueil + poches plaquées, grille 5/3 colonnes), 5 images de partage, aperçus #vue en toile (épaulettes, pattes, passepoilées, poches à soufflets)
+build 2026-12-30f note 92 : gain de place sur téléphone (mobile.css, cadre Votre avis réduit, photos 3 par ligne + agrandissement au toucher, options 34 px), espaces insécables FR avant : ? ! ;

@@ -25,7 +25,7 @@ function inset(pts,d){ // décalage simple vers le centre pour les surpiqûres
 // ---------- composant ----------
 const TXT={
  fr:{genre:'Coupe',homme:'Homme',femme:'Femme',man:'Manches',longues:'Longues',courtes:'Courtes',cart:'Cartouchi\u00e8re',sans:'Sans',avec:'Avec',rab:'Rabats',
-     d:'Droit',a:'Arrondi',c:'Angles coup\u00e9s',aide:'Essayez : chaque choix modifie la saharienne.',
+     d:'Droit',a:'Arrondi',c:'Angles coup\u00e9s',aide:'Essayez\u00a0: chaque choix modifie la saharienne.',
      cta:'Cr\u00e9er mon patron',alt:'Croquis de la saharienne'},
  en:{genre:'Cut',homme:'Men\u2019s',femme:'Women\u2019s',man:'Sleeves',longues:'Long',courtes:'Short',cart:'Pen and glasses holder',sans:'None',avec:'Yes',rab:'Flaps',
      d:'Straight',a:'Rounded',c:'Cut corners',aide:'Try it: every choice changes the jacket.',

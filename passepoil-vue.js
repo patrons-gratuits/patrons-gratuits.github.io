@@ -4,13 +4,16 @@
          hr: hauteur visible du rabat, leve: rabat levé, bouton: bool, prof: profondeur utile, pal: 'bleu'|'terre', en } */
 (function () {
   var PAL = {
-    bleu:  { fond: '#498195', levre: '#2f5867', pli: '#6aa2b4', ombre: '#23414c', fil: '#efe3cf', rabat: '#5b93a6', fente: '#1d3640' },
-    terre: { fond: '#c1846c', levre: '#94604b', pli: '#dcae99', ombre: '#5e3426', fil: '#fbf1e4', rabat: '#cd977f', fente: '#4a2a1e' }
+    terre: { fond: '#c1846c', levre: '#94604b', pli: '#dcae99', ombre: '#5e3426', fil: '#fbf1e4', rabat: '#cd977f', fente: '#4a2a1e', sh: '#5e3426', sho: .4, bt: '#d9c7a4', pw: 1.2, po: 1 }
   };
+  /* note 91 : palette « toile » (tissu texturé, trait brun encre, surpiqûre bleu-vert foncé) */
+  function toile(id, c) { return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="256" height="256"><rect width="256" height="256" fill="' + c + '"/><image href="/images/toile-irreg.webp" width="256" height="256" opacity="0.6" preserveAspectRatio="none"/><image href="/images/toile-fils.webp" width="256" height="256" opacity="0.6" preserveAspectRatio="none"/></pattern>'; }
+  /* bleu : fond = toile du vêtement, lèvres = pièce posée, rabat = revers plus clair */
+  function pal(name, id) { return name === 'terre' ? PAL.terre : { fond: 'url(#' + id + 't1)', levre: 'url(#' + id + 't2)', pli: '#3b2f22', ombre: '#3b2f22', fil: '#394f52', rabat: 'url(#' + id + 't3)', fente: '#2b3e41', sh: '#000', sho: .2, bt: '#e9dcc3', pw: .5, po: .6, toile: true }; }
   var uid = 0, M = 2, EP = 0.3, JEU = 0.1, RF = 2.5;
   function f(n) { return Math.round(n * 10) / 10; }
   function draw(svg, o) {
-    var C = PAL[o.pal || 'bleu'], S = 12, id = 'pv' + (++uid);
+    var S = 12, id = 'pv' + (++uid), C = pal(o.pal, id), so = function (v) { return C.toile ? 1 : v; };
     var t = o.ang * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
     var u = [c, s], n = [s, -c];                       // repère y vers le haut ; n = vers le sac
     var add = function (p, v, l) { return [p[0] + v[0] * l, p[1] + v[1] * l]; };
@@ -34,26 +37,26 @@
     var T = function (p) { return [f(p[0] * S), f(-p[1] * S)]; };
     var P = function (A, close) { return 'M' + A.map(function (p) { return T(p).join(','); }).join(' L') + (close === false ? '' : ' Z'); };
     var g = [];
-    g.push('<defs><pattern id="' + id + 'tw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-opacity=".07" stroke-width="2"/></pattern></defs>');
+    g.push('<defs><pattern id="' + id + 'tw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-opacity=".07" stroke-width="2"/></pattern>' + toile(id + 't1', '#688f95') + toile(id + 't2', '#7aa1a7') + toile(id + 't3', '#8db2b7') + '</defs>');
     g.push('<rect x="' + f(minx * S) + '" y="' + f(-maxy * S) + '" width="' + f((maxx - minx) * S) + '" height="' + f((maxy - miny) * S) + '" fill="' + C.fond + '"/>');
-    g.push('<rect x="' + f(minx * S) + '" y="' + f(-maxy * S) + '" width="' + f((maxx - minx) * S) + '" height="' + f((maxy - miny) * S) + '" fill="url(#' + id + 'tw)"/>');
-    g.push('<path d="' + P(bag) + '" fill="none" stroke="' + C.fil + '" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="4 4"/>');
+    if (!C.toile) g.push('<rect x="' + f(minx * S) + '" y="' + f(-maxy * S) + '" width="' + f((maxx - minx) * S) + '" height="' + f((maxy - miny) * S) + '" fill="url(#' + id + 'tw)"/>');
+    g.push('<path d="' + P(bag) + '" fill="none" stroke="' + (C.toile ? '#fff' : C.fil) + '" stroke-opacity="' + (C.toile ? .5 : .45) + '" stroke-width="1.2" stroke-dasharray="4 4"/>');
     var mid = function (A, B, l) { return add(A, n, l); };
     if (o.nb === 2) {                                   // deux lèvres : fente au milieu
       g.push('<path d="' + P([K1, K2, PH, PB]) + '" fill="' + C.levre + '"/>');
       g.push('<path d="' + P([PB, PH, K3, K4]) + '" fill="' + C.levre + '"/>');
       g.push('<path d="' + P([add(PB, n, -0.12), add(PH, n, -0.12), add(PH, n, 0.12), add(PB, n, 0.12)]) + '" fill="' + C.fente + '"/>');
-      g.push('<path d="' + P([add(PB, n, -0.15), add(PH, n, -0.15)], false) + '" stroke="' + C.pli + '" stroke-width="1.2"/>');
-      g.push('<path d="' + P([add(PB, n, 0.15), add(PH, n, 0.15)], false) + '" stroke="' + C.pli + '" stroke-width="1.2"/>');
+      g.push('<path d="' + P([add(PB, n, -0.15), add(PH, n, -0.15)], false) + '" stroke="' + C.pli + '" stroke-width="' + C.pw + '" stroke-opacity="' + C.po + '"/>');
+      g.push('<path d="' + P([add(PB, n, 0.15), add(PH, n, 0.15)], false) + '" stroke="' + C.pli + '" stroke-width="' + C.pw + '" stroke-opacity="' + C.po + '"/>');
     } else if (o.nb === 1) {                            // une lèvre : elle remplit le cadre, fente sur le bord opposé
       var top = o.rabat ? add(K1, n, EP + JEU) : K1, top2 = o.rabat ? add(K2, n, EP + JEU) : K2;
       g.push('<path d="' + P([top, top2, K3, K4]) + '" fill="' + C.levre + '"/>');
       g.push('<path d="' + P([K1, K2, top2, top]) + '" fill="' + C.fente + '"/>');
-      g.push('<path d="' + P([add(top, n, 0.12), add(top2, n, 0.12)], false) + '" stroke="' + C.pli + '" stroke-width="1.2"/>');
+      g.push('<path d="' + P([add(top, n, 0.12), add(top2, n, 0.12)], false) + '" stroke="' + C.pli + '" stroke-width="' + C.pw + '" stroke-opacity="' + C.po + '"/>');
     } else {                                            // sans passepoil : fente étroite (garniture)
       g.push('<path d="' + P([K1, K2, K3, K4]) + '" fill="' + C.fente + '"/>');
     }
-    g.push('<path d="' + P([K1, K2, K3, K4]) + '" fill="none" stroke="' + C.ombre + '" stroke-opacity=".5" stroke-width="0.8"/>');
+    g.push('<path d="' + P([K1, K2, K3, K4]) + '" fill="none" stroke="' + C.ombre + '" stroke-opacity="' + so(.5) + '" stroke-width="0.8"/>');
     {                                                   // surpiqûre autour du cadre, à 3–4 mm
       var r = 0.35, Z = [add(add(K1, u, -r), n, -r), add(add(K2, u, r), n, -r), add(add(K3, u, r), n, r), add(add(K4, u, -r), n, r)];
       g.push('<path d="' + P(Z) + '" fill="none" stroke="' + C.fil + '" stroke-width="1.2" stroke-dasharray="4 3" stroke-linejoin="round"/>');
@@ -67,8 +70,8 @@
         var qd = function (a, c, b) { for (var k = 0; k <= 6; k++) { var t = k / 6; fl.push([(1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]]); } };
         qd(add(B2, n, -dir * rr), B2, add(B2, u, -rr)); qd(add(B1, u, rr), B1, add(B1, n, -dir * rr));
       } else fl.push(add(B2, n, -dir * rr), add(B2, u, -rr), add(B1, u, rr), add(B1, n, -dir * rr));
-      g.push('<path d="' + P(fl.map(function (p) { return [p[0] - 0.25, p[1] - 0.3]; })) + '" fill="' + C.ombre + '" opacity=".4"/>');
-      g.push('<path d="' + P(fl) + '" fill="' + C.rabat + '" stroke="' + C.ombre + '" stroke-opacity=".5"/>');
+      g.push('<path d="' + P(fl.map(function (p) { return [p[0] - 0.25, p[1] - 0.3]; })) + '" fill="' + C.sh + '" opacity="' + C.sho + '"/>');
+      g.push('<path d="' + P(fl) + '" fill="' + C.rabat + '" stroke="' + C.ombre + '" stroke-opacity="' + so(.5) + '"/>');
       g.push('<path d="' + P([Z[0], Z[1]], false) + '" fill="none" stroke="' + C.fil + '" stroke-width="1.2" stroke-dasharray="4 3"/>');   // surpiqûre du haut, visible au-dessus du rabat
       var q = 0.4, W = L + 2 * e, r2 = Math.max(rr - q, 0), Pt = function (x, d) { return add(add(A1, u, x), n, dir * d); }, Sp = [Pt(W - q, 0)];
       if (!r2) Sp.push(Pt(W - q, hr - q), Pt(q, hr - q));
@@ -83,7 +86,7 @@
         var bc = add(add(A1, u, (L + 2 * e) / 2), n, dir * (hr - 1.2));
         if (o.leve) bc = add(add(PB, u, L / 2), n, H / 2 + hr - 1.2);
         var bt = T(bc);
-        g.push('<circle cx="' + bt[0] + '" cy="' + bt[1] + '" r="' + f(0.75 * S) + '" fill="#d9c7a4" stroke="#6b5a3e"/>');
+        g.push('<circle cx="' + bt[0] + '" cy="' + bt[1] + '" r="' + f(0.75 * S) + '" fill="' + C.bt + '" stroke="#6b5a3e"/>');
         [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (z) { g.push('<circle cx="' + f(+bt[0] + z[0] * 0.22 * S) + '" cy="' + f(+bt[1] + z[1] * 0.22 * S) + '" r="' + f(0.12 * S) + '" fill="#6b5a3e"/>'); });
       }
     }

@@ -7,9 +7,11 @@
          pal:'bleu'|'terre' } */
 (function () {
   var PAL = {
-    bleu: { fond: '#498195', poche: '#5b93a6', ombre: '#23414c', fil: '#efe3cf', cote: '#3d6f81', dessous: '#2f5867', bande: '#6aa2b4', pliure: '#9cc3cf', rabat: '#64a0b3' },
-    terre: { fond: '#c1846c', poche: '#cd977f', ombre: '#5e3426', fil: '#fbf1e4', cote: '#a96d56', dessous: '#94604b', bande: '#dcae99', pliure: '#e9c2b1', rabat: '#d5a28c' }
+    terre: { fond: '#c1846c', poche: '#cd977f', ombre: '#5e3426', fil: '#fbf1e4', cote: '#a96d56', dessous: '#94604b', bande: '#dcae99', pliure: '#e9c2b1', rabat: '#d5a28c', sh: '#5e3426', sho: .45, shr: .5, plo: .7 }
   };
+  /* note 91 : palette « toile » (tissu texturé, trait brun encre, surpiqûre bleu-vert foncé) */
+  function toile(id, c) { return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="256" height="256"><rect width="256" height="256" fill="' + c + '"/><image href="/images/toile-irreg.webp" width="256" height="256" opacity="0.6" preserveAspectRatio="none"/><image href="/images/toile-fils.webp" width="256" height="256" opacity="0.6" preserveAspectRatio="none"/></pattern>'; }
+  function pal(name, id) { return name === 'terre' ? PAL.terre : { fond: 'url(#' + id + 't1)', poche: 'url(#' + id + 't2)', ombre: '#3b2f22', fil: '#394f52', cote: 'url(#' + id + 't4)', dessous: 'url(#' + id + 't5)', bande: 'url(#' + id + 't3)', pliure: '#fff', rabat: 'url(#' + id + 't3)', sh: '#000', sho: .2, shr: .2, plo: .3, toile: true }; }
   var uid = 0;
   function f(n) { return Math.round(n * 10) / 10; }
   function path(P, close) { return 'M' + P.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' L') + (close === false ? '' : ' Z'); }
@@ -30,7 +32,7 @@
   }
 
   function draw(svg, o) {
-    var C = PAL[o.pal || 'bleu'], id = 'pv' + (++uid);
+    var id = 'pv' + (++uid), C = pal(o.pal, id), so = function (v) { return C.toile ? 1 : v; };
     var S = 10;                                         // px par cm
     var W = o.L * S, H = o.H * S;
     var t = Math.tan((o.biseau || 0) * Math.PI / 180) * W;   // descente de l'entrée
@@ -43,27 +45,27 @@
 
     // ombre / soufflet latéral (vue de 3/4)
     if (dep > 0) {
-      g.push('<path d="' + path(P.map(function (p) { return [p[0] + dx + 2, p[1] + dy + 3]; })) + '" fill="' + C.ombre + '" opacity=".45"/>');
+      g.push('<path d="' + path(P.map(function (p) { return [p[0] + dx + 2, p[1] + dy + 3]; })) + '" fill="' + C.sh + '" opacity="' + C.sho + '"/>');
       var mid = [];
       for (var i = 1; i < P.length; i++) {
         var a = P[i], b = P[(i + 1) % P.length], ex = b[0] - a[0], ey = b[1] - a[1];
         if (ey * dx - ex * dy <= 0) continue;
         var col = Math.abs(ex) < Math.abs(ey) ? C.cote : C.dessous;
-        g.push('<path d="' + path([a, b, [b[0] + dx, b[1] + dy], [a[0] + dx, a[1] + dy]]) + '" fill="' + col + '" stroke="' + col + '" stroke-width=".6"/>');
-        mid.push('<line x1="' + f(a[0] + dx / 2) + '" y1="' + f(a[1] + dy / 2) + '" x2="' + f(b[0] + dx / 2) + '" y2="' + f(b[1] + dy / 2) + '" stroke="' + C.pliure + '" stroke-opacity=".7" stroke-linecap="round"/>');
+        g.push('<path d="' + path([a, b, [b[0] + dx, b[1] + dy], [a[0] + dx, a[1] + dy]]) + '" fill="' + col + '" stroke="' + (C.toile ? C.ombre : col) + '" stroke-width="' + (C.toile ? .8 : .6) + '"/>');
+        mid.push('<line x1="' + f(a[0] + dx / 2) + '" y1="' + f(a[1] + dy / 2) + '" x2="' + f(b[0] + dx / 2) + '" y2="' + f(b[1] + dy / 2) + '" stroke="' + C.pliure + '" stroke-opacity="' + C.plo + '" stroke-linecap="round"/>');
       }
       g = g.concat(mid);
-      g.push('<path d="M' + f(P[1][0]) + ',' + f(P[1][1]) + ' l' + f(dx) + ',' + f(dy) + '" stroke="' + C.ombre + '" stroke-opacity=".7"/>');
-    } else g.push('<path d="' + path(P) + '" transform="translate(2.5,3.5)" fill="' + C.ombre + '" opacity=".45"/>');
+      g.push('<path d="M' + f(P[1][0]) + ',' + f(P[1][1]) + ' l' + f(dx) + ',' + f(dy) + '" stroke="' + C.ombre + '" stroke-opacity="' + so(.7) + '"/>');
+    } else g.push('<path d="' + path(P) + '" transform="translate(2.5,3.5)" fill="' + C.sh + '" opacity="' + C.sho + '"/>');
 
     // face de la poche
     g.push('<clipPath id="' + id + 'c"><path d="' + path(P) + '"/></clipPath>');
-    g.push('<path d="' + path(P) + '" fill="' + C.poche + '" stroke="' + C.ombre + '" stroke-opacity=".55"/>');
+    g.push('<path d="' + path(P) + '" fill="' + C.poche + '" stroke="' + C.ombre + '" stroke-opacity="' + so(.55) + '"/>');
 
     // pli central
     if (o.pli === 'e') {
       var bw = Math.max(1.2, (o.pliProf || 2) * 0.8) * S, xa = W / 2 - bw, xb = W / 2 + bw;
-      g.push('<path d="M' + f(xa) + ',' + f(top(xa)) + ' L' + f(xb) + ',' + f(top(xb)) + ' L' + f(xb) + ',' + f(H) + ' L' + f(xa) + ',' + f(H) + ' Z" fill="#000" opacity=".03" clip-path="url(#' + id + 'c)"/>');
+      g.push('<path d="M' + f(xa) + ',' + f(top(xa)) + ' L' + f(xb) + ',' + f(top(xb)) + ' L' + f(xb) + ',' + f(H) + ' L' + f(xa) + ',' + f(H) + ' Z" fill="' + (C.toile ? 'url(#' + id + 't4)' : '#000') + '" opacity="' + (C.toile ? 1 : .03) + '" clip-path="url(#' + id + 'c)"/>');
       [xa, xb].forEach(function (x) { g.push('<line x1="' + f(x) + '" y1="' + f(top(x)) + '" x2="' + f(x) + '" y2="' + f(H) + '" stroke="' + C.ombre + '" stroke-width="1.6" clip-path="url(#' + id + 'c)"/>'); });
       g.push('<line x1="' + f(xa + 2) + '" y1="' + f(top(xa + 2)) + '" x2="' + f(xa + 2) + '" y2="' + f(H) + '" stroke="#fff" stroke-opacity=".35" clip-path="url(#' + id + 'c)"/>');
     } else if (o.pli === 'i') {
@@ -91,8 +93,8 @@
       var shear = function (p) { return [p[0] + rx0, p[1] + ry0 + rt * p[0] / rw]; };   // le rabat suit l'inclinaison de l'entrée
       var R = contour(o.rabat, rw, rabH, 0, rc, rc).map(shear);
       var Ri = contour(o.rabat, rw, rabH, 0, rc, rc, 0.45 * S).map(shear);
-      g.push('<path d="' + path(R) + '" transform="translate(2,3)" fill="' + C.ombre + '" opacity=".5"/>');
-      g.push('<path d="' + path(R) + '" fill="' + C.rabat + '" stroke="' + C.ombre + '" stroke-opacity=".6"/>');
+      g.push('<path d="' + path(R) + '" transform="translate(2,3)" fill="' + C.sh + '" opacity="' + C.shr + '"/>');
+      g.push('<path d="' + path(R) + '" fill="' + C.rabat + '" stroke="' + C.ombre + '" stroke-opacity="' + so(.6) + '"/>');
       g.push('<path d="' + path(Ri.slice(1).concat([Ri[0]]), false) + '" fill="none" stroke="' + C.fil + '" stroke-width="1.2" stroke-dasharray="4 3"/>');
       g.push('<line x1="' + f(R[0][0]) + '" y1="' + f(R[0][1] + 3) + '" x2="' + f(R[1][0]) + '" y2="' + f(R[1][1] + 3) + '" stroke="' + C.fil + '" stroke-width="1.2" stroke-dasharray="4 3"/>');
     }
@@ -101,8 +103,8 @@
     var m = 4 * S, minY = Math.min(0, (o.rabat && !(dep > 0 || o.pli)) ? -1.6 * S : 0, t), maxX = W + dx + 4, maxY = Math.max(H, H + dy) + 4;
     var vx = -m - Math.max(0, (o.rabL || 0) * S / 2), vy = minY - m, vw = maxX - vx + m, vh = maxY - vy + m;
     svg.setAttribute('viewBox', [f(vx), f(vy), f(vw), f(vh)].join(' '));
-    svg.innerHTML = '<defs><pattern id="' + id + 'tw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-opacity=".07" stroke-width="2"/></pattern></defs>' +
-      '<rect x="' + f(vx) + '" y="' + f(vy) + '" width="' + f(vw) + '" height="' + f(vh) + '" fill="' + C.fond + '"/><rect x="' + f(vx) + '" y="' + f(vy) + '" width="' + f(vw) + '" height="' + f(vh) + '" fill="url(#' + id + 'tw)"/>' + g.join('');
+    svg.innerHTML = '<defs><pattern id="' + id + 'tw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-opacity=".07" stroke-width="2"/></pattern>' + toile(id + 't1', '#688f95') + toile(id + 't2', '#7aa1a7') + toile(id + 't3', '#8db2b7') + toile(id + 't4', '#6d949a') + toile(id + 't5', '#628a90') + '</defs>' +
+      '<rect x="' + f(vx) + '" y="' + f(vy) + '" width="' + f(vw) + '" height="' + f(vh) + '" fill="' + C.fond + '"/>' + (C.toile ? '' : '<rect x="' + f(vx) + '" y="' + f(vy) + '" width="' + f(vw) + '" height="' + f(vh) + '" fill="url(#' + id + 'tw)"/>') + g.join('');
   }
   window.PocheVue = { draw: draw };
 })();

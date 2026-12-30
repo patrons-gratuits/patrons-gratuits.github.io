@@ -1,0 +1,90 @@
+/* mobile.css — note 92 : gagner de la place sur téléphone (≤ 600 px), toutes les pages FR + EN.
+   Règle d'Eric : « chaque mm compte » ; seules les zones tactiles gardent une taille minimale
+   (options 34 px, boutons « modifier » 30 px, piste des curseurs 30 px). */
+@media(max-width:600px){
+ /* ===== 2. Règles générales téléphone ===== */
+ /* titres de section */
+ main>h2{margin-top:14px}
+ main .card h2:not(:first-child){margin-top:10px}
+ /* options (boutons radio, cases) : 34 px de haut, sans marge */
+ body.th main label:has(>input[type=radio]),body.th main label:has(>input[type=checkbox]){min-height:34px;margin:0;align-items:center}
+ .pc-opts:empty{margin:0}
+ .pc-opts:not(:empty){margin-bottom:4px}
+ /* cadres des configurateurs */
+ main .grid{gap:12px;row-gap:12px}
+ main .grid>.card{padding:12px}
+ /* curseurs : nom collé au curseur, piste de 30 px */
+ main .fld>label:not(:has(input)){min-height:0;margin:4px 0 0}
+ main .fld{margin:0 0 2px}
+ main .fld .err:empty{margin:0}
+ main .row.sl{min-height:30px;align-items:center}
+ /* listes */
+ main ul,main ol{padding-left:20px}
+ main li{margin-bottom:4px}
+
+/* ===== 3. Rubriques dépliables (écran Style des vêtements) ===== */
+ /* question sans libellé (ex. « Version ») : pastilles remontées sur la ligne du titre dépliable */
+ .cq-body>.q:first-child:has(>.ql:empty){margin-top:-42px;position:relative;z-index:1;pointer-events:none}
+ .cq-body>.q:first-child:has(>.ql:empty) .opts{pointer-events:auto}
+ /* bas des rubriques ouvertes, partout */
+ .cq-body{padding-bottom:0}
+ .cq-body>.q:not(:has(~ .q)){margin-bottom:0}
+ details.cq-sec[open]{padding-bottom:6px}
+ details.cq-sec{margin-bottom:8px}
+ /* boutons Précédent / Suivant : les DEUX remontés (sinon hauteurs différentes) */
+ .wz-nav{margin-top:0}
+ .wz-nav>button{margin-top:2px}
+
+/* ===== 4. Étape Mesures ===== */
+ p.units-line{display:flex;align-items:center;gap:8px;margin:.3em 0 .5em}
+ p.units-line>label{display:inline;margin:0;min-height:0}
+ p.wz-clrow{padding:5px 0}
+ .wz-clv:empty{display:none}
+ /* béret : « Nombre de pétales » et son choix sur une ligne */
+ #w_NbPet{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}
+ #w_NbPet>p.wz-cl{grid-column:1;margin:0;padding:0}
+ #w_NbPet>.row{grid-column:2;grid-row:1}
+ #w_NbPet>.row select{width:auto;min-width:80px}
+ #w_NbPet>.wz-aid{grid-column:1/3}
+
+/* ===== 5. Bloc Impression (petites pièces, vêtements, chapeaux) ===== */
+ main .wz-dls{margin-top:8px;padding-top:4px}
+ main .wz-dls h3{margin-top:10px;margin-bottom:6px}
+ main .wz-dls>h3:first-child,main .print-choice>h3:first-child{margin-top:6px}
+ .print-choice{margin-bottom:0}
+ .print-choice label{min-height:34px;margin:0}
+ .print-choice>.pc-opt{margin:2px 0}
+ .print-choice>.pc-opt:last-child{margin-bottom:0}
+ main .print-choice+h3{margin-top:4px}
+ /* conseil « un essai dans un tissu bon marché » */
+ p.dltip{margin-top:4px;margin-bottom:0}
+ .print-choice+p.dltip,.print-choice+h3+p.dltip{margin-top:-9px} /* collé sous « Pages à assembler » (h3 masqué possible entre les deux) */
+ /* bouton de téléchargement après le conseil (des paragraphes masqués peuvent s'intercaler) */
+ .wz-dls p.dltip~p:has(>button:first-child){margin-top:0;margin-bottom:6px}
+ .wz-dls p.dltip~p>button:first-child{margin-top:10px}
+ /* cadre « Une difficulté à l'impression ? » */
+ .avis-imp{gap:6px}
+ .avis-imp>p{margin:0}
+ /* tableaux du récapitulatif et du métrage */
+ table.wz-t th,table.wz-t td{padding-top:2px;padding-bottom:2px}
+ table.wz-t .wz-mod{min-height:30px;padding:0 2px;margin:0}
+ table.wz-t th{width:38%}
+ h3.wz-rech3{margin-bottom:0}
+ h3.wz-rech3~h3{margin-top:6px}
+ details.wz-mesd{margin-bottom:0}
+ /* Partager */
+ .shx-fbox{padding:8px 12px;margin:10px 0}
+ .shx-row>button:first-child{margin-top:0}
+ .shx-row>p{margin-top:4px;margin-bottom:0}
+
+/* ===== 6. Photos et bas de page ===== */
+ body.th .toolph{margin:8px 0 0;gap:8px}
+ body.th .toolph:has(>:nth-child(3)){align-items:flex-start;flex-wrap:nowrap}
+ body.th .toolph:has(>:nth-child(3))>img{flex:1 1 0;min-width:0;max-width:calc(33.33% - 6px);width:auto;height:auto}
+ main{padding-bottom:6px}
+
+/* ===== 7. Cartouchière : options sous la photo ===== */
+ .hero{margin-bottom:0;padding-bottom:6px}
+ body.th .pieces label{margin:0;min-height:34px;align-items:center}
+ .pieces+div h2.ver{margin-top:6px}
+}

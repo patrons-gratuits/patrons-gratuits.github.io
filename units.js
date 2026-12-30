@@ -186,7 +186,7 @@
     if (first.tagName === 'TABLE') {
       var w = first.parentNode, pp = document.createElement('p'), idt = 'units' + Math.random().toString(36).slice(2, 7);
       pp.className = 'units-line'; pp.style.cssText = 'margin:.4em 0 .8em';
-      pp.innerHTML = '<label for="' + idt + '">' + T.lab + (EN ? ': ' : ' : ') + '</label><select class="units-sel" id="' + idt + '"><option value="cm">' + T.cm + '</option><option value="in">' + T.inch + '</option></select>';
+      pp.innerHTML = '<label for="' + idt + '">' + T.lab + (EN ? ': ' : '\u00a0: ') + '</label><select class="units-sel" id="' + idt + '"><option value="cm">' + T.cm + '</option><option value="in">' + T.inch + '</option></select>';
       w.parentNode.insertBefore(pp, w);
       pp.querySelector('select').addEventListener('change', function () { setMode(this.value); });
       return;
@@ -194,7 +194,7 @@
     var host = first.closest('.wz-step') || first.closest('form') || first.parentNode;
     var p = document.createElement('p'); p.className = 'units-line'; p.style.cssText = 'margin:.4em 0 .8em';
     var id = 'units' + Math.random().toString(36).slice(2, 7);
-    p.innerHTML = '<label for="' + id + '">' + T.lab + (EN ? ': ' : ' : ') + '</label><select class="units-sel" id="' + id + '"><option value="cm">' + T.cm + '</option><option value="in">' + T.inch + '</option></select>';
+    p.innerHTML = '<label for="' + id + '">' + T.lab + (EN ? ': ' : '\u00a0: ') + '</label><select class="units-sel" id="' + id + '"><option value="cm">' + T.cm + '</option><option value="in">' + T.inch + '</option></select>';
     var vb = document.getElementById('vars');
     if (vb && vb.contains(first) && vb.parentNode) { vb.parentNode.insertBefore(p, vb); p.querySelector('select').addEventListener('change', function () { setMode(this.value); }); return; }
     var h = host.querySelector('h2'); if (h && h.parentNode === host) host.insertBefore(p, h.nextSibling); else host.insertBefore(p, host.firstChild);

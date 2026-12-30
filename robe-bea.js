@@ -45,7 +45,7 @@
     var bad = check();
     if (showErrors(bad)) { var e = new Error(''); e.fieldErrors = true; throw e; }
     var mHD = val('M_PoitrineHautDevant'), mD = val('M_PoitrineDevant');
-    if (mD < mHD) throw new Error(L === 'en' ? 'The bust front cannot be smaller than the high bust front: check these two measurements.' : 'La partie devant de la poitrine ne peut pas être plus petite que celle de la poitrine haute : vérifiez ces deux mesures.');
+    if (mD < mHD) throw new Error(L === 'en' ? 'The bust front cannot be smaller than the high bust front: check these two measurements.' : 'La partie devant de la poitrine ne peut pas être plus petite que celle de la poitrine haute\u00a0: vérifiez ces deux mesures.');
     var s = STY(), ov = {};
     D.blocks[0].pieces.forEach(function (p) { if (p.name === N.devant) hideOpening(p, s.poche === 'passepoil'); });
     F.forEach(function (f) { var v = val(f[0]); ov['#' + f[0]] = f[7] ? v / 100 : v; });

@@ -73,9 +73,9 @@
     /* contrôles de cohérence entre mesures (combinaisons impossibles) */
     var EN = CFG.lang === 'en', cm = null;
     var mHD = val('M_PoitrineHautDevant'), mD = val('M_PoitrineDevant'), mT = val('M_TourPoitrineHaut'), mLD = val('M_LongueurDevantTaille'), mLB = val('M_LongueurDosTaille');
-    if (mD < mHD) cm = EN ? 'The bust front cannot be smaller than the high bust front: check these two measurements.' : 'La partie devant de la poitrine ne peut pas être plus petite que celle de la poitrine haute : vérifiez ces deux mesures.';
-    else if (mHD < 0.42 * mT) cm = EN ? 'The high bust front looks too small compared with the full high bust: check these two measurements.' : 'La partie devant de la poitrine haute paraît trop petite par rapport au tour complet : vérifiez ces deux mesures.';
-    else if (mLD < mLB - 2) cm = EN ? 'The front waist length looks too short compared with the back waist length: check these two measurements (the tape goes over the bust).' : 'La longueur devant paraît trop courte par rapport à la longueur dos : vérifiez ces deux mesures (le ruban passe sur la poitrine).';
+    if (mD < mHD) cm = EN ? 'The bust front cannot be smaller than the high bust front: check these two measurements.' : 'La partie devant de la poitrine ne peut pas être plus petite que celle de la poitrine haute\u00a0: vérifiez ces deux mesures.';
+    else if (mHD < 0.42 * mT) cm = EN ? 'The high bust front looks too small compared with the full high bust: check these two measurements.' : 'La partie devant de la poitrine haute paraît trop petite par rapport au tour complet\u00a0: vérifiez ces deux mesures.';
+    else if (mLD < mLB - 2) cm = EN ? 'The front waist length looks too short compared with the back waist length: check these two measurements (the tape goes over the bust).' : 'La longueur devant paraît trop courte par rapport à la longueur dos\u00a0: vérifiez ces deux mesures (le ruban passe sur la poitrine).';
     if (cm) throw new Error(cm);
     var ov = ovNow();
     var seam = val('seam'), key = JSON.stringify([ov, seam]), all, supp;

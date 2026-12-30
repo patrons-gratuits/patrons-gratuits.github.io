@@ -4,9 +4,11 @@
          arrondi (prop. de L), biseau (prop. de L), pointe (0 = pointe … 1 = pas de biseau), pal:'bleu'|'terre', en } */
 (function () {
   var PAL = {
-    bleu: { fond: '#498195', piece: '#5b93a6', ombre: '#23414c', fil: '#efe3cf' },
-    terre: { fond: '#c1846c', piece: '#cd977f', ombre: '#5e3426', fil: '#fbf1e4' }
+    terre: { fond: '#c1846c', piece: '#cd977f', ombre: '#5e3426', fil: '#fbf1e4', sh: '#5e3426', sho: .45, bt: '#d9c7a4' }
   };
+  /* note 91 : palette « toile » (tissu texturé, trait brun encre, surpiqûre bleu-vert foncé) */
+  function toile(id, c) { return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="256" height="256"><rect width="256" height="256" fill="' + c + '"/><image href="/images/toile-irreg.webp" width="256" height="256" opacity="0.6" preserveAspectRatio="none"/><image href="/images/toile-fils.webp" width="256" height="256" opacity="0.6" preserveAspectRatio="none"/></pattern>'; }
+  function pal(name, id) { return name === 'terre' ? PAL.terre : { fond: 'url(#' + id + 't1)', piece: 'url(#' + id + 't2)', ombre: '#3b2f22', fil: '#394f52', sh: '#000', sho: .2, bt: '#e9dcc3', toile: true }; }
   var uid = 0;
   function f(n) { return Math.round(n * 10) / 10; }
   function path(P, close) { return 'M' + P.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' L') + (close === false ? '' : ' Z'); }
@@ -34,7 +36,7 @@
   }
 
   function draw(svg, o) {
-    var C = PAL[o.pal || 'bleu'], id = 'pv' + (++uid), S = 12, g = [];
+    var id = 'pv' + (++uid), C = pal(o.pal, id), S = 12, g = [], so = function (v) { return C.toile ? 1 : v; };
     var L = o.L * S;
     // manche portée, vue de face : largeur apparente = tour / π (diamètre) ; la manche courte, ample, s'écarte du bras et s'ovalise (tour / 2,8) ; la patte s'enroule sur le bras, donc vue raccourcie.
     // bas de manche vu de face. Manche longue : fente à droite, patte parallèle à l'ourlet, en travers de la fente.
@@ -49,15 +51,15 @@
     var ins = [[-Wb / 2, 0]]; for (k2 = 1; k2 < 16; k2++) { var t3 = k2 / 16; ins.push([-Wb / 2 + Wb * t3, -0.55 * cb * Math.sin(Math.PI * t3)]); }
     ins.push([Wb / 2, 0]); for (k2 = 15; k2 > 0; k2--) { var t4 = k2 / 16; ins.push([-Wb / 2 + Wb * t4, cb * Math.sin(Math.PI * t4) * 0.15]); }
     var aC = 0.55, fx = R * Math.sin(aC), fh = 8 * S;                     // couture de manche à ~32° du milieu, côté arrière
-    g.push('<defs><pattern id="' + id + 'tw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-opacity=".07" stroke-width="2"/></pattern><linearGradient id="' + id + 'fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f5"/><stop offset="1" stop-color="#eef3f5" stop-opacity="0"/></linearGradient></defs>');
-    g.push('<path d="' + path(sleeve) + '" fill="' + C.fond + '" stroke="' + C.ombre + '" stroke-opacity=".45" stroke-width="1.5"/>');
-    g.push('<path d="' + path(sleeve) + '" fill="url(#' + id + 'tw)"/>');
+    g.push('<defs><pattern id="' + id + 'tw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-opacity=".07" stroke-width="2"/></pattern><linearGradient id="' + id + 'fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(228,238,241)"/><stop offset="1" stop-color="rgb(228,238,241)" stop-opacity="0"/></linearGradient>' + toile(id + 't1', '#688f95') + toile(id + 't2', '#7aa1a7') + '</defs>');
+    g.push('<path d="' + path(sleeve) + '" fill="' + C.fond + '" stroke="' + C.ombre + '" stroke-opacity="' + so(.45) + '" stroke-width="1.5"/>');
+    if (!C.toile) g.push('<path d="' + path(sleeve) + '" fill="url(#' + id + 'tw)"/>');
     g.push('<path d="' + path(ins) + '" fill="' + C.ombre + '" opacity=".85"/>');
     var ou = []; for (k2 = 0; k2 <= 16; k2++) { var t5 = k2 / 16, xo = -Wb / 2 + 3 + (Wb - 6) * t5; ou.push([xo, -2.5 * S - 0.55 * cb * Math.sin(Math.PI * (xo + Wb / 2) / Wb)]); }
-    g.push('<path d="' + path(ou, false) + '" fill="none" stroke="' + C.fil + '" stroke-opacity=".7" stroke-width="1.3" stroke-dasharray="5 3.5"/>');
+    g.push('<path d="' + path(ou, false) + '" fill="none" stroke="' + C.fil + '" stroke-opacity="' + so(.7) + '" stroke-width="1.3" stroke-dasharray="5 3.5"/>');
     if (!courte) {
-      g.push('<line x1="' + f(fx) + '" y1="' + f(cb * Math.sin(Math.PI * (Wb / 2 - fx) / Wb)) + '" x2="' + f(fx + (Wh - Wb) / 2 * (fx / (Wb / 2))) + '" y2="' + f(-H) + '" stroke="' + C.ombre + '" stroke-opacity=".7" stroke-width="1.8"/>');
-      g.push('<line x1="' + f(fx + 0.35 * S) + '" y1="0" x2="' + f(fx + 0.35 * S) + '" y2="' + f(-fh + 0.3 * S) + '" stroke="' + C.fil + '" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="4 3"/>');
+      g.push('<line x1="' + f(fx) + '" y1="' + f(cb * Math.sin(Math.PI * (Wb / 2 - fx) / Wb)) + '" x2="' + f(fx + (Wh - Wb) / 2 * (fx / (Wb / 2))) + '" y2="' + f(-H) + '" stroke="' + C.ombre + '" stroke-opacity="' + so(.7) + '" stroke-width="1.8"/>');
+      g.push('<line x1="' + f(fx + 0.35 * S) + '" y1="0" x2="' + f(fx + 0.35 * S) + '" y2="' + f(-fh + 0.3 * S) + '" stroke="' + C.fil + '" stroke-opacity="' + so(.6) + '" stroke-width="1.2" stroke-dasharray="4 3"/>');
     }
     // le haut de manche s'efface : la manche continue vers l'épaule
     g.push('<rect x="' + f(-Wm / 2 - 2) + '" y="' + f(-H - 1) + '" width="' + f(Wm + 4) + '" height="' + f(3 * S) + '" fill="url(#' + id + 'fd)"/>');
@@ -74,20 +76,20 @@
     if (courte) { s0 = 0; ay = -3 * S; } else { s0 = R * aC + 3 * S; ay = -6.25 * S; }
     var PP = dense(P).map(pr), QQ = dense(Q).map(pr);
     var shp = PP.map(function (q) { return [q[0] + (courte ? -4 : -3), q[1] + (courte ? 3 : 4)]; });
-    g.push('<path d="' + path(shp) + '" fill="' + C.ombre + '" opacity=".45"/>');
-    g.push('<path d="' + path(PP) + '" fill="' + C.piece + '" stroke="' + C.ombre + '" stroke-opacity=".55"/>');
+    g.push('<path d="' + path(shp) + '" fill="' + C.sh + '" opacity="' + C.sho + '"/>');
+    g.push('<path d="' + path(PP) + '" fill="' + C.piece + '" stroke="' + C.ombre + '" stroke-opacity="' + so(.55) + '"/>');
     g.push('<path d="' + path(QQ) + '" fill="none" stroke="' + C.fil + '" stroke-width="1.4" stroke-dasharray="5 3.5" stroke-linejoin="round"/>');
     var bx = L - Math.min(2, o.L * 0.2) * S;
     var hb = (o.lD + (o.lF - o.lD) * bx / L) / 2, br = 1.1 * S, B = pr([bx, 0]);
     var rx = courte ? br : br * Math.max(0.3, B[2]), ry = courte ? br * Math.max(0.3, B[2]) : br;
     if (courte) { rx = br * Math.max(0.3, pr([bx, 0])[2]); ry = br; }
-    g.push('<ellipse cx="' + f(B[0] - 1.5) + '" cy="' + f(B[1] + 2) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + C.ombre + '" opacity=".45"/>');
-    g.push('<ellipse cx="' + f(B[0]) + '" cy="' + f(B[1]) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="#d9c7a4" stroke="#6b5a3e"/>');
+    g.push('<ellipse cx="' + f(B[0] - 1.5) + '" cy="' + f(B[1] + 2) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + C.sh + '" opacity="' + C.sho + '"/>');
+    g.push('<ellipse cx="' + f(B[0]) + '" cy="' + f(B[1]) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + C.bt + '" stroke="#6b5a3e"/>');
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { g.push('<circle cx="' + f(B[0] + q[0] * rx * 0.3) + '" cy="' + f(B[1] + q[1] * ry * 0.3) + '" r="' + f(br * 0.17) + '" fill="#6b5a3e"/>'); });
     g.push('<text x="0" y="' + f(cb + 1.9 * S) + '" text-anchor="middle" font-family="system-ui,sans-serif" font-size="' + f(1.25 * S) + '" fill="#5b6775">' + (courte ? (o.en ? 'Short sleeve' : 'Manche courte') : (o.en ? 'Long sleeve' : 'Manche longue')) + '</text>');
     var vx = -Wm / 2 - 1.2 * S, vw = Wm + 2.4 * S, vy = -H - 1 * S, vh = H + 3.6 * S + cb;
     svg.setAttribute('viewBox', [f(vx), f(vy), f(vw), f(vh)].join(' '));
-    svg.innerHTML = '<rect x="' + f(vx) + '" y="' + f(vy) + '" width="' + f(vw) + '" height="' + f(vh) + '" fill="#eef3f5"/>' + g.join('');
+    svg.innerHTML = '<rect x="' + f(vx) + '" y="' + f(vy) + '" width="' + f(vw) + '" height="' + f(vh) + '" fill="rgb(228,238,241)"/>' + g.join('');
   }
   window.PatteVue = { draw: draw };
 })();

@@ -11,7 +11,7 @@
       var en = /^en/.test(document.documentElement.lang || '');
       box.innerHTML = en
         ? 'Cuff facing: <label><input type="radio" name="revvue" value="int" checked> Inward</label> <label><input type="radio" name="revvue" value="ext"> Outward</label><br><small>This is chosen when sewing: it does not change the pattern.</small>'
-        : 'Revers : <label><input type="radio" name="revvue" value="int" checked> Interne</label> <label><input type="radio" name="revvue" value="ext"> Externe</label><br><small>Ce choix se fait au montage : il ne change pas le patron.</small>';
+        : 'Revers\u00a0: <label><input type="radio" name="revvue" value="int" checked> Interne</label> <label><input type="radio" name="revvue" value="ext"> Externe</label><br><small>Ce choix se fait au montage\u00a0: il ne change pas le patron.</small>';
       svg.parentNode.insertBefore(box, svg.nextSibling);
     }
     var vr = r('input[name=vr]', ty);                       // variante éventuelle (sou1, sou2)

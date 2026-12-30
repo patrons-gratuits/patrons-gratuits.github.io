@@ -25,25 +25,25 @@
     introLv: function (a, b, k) { var w = k === 'robe' ? 'dress' : k === 'berm' ? 'shorts' : 'jacket'; return '<p class="wz-lvh"><b>3 possible levels:</b></p><ul class="wz-lv"><li><b>Ready-to-wear:</b> choose your size and height, that\u2019s all.</li><li><b>Fitted:</b> ' + a + ' key measurements fit the ' + w + ' to your figure.</li><li><b>Made to measure:</b> the other ' + b + ' for true made-to-measure.</li></ul>'; },
     introTape: '<b>Each measurement has a diagram.</b><br>A tape measure and about 10 minutes; help from another person is a plus. Measure in underwear or very thin clothing, with the tape flat against the body, not tight.', introBra: 'Bra on for bust measurements.'
   } : {
-    prev: 'Précédent', next: 'Suivant', start: 'Commencer', see: 'Voir le récapitulatif', toPrint: 'Suivant : l’impression', back: 'Retour au récapitulatif',
-    intro: 'Avant de commencer', recap: 'Récapitulatif', adv: 'Réglages avancés (facultatif)', advB: 'Réglages avancés : longueur et aisances (facultatif)', advLead: 'Rarement modifiés : vous pouvez passer directement à la suite.', advIntro: 'Pré-remplis', lenCalc: 'Calculée d’après vos mesures', lenAdj: 'Ajustement (+ / −)', lenFinal: 'Longueur finale', lenAdjSuffix: ' : ajustement', prop: 'Proposée', yours: 'Votre valeur',
-    ais: 'Aisances', pcs: 'Grandes pièces', print: 'Impression', seam: 'Marge de couture', cal: 'Étalonnage d’impression', calQ: 'Le carré de contrôle imprimé n’a pas la bonne taille ? Régler l’étalonnage', mes: 'Mesures', edit: 'Modifier', fill: 'À renseigner', none: 'aucune', yes: 'oui', no: 'non',
+    prev: 'Précédent', next: 'Suivant', start: 'Commencer', see: 'Voir le récapitulatif', toPrint: 'Suivant\u00a0: l’impression', back: 'Retour au récapitulatif',
+    intro: 'Avant de commencer', recap: 'Récapitulatif', adv: 'Réglages avancés (facultatif)', advB: 'Réglages avancés\u00a0: longueur et aisances (facultatif)', advLead: 'Rarement modifiés\u00a0: vous pouvez passer directement à la suite.', advIntro: 'Pré-remplis', lenCalc: 'Calculée d’après vos mesures', lenAdj: 'Ajustement (+ / −)', lenFinal: 'Longueur finale', lenAdjSuffix: '\u00a0: ajustement', prop: 'Proposée', yours: 'Votre valeur',
+    ais: 'Aisances', pcs: 'Grandes pièces', print: 'Impression', seam: 'Marge de couture', cal: 'Étalonnage d’impression', calQ: 'Le carré de contrôle imprimé n’a pas la bonne taille\u00a0? Régler l’étalonnage', mes: 'Mesures', edit: 'Modifier', fill: 'À renseigner', none: 'aucune', yes: 'oui', no: 'non',
     priv: 'Vos mesures sont gardées uniquement dans ce navigateur, sur cet appareil. Rien n’est envoyé au site.', clear: 'Effacer mes mesures',
-    resume: 'Reprendre avec vos mesures du ', restart: 'Recommencer', nextM: 'Suivant : les mesures', resumeS: 'Reprendre vos mesures du ', hint: 'Touchez l’aperçu pour l’agrandir ou le réduire.', showPcs: 'Voir les pièces du patron', hidePcs: 'Masquer les pièces du patron',
+    resume: 'Reprendre avec vos mesures du ', restart: 'Recommencer', nextM: 'Suivant\u00a0: les mesures', resumeS: 'Reprendre vos mesures du ', hint: 'Touchez l’aperçu pour l’agrandir ou le réduire.', showPcs: 'Voir les pièces du patron', hidePcs: 'Masquer les pièces du patron',
     one: 'Votre mesure', kofn: function (k, n) { return 'Mesure ' + k + ' sur ' + n; },
-    advSum: 'Réglages avancés (facultatif) : marge de couture, étalonnage d’impression', advSumCal: 'Réglages avancés (facultatif) : étalonnage d’impression',
-    smTitle: 'Petites pièces', smMod: '(modifier)', smBtn: '⬇ PDF Petites pièces', smBtn1: '⬇ PDF Petites pièces', bigBtn: '⬇ PDF Grandes pièces', bigBtn1: '⬇ PDF Grandes pièces', dlPat: 'Télécharger le patron', smNote: 'Pièces à composer autrement (formes, dimensions) : voir leurs pages, menus Poches, Épaulettes, Pattes de manches, Cartouchières.', smErr: 'indisponible', smPdf: 'Petites pièces - patron A4 1:1', smPdf1: 'Petites pièces - patron en une page 1:1', smFile: 'petites-pieces.pdf', smFile1: 'petites-pieces-une-page.pdf',
+    advSum: 'Réglages avancés (facultatif)\u00a0: marge de couture, étalonnage d’impression', advSumCal: 'Réglages avancés (facultatif)\u00a0: étalonnage d’impression',
+    smTitle: 'Petites pièces', smMod: '(modifier)', smBtn: '⬇ PDF Petites pièces', smBtn1: '⬇ PDF Petites pièces', bigBtn: '⬇ PDF Grandes pièces', bigBtn1: '⬇ PDF Grandes pièces', dlPat: 'Télécharger le patron', smNote: 'Pièces à composer autrement (formes, dimensions)\u00a0: voir leurs pages, menus Poches, Épaulettes, Pattes de manches, Cartouchières.', smErr: 'indisponible', smPdf: 'Petites pièces - patron A4 1:1', smPdf1: 'Petites pièces - patron en une page 1:1', smFile: 'petites-pieces.pdf', smFile1: 'petites-pieces-une-page.pdf',
     stp: ['Style', 'Mesures', 'Impression'], stpH: ['Tour de tête', 'Le modèle', 'Impression'], stpAria: 'Étapes', showMes: 'Voir le détail de mes mesures', dlDone: '✓ téléchargé', mobSend: 'Pour imprimer, envoyez-vous ce patron et ouvrez-le sur votre ordinateur.',
-    b1: '1. Prêt-à-porter : votre taille standard', sizeL: 'Votre taille habituelle (française)', statL: 'Votre stature', fill: 'Préremplir mes mesures',
-    b2a: '2. Ajusté : %n mesures à vérifier (recommandé)', b2ok: '2. Ajusté : ✓ mesures vérifiées', b1for: function (n) { return 'Mesures ' + (window.ALIAS && window.ALIAS.de ? window.ALIAS.de(n) : 'de ' + n); },
-    b2: '2. Ajusté : les 4 mesures à vérifier en priorité', b2p: 'Préremplies d’après votre taille : corrigez-les si utile.', b3: '3. Sur-mesure : les autres mesures', b3p: 'Modifiez celle que vous souhaitez',
-    needSize: 'Choisissez d’abord votre taille et votre stature.', autoAsk: 'Taille %s déduite de votre %m. Choisissez maintenant votre stature : les autres mesures seront préremplies.', autoDone: 'Taille %s déduite de votre %m : les autres mesures sont préremplies, corrigez-les si utile.', chk: '', vfd: 'vérifiée', modif: 'modifiée', pick: 'Choisir',
+    b1: '1. Prêt-à-porter\u00a0: votre taille standard', sizeL: 'Votre taille habituelle (française)', statL: 'Votre stature', fill: 'Préremplir mes mesures',
+    b2a: '2. Ajusté\u00a0: %n mesures à vérifier (recommandé)', b2ok: '2. Ajusté\u00a0: ✓ mesures vérifiées', b1for: function (n) { return 'Mesures ' + (window.ALIAS && window.ALIAS.de ? window.ALIAS.de(n) : 'de ' + n); },
+    b2: '2. Ajusté\u00a0: les 4 mesures à vérifier en priorité', b2p: 'Préremplies d’après votre taille\u00a0: corrigez-les si utile.', b3: '3. Sur-mesure\u00a0: les autres mesures', b3p: 'Modifiez celle que vous souhaitez',
+    needSize: 'Choisissez d’abord votre taille et votre stature.', autoAsk: 'Taille %s déduite de votre %m. Choisissez maintenant votre stature\u00a0: les autres mesures seront préremplies.', autoDone: 'Taille %s déduite de votre %m\u00a0: les autres mesures sont préremplies, corrigez-les si utile.', chk: '', vfd: 'vérifiée', modif: 'modifiée', pick: 'Choisir',
     stat: { petite: 'Petite', short: 'Petite', moyenne: 'Moyenne', grande: 'Grande' },
     pinceSupp: { back: 'Pince de taille (dos)', front: 'Pince de taille (devant)', side: 'Pince de côté', bust: 'Pince de poitrine' }, pinceOut: 'supprimée (moins de 1 cm)',
     recapStd: function (sz, st, n, lv) { return 'Patron établi à partir de la taille ' + sz + ', stature ' + st + ', ' + (n ? 'avec ' + n + ' mesure' + (n > 1 ? 's' : '') + ' personnalisée' + (n > 1 ? 's' : '') : 'sans mesure personnalisée') + ' : ' + ['prêt-à-porter', 'ajusté', 'sur-mesure'][lv] + '.'; },
     stdAfter: 'Choisissez votre taille et votre stature pour préremplir vos mesures, puis corrigez celles que vous souhaitez. Le patron se modifie à chaque réglage.',
-    introLv: function (a, b, k) { var w = k === 'robe' ? 'la robe' : k === 'berm' ? 'le bermuda' : 'la veste', f = k === 'robe' ? 'une robe' : k === 'berm' ? 'un bermuda' : 'une veste'; return '<p class="wz-lvh"><b>3 niveaux possibles :</b></p><ul class="wz-lv"><li><b>Prêt-à-porter :</b> choisissez votre taille et votre stature, c\u2019est tout.</li><li><b>Ajusté :</b> ' + a + ' mesures à vérifier en priorité ajustent ' + w + ' à votre silhouette.</li><li><b>Sur-mesure :</b> ' + b + ' autres pour un vrai sur-mesure.</li></ul>'; },
-    introTape: '<b>Un schéma illustre chaque mesure.</b><br>Un mètre ruban et environ 10 minutes ; l’aide d’une autre personne est un plus. Mesures en sous-vêtements ou vêtements très fins, le mètre ruban à plat contre le corps, sans serrer.', introBra: 'Soutien-gorge pour les mesures de poitrine.'
+    introLv: function (a, b, k) { var w = k === 'robe' ? 'la robe' : k === 'berm' ? 'le bermuda' : 'la veste', f = k === 'robe' ? 'une robe' : k === 'berm' ? 'un bermuda' : 'une veste'; return '<p class="wz-lvh"><b>3 niveaux possibles\u00a0:</b></p><ul class="wz-lv"><li><b>Prêt-à-porter\u00a0:</b> choisissez votre taille et votre stature, c\u2019est tout.</li><li><b>Ajusté\u00a0:</b> ' + a + ' mesures à vérifier en priorité ajustent ' + w + ' à votre silhouette.</li><li><b>Sur-mesure\u00a0:</b> ' + b + ' autres pour un vrai sur-mesure.</li></ul>'; },
+    introTape: '<b>Un schéma illustre chaque mesure.</b><br>Un mètre ruban et environ 10 minutes\u00a0; l’aide d’une autre personne est un plus. Mesures en sous-vêtements ou vêtements très fins, le mètre ruban à plat contre le corps, sans serrer.', introBra: 'Soutien-gorge pour les mesures de poitrine.'
   };
   var $ = function (id) { return document.getElementById(id); };
   var C = window.WZ_CFG;
@@ -300,7 +300,7 @@
       showFig0(id);
       var g = guideOf[id];
       if (bigEl) bigEl.classList.remove('wz-nofig');
-      if (bigEl && g && g.img) { bigEl.querySelector('img').src = g.img; bigEl.querySelector('img').alt = g.alt || ''; bigEl.querySelector('figcaption').innerHTML = '<b>' + labelText(id) + '</b> : ' + (g.text || ''); }
+      if (bigEl && g && g.img) { bigEl.querySelector('img').src = g.img; bigEl.querySelector('img').alt = g.alt || ''; bigEl.querySelector('figcaption').innerHTML = '<b>' + labelText(id) + '</b>\u00a0: ' + (g.text || ''); }
     };
     figPlace = showFig;
     s.addEventListener('focusin', function (ev) { var f = ev.target.closest && ev.target.closest('.fld'); if (f && f.dataset.mid) showFig(f.dataset.mid); });
@@ -508,11 +508,11 @@
     var frag = document.createDocumentFragment(); frag.appendChild(h);
     var calc = null, fin = null;
     if (isLen) {
-      calc = mk('wz-advl', L.lenCalc + ' : <b class="wz-lenb"></b>'); frag.appendChild(calc);
+      calc = mk('wz-advl', L.lenCalc + '\u00a0: <b class="wz-lenb"></b>'); frag.appendChild(calc);
       frag.appendChild(mk('wz-advh', '(' + C.len.what + ')'));
       frag.appendChild(mk('wz-advl wz-advq', L.lenAdj));
     } else {
-      calc = mk('wz-advl', L.prop + ' : <b class="wz-lenb"></b>'); frag.appendChild(calc);
+      calc = mk('wz-advl', L.prop + '\u00a0: <b class="wz-lenb"></b>'); frag.appendChild(calc);
       frag.appendChild(mk('wz-advl wz-advq', L.yours));
     }
     f.insertBefore(frag, f.firstChild);
@@ -520,7 +520,7 @@
     if (row) f.appendChild(row);
     if (hint) { hint.classList.add('wz-advh'); hint.textContent = hint.textContent.replace(/^\s*—\s*/, ''); f.appendChild(hint); }
     if (err) f.appendChild(err);
-    if (isLen) { fin = mk('wz-advl wz-advf', L.lenFinal + ' : <b class="wz-lenf"></b>'); f.appendChild(fin); }
+    if (isLen) { fin = mk('wz-advl wz-advf', L.lenFinal + '\u00a0: <b class="wz-lenf"></b>'); f.appendChild(fin); }
     var prop = defaults['v_' + id];
     advUpd.push(function () {
       var b = calc.querySelector('.wz-lenb');

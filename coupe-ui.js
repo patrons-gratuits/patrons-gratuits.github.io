@@ -9,7 +9,7 @@
   var EN = CFG.lang === 'en', $ = function (id) { return document.getElementById(id); };
   var form = document.getElementById('form');
   var TX = EN ? { w: 'Waist ease', b: 'Bust ease', from: 'from', to: 'to', cm: 'cm', lim: 'Value adjusted: possible range' }
-    : { w: 'Aisance de taille', b: 'Aisance de poitrine', from: 'de', to: 'à', cm: 'cm', lim: 'Valeur ajustée : plage possible' };
+    : { w: 'Aisance de taille', b: 'Aisance de poitrine', from: 'de', to: 'à', cm: 'cm', lim: 'Valeur ajustée\u00a0: plage possible' };
   /* limites des réglages internes : l'aisance en cm est la seule réglable à la main */
   CFG.fields.forEach(function (f) { if (f[0] === 'B_AisanceTaille' || f[0] === 'B_AisancePoitrine') { f[3] = 0; f[4] = 40; f[6] = 0.01; } });
   ['B_AisanceTaille', 'B_AisancePoitrine'].forEach(function (n) { var e = $('v_' + n); if (e) { e.min = '0'; e.max = '40'; e.step = 'any'; } });

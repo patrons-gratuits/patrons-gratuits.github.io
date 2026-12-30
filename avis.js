@@ -13,21 +13,22 @@
     imp: 'Trouble printing?',
     hello: 'Hello Eric,', msg: '(Your message: a problem, an idea… For a screenshot or a photo, simply attach it to this message.)', ph: 'If you send a photo, may I show it on the site? Yes / No', pg: 'Page: '
   } : {
-    t: 'Votre avis m’est précieux', q: ' : une difficulté, une idée, une photo de votre réalisation ? ', r: 'Je réponds à tous les messages.', b: 'Écrivez-moi', o: 'ou écrivez à ',
-    imp: 'Une difficulté à l’impression ?',
-    hello: 'Bonjour Eric,', msg: '(Votre message : une difficulté, une idée… Pour une copie d’écran ou une photo, joignez-la simplement à ce message.)', ph: 'Si vous envoyez une photo, puis-je la montrer sur le site ? Oui / Non', pg: 'Page : '
+    t: 'Votre avis m’est précieux', q: '\u00a0: une difficulté, une idée, une photo de votre réalisation\u00a0? ', r: 'Je réponds à tous les messages.', b: 'Écrivez-moi', o: 'ou écrivez à ',
+    imp: 'Une difficulté à l’impression\u00a0?',
+    hello: 'Bonjour Eric,', msg: '(Votre message\u00a0: une difficulté, une idée… Pour une copie d’écran ou une photo, joignez-la simplement à ce message.)', ph: 'Si vous envoyez une photo, puis-je la montrer sur le site\u00a0? Oui / Non', pg: 'Page\u00a0: '
   };
-  var css = '.avis{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:16px 0 18px;padding:14px 18px;border:2px solid var(--ac,#3d6f81);border-radius:12px;background:var(--avis-bg,#f3f9fb)}' +
+  var css = '.avis{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:12px 0 14px;padding:10px 18px;border:2px solid var(--ac,#3d6f81);border-radius:12px;background:var(--avis-bg,#f3f9fb)}' +
     '.avis-t{margin:0;flex:1 1 auto;line-height:1.45}' +
     '.avis-a{flex:0 0 auto;text-align:center}' +
-    'body.th a.avis-b,a.avis-b{display:inline-block;padding:10px 20px;border-radius:8px;background:var(--ac,#3d6f81);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--ac,#3d6f81);white-space:nowrap}' +
+    'body.th a.avis-b,a.avis-b{display:inline-block;padding:7px 18px;border-radius:8px;background:var(--ac,#3d6f81);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--ac,#3d6f81);white-space:nowrap}' +
     'a.avis-b:hover,a.avis-b:focus-visible{filter:brightness(1.12)}' +
     '.avis-s{display:block;margin:6px 0 0;font-size:.8rem;color:var(--mut,#666)}' +
+    'body:not(.home) .avis-a{display:flex;flex-direction:row;gap:12px;align-items:center;text-align:left}body:not(.home) .avis-s{margin:0;line-height:1.1}' +
     '.avis-imp{display:flex;gap:12px;align-items:center;justify-content:space-between}' +
     '.avis-imp p{margin:0;font-size:14px}' +
     'body.th .avis-imp a.avis-b{background:#fff;color:#2f5867;border:2px solid #3d6f81;padding:7px 14px;font-weight:600}' +
     '@media(prefers-color-scheme:dark){.avis{--avis-bg:#18262b}body.th a.avis-b{color:#06222b}body.th .avis-imp a.avis-b{background:#fff;color:#2f5867}}' +
-    '@media(max-width:600px){.avis{flex-direction:column;align-items:stretch}.avis-a{text-align:left}.avis-imp{flex-direction:column;align-items:stretch}}';
+    '@media(max-width:600px){.avis{flex-direction:column;align-items:stretch}.avis-a{text-align:left}.avis-imp{flex-direction:column;align-items:stretch}body:not(.home) .avis{gap:6px;padding-top:5px;margin-bottom:12px}body:not(.home) .avis-t{font-size:14px;line-height:1.4}body:not(.home) .avis-a{gap:10px;min-width:0}body:not(.home) a.avis-b{padding:7px 14px}body:not(.home) .avis-s{font-size:.75rem}}';
   var st = document.createElement('style'); st.id = 'avis-css'; st.textContent = css; document.head.appendChild(st);
 
   function title() { return (h1.textContent || '').replace(/\s+/g, ' ').trim(); }
@@ -51,7 +52,7 @@
     p.innerHTML = '<b></b><span></span><b></b>';
     p.children[0].textContent = T.t; p.children[1].textContent = T.q; p.children[2].textContent = T.r;
     var a = document.createElement('div'); a.className = 'avis-a'; a.appendChild(link());
-    var s = document.createElement('small'); s.className = 'avis-s'; s.appendChild(document.createTextNode(T.o)); var ad = document.createElement('span'); ad.style.whiteSpace = 'nowrap'; ad.textContent = ADDR; s.appendChild(ad); a.appendChild(s);
+    var s = document.createElement('small'); s.className = 'avis-s'; s.appendChild(document.createTextNode(T.o)); s.appendChild(document.createElement('br')); var ad = document.createElement('span'); ad.style.whiteSpace = 'nowrap'; ad.textContent = ADDR; s.appendChild(ad); a.appendChild(s);
     box.appendChild(p); box.appendChild(a); return box;
   }
   function place() {

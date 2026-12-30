@@ -17,15 +17,15 @@
     face: 'Front', dos: 'Back', leg: 'Dynamic schematic drawing: it follows the options you choose.', alt: 'Sketch of the dress',
     nf: 'Front', nbk: 'Back', dec: 'Decrease', inc: 'Increase', rl_: 'Length', re: 'Front neckline', rb: 'Back neckline', rp: 'Pockets', cm: 'cm'
   } : {
-    title: 'Votre style', lead: 'Composez votre robe en 3 étapes : 1. Style, 2. Mesures, 3. Impression.',
+    title: 'Votre style', lead: 'Composez votre robe en 3 étapes\u00a0: 1. Style, 2. Mesures, 3. Impression.',
     len: 'Longueur', mini: 'Mini', moy: 'Midi', lon: 'Maxi',
-    rall: 'Longueur de départ (sans rallonge) : %b, du haut de l’épaule au bas de la robe. Avec votre réglage : %t.', rall0: 'sans rallonge',
-    lenInfo: '%n : %d, du haut de l’épaule au bas de la robe', lenHint: 'Dans les réglages de mesures avancés, vous aurez la possibilité de modifier la hauteur de votre robe.',
+    rall: 'Longueur de départ (sans rallonge)\u00a0: %b, du haut de l’épaule au bas de la robe. Avec votre réglage\u00a0: %t.', rall0: 'sans rallonge',
+    lenInfo: '%n\u00a0: %d, du haut de l’épaule au bas de la robe', lenHint: 'Dans les réglages de mesures avancés, vous aurez la possibilité de modifier la hauteur de votre robe.',
     neck: 'Encolures', ed: 'Encolure devant', eb: 'Encolure dos', orig: 'd’origine', low: 'descendue de %d', rai: 'remontée de %d',
-    bra: 'Si vous portez un soutien-gorge, ne descendez pas l’encolure dos de plus de 6 cm environ : l’attache deviendrait visible.',
+    bra: 'Si vous portez un soutien-gorge, ne descendez pas l’encolure dos de plus de 6 cm environ\u00a0: l’attache deviendrait visible.',
     poc: 'Poches', pc: 'Dans les coutures de côté', pp: 'Passepoilées', nb: 'Nombre', n1: 'Une', n2: 'Deux', cote: 'Côté', cd: 'Droite', cg: 'Gauche',
-    ang: 'Ouverture', a0: 'Horizontale', a1: 'Inclinée', a2: 'Très inclinée', a3: 'Verticale', ppHint: 'Plus délicates à coudre : une vidéo vous guide pas à pas.', ppTxt: 'Les poches passepoilées se coupent et se cousent avec le patron Poches passepoilées. Ce bouton l’ouvre déjà réglé pour votre robe : un passepoil, ouverture de 14 cm inclinée à %a°, %c, profondeur 14 cm. Sur le devant de la robe, le patron marque l’emplacement de l’ouverture : posez-y le cache du cadre, les deux bouts de sa fenêtre sur les deux petits traits.', ppBtn: 'Créer le patron des poches', ppPair: 'une paire', ppOne: 'une poche, côté droit une fois la robe portée',
-    face: 'Face', dos: 'Dos', leg: 'Dessin schématique dynamique : il suit vos choix d’options.', alt: 'Croquis de la robe',
+    ang: 'Ouverture', a0: 'Horizontale', a1: 'Inclinée', a2: 'Très inclinée', a3: 'Verticale', ppHint: 'Plus délicates à coudre\u00a0: une vidéo vous guide pas à pas.', ppTxt: 'Les poches passepoilées se coupent et se cousent avec le patron Poches passepoilées. Ce bouton l’ouvre déjà réglé pour votre robe\u00a0: un passepoil, ouverture de 14 cm inclinée à %a°, %c, profondeur 14 cm. Sur le devant de la robe, le patron marque l’emplacement de l’ouverture\u00a0: posez-y le cache du cadre, les deux bouts de sa fenêtre sur les deux petits traits.', ppBtn: 'Créer le patron des poches', ppPair: 'une paire', ppOne: 'une poche, côté droit une fois la robe portée',
+    face: 'Face', dos: 'Dos', leg: 'Dessin schématique dynamique\u00a0: il suit vos choix d’options.', alt: 'Croquis de la robe',
     nf: 'Devant', nbk: 'Dos', dec: 'Diminuer', inc: 'Augmenter', rl_: 'Longueur', re: 'Encolure devant', rb: 'Encolure dos', rp: 'Poches', cm: 'cm'
   };
   var K = { mini: 1, moyenne: 1.55, longue: 2.3 };
@@ -231,7 +231,7 @@
       return EN ? { title: 'Small parts', intro: 'Each piece opens on its own page, already set for your dress. If the setting suits you, just download the PDF. Otherwise, change the dimensions and shapes, then print the pattern of your choice.', dl: 'Customise', items: [{ href: ppHref(), label: 'Welt pockets', loc: 'Welt pocket', qty: 1 }] }
         : { title: 'Petites pièces', intro: 'Chaque pièce s’ouvre sur sa propre page, déjà réglée pour votre robe. Si ce réglage vous convient, il suffit de télécharger le PDF. Sinon, modifiez les dimensions et les formes, puis imprimez le patron de votre choix.', dl: 'Personnaliser', items: [{ href: ppHref(), label: 'Poches passepoilées', loc: 'Poche passepoilée', qty: 1 }] };
     },
-    pdfLine: function () { return st.poche !== 'passepoil' ? '' : (EN ? 'This PDF contains the dress. Small part: below.' : 'Ce PDF contient la robe. Petite pièce : ci-dessous.'); },
+    pdfLine: function () { return st.poche !== 'passepoil' ? '' : (EN ? 'This PDF contains the dress. Small part: below.' : 'Ce PDF contient la robe. Petite pièce\u00a0: ci-dessous.'); },
     sepLabel: ''
   };
 })();

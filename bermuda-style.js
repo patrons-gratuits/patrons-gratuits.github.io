@@ -40,7 +40,7 @@
     c0: 'Relaxed', c1: 'Fitted', p0: 'No pleats', p1: '2 folded pleats', l0: 'At the knee', l5: '5 cm above', l10: '10 cm above', revers: 'Cuff', ourlet: 'Hem', fcc: 'Bevelled corners', fa: 'Rounded', fd: 'Straight',
     cg: 'cargo', bk: 'back', locC: 'Cargo pocket', locA: 'Back pocket', wf: 'flap', nf: 'no flap', none: 'none'
   } : {
-    cut: 'Coupe', pl: 'Pinces', len: 'Longueur', hem: 'Finition du bas', flaps: 'Forme des rabats', pk: 'Poches', cargo: 'Poches cargo (sur les cuisses)', dim: 'Dimensions par défaut : %s × %s cm', chg: 'Vous souhaitez modifier la dimension des poches : <a href="poches-plaquees.html">composer un patron de poche à vos dimensions</a>', back: 'Poches arrière',
+    cut: 'Coupe', pl: 'Pinces', len: 'Longueur', hem: 'Finition du bas', flaps: 'Forme des rabats', pk: 'Poches', cargo: 'Poches cargo (sur les cuisses)', dim: 'Dimensions par défaut\u00a0: %s × %s cm', chg: 'Vous souhaitez modifier la dimension des poches\u00a0: <a href="poches-plaquees.html">composer un patron de poche à vos dimensions</a>', back: 'Poches arrière',
     pocket: 'Poche', flap: 'Rabat', gusset: 'Soufflet', yes: 'Oui', no: 'Non', ps0: 'Aucun', pls: 'Latéral', pd: 'Double', pc: 'Central', fi: 'Interne', fe: 'Externe', sn: { s: 'sans soufflet', l: 'latéral', d: 'double', c: 'central' },
     c0: 'Confort', c1: 'Ajusté', p0: 'Sans pince', p1: '2 pinces couchées', l0: 'Au genou', l5: '5 cm au-dessus', l10: '10 cm au-dessus', revers: 'Revers', ourlet: 'Ourlet', fcc: 'Angles coupés', fa: 'Arrondi', fd: 'Droit',
     cg: 'cargo', bk: 'arrière', locC: 'Poche cargo', locA: 'Poche arrière', wf: 'rabat', nf: 'sans rabat', none: 'aucun'
@@ -143,7 +143,7 @@
       rows.splice(4, 0, [N.flaps, opt('cq_cf')]);
       return rows;
     },
-    pdfLine: function () { return /^en/i.test(document.documentElement.lang || '') ? 'This PDF contains the shorts. Small parts: below.' : 'Ce PDF contient le bermuda. Petites pièces : ci-dessous.'; },
+    pdfLine: function () { return /^en/i.test(document.documentElement.lang || '') ? 'This PDF contains the shorts. Small parts: below.' : 'Ce PDF contient le bermuda. Petites pièces\u00a0: ci-dessous.'; },
     links: function () { return []; },
     cartPdf: function () { },
     smalls: function () {

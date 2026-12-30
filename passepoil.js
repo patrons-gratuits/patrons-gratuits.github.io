@@ -31,8 +31,8 @@
     C: { sec: { ouv: 'Ouverture', fin: 'Finition de l’ouverture', pas: 'Passepoil', rab: 'Rabat', sac: 'Sac de poche' }, droite: 'Droite', inclinee: 'Inclinée', sdroite: 'droite', sinclinee: 'inclinée',
       fin: { dbl: 'Double passepoil', one: 'Un passepoil', fen: 'Fendue' }, finl: { dbl: 'double passepoil', one: 'un passepoil', fen: 'fendue' }, oui: 'Oui', non: 'Non', soui: 'oui', snon: 'non', lip: 'lèvre' },
     title: 'Poche passepoilée', pdf: 'Poche passepoilée - patron A4 1:1', pdf1: 'Poche passepoilée - patron en une page 1:1', file: 'patron-poche-passepoilee.pdf', file1: 'patron-poche-passepoilee-une-page.pdf',
-    range: 'Entre %a et %b%u.', bad: 'Cette combinaison de valeurs ne donne pas un patron réalisable : modifiez les dimensions.', fix: 'Corrigez les valeurs signalées en rouge.',
-    seamBig: 'Marge de couture trop grande pour cette poche : %m cm au maximum.',
+    range: 'Entre %a et %b%u.', bad: 'Cette combinaison de valeurs ne donne pas un patron réalisable\u00a0: modifiez les dimensions.', fix: 'Corrigez les valeurs signalées en rouge.',
+    seamBig: 'Marge de couture trop grande pour cette poche\u00a0: %m cm au maximum.',
     btnForced: 'Au-delà de 45°, le rabat doit être boutonné.', closed: 'Fermé', open: 'Ouvert',
     side: { gd: 'Les deux (une paire)', d: 'Poche droite', g: 'Poche gauche' }, sideTag: { a: '(a) – poche gauche', b: '(b) – poche droite' },
     noseam: 'sans marge', withseam: 'marge', qty: '×', pcs: 'pièces',
@@ -43,9 +43,9 @@
       'Entoilage du passepoil': ['Entoilage du passepoil', 'Thermocollant', 'Thermocollant, sans marge.'],
       'Garniture': ['Garniture', 'Tissu principal', 'Cousue sur le dessous de poche, pour que la doublure ne se voie pas par l’ouverture.'],
       'Dessus de poche': ['Dessus de poche', 'Doublure', 'Pièce plaquée contre l’envers du vêtement.'],
-      'Dessus de poche retourné': ['Dessus de poche retourné', 'Poche fendue seulement – tissu principal s’il est fin, sinon doublure + garniture', 'Poche fendue seulement. Tissu principal s’il est fin ; sinon doublure, avec une garniture en plus (2 garnitures).'],
+      'Dessus de poche retourné': ['Dessus de poche retourné', 'Poche fendue seulement – tissu principal s’il est fin, sinon doublure + garniture', 'Poche fendue seulement. Tissu principal s’il est fin\u00a0; sinon doublure, avec une garniture en plus (2 garnitures).'],
       'Dessous de poche': ['Dessous de poche', 'Doublure', 'Porte la garniture, que l’on voit par l’ouverture.'],
-      'Rabat': ['Rabat', 'Tissu principal ou contrastant', 'Couper 2 : le rabat et sa doublure. À coudre endroit contre endroit, bord du haut ouvert.'],
+      'Rabat': ['Rabat', 'Tissu principal ou contrastant', 'Couper 2\u00a0: le rabat et sa doublure. À coudre endroit contre endroit, bord du haut ouvert.'],
       'Entoilage du rabat': ['Entoilage du rabat', 'Thermocollant', 'Thermocollant, sans marge.']
     }
   };
@@ -226,7 +226,7 @@
   function exportPieces(single) {
     var r = compute();
     var fu = function (v) { return (window.UNITS && UNITS.mode() === 'in' ? fm(v / K) + ' in' : fm(v) + ' cm'); };
-    var o = r.ov, info = T.types[cur] + (EN ? ': length ' : ' : longueur ') + fu(o.L) + (EN ? ', angle ' : ', angle ') + o.ang + '°' + (o.nb ? (EN ? ', lip ' : ', lèvre ') + fu(o.lev) : '') + (o.rab ? (EN ? ', flap ' : ', rabat ') + fu(o.hr) : '') + (EN ? ', depth ' : ', profondeur ') + fu(o.prof) + ', ' + (r.seam > 0 ? T.withseam + ' ' + fu(r.seam) : T.noseam);
+    var o = r.ov, info = T.types[cur] + (EN ? ': length ' : '\u00a0: longueur ') + fu(o.L) + (EN ? ', angle ' : ', angle ') + o.ang + '°' + (o.nb ? (EN ? ', lip ' : ', lèvre ') + fu(o.lev) : '') + (o.rab ? (EN ? ', flap ' : ', rabat ') + fu(o.hr) : '') + (EN ? ', depth ' : ', profondeur ') + fu(o.prof) + ', ' + (r.seam > 0 ? T.withseam + ' ' + fu(r.seam) : T.noseam);
     var m = parseFloat($('v_meas').value); if (window.UNITS && UNITS.activeMm && UNITS.mode() === 'in') { /* le champ réel reste en mm */ }
     if (Math.abs(m - 50) < 0.2) m = 50; var sc = (!single && m >= 40 && m <= 60) ? 50 / m : 1;
     var d = new Date(), dt = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();

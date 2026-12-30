@@ -22,16 +22,16 @@
     body: [
       'Bonjour,', '',
       'Je vous envoie en pièce jointe la photo de ma réalisation.', '',
-      'Modèle : (ex. saharienne femme, robe Béa, poche à soufflet…)',
-      'Légende souhaitée : mon prénom / le pseudonyme suivant : … / sans nom (gardez votre choix)', '',
-      'En envoyant ce message, j’autorise la publication de cette photo sur patrons-gratuits.fr uniquement, aux conditions suivantes :',
-      '– je suis l’auteur de la photo, ou j’ai l’accord de son auteur ;',
-      '– les personnes visibles sur la photo sont d’accord pour y figurer (pour un enfant, avec l’accord de ses parents) ;',
-      '– la photo peut être recadrée et réduite, et ses données cachées (lieu, appareil) seront supprimées ;',
+      'Modèle\u00a0: (ex. saharienne femme, robe Béa, poche à soufflet…)',
+      'Légende souhaitée\u00a0: mon prénom / le pseudonyme suivant\u00a0: … / sans nom (gardez votre choix)', '',
+      'En envoyant ce message, j’autorise la publication de cette photo sur patrons-gratuits.fr uniquement, aux conditions suivantes\u00a0:',
+      '– je suis l’auteur de la photo, ou j’ai l’accord de son auteur\u00a0;',
+      '– les personnes visibles sur la photo sont d’accord pour y figurer (pour un enfant, avec l’accord de ses parents)\u00a0;',
+      '– la photo peut être recadrée et réduite, et ses données cachées (lieu, appareil) seront supprimées\u00a0;',
       '– je peux demander son retrait à tout moment, par simple e-mail.'
     ],
     hint: 'Pensez à joindre votre photo.',
-    fb: 'Si votre messagerie ne s’est pas ouverte, envoyez le message ci-dessous à cette adresse, avec votre photo en pièce jointe :',
+    fb: 'Si votre messagerie ne s’est pas ouverte, envoyez le message ci-dessous à cette adresse, avec votre photo en pièce jointe\u00a0:',
     to: 'Adresse', obj: 'Objet', copy: 'Copier le texte', done: 'Copié', close: 'Fermer'
   };
   /* « Proposer un patron » (note 31) */
@@ -56,17 +56,17 @@
     body: [
       'Bonjour,', '',
       'Je vous propose un patron pour patrons-gratuits.fr.', '',
-      'Modèle (type de vêtement, nom) :',
-      'Ce que j’envoie (fichier Seamly2D ou Valentina, PDF, croquis, idée…) :',
-      'Quelques mots sur le modèle :', '',
-      'Je confirme :',
-      '– que ce patron est ma création, et non la copie ou l’adaptation d’un patron du commerce ;',
+      'Modèle (type de vêtement, nom)\u00a0:',
+      'Ce que j’envoie (fichier Seamly2D ou Valentina, PDF, croquis, idée…)\u00a0:',
+      'Quelques mots sur le modèle\u00a0:', '',
+      'Je confirme\u00a0:',
+      '– que ce patron est ma création, et non la copie ou l’adaptation d’un patron du commerce\u00a0;',
       '– que j’accepte sa publication gratuite sous la licence du site (CC BY-NC 4.0), s’il est retenu.', '',
-      'Je souhaite être cité(e) : nom / pseudonyme / pas du tout (rayer)', '',
+      'Je souhaite être cité(e)\u00a0: nom / pseudonyme / pas du tout (rayer)', '',
       'N’oubliez pas de joindre vos fichiers.'
     ],
     hint: 'Pensez à joindre vos fichiers.',
-    fb: 'Si votre messagerie ne s’est pas ouverte, envoyez le message ci-dessous à cette adresse, avec vos fichiers en pièce jointe :'
+    fb: 'Si votre messagerie ne s’est pas ouverte, envoyez le message ci-dessous à cette adresse, avec vos fichiers en pièce jointe\u00a0:'
   };
   ['to', 'obj', 'copy', 'done', 'close'].forEach(function (k) { TP[k] = T[k]; });
   var addr = ['contact', 'patrons-gratuits.fr'].join(String.fromCharCode(64));

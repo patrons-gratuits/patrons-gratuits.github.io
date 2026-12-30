@@ -162,3 +162,12 @@ body.home .tiles .tile .proj-tag{margin-top:0;margin-bottom:6px}
  .amateur .avis .avis-a{display:flex;align-items:center;gap:10px;text-align:left;flex:1 1 100%;min-width:0}.amateur .avis .avis-s{margin:0;flex:1 1 auto;min-width:0}}
 
 body.th .amateur h2{margin-top:0}
+
+/* note 91 : petites pièces de l'accueil – vignettes en toile (SVG en ligne), 5 colonnes (3 sur téléphone) */
+body.home .tiles.tiles-pp{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+body.home .tiles.tiles-pp>.tile{grid-column:auto;padding:10px;font-size:.85em}
+body.home .tiles.tiles-pp h3{font-size:1rem}
+@media(max-width:600px){body.home .tiles.tiles-pp{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}body.home .tiles.tiles-pp>.tile{padding:6px;font-size:.8em}body.home .tiles.tiles-pp h3{font-size:.85rem}}
+
+/* note 92 : l'adresse se coupe en deux lignes dans le cadre « Votre avis » des autres pages ; l'accueil garde sa ligne unique */
+.amateur .avis-s br{display:none}

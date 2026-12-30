@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
-<defs><pattern id="tw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-opacity=".07" stroke-width="2"/></pattern></defs>
-<rect width="300" height="300" fill="#498195"/><rect width="300" height="300" fill="url(#tw)"/>
-<path d="M30,20 Q48,150 30,280" fill="none" stroke="#23414c" stroke-opacity=".45" stroke-width="2"/>
-<line x1="39" y1="150" x2="250" y2="150" stroke="#23414c" stroke-opacity=".45" stroke-width="2"/>
-<path d="M262,40 Q236,150 262,262" fill="none" stroke="#23414c" stroke-opacity=".35" stroke-width="2"/>
-<path d="M40.0,112.0 L196.0,112.0 L240.0,150.0 L196.0,188.0 L40.0,188.0 Z" transform="translate(3,4)" fill="#23414c" opacity=".45"/>
-<path d="M40.0,112.0 L196.0,112.0 L240.0,150.0 L196.0,188.0 L40.0,188.0 Z" fill="#5b93a6" stroke="#23414c" stroke-opacity=".55"/>
-<path d="M47.0,119.0 L193.4,119.0 L229.3,150.0 L193.4,181.0 L47.0,181.0 Z" fill="none" stroke="#efe3cf" stroke-width="1.4" stroke-dasharray="5 3.5" stroke-linejoin="round"/>
-<circle cx="189.5" cy="152" r="13" fill="#23414c" opacity=".45"/>
-<circle cx="188" cy="150" r="13" fill="#d9c7a4" stroke="#6b5a3e" stroke-width="1"/>
-<circle cx="184.23" cy="146.23" r="2.34" fill="#6b5a3e"/><circle cx="191.77" cy="146.23" r="2.34" fill="#6b5a3e"/>
-<circle cx="184.23" cy="153.77" r="2.34" fill="#6b5a3e"/><circle cx="191.77" cy="153.77" r="2.34" fill="#6b5a3e"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img"><defs><pattern id="pc-epau-a" patternUnits="userSpaceOnUse" width="256" height="256"><rect width="256" height="256" fill="#ae9e8a"/><image href="/images/toile-irreg.webp" width="256" height="256" opacity=".6" preserveAspectRatio="none"/><image href="/images/toile-fils.webp" width="256" height="256" opacity=".6" preserveAspectRatio="none"/></pattern><pattern id="pc-epau-b" patternUnits="userSpaceOnUse" width="256" height="256"><rect width="256" height="256" fill="#a0917f"/><image href="/images/toile-irreg.webp" width="256" height="256" opacity=".6" preserveAspectRatio="none"/><image href="/images/toile-fils.webp" width="256" height="256" opacity=".6" preserveAspectRatio="none"/></pattern></defs><g transform="translate(150,150) scale(1.25) translate(-150,-150)"><path d="M55,120 H215 L250,150 L215,180 H55 Z" transform="translate(4,5)" fill="#000" opacity=".16"/><path d="M55,120 H215 L250,150 L215,180 H55 Z" fill="url(#pc-epau-a)" stroke="#3b2f22" stroke-width="1.6" stroke-linejoin="round"/><path d="M62,127 H212 L240,150 L212,173 H62 Z" fill="none" stroke="#60574c" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="211.5" cy="152" r="12" fill="#000" opacity=".18"/><circle cx="210" cy="150" r="12" fill="#e9dcc3" stroke="#3b2f22" stroke-width="1.2"/><circle cx="206.5" cy="146.5" r="1.8" fill="#6b5a3e"/><circle cx="206.5" cy="153.5" r="1.8" fill="#6b5a3e"/><circle cx="213.5" cy="146.5" r="1.8" fill="#6b5a3e"/><circle cx="213.5" cy="153.5" r="1.8" fill="#6b5a3e"/></g></svg>

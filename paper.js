@@ -47,7 +47,7 @@
     ? { lab: 'Format', a4: 'A4', letter: 'Letter (US, Canada)', none: '— choose A4 or Letter —', hint: '(leave %v if exact)', title: 'Print option', one: '1 full-size page (projector or large format)', tile: 'Pages to assemble', need: 'Choose the paper size first (A4 or Letter).',
         how: '<a href="videoprojection.html"><u>How to project?</u></a> This PDF can also be printed as is in <b>large format</b> (plotter, on roll paper) by a <a href="imprimer.html#large-format"><u>print service</u></a>.' }
     : { lab: 'Format', a4: 'A4', letter: 'Letter (États-Unis, Canada)', none: '— choisissez A4 ou Letter —', hint: '(laisser %v si exact)', title: 'Choix d’impression', one: '1 page à taille réelle (vidéoprojection ou grand format)', tile: 'Pages à assembler', need: 'Choisissez d’abord le format (A4 ou Letter).',
-        how: '<a href="videoprojection.html"><u>Comment projeter ?</u></a> Ce PDF peut aussi être imprimé tel quel en <b>grand format</b> (traceur, sur rouleau) par un <a href="imprimer.html#grand-format"><u>service d’impression</u></a>.' };
+        how: '<a href="videoprojection.html"><u>Comment projeter\u00a0?</u></a> Ce PDF peut aussi être imprimé tel quel en <b>grand format</b> (traceur, sur rouleau) par un <a href="imprimer.html#grand-format"><u>service d’impression</u></a>.' };
   window.PRINT_T = T;
   var nodes = []; // {n: nœud texte, t: texte d'origine}
   function pn() { return cur === 'letter' ? 'Letter' : 'A4'; }
@@ -107,7 +107,7 @@
     bx.innerHTML = '<h3>' + T.title + '</h3>' +
       '<div class="pc-opt"><label><input type="radio" name="pc-mode' + id + '" value="one"> <span>' + T.one + '</span></label><p class="pc-one vp-how" hidden>' + T.how + '</p></div>' +
       '<div class="pc-opt"><label><input type="radio" name="pc-mode' + id + '" value="tile"> <span>' + T.tile + '</span></label>' +
-      '<p class="paper-line pc-fmt"><label for="' + id + '">' + T.lab + (EN ? ':' : ' :') + ' </label><select class="paper-sel" id="' + id + '"><option value="">' + T.none + '</option><option value="a4">' + T.a4 + '</option><option value="letter">' + T.letter + '</option></select></p></div>';
+      '<p class="paper-line pc-fmt"><label for="' + id + '">' + T.lab + (EN ? ':' : '\u00a0:') + ' </label><select class="paper-sel" id="' + id + '"><option value="">' + T.none + '</option><option value="a4">' + T.a4 + '</option><option value="letter">' + T.letter + '</option></select></p></div>';
     [].forEach.call(bx.querySelectorAll('input[type=radio]'), function (r) { r.name = 'pc-mode'; r.addEventListener('change', function () { if (r.checked) setMode(r.value); }); });
     bx.querySelector('select').addEventListener('change', function () { change(this.value); });
     collect(bx);
@@ -117,7 +117,7 @@
 
   /* note 84 : message d'information après téléchargement (style neutre, jamais rouge) ; effacé dès qu'un réglage change */
   var M = EN ? { one: 'Pattern downloaded: 1 full-size page, followed by the summary.', tile: 'Pattern downloaded: %N %P pages to assemble.', tile1: 'Pattern downloaded: 1 %P page.' }
-             : { one: 'Patron téléchargé : 1 page à taille réelle, suivie du récapitulatif.', tile: 'Patron téléchargé : %N pages %P à assembler.', tile1: 'Patron téléchargé : 1 page %P.' };
+             : { one: 'Patron téléchargé\u00a0: 1 page à taille réelle, suivie du récapitulatif.', tile: 'Patron téléchargé\u00a0: %N pages %P à assembler.', tile1: 'Patron téléchargé\u00a0: 1 page %P.' };
   var okText = null;
   function msgEl() { return document.getElementById('msg') || document.querySelector('.cmsg'); }
   function done(res, single) {
