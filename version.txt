@@ -149,3 +149,7 @@ build 2026-12-29c note 88 : bérets (aperçu allégé : plus de phrase d'aide, d
 build 2026-12-29d note 88 (suite) : béret à pétales, aperçu à l'écran : bandeaux horizontaux à droite du pétale, pétale test dessous (retour à son orientation d'origine) ; PDF inchangé ; légende du pétale sur le côté, pétale test sous le pétale ; légende du pétale test sur le côté
 build 2026-12-29e note 89 : pages de style des bérets (schéma du béret à pétales avec 3D + coupe à la même échelle, nouvelles images, section Options et réglages réécrite, référencement, curseurs du béret basque au format des configurateurs)
 build 2026-12-29f : page de style du béret à pétales, schéma déplacé sous le paragraphe d'introduction de « Options et réglages » ; mobile des bérets, coupe moins près du bas
+build 2026-12-30a : béret à pétales (bandeau 2,5 cm par défaut), béret basque (décalage 0 cm, bandeau 2,5 cm, hauteur 3 cm = minimum par défaut) ; pages de chapeaux : aide du tour de tête supprimée, aide de l'aisance remplacée par « maximum 4 cm »
+build 2026-12-30b : l'aide « maximum 4 cm » de l'aisance suit l'unité (cm / pouces) : units.js (convAid) + etapes.js
+build 2026-12-30c note 90 : accueil FR/EN, bloc « Par un amateur, pour des amateurs » (photo d'Eric, texte, cadre d'avis) ; cadre d'essai de la saharienne et ligne « Gratuits, sans publicité ni inscription » supprimés ; avis.js sur l'accueil
+build 2026-12-30d : accueil, scripts et feuille de style du mini-croquis (ancien cadre saharienne) retirés

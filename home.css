@@ -146,3 +146,19 @@ body.home .tiles .tile .proj-tag{margin-top:0;margin-bottom:6px}
 /* note 68 : réserve la hauteur du mini-configurateur de l'accueil (rempli par script) pour supprimer le décalage de mise en page */
 .hero3 .hero2-mc .mc{min-height:368px}
 @media(max-width:600px){.hero3 .hero2-mc .mc{min-height:calc((100vw - 48px)*1.04)}}
+
+/* note 90 : accueil, bloc « Par un amateur, pour des amateurs » */
+.amateur{margin:0}
+.amateur .eric{float:right;width:150px;height:auto;border-radius:10px;margin:0 0 10px 22px}
+.amateur+#familles{margin-top:22px}
+.amateur p{margin:.5em 0}
+.amateur .eric-sig{margin:.2em 0 0;font-family:var(--hf,'Source Serif 4','Source Serif Pro',Georgia,serif);font-weight:700;color:#222}
+.amateur .avis{clear:both;margin:12px 0 0;padding:8px 14px;font-size:.95rem}
+.amateur .avis a.avis-b{padding:6px 14px;font-size:.95rem}
+.amateur .avis .avis-s{font-size:.75rem;margin-top:3px}
+@media(prefers-color-scheme:dark){.amateur .eric-sig{color:var(--fg,#e8eef0)}}
+@media(max-width:600px){.amateur{margin-top:-10px}.amateur .eric{width:110px;margin-left:14px}
+ .amateur .avis{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap}.amateur .avis .avis-t{flex:1 1 100%}
+ .amateur .avis .avis-a{display:flex;align-items:center;gap:10px;text-align:left;flex:1 1 100%;min-width:0}.amateur .avis .avis-s{margin:0;flex:1 1 auto;min-width:0}}
+
+body.th .amateur h2{margin-top:0}

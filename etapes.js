@@ -1008,6 +1008,7 @@
     if (hatF && typeof kA === 'string') { var sp0 = d.querySelector('.wz-rg'); if (sp0) sp0.textContent = kA; }
     if (/PenteEpaule$/.test(f.id)) { var t = document.createElement('div'); t.className = 'wz-aid wz-aid2'; t.textContent = EN ? 'If you are not sure, keep the suggested value.' : 'Si vous ne savez pas, gardez la valeur proposée.'; d.parentNode.insertBefore(t, d.nextSibling); }
   });
+  if (window.UNITS && window.UNITS.aid) window.UNITS.aid();
   go(0, { quiet: true });
   document.documentElement.classList.add('wz-ready');   /* l'assistant est construit : la page peut s'afficher (voir etapes.css) */
 })();

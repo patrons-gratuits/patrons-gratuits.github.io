@@ -51,11 +51,13 @@
     p.innerHTML = '<b></b><span></span><b></b>';
     p.children[0].textContent = T.t; p.children[1].textContent = T.q; p.children[2].textContent = T.r;
     var a = document.createElement('div'); a.className = 'avis-a'; a.appendChild(link());
-    var s = document.createElement('small'); s.className = 'avis-s'; s.textContent = T.o + ADDR; a.appendChild(s);
+    var s = document.createElement('small'); s.className = 'avis-s'; s.appendChild(document.createTextNode(T.o)); var ad = document.createElement('span'); ad.style.whiteSpace = 'nowrap'; ad.textContent = ADDR; s.appendChild(ad); a.appendChild(s);
     box.appendChild(p); box.appendChild(a); return box;
   }
   function place() {
     if (document.getElementById('avis-box')) return;
+    var ph = document.getElementById('avis-home');   /* note 90 : accueil, emplacement prévu sous le texte d'Eric */
+    if (ph) { ph.parentNode.replaceChild(bigBox(), ph); return; }
     var box = bigBox(), n = h1.nextElementSibling, last = h1, toc = null;
     for (var e = h1.nextElementSibling; e; e = e.nextElementSibling) {   /* sommaire avant la première section ? */
       if (/^H[23]$/.test(e.tagName)) break;

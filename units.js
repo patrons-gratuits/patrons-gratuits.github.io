@@ -101,6 +101,8 @@
     try { new MutationObserver(function () { sh.classList.toggle('bad', real.classList.contains('bad')); }).observe(real, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
     var lab = document.querySelector('label[for="' + real.id + '"]'); if (lab) lab.addEventListener('click', function (ev) { if (mode === 'in') { ev.preventDefault(); sh.focus(); } });
   }
+  /* note 90 : l'aide « maximum 4 cm » de l'assistant (span .wz-rg) suit l'unité choisie */
+  function convAid() { document.querySelectorAll('.wz-aid .wz-rg').forEach(function (s) { if (s.dataset.o === undefined) { if (!/\bcm\b/.test(s.textContent)) return; s.dataset.o = s.textContent; } s.textContent = mode === 'in' ? convertHint(s.dataset.o) : s.dataset.o; }); }
   function applyMode(noRedraw) {
     fields.forEach(function (f) {
       var inch = mode === 'in';
@@ -109,7 +111,7 @@
       if (f.hint) f.hint.innerHTML = inch ? convertHint(f.hintOrig) : f.hintOrig;
       if (inch) { f.shadow.value = f.mm ? fmtMmIn(proto.get.call(f.real)) : fmtCm(proto.get.call(f.real)); }
     });
-    measTexts();
+    measTexts(); convAid();
     var sel = document.querySelectorAll('select.units-sel'); sel.forEach(function (s) { s.value = mode; });
     document.querySelectorAll('.err, .frac').forEach(fixErr);
     document.querySelectorAll('#wz-stat option').forEach(function (o) {
@@ -230,6 +232,7 @@
     activeMm: function (inp) { return mode === 'in' && !!inp && inp.id === 'v_meas' && !!inp.__uin; },
     fmtMm: function (mm) { return fmtMmIn(mm) + ' in'; },
     fmtCm: function (cm) { return fmtCm(cm) + ' in'; },
+    aid: convAid,
     fmt: fmtCm, parse: parseIn, set: setMode
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
