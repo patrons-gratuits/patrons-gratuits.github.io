@@ -1,0 +1,3 @@
+(function(){var K='robe_bea_style_v1',p='cote';try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.poche==='passepoil')p='passepoil';}catch(e){}
+function upd(){[].forEach.call(document.querySelectorAll('[data-p]'),function(e){e.hidden=e.getAttribute('data-p')!==p;});[].forEach.call(document.querySelectorAll('.rb-sel button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.set===p));});}
+document.querySelector('.rb-sel').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;p=b.dataset.set;try{var s=JSON.parse(localStorage.getItem(K)||'null')||{};s.poche=p;localStorage.setItem(K,JSON.stringify(s));}catch(x){}upd();});upd();})();

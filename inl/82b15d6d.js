@@ -1,0 +1,1 @@
+(function(){var d=document.querySelectorAll('.tabs-m details.tm');[].forEach.call(d,function(a){a.addEventListener('toggle',function(){if(a.open)[].forEach.call(d,function(b){if(b!==a)b.open=false;});});});})();

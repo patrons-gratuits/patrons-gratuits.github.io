@@ -155,3 +155,6 @@ build 2026-12-30c note 90 : accueil FR/EN, bloc « Par un amateur, pour des amat
 build 2026-12-30d : accueil, scripts et feuille de style du mini-croquis (ancien cadre saharienne) retirés
 build 2026-12-30e note 91 : vignettes petites pièces en toile (SVG en ligne, accueil + poches plaquées, grille 5/3 colonnes), 5 images de partage, aperçus #vue en toile (épaulettes, pattes, passepoilées, poches à soufflets)
 build 2026-12-30f note 92 : gain de place sur téléphone (mobile.css, cadre Votre avis réduit, photos 3 par ligne + agrandissement au toucher, options 34 px), espaces insécables FR avant : ? ! ;
+build 2026-12-30g note 93 : schémas des guides (options poches plaquées, options passepoilées, épaulettes, pattes, couture passepoilée) au style toile (146 fichiers, FR+EN)
+build 2026-12-30h note 94 : vitesse (LCP) — scripts en defer (scripts en ligne déplacés dans inl/), photos en srcset 360/640/original, lazy hors premier écran, preload + srcset 640 de l'image du haut de page, photos-zoom data-full
+build 2026-12-30i note 95 : images de haut de page poche simple et soufflets latéraux (style toile, FR+EN) + versions 640

@@ -12,7 +12,7 @@
     if (!im || !window.matchMedia('(max-width:600px)').matches || document.getElementById('__lb')) return;
     var d = document.createElement('div'); d.id = '__lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', en ? 'Close' : 'Fermer'); b.textContent = '×';
-    var i = document.createElement('img'); i.src = im.currentSrc || im.src; i.alt = '';
+    var i = document.createElement('img'); i.src = im.getAttribute('data-full') || im.currentSrc || im.src; i.alt = '';
     var p = document.createElement('p'); p.textContent = im.alt || '';
     d.appendChild(b); d.appendChild(i); d.appendChild(p);
     d.addEventListener('click', close); document.body.appendChild(d); document.addEventListener('keydown', key);

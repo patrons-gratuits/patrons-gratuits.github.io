@@ -1,0 +1,1 @@
+(function(){var o={};[['h','bm-h'],['f','bm-f']].forEach(function(a){var e=document.getElementById(a[1]);if(e&&window.CroquisBermuda)CroquisBermuda.draw(e,Object.assign({},{vue:'face',genre:'h',coupe:'confort',bas:'revers',cargo:{type:'l',rabat:true,forme:'r',pli:'i'},arriere:{type:'s',rabat:true,forme:'p',pli:'i'}},{genre:a[0]}))})})();

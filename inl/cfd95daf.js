@@ -1,0 +1,1 @@
+(function(){var e=document.getElementById('bm-home');if(e&&window.CroquisBermuda)CroquisBermuda.draw(e,{vue:'face',genre:'f',coupe:'confort',bas:'revers',cargo:{type:'l',rabat:true,forme:'r',pli:'i'},arriere:{type:'s',rabat:true,forme:'p',pli:'i'}})})();

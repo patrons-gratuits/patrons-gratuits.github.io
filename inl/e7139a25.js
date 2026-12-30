@@ -1,0 +1,30 @@
+(function(){const C={"a": {"title": "Cartouchière", "rdim": "Dimensions", "names": {"Principale": "Principale", "Poche": "Poche", "Ruban": "Ruban", "Thermocollant pièce principale": "Thermocollant"}, "ann": {"Principale": "Tissu principal ou fantaisie - 8 boutonnières (traits rouges) pour le passage du ruban", "Poche": "Tissu principal ou fantaisie", "Ruban": "Tissu principal ou fantaisie - à passer dans les boutonnières de la Principale", "Thermocollant pièce principale": "Thermocollant (à repasser sur l’envers de la Principale)"}, "info": "Dimensions fixes\u00a0: 12 x 12 cm, rempli 1,5 cm, sans marge (rempli)", "pdf": "Cartouchière avec poche - patron A4 1:1", "file": "cartouchiere-avec-poche.pdf", "pdf1": "Cartouchière avec poche - patron en une page 1:1", "file1": "cartouchiere-avec-poche-une-page.pdf"}, "b": {"title": "Cartouchière simplifiée", "rdim": "Dimensions", "names": {"Cartouchière simplifiée": "Principale", "Ruban": "Ruban", "Thermo cartou simplifiée": "Thermocollant"}, "ann": {"Cartouchière simplifiée": "Tissu principal ou fantaisie - 8 boutonnières (traits rouges) pour le passage du ruban", "Ruban": "Tissu principal ou fantaisie - à passer dans les boutonnières de la Principale", "Thermo cartou simplifiée": "Thermocollant (à repasser sur l’envers de la Principale)"}, "info": "Dimensions fixes\u00a0: 12 x 5 cm, rempli 1,5 cm, sans marge (rempli)", "pdf": "Cartouchière simplifiée - patron A4 1:1", "file": "cartouchiere-simplifiee.pdf", "pdf1": "Cartouchière simplifiée - patron en une page 1:1", "file1": "cartouchiere-simplifiee-une-page.pdf"}, "inch": false, "dec": ","};
+const D=window.CART_DATA,E=PatternEngine,res=E.computeBlock(D,0),all=E.computePieces(res,{});
+const f=v=>String(Math.round(v*10)/10).replace('.',C.dec),fi=v=>String(Math.round(v/2.54*100)/100);
+const G={a:['Principale','Poche','Ruban','Thermocollant pièce principale'],b:['Cartouchière simplifiée','Ruban','Thermo cartou simplifiée']};
+const GO={};
+Object.keys(G).forEach(function(g){
+ const cf=C[g],root=document.getElementById('g'+g),pcs=G[g].map(n=>all.find(p=>p.name===n)).filter(Boolean);
+ const svg=root.querySelector('.cprev');let x=0,ry=0,rh=0,W=0,out='';const MAXW=40;
+ pcs.forEach(p=>{let pts=p.poly.slice();p.internal.forEach(l=>pts=pts.concat(l));const b=E.bbox(pts);
+  if(x>0&&x+b.w>MAXW){x=0;ry+=rh+2.6;rh=0}
+  const dx=x-b.x0,dy=ry-b.y0;
+  const P=a=>a.map(q=>(q.x+dx).toFixed(3)+','+(q.y+dy).toFixed(3)).join(' ');
+  out+=`<polygon points="${P(p.poly)}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+  p.internal.forEach((l,i)=>{const k=p.internalKind[i];out+=(k&&k.color==='darkRed')?`<polyline points="${P(l)}" fill="none" stroke="var(--cut)" stroke-width="3" vector-effect="non-scaling-stroke"/>`:`<polyline points="${P(l)}" fill="none" stroke="var(--fold)" stroke-width="2" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>`});
+  out+=`<text x="${x.toFixed(2)}" y="${(ry-0.25).toFixed(2)}" font-size=".8" fill="currentColor">${cf.names[p.name]||p.name}</text>`;
+  x+=b.w+2;W=Math.max(W,x-2);rh=Math.max(rh,b.h);
+  const bb=E.bbox(p.poly),row=root.querySelector('tr[data-p="'+p.name+'"] .dm');
+  if(row)row.textContent=f(bb.w)+' × '+f(bb.h)+' cm'+(C.inch?' ('+fi(bb.w)+' × '+fi(bb.h)+' in)':'')});
+ const y=ry+rh+1;
+ svg.setAttribute('viewBox',`-0.5 -1.2 ${W+1} ${y+1.2}`);svg.innerHTML=out;
+ const go=function(single){const d=new Date(),dt=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+  const named=pcs.map(p=>Object.assign({},p,{name:cf.title+' - '+(cf.names[p.name]||p.name),note:cf.info,ann:cf.ann[p.name]||'',rlabel:cf.names[p.name]||p.name,fold:false}));
+  let m=parseFloat(document.querySelector('.ccal').value);if(Math.abs(m-50)<0.2)m=50;const sc=(!single&&m>=40&&m<=60)?50/m:1;
+  const o=PatternPDF.build(named,{title:single?cf.pdf1:cf.pdf,lines:[cf.info],scale:sc,date:dt,single:!!single,recap:{title:cf.title,params:[['',cf.info]],mode:'auto'}});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.bytes],{type:'application/pdf'}));a.download=single?cf.file1:cf.file;a.click()};
+ GO[g]=go});
+let cur='a';const show=()=>{['a','b'].forEach(k=>{const e=document.getElementById('g'+k);if(e)e.hidden=k!==cur})};
+document.querySelectorAll('input[name=cv]').forEach(r=>r.addEventListener('change',()=>{cur=r.value;show()}));show();
+document.querySelector('.cdl').onclick=()=>GO[cur](false);document.querySelector('.cdl1').onclick=()=>GO[cur](true);
+})();

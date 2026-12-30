@@ -1,0 +1,1 @@
+(function(){var u=['contact','patrons-gratuits.fr'].join(String.fromCharCode(64));document.querySelectorAll('a[data-sujet]').forEach(function(a){a.href='mailto:'+u+'?subject='+encodeURIComponent(a.getAttribute('data-sujet'));});})();

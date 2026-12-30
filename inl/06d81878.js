@@ -1,0 +1,5 @@
+(function(){var g='h';try{var R=/[?&]coupe=robe/.test(location.search),D=/[?&]coupe=doublee/.test(location.search);if(/[?&]coupe=(femme|robe)/.test(location.search))g='f';if(/^#size-chart-women$/.test(location.hash))g='f';}catch(e){}
+function upd(){[].forEach.call(document.querySelectorAll('[data-g]'),function(e){if(e.tagName!=='BUTTON')e.hidden=e.dataset.g!==g;else e.setAttribute('aria-pressed',String(e.dataset.g===g));});
+var t=g==='f'?'saharienne-femme.html':'saharienne.html';var a=document.getElementById('gcta');if(a)a.setAttribute('href',t);var b=document.querySelector('.tabs a[href^="saharienne"]');if(b&&!/mesures/.test(b.getAttribute('href')))b.setAttribute('href',t);
+try{history.replaceState(null,'',(g==='f'?(R?'?coupe=robe':'?coupe=femme'):(D?'?coupe=doublee':location.pathname))+location.hash)}catch(e){}}
+document.querySelector('.gsel').addEventListener('click',function(e){var b=e.target.closest('button');if(b){g=b.dataset.g;upd();}});upd();try{var h=document.getElementById(location.hash.slice(1));if(h)window.addEventListener('load',function(){h.scrollIntoView()})}catch(e){}})();

@@ -1,0 +1,1 @@
+try{CroquisRobe.draw(document.getElementById("fam-croq"),{vue:"face",longueur:"mini",poche:"passepoil",nbPoches:1});document.getElementById("fam-croq").removeAttribute("aria-label");document.getElementById("fam-croq").setAttribute("aria-hidden","true");}catch(e){}
