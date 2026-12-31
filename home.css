@@ -171,3 +171,9 @@ body.home .tiles.tiles-pp h3{font-size:1rem}
 
 /* note 92 : l'adresse se coupe en deux lignes dans le cadre « Votre avis » des autres pages ; l'accueil garde sa ligne unique */
 .amateur .avis-s br{display:none}
+
+/* note 96 : annonce des rubans PapHat (accueil) */
+.annonce-rubans{display:flex;align-items:center;gap:12px;text-decoration:none;color:#3b2f22;background:#e9dcc3;border-radius:12px;padding:8px 12px;margin:12px 0}
+.annonce-rubans img{width:100px;height:75px;object-fit:cover;border-radius:6px;flex:none;background:#fff}
+.annonce-rubans>span{line-height:1.3}.annonce-rubans .t{font-family:Caladea,serif;font-size:1.12em;font-weight:700}
+.annonce-rubans .go{font-weight:700;white-space:nowrap}

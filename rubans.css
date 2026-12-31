@@ -1,0 +1,20 @@
+/* note 96 : pages « rubans de chapeau PapHat » (FR + EN) */
+.rb h1{margin:.2em 0 .2em}
+.rb-main h1{margin:.2em 0 .1em}.rb .sous{font-size:1.08em;margin:.15em 0}.rb .lim{font-size:.95em;opacity:.85;margin:.1em 0 .6em}
+.rb .bandeau{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:.4em 0 .8em}
+.rb .bandeau img{flex:0 0 calc((100% - 16px)/3);width:calc((100% - 16px)/3);height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;scroll-snap-align:start}
+.rb .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:.5em 0 .8em}
+.rb .cats a{display:block;text-decoration:none;color:#3b2f22;background:#e9dcc3;border-radius:6px;overflow:hidden;text-align:center;font-weight:600}
+.rb .cats img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}.rb .cats span{display:block;padding:.3em .2em}
+.rb .chiche{font-family:Caladea,serif;font-size:1.6em;font-weight:700;text-align:center;margin:.4em 0}
+.rb .tampon{font-style:italic}
+.rb .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:.6em 0}
+.rb figure{margin:0;background:#fff;border-radius:6px;overflow:hidden}
+.rb figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;display:block;background:#fff;cursor:zoom-in}
+.rb figcaption{font-size:.85em;text-align:center;padding:.15em .2em .3em;color:#3b2f22}
+.rb .rappel{background:#e9dcc3;color:#3b2f22;border-radius:6px;padding:.5em .7em;margin:.6em 0}
+.rb .rappel a{color:#3b2f22;font-weight:600}
+.rb .autres{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0}
+.rb .autres a{background:#e9dcc3;color:#3b2f22;text-decoration:none;border-radius:14px;padding:.15em .7em;font-weight:600;font-size:.92em}
+.rb .ret{font-size:.92em}
+@media(max-width:700px){.rb .bandeau img{flex:0 0 82%;width:82%}.rb .cats,.rb .grille{grid-template-columns:repeat(2,1fr);gap:8px}}

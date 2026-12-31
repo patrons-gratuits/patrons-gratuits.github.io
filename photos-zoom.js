@@ -8,8 +8,8 @@
   function close() { var d = document.getElementById('__lb'); if (d) d.remove(); document.removeEventListener('keydown', key); }
   function key(e) { if (e.key === 'Escape') close(); }
   document.addEventListener('click', function (e) {
-    var im = e.target.closest && e.target.closest('.toolph img');
-    if (!im || !window.matchMedia('(max-width:600px)').matches || document.getElementById('__lb')) return;
+    var im = e.target.closest && e.target.closest('.toolph img, .rb .grille img');   /* note 96 : galeries de rubans, tous écrans */
+    if (!im || (!im.closest('.rb') && !window.matchMedia('(max-width:600px)').matches) || document.getElementById('__lb')) return;
     var d = document.createElement('div'); d.id = '__lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', en ? 'Close' : 'Fermer'); b.textContent = '×';
     var i = document.createElement('img'); i.src = im.getAttribute('data-full') || im.currentSrc || im.src; i.alt = '';

@@ -17,7 +17,8 @@
     imp: 'Une difficulté à l’impression\u00a0?',
     hello: 'Bonjour Eric,', msg: '(Votre message\u00a0: une difficulté, une idée… Pour une copie d’écran ou une photo, joignez-la simplement à ce message.)', ph: 'Si vous envoyez une photo, puis-je la montrer sur le site\u00a0? Oui / Non', pg: 'Page\u00a0: '
   };
-  var css = '.avis{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:12px 0 14px;padding:10px 18px;border:2px solid var(--ac,#3d6f81);border-radius:12px;background:var(--avis-bg,#f3f9fb)}' +
+  var css = '.rappel-rubans{display:block;text-decoration:none;color:#3b2f22;background:#e9dcc3;border-radius:12px;padding:6px 12px;margin:12px 0 0;line-height:1.3}body.th a.rappel-rubans{color:#3b2f22;text-decoration:none}.rappel-rubans b:first-child{font-family:Caladea,serif}.rappel-rubans .go{font-weight:700;white-space:nowrap}.rappel-rubans+.avis{margin-top:8px}' +
+    '.avis{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:12px 0 14px;padding:10px 18px;border:2px solid var(--ac,#3d6f81);border-radius:12px;background:var(--avis-bg,#f3f9fb)}' +
     '.avis-t{margin:0;flex:1 1 auto;line-height:1.45}' +
     '.avis-a{flex:0 0 auto;text-align:center}' +
     'body.th a.avis-b,a.avis-b{display:inline-block;padding:7px 18px;border-radius:8px;background:var(--ac,#3d6f81);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--ac,#3d6f81);white-space:nowrap}' +
@@ -55,8 +56,21 @@
     var s = document.createElement('small'); s.className = 'avis-s'; s.appendChild(document.createTextNode(T.o)); s.appendChild(document.createElement('br')); var ad = document.createElement('span'); ad.style.whiteSpace = 'nowrap'; ad.textContent = ADDR; s.appendChild(ad); a.appendChild(s);
     box.appendChild(p); box.appendChild(a); return box;
   }
+  /* note 96 : bandeau « Fun ! ruban gratuit », juste au-dessus de l'encadré (pages de patrons uniquement, pas l'accueil) */
+  function rubansBand() {
+    var a = document.createElement('a'); a.className = 'rappel-rubans'; a.id = 'rappel-rubans'; a.href = EN ? 'hatbands.html' : 'rubans.html';
+    var b = document.createElement('b'); b.textContent = EN ? 'Fun!' : 'Fun\u00a0!';
+    var g = document.createElement('span'); g.className = 'go'; g.textContent = EN ? 'See my hatbands\u00a0\u203a' : 'Découvrir mes rubans\u00a0\u203a';
+    a.appendChild(b); a.appendChild(document.createTextNode(EN ? ' A free hatband, no shipping costs, for a photo of what you made. ' : ' Un ruban de chapeau gratuit, sans frais, contre la photo de votre réalisation. ')); a.appendChild(g);
+    return a;
+  }
   function place() {
     if (document.getElementById('avis-box')) return;
+    place0();
+    var bx = document.getElementById('avis-box');
+    if (bx && !document.body.classList.contains('home') && !document.getElementById('rappel-rubans')) bx.parentNode.insertBefore(rubansBand(), bx);
+  }
+  function place0() {
     var ph = document.getElementById('avis-home');   /* note 90 : accueil, emplacement prévu sous le texte d'Eric */
     if (ph) { ph.parentNode.replaceChild(bigBox(), ph); return; }
     var box = bigBox(), n = h1.nextElementSibling, last = h1, toc = null;
