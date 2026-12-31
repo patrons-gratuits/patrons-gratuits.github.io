@@ -276,3 +276,14 @@ body.th #nui .grp h5{color:var(--ac2)}
 /* note 91 : vignettes des petites pièces, dessins SVG en ligne (texture de toile) */
 body.th .tile .ph:has(>svg.pc){background:rgb(228,238,241);border-radius:8px;padding:0;overflow:hidden;aspect-ratio:1;width:100%}
 .tile .ph>svg.pc{display:block;width:100%;height:auto}
+
+/* note 97 : sous-menu « Poches » (intitulés de groupe) et menu « Et aussi… » aligné à droite */
+body.th header nav details.dd .dm .dg{display:block;padding:8px 10px 2px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7d82;white-space:nowrap}
+body.th header nav details.dd:last-child .dm{left:auto;right:-6px}
+html.js body.th header nav.open details.dd .dm .dg{color:rgba(255,255,255,.7);padding:8px 10px 2px}
+html.js body.th header nav.open details.dd:last-child .dm{right:auto}
+/* note 97 : une entrée de plus dans le menu (« Et aussi… ») : on resserre un peu pour que le menu reste sur une ligne */
+@media(min-width:1241px){body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 6px;font-size:.93rem}}
+@media(min-width:761px) and (max-width:900px){body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 2px;font-size:.76rem}body.th header nav{padding:10px 4px}body.th .lang a,body.th .lang span{padding:3px 5px}}
+@media(min-width:761px) and (max-width:820px){body.th header nav>a:not(.marque),body.th header nav details.dd>summary{padding:7px 1px;font-size:.72rem}body.th header nav{padding:10px 2px}}
+body.th p.ecole-renvoi{font-size:.95rem;margin:.35rem 0 .6rem}body.th p.ecole-renvoi a{font-weight:700}

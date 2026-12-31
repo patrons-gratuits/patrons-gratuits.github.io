@@ -1,0 +1,15 @@
+/* note 97 : page « L'école des poches » / « Pocket sampler » */
+.ecole-fig{margin:1rem auto;text-align:center}.ecole-fig img{max-width:100%;height:auto;background:#fff;border-radius:8px}
+main .learn{margin:.2rem 0 .6rem}
+.ecole-dl{margin:1rem 0;max-width:30rem}.ecole-dl input[type=number],.ecole-dl input[type=text],.ecole-dl input:not([type]){max-width:9rem}.ecole-dl select{max-width:100%}
+.ecole-links{font-size:.95em}
+.ecole-tab{width:100%;border-collapse:collapse;margin:.6rem 0 1rem;font-size:.95em}
+.ecole-tab th,.ecole-tab td{padding:.45rem .55rem;border-bottom:1px solid #d5e0e2;text-align:left;vertical-align:top}
+.ecole-tab thead th{background:#e4ecee;font-weight:700}
+.ecole-tab tbody th{font-weight:600}
+.ecole-tab td:first-child{font-weight:700;text-align:center;width:3em}
+@media(max-width:700px){
+ .ecole-tab thead{display:none}.ecole-tab,.ecole-tab tbody,.ecole-tab tr,.ecole-tab td,.ecole-tab th{display:block;width:auto}
+ .ecole-tab tr{background:#fff;border:1px solid #d5e0e2;border-radius:10px;margin:0 0 8px;padding:6px 10px}
+ .ecole-tab th,.ecole-tab td{border:0;padding:2px 0}.ecole-tab td:first-child{text-align:left;width:auto;color:#2f5f6a}.ecole-tab td:first-child::before{content:attr(data-l) " "}
+}

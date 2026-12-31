@@ -187,7 +187,7 @@
     y += 4; rule(y, wA); y += 6;
     // pages de chaque pièce
     const pg = new Map();
-    L.pages.forEach((pgx, i) => { const ps = pgx.tile ? [pgx.tile.it.p] : pgx.items.map(it => it.p); ps.forEach(q => { if (!pg.has(q)) pg.set(q, []); pg.get(q).push(i + (opts.recapEnd ? 1 : 2)); }); });
+    L.pages.forEach((pgx, i) => { const ps = pgx.tile ? [pgx.tile.it.p] : pgx.items.map(it => it.p); ps.forEach(q => { if (!pg.has(q)) pg.set(q, []); pg.get(q).push(i + (opts.recapEnd ? 1 : 2) + (opts.front ? opts.front.length : 0)); }); });
     const rng = a => { const u = [...new Set(a)].sort((x, z) => x - z), o = []; for (let i = 0; i < u.length;) { let j = i; while (j + 1 < u.length && u[j + 1] === u[j] + 1) j++; o.push(j > i ? u[i] + '-' + u[j] : String(u[i])); i = j + 1; } return o.join(', '); };
     const rows = pieces.map(q => ({ name: q.rlabel || q.name, qty: q.rqty || q.quantity || 1, fab: fabOf(q), ann: (q.ann || '').replace(/^[^-]*? - /, (m) => fabOf(q) + ' - ' === m ? '' : m), pg: rng(pg.get(q) || []) }));
     if (rc.nofab) rows.forEach((r, i) => { r.fab = ''; r.ann = pieces[i].ann || ''; });
@@ -209,7 +209,7 @@
       y += rh(r, sz) - sz - 3; rule(y - 1, wA);
     });
     y += 14; text('Total: ' + total + ' piece' + (total > 1 ? 's' : '') + ' to cut.', 0, y, 9);
-    y += 16; text('Print at 100 % (no scaling) and check the ' + (PAPER === 'letter' ? '2 in (5.08 cm)' : '5 x 5 cm (2 in)') + ' test square, on page ' + (L.test.page + (opts.recapEnd ? 1 : 2)) + '.', 0, y, 8);
+    y += 16; text('Print at 100 % (no scaling) and check the ' + (PAPER === 'letter' ? '2 in (5.08 cm)' : '5 x 5 cm (2 in)') + ' test square, on page ' + (L.test.page + (opts.recapEnd ? 1 : 2) + (opts.front ? opts.front.length : 0)) + '.', 0, y, 8);
     if (opts.recapEnd) { wrap('Page 1: pattern at 1:1 scale (large-format printing or projection). Page 2: this summary, to print at home if you wish.', 8, wA).forEach(l => { y += 11; text(l, 0, y, 8); }); y += 3; }
     return c;
   }
@@ -253,7 +253,8 @@
       const vg = vigModel(RC, pieces, PW / sc - 2 * MARGIN);
       if (vg.rows.length <= 6) { const L1 = layout(pieces, sc, vg.h); if (L1.pages.length === L.pages.length && L1.test.page === L.test.page && !(L1.test.host && !L.test.host)) { L = L1; VIG = vg; } }
     }
-    const END = !!opts.recapEnd, OFF = RC && !VIG && (!opts.proj || END) ? 1 : 0, OFFP = END ? 0 : OFF;   /* END : PDF 1 page, récapitulatif A4/Letter en page 2 */
+    const FRN = (opts.front || []).length;   /* note 97 : pages d'introduction fournies par la page (opts.front = [{c, w, h}]), placées avant les feuilles ; sans effet si absent */
+    const END = !!opts.recapEnd, OFF = RC && !VIG && (!opts.proj || END) ? 1 : 0, OFFP = (END ? 0 : OFF) + FRN;   /* END : PDF 1 page, récapitulatif A4/Letter en page 2 */
     const objs = [];            // chaînes de contenu des pages
     const title = opts.title || 'Pocket pattern';
     L.pages.forEach((pg, pi) => {
@@ -418,7 +419,7 @@
       { // légende des lignes, en pied de page, alignée à droite
         const ps = (pg.tile ? [pg.tile.it] : pg.items).map(i => i.p), E = legendE(ps, opts);
         const lyb = VH - 2 * MARGIN + 2, wA = Math.min(PW / sc, PW) - 2 * MARGIN, LW = 22, GAP = 10;
-        const ttl = title + ' - page ' + (pi + 1 + OFFP) + '/' + (L.pages.length + OFF) + (sc !== 1 ? ' - compensation x' + sc.toFixed(3) : '');
+        const ttl = title + ' - page ' + (pi + 1 + OFFP) + '/' + (L.pages.length + OFF + FRN) + (sc !== 1 ? ' - compensation x' + sc.toFixed(3) : '');
         const rows = legendRows(E, wA, wA - tw(ttl, 7) - 20, LW, GAP), rowH = 6 * TS * 1.4;
         rows.forEach((row, ri) => {
         const ly = lyb - ri * rowH; let lx = wA - row.reduce((t, e) => t + LW + 3 + tw(e[0], 6) + GAP, -GAP);
@@ -429,21 +430,22 @@
         });
         if (TS > 1 && pi === 0) { const ml = measWrap(opts.lines, 6.5, wA), lh = 6.5 * TS * 1.3; ml.forEach((l, i) => text(l, 0, lyb - (rows.length - 1) * rowH - 10 * TS - (ml.length - 1 - i) * lh, 6.5)); }   /* liste des mesures / pièces : sous les pièces, texte ×3 */
       }
-      text(title + ' - page ' + (pi + 1 + OFFP) + '/' + (L.pages.length + OFF) + (sc !== 1 ? ' - scale compensation x' + sc.toFixed(3) : ''), 0, VH - 2 * MARGIN + 2, 7);
+      text(title + ' - page ' + (pi + 1 + OFFP) + '/' + (L.pages.length + OFF + FRN) + (sc !== 1 ? ' - scale compensation x' + sc.toFixed(3) : ''), 0, VH - 2 * MARGIN + 2, 7);
       objs.push(opts.proj ? thick(c) : c);
     });
     if (RC && !VIG && (!opts.proj || END)) { const rp = recapPage(RC, pieces, L, title, opts); if (END) objs.push(rp); else objs.unshift(rp); }
+    if (FRN) opts.front.slice().reverse().forEach(fp => objs.unshift(opts.proj ? thick(fp.c) : fp.c));
     // assemblage PDF
     const parts = []; const offs = []; let len = 0;
     const emit = s => { const b = latin1(s); parts.push(b); len += b.length; };
     emit('%PDF-1.4\n');
-    const n = L.pages.length + OFF;
+    const n = L.pages.length + OFF + FRN;
     const obj = (i, body) => { offs[i] = len; emit(`${i} 0 obj\n${body}\nendobj\n`); };
     obj(1, '<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None >> >>');
     obj(2, `<< /Type /Pages /Count ${n} /Kids [${objs.map((_, i) => (4 + 2 * i) + ' 0 R').join(' ')}] >>`);
     obj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
     objs.forEach((c, i) => {
-      obj(4 + 2 * i, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${OFF && i === (END ? objs.length - 1 : 0) ? f(PAPERS[PAPER][0]) + ' ' + f(PAPERS[PAPER][1]) : f(PW) + ' ' + f(PH)}] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + 2 * i} 0 R >>`);
+      obj(4 + 2 * i, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${i < FRN ? f(opts.front[i].w) + ' ' + f(opts.front[i].h) : (OFF && i === (END ? objs.length - 1 : FRN) ? f(PAPERS[PAPER][0]) + ' ' + f(PAPERS[PAPER][1]) : f(PW) + ' ' + f(PH))}] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + 2 * i} 0 R >>`);
       obj(5 + 2 * i, `<< /Length ${c.length} >>\nstream\n${c}endstream`);
     });
     const total = 4 + 2 * n, xr = len;

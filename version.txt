@@ -159,3 +159,5 @@ build 2026-12-30g note 93 : schémas des guides (options poches plaquées, optio
 build 2026-12-30h note 94 : vitesse (LCP) — scripts en defer (scripts en ligne déplacés dans inl/), photos en srcset 360/640/original, lazy hors premier écran, preload + srcset 640 de l'image du haut de page, photos-zoom data-full
 build 2026-12-30i note 95 : images de haut de page poche simple et soufflets latéraux (style toile, FR+EN) + versions 640
 build 2026-12-31a note 96 : pages « rubans de chapeau PapHat » (7 FR + 7 EN, photos images/rubans/, rubans.css, rubans.js), annonce sur l'accueil (« Nouveautés » supprimée), bandeau « Fun ! » au-dessus de l'encadré « Votre avis » (avis.js), zoom des galeries (photos-zoom.js)
+build 2026-12-31b note 97 : « L'école des poches » / « Pocket sampler » (2 pages, PDF unique de 9 poches via les générateurs existants : ecole.js, pdf.js option front), dessins images/ecole-*.svg, bloc d'accueil, renvois sur 7 pages de poches plaquées (FR+EN), sous-menu Poches et menu « Et aussi… » sur toutes les pages (theme.css)
+build 2026-12-31c note 97 : bloc de téléchargement de l'école limité en largeur (ecole.css)
