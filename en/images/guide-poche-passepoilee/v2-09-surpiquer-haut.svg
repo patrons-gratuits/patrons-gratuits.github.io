@@ -12,10 +12,10 @@
     <line x1="87" y1="92" x2="273" y2="92" stroke="#3b2f22" stroke-width="1.4"/>
     <!-- surpiqûre du haut -->
     <line x1="85" y1="86" x2="275" y2="86" stroke="#60574c" stroke-width="1.8" stroke-dasharray="4 2"/>
-    <text x="180" y="138" text-anchor="middle" fill="#4a2a1e">rabat</text>
-    <text x="180" y="34" text-anchor="middle" fill="#3b2f22">rabat baissé, surpiquer le haut à 3–4 mm,</text>
-    <text x="180" y="50" text-anchor="middle" fill="#3b2f22">à travers la marge du rabat et le dessous de poche</text>
-    <text x="180" y="198" text-anchor="middle" fill="#3b2f22">rejoindre la surpiqûre des côtés ; retirer les épingles</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Un passepoil avec rabat – étape 9 : surpiquer le haut</text>
+    <text x="180" y="138" text-anchor="middle" fill="#4a2a1e">flap</text>
+    <text x="180" y="34" text-anchor="middle" fill="#3b2f22">flap down, topstitch the top at 3–4 mm,</text>
+    <text x="180" y="50" text-anchor="middle" fill="#3b2f22">through the flap seam allowance and the back pocket bag</text>
+    <text x="180" y="198" text-anchor="middle" fill="#3b2f22">meet the side topstitching; remove the pins</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Single welt with flap – step 9: topstitch the top</text>
   </g>
 </svg>

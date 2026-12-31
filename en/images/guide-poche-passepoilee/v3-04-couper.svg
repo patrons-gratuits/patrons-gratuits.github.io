@@ -8,10 +8,10 @@
       <polyline points="90.8,104.4 108,110 90.8,115.6"/>
       <polyline points="269.2,104.4 252,110 269.2,115.6"/>
     </g>
-    <text x="180" y="80" text-anchor="middle" fill="#3b2f22">couper le dessus de poche retourné</text>
-    <text x="180" y="96" text-anchor="middle" fill="#3b2f22" font-size="12">et le vêtement, le long de la ligne de coupe</text>
-    <text x="180" y="140" text-anchor="middle" fill="#3b2f22" font-size="12">Y jusqu&#8217;aux coins de la piqûre,</text>
-    <text x="180" y="156" text-anchor="middle" fill="#3b2f22" font-size="12">sans couper les points</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Poche fendue avec rabat – étape 4 : couper</text>
+    <text x="180" y="80" text-anchor="middle" fill="#3b2f22">cut the turned front pocket bag</text>
+    <text x="180" y="96" text-anchor="middle" fill="#3b2f22" font-size="12">and the garment along the cutting line</text>
+    <text x="180" y="140" text-anchor="middle" fill="#3b2f22" font-size="12">Y cuts up to the corners of the stitching,</text>
+    <text x="180" y="156" text-anchor="middle" fill="#3b2f22" font-size="12">without cutting the stitches</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Slit pocket with flap – step 4: cut</text>
   </g>
 </svg>

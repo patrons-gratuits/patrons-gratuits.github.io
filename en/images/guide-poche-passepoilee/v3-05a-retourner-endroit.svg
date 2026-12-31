@@ -4,11 +4,11 @@
     <rect x="60" y="58" width="240" height="162" fill="none" stroke="#3b2f22" stroke-dasharray="4 3"/>
     <!-- fente nette, on voit le dessous de poche au fond -->
     <rect x="90" y="104" width="180" height="12" fill="#efe3cf" stroke="#3b2f22" stroke-width="1.4"/>
-    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">passer le dessus de poche retourné</text><text x="180" y="56" text-anchor="middle" fill="#3b2f22">par la fente, vers l&#8217;envers</text>
+    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">push the turned front pocket bag</text><text x="180" y="56" text-anchor="middle" fill="#3b2f22">through the slit, to the wrong side</text>
     <text x="180" y="60" text-anchor="middle" fill="#3b2f22" font-size="12"></text>
-    <text x="180" y="150" text-anchor="middle" fill="#3b2f22">repasser en faisant rouler la couture</text>
-    <text x="180" y="166" text-anchor="middle" fill="#3b2f22">d&#8217;un millimètre vers l&#8217;envers</text>
-    <text x="180" y="196" text-anchor="middle" fill="#3b2f22" font-size="12">la fente forme une petite fenêtre nette</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Poche fendue avec rabat – étape 5 : retourner (endroit)</text>
+    <text x="180" y="150" text-anchor="middle" fill="#3b2f22">press, rolling the seam</text>
+    <text x="180" y="166" text-anchor="middle" fill="#3b2f22">one millimetre to the wrong side</text>
+    <text x="180" y="196" text-anchor="middle" fill="#3b2f22" font-size="12">the slit forms a small, neat window</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Slit pocket with flap – step 5: turn through (right side)</text>
   </g>
 </svg>

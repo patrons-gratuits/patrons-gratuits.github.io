@@ -6,9 +6,9 @@
     <polygon points="270,104 288,110 270,116" fill="#555" fill-opacity="0.35" stroke="#444" stroke-opacity="0.6" stroke-dasharray="2 2"/>
     <rect x="90" y="104" width="180" height="12" fill="#efe3cf" stroke="#3b2f22" stroke-width="1.4"/>
     <polyline points="85,104 85,121 275,121 275,104" fill="none" stroke="#60574c" stroke-width="1.6" stroke-dasharray="4 2"/>
-    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">surpiquer à 3–4 mm de la fente : côtés et bas,</text>
-    <text x="180" y="56" text-anchor="middle" fill="#3b2f22" font-size="12">en prenant les pointes et le dessus de poche retourné</text>
-    <text x="180" y="160" text-anchor="middle" fill="#3b2f22">le haut reste libre pour glisser le rabat</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Poche fendue avec rabat – étape 6 : surpiquer côtés et bas</text>
+    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">topstitch 3–4 mm from the slit: sides and bottom,</text>
+    <text x="180" y="56" text-anchor="middle" fill="#3b2f22" font-size="12">catching the triangles and the turned front pocket bag</text>
+    <text x="180" y="160" text-anchor="middle" fill="#3b2f22">the top stays free to slide in the flap</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Slit pocket with flap – step 6: topstitch sides and bottom</text>
   </g>
 </svg>

@@ -8,10 +8,10 @@
     <rect x="90" y="110" width="180" height="18" fill="url(#G3)"/>
     <line x1="90" y1="110" x2="270" y2="110" stroke="#1d1d1d" stroke-opacity="0.5" stroke-width="1.4"/>
     <rect x="90" y="92" width="180" height="36" fill="none" stroke="#3b2f22" stroke-width="1"/>
-    <text x="180" y="44" text-anchor="middle" fill="#3b2f22">passer les passepoils et les triangles</text>
-    <text x="180" y="60" text-anchor="middle" fill="#3b2f22">par l&#8217;ouverture, vers l&#8217;envers</text>
-    <text x="180" y="178" text-anchor="middle" fill="#3b2f22">ajuster les lèvres : plis jointifs au centre,</text>
-    <text x="180" y="194" text-anchor="middle" fill="#3b2f22">largeur égale ; repasser</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Étape 5 : retourner (endroit)</text>
+    <text x="180" y="44" text-anchor="middle" fill="#3b2f22">push the welts and the triangles</text>
+    <text x="180" y="60" text-anchor="middle" fill="#3b2f22">through the opening, to the wrong side</text>
+    <text x="180" y="178" text-anchor="middle" fill="#3b2f22">adjust the lips: folds meeting in the centre,</text>
+    <text x="180" y="194" text-anchor="middle" fill="#3b2f22">same width; press</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Step 5: turn through (right side)</text>
   </g>
 </svg>

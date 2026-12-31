@@ -5,8 +5,8 @@
     <rect x="50" y="85" width="180" height="50" fill="#f6efe4" stroke="#7d705f" stroke-dasharray="5 4"/>
     <line x1="140" y1="85" x2="140" y2="91" stroke="#3b2f22" stroke-width="2"/>
     <line x1="140" y1="129" x2="140" y2="135" stroke="#3b2f22" stroke-width="2"/>
-    <text x="140" y="114" text-anchor="middle" fill="#3b2f22">renfort thermocollé</text>
-    <text x="140" y="250" text-anchor="middle" fill="#333" font-weight="bold">Étape 1 : envers</text>
+    <text x="140" y="114" text-anchor="middle" fill="#3b2f22">fusible reinforcement</text>
+    <text x="140" y="250" text-anchor="middle" fill="#333" font-weight="bold">Step 1: wrong side</text>
   </g>
   <!-- Panneau droit : endroit + cadre -->
   <g transform="translate(340,20)">
@@ -15,8 +15,8 @@
     <line x1="76" y1="110" x2="204" y2="110" stroke="#60574c" stroke-width="1.5" stroke-dasharray="7 4"/>
     <polyline points="60,104 76,110 60,116" fill="none" stroke="#60574c" stroke-width="1.5" stroke-dasharray="4 3"/>
     <polyline points="220,104 204,110 220,116" fill="none" stroke="#60574c" stroke-width="1.5" stroke-dasharray="4 3"/>
-    <text x="140" y="76" text-anchor="middle" fill="#3b2f22">cadre tracé avec le cache</text>
-    <text x="140" y="154" text-anchor="middle" fill="#3b2f22" font-size="12">ligne de coupe et Y en pointillé</text>
-    <text x="140" y="250" text-anchor="middle" fill="#333" font-weight="bold">Étape 1 : endroit (cadre étroit)</text>
+    <text x="140" y="76" text-anchor="middle" fill="#3b2f22">frame traced with the template</text>
+    <text x="140" y="154" text-anchor="middle" fill="#3b2f22" font-size="12">cutting line and Y cuts dotted</text>
+    <text x="140" y="250" text-anchor="middle" fill="#333" font-weight="bold">Step 1: right side (narrow frame)</text>
   </g>
 </svg>

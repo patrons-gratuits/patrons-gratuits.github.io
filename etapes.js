@@ -141,7 +141,7 @@
     document.addEventListener('click', duoOff, true); document.addEventListener('change', duoOff, true);
   })();
 
-  if (!form || !C) { if (!printBlock()) small(); return; }
+  if (!form || !C) { if (!printBlock()) small(); document.documentElement.classList.add('wz-ready'); return; }   /* pas d'assistant sur cette page : <main> doit être affiché tout de suite (et exposé comme repère principal) */
 
   /* --- formulaire par étapes --- */
   var KEY = C.key;

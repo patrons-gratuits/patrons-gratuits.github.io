@@ -18,12 +18,12 @@
     <!-- dessous de poche cousu sur la marge du haut -->
     <path d="M50,46 H310 V250 Q310,268 292,268 H68 Q50,268 50,250 Z" fill="#f6efe4" fill-opacity="0.78" stroke="#3b2f22" stroke-width="1.4"/>
     <rect x="62" y="52" width="236" height="82" fill="none" stroke="#7d705f" stroke-width="1.2" stroke-dasharray="4 3"/>
-    <text x="180" y="125" text-anchor="middle" fill="#3b2f22" font-size="12">garniture (dessous)</text>
+    <text x="180" y="125" text-anchor="middle" fill="#3b2f22" font-size="12">facing (underneath)</text>
     <line x1="95" y1="58" x2="95" y2="84" stroke="#555" stroke-width="1.4"/><circle cx="95" cy="58" r="3" fill="#b03030"/><line x1="150" y1="58" x2="150" y2="84" stroke="#555" stroke-width="1.4"/><circle cx="150" cy="58" r="3" fill="#b03030"/><line x1="210" y1="58" x2="210" y2="84" stroke="#555" stroke-width="1.4"/><circle cx="210" cy="58" r="3" fill="#b03030"/><line x1="265" y1="58" x2="265" y2="84" stroke="#555" stroke-width="1.4"/><circle cx="265" cy="58" r="3" fill="#b03030"/>
-    <text x="180" y="200" text-anchor="middle" fill="#3b2f22">dessous de poche</text>
-    <text x="180" y="12" text-anchor="middle" fill="#3b2f22">placer le dessous de poche, garniture vers l&#8217;ouverture,</text>
-    <text x="180" y="28" text-anchor="middle" fill="#3b2f22">2 cm au moins au-dessus de la fente</text>
-    <text x="180" y="290" text-anchor="middle" fill="#3b2f22">épingler ou bâtir, puis retourner sur l&#8217;endroit</text>
-    <text x="180" y="340" text-anchor="middle" fill="#333" font-weight="bold">Un passepoil – étape 8 : placer le dessous de poche</text>
+    <text x="180" y="200" text-anchor="middle" fill="#3b2f22">back pocket bag</text>
+    <text x="180" y="12" text-anchor="middle" fill="#3b2f22">place the back pocket bag, facing towards the opening,</text>
+    <text x="180" y="28" text-anchor="middle" fill="#3b2f22">at least 2 cm above the slit</text>
+    <text x="180" y="290" text-anchor="middle" fill="#3b2f22">pin or baste, then turn to the right side</text>
+    <text x="180" y="340" text-anchor="middle" fill="#333" font-weight="bold">Single welt – step 8: place the back pocket bag</text>
   </g>
 </svg>

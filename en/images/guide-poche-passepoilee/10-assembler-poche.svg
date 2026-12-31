@@ -8,9 +8,9 @@
     <path d="M50,64 H310 V250 Q310,268 292,268 H68 Q50,268 50,250 Z" fill="#f6efe4" stroke="#3b2f22" stroke-width="1.4"/>
     <!-- couture d'assemblage -->
     <path d="M58,72 V248 Q58,260 70,260 H290 Q302,260 302,248 V72" fill="none" stroke="#4a4036" stroke-width="1.8" stroke-dasharray="5 3"/>
-    <text x="180" y="150" text-anchor="middle" fill="#3b2f22">dessus et dessous de poche</text>
-    <text x="180" y="14" text-anchor="middle" fill="#3b2f22">replier le vêtement de côté, assembler</text>
-    <text x="180" y="30" text-anchor="middle" fill="#3b2f22">dessus et dessous de poche sur leur contour ;</text><text x="180" y="46" text-anchor="middle" fill="#3b2f22">surjeter si besoin</text>
-    <text x="180" y="340" text-anchor="middle" fill="#333" font-weight="bold">Étape 10 : assembler la poche</text>
+    <text x="180" y="150" text-anchor="middle" fill="#3b2f22">front and back pocket bags</text>
+    <text x="180" y="14" text-anchor="middle" fill="#3b2f22">fold the garment aside, sew</text>
+    <text x="180" y="30" text-anchor="middle" fill="#3b2f22">the front and back pocket bags around their edges;</text><text x="180" y="46" text-anchor="middle" fill="#3b2f22">overlock if needed</text>
+    <text x="180" y="340" text-anchor="middle" fill="#333" font-weight="bold">Step 10: assemble the pocket</text>
   </g>
 </svg>

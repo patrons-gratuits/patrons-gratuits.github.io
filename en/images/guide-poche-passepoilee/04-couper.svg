@@ -23,10 +23,10 @@
     <!-- flèches : plis relevés vers l'extérieur -->
     <path d="M318,104 Q332,92 318,80" fill="none" stroke="#60574c" stroke-width="1.5" marker-end="url(#fl)"/>
     <path d="M318,116 Q332,128 318,140" fill="none" stroke="#60574c" stroke-width="1.5" marker-end="url(#fl)"/>
-    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">relever les plis des passepoils vers l&#8217;extérieur,</text>
-    <text x="180" y="56" text-anchor="middle" fill="#3b2f22">couper le vêtement entre les piqûres</text>
-    <text x="180" y="178" text-anchor="middle" fill="#3b2f22">les Y vont jusqu&#8217;au dernier point de piqûre,</text>
-    <text x="180" y="194" text-anchor="middle" fill="#3b2f22">sans le couper ; ne pas couper les passepoils</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Étape 4 : couper</text>
+    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">fold the welt folds outwards,</text>
+    <text x="180" y="56" text-anchor="middle" fill="#3b2f22">cut the garment between the stitching lines</text>
+    <text x="180" y="178" text-anchor="middle" fill="#3b2f22">the Y cuts go up to the last stitch,</text>
+    <text x="180" y="194" text-anchor="middle" fill="#3b2f22">without cutting it; do not cut the welts</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Step 4: cut</text>
   </g>
 </svg>

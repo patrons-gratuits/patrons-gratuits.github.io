@@ -180,5 +180,5 @@ body.home .tiles.tiles-pp h3{font-size:1rem}
 
 /* note 97 : bloc « L'école des poches » (accueil) */
 .ecole-bloc{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #d5e0e2;border-radius:12px;padding:10px 16px;text-decoration:none;color:inherit;margin:8px 0 22px}
-.ecole-bloc img{width:86px;height:auto;flex:none;border-radius:4px}
+.ecole-bloc img{width:150px;height:auto;flex:none;border-radius:4px}@media(max-width:600px){.ecole-bloc img{width:110px}}
 .ecole-bloc>span{line-height:1.4}.ecole-bloc .go{font-weight:700;color:#2f5f6a;white-space:nowrap}

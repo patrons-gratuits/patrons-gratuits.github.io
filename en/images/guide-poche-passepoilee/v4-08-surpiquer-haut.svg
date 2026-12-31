@@ -7,9 +7,9 @@
     <rect x="90" y="104" width="180" height="12" fill="#efe3cf" stroke="#3b2f22" stroke-width="1.4"/>
     <polyline points="85,104 85,121 275,121 275,104" fill="none" stroke="#60574c" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 2"/>
     <polyline points="85,108 85,99 275,99 275,108" fill="none" stroke="#60574c" stroke-width="1.8" stroke-dasharray="4 2"/>
-    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">surpiquer le haut à 3–4 mm de la fente,</text>
-    <text x="180" y="56" text-anchor="middle" fill="#3b2f22" font-size="12">à travers le dessus et le dessous de poche</text>
-    <text x="180" y="160" text-anchor="middle" fill="#3b2f22">rejoindre la surpiqûre des côtés ; retirer les épingles</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Poche fendue sans rabat – étape 8 : surpiquer le haut</text>
+    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">topstitch the top 3–4 mm from the slit,</text>
+    <text x="180" y="56" text-anchor="middle" fill="#3b2f22" font-size="12">through the front and back pocket bags</text>
+    <text x="180" y="160" text-anchor="middle" fill="#3b2f22">meet the side topstitching; remove the pins</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Slit pocket – step 8: topstitch the top</text>
   </g>
 </svg>

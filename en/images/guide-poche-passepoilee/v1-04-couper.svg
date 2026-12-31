@@ -18,10 +18,10 @@
       <polyline points="269.2,93 252,110 269.2,127"/>
     </g>
     <path d="M318,116 Q332,128 318,140" fill="none" stroke="#60574c" stroke-width="1.5" marker-end="url(#fl)"/>
-    <text x="180" y="44" text-anchor="middle" fill="#3b2f22">rabattre les bords bruts du passepoil vers le bas,</text>
-    <text x="180" y="60" text-anchor="middle" fill="#3b2f22">couper le vêtement entre les piqûres</text>
-    <text x="180" y="188" text-anchor="middle" fill="#3b2f22">les Y vont jusqu&#8217;au dernier point de piqûre,</text>
-    <text x="180" y="204" text-anchor="middle" fill="#3b2f22">sans le couper ; ne pas couper le passepoil</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Un passepoil – étape 4 : couper</text>
+    <text x="180" y="44" text-anchor="middle" fill="#3b2f22">fold the raw edges of the welt downwards,</text>
+    <text x="180" y="60" text-anchor="middle" fill="#3b2f22">cut the garment between the stitching lines</text>
+    <text x="180" y="188" text-anchor="middle" fill="#3b2f22">the Y cuts go up to the last stitch,</text>
+    <text x="180" y="204" text-anchor="middle" fill="#3b2f22">without cutting it; do not cut the welt</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Single welt – step 4: cut</text>
   </g>
 </svg>

@@ -3,12 +3,12 @@
 (function () {
   var en = /^en/.test(document.documentElement.lang || '') || location.pathname.indexOf('/en/') >= 0;
   var st = document.createElement('style');
-  st.textContent = '@media(max-width:600px){.toolph img{cursor:zoom-in}}#__lb{position:fixed;inset:0;background:rgba(20,28,32,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;padding:16px}#__lb img{max-width:100%;max-height:78vh;border-radius:8px}#__lb p{color:#fff;font-size:14px;text-align:center;margin:10px 8px 0;max-width:600px}#__lb button{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}';
+  st.textContent = '@media(max-width:600px){.toolph img,.ecole-tech img{cursor:zoom-in}}#__lb{position:fixed;inset:0;background:rgba(20,28,32,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;padding:16px}#__lb img{max-width:100%;max-height:78vh;border-radius:8px}#__lb p{color:#fff;font-size:14px;text-align:center;margin:10px 8px 0;max-width:600px}#__lb button{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}';
   document.head.appendChild(st);
   function close() { var d = document.getElementById('__lb'); if (d) d.remove(); document.removeEventListener('keydown', key); }
   function key(e) { if (e.key === 'Escape') close(); }
   document.addEventListener('click', function (e) {
-    var im = e.target.closest && e.target.closest('.toolph img, .rb .grille img');   /* note 96 : galeries de rubans, tous écrans */
+    var im = e.target.closest && e.target.closest('.toolph img, .rb .grille img, .ecole-tech img');   /* note 96 : galeries de rubans, tous écrans */
     if (!im || (!im.closest('.rb') && !window.matchMedia('(max-width:600px)').matches) || document.getElementById('__lb')) return;
     var d = document.createElement('div'); d.id = '__lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', en ? 'Close' : 'Fermer'); b.textContent = '×';

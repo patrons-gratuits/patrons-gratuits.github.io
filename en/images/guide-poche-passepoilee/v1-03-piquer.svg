@@ -9,11 +9,11 @@
     <!-- piqûre du bas, sur le passepoil -->
     <line x1="90" y1="128" x2="270" y2="128" stroke="#60574c" stroke-width="1.8" stroke-dasharray="5 3"/>
     <g fill="#3b2f22"><circle cx="90" cy="92" r="3"/><circle cx="270" cy="92" r="3"/><circle cx="90" cy="128" r="3"/><circle cx="270" cy="128" r="3"/></g>
-    <text x="180" y="80" text-anchor="middle" fill="#3b2f22" font-size="12">haut : vêtement seul</text>
-    <text x="180" y="150" text-anchor="middle" fill="#3b2f22" font-size="12">bas : à travers le passepoil</text>
-    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">piquer sur les deux lignes tracées,</text>
-    <text x="180" y="56" text-anchor="middle" fill="#3b2f22">d&#8217;un bout à l&#8217;autre du cadre</text>
-    <text x="180" y="192" text-anchor="middle" fill="#3b2f22">point d&#8217;arrêt à chaque extrémité</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Un passepoil – étape 3 : piquer</text>
+    <text x="180" y="80" text-anchor="middle" fill="#3b2f22" font-size="12">top: garment only</text>
+    <text x="180" y="150" text-anchor="middle" fill="#3b2f22" font-size="12">bottom: through the welt</text>
+    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">stitch on both traced lines,</text>
+    <text x="180" y="56" text-anchor="middle" fill="#3b2f22">from one end of the frame to the other</text>
+    <text x="180" y="192" text-anchor="middle" fill="#3b2f22">backstitch at each end</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Single welt – step 3: stitch</text>
   </g>
 </svg>

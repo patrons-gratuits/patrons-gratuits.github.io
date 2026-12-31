@@ -77,7 +77,9 @@ function vues(M,v1,v2){
   ...b.map(q=>(q.y+q.height)/0.6+0.3));
  [v1,v2].forEach(v=>v.setAttribute('viewBox',[-h,-0.97*h,2*h,1.57*h].map(n=>n.toFixed(2)).join(' ')));
 }
-function h3d(M){if(M)LM=M;if(!LM||!(LM.A>0.5)||!window.Chapeau3D)return;try{vues(LM,$('bv1'),$('bv2'))}catch(e){}}
+function bobDims(){const e=document.getElementById('bobdims');if(!e||!LM||!(LM.A>0.5))return;let inch=false;try{const s=document.querySelector('select.units-sel');inch=s?s.value==='in':false}catch(x){}const k=inch?2.54:1,u=inch?'in':'cm',f=v=>(Math.round(v/k*10)/10).toFixed(1).replace('.','.'),a=f(LM.A),c=f(LM.Cd);e.textContent='Finished hat: crown \u00d8\u00a0'+a+'\u00a0'+u+' \u00b7 brim \u00d8\u00a0'+c+'\u00a0'+u}
+document.addEventListener('unitschange',()=>setTimeout(bobDims,0));window.addEventListener('load',()=>{setTimeout(bobDims,400);setTimeout(bobDims,1500)});
+function h3d(M){if(M)LM=M;bobDims();if(!LM||!(LM.A>0.5)||!window.Chapeau3D)return;try{vues(LM,$('bv1'),$('bv2'))}catch(e){}}
 // note 83 : six formes de départ. Largeurs recalculées avec le tour de tête tant que la forme est active ; dès qu'on touche un curseur : personnalisé
 const FORMES=[{"k": "classique", "DC": 9, "ANA": 76, "EB": 6.2, "ANB": 53}, {"k": "bas", "DC": 6.5, "ANA": 76, "EB": 4.5, "ANB": 45}, {"k": "soleil", "DC": 9, "ANA": 80, "EB": 9, "ANB": 30}, {"k": "cloche", "DC": 13, "ANA": 80, "EB": 4, "ANB": 60}, {"k": "abat-jour", "DC": 11, "ANA": 70, "EB": 9, "ANB": 60}, {"k": "etroit", "DC": 10, "ANA": 85, "EB": 2.5, "ANB": 45}];
 const NOMS=["Classic bucket hat", "Low bucket hat", "Sun hat", "Cloche style", "Lampshade", "Narrow brim"],CUSTOM="custom";

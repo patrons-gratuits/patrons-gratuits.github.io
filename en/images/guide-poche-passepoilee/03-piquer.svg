@@ -16,9 +16,9 @@
     <line x1="90" y1="128" x2="270" y2="128" stroke="#60574c" stroke-width="1.8" stroke-dasharray="5 3"/>
     <!-- points d'arrêt -->
     <g fill="#3b2f22"><circle cx="90" cy="92" r="3"/><circle cx="270" cy="92" r="3"/><circle cx="90" cy="128" r="3"/><circle cx="270" cy="128" r="3"/></g>
-    <text x="180" y="52" text-anchor="middle" fill="#3b2f22">piquer sur les lignes tracées</text>
-    <text x="180" y="180" text-anchor="middle" fill="#3b2f22">d’un bout à l’autre du cadre,</text>
-    <text x="180" y="197" text-anchor="middle" fill="#3b2f22">avec un point d’arrêt à chaque extrémité</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Étape 3 : piquer les passepoils</text>
+    <text x="180" y="52" text-anchor="middle" fill="#3b2f22">stitch on the traced lines</text>
+    <text x="180" y="180" text-anchor="middle" fill="#3b2f22">from one end of the frame to the other,</text>
+    <text x="180" y="197" text-anchor="middle" fill="#3b2f22">backstitching at each end</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Step 3: stitch the welts</text>
   </g>
   </svg>

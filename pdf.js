@@ -33,12 +33,21 @@
   /* nom court de la pièce, écrit dans la pièce : taille minimale LBL_MIN ; sinon placé sous la pièce */
   const LBL_MIN = 10, LBL_SIZES = [14, 12, 11, 10];
   function inPolyF(q, x, y) { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { if ((q[i].y > y) !== (q[j].y > y) && x < ((q[j].x - q[i].x) * (y - q[i].y)) / (q[j].y - q[i].y) + q[i].x) c = !c; } return c; }
+  /* note 98 : option opts.lblAvoid (école des poches) : le nom de la pièce ne doit pas croiser les lignes intérieures (plis, repères) ; sinon il est placé sous la pièce */
+  let LBL_AVOID = false;
+  function lblHitsInternal(p, x1, y1, x2, y2) {
+    for (const pl of (p.internal || [])) { if (!pl || pl.length < 2) continue;
+      for (let i = 0, n = pl.length; i < n; i++) { const a = pl[i], b = pl[(i + 1) % n]; if (!b || (i === n - 1 && n < 3)) continue; const L = Math.hypot(b.x - a.x, b.y - a.y), k = Math.max(2, Math.ceil(L / 0.1));
+        for (let j = 0; j <= k; j++) { const x = a.x + (b.x - a.x) * j / k, y = a.y + (b.y - a.y) * j / k; if (x >= x1 && x <= x2 && y >= y1 && y <= y2) return true; } } }
+    return false;
+  }
   function lblWords(p) { return String(p.lbl).replace(/ (\d)$/, '\u00a0$1').split(' '); }
   function lblSplit(words, n) { const ls = []; let k = 0; for (let r = 0; r < n; r++) { const rest = words.length - k, take = Math.ceil(rest / (n - r)); ls.push(words.slice(k, k + take).join(' ')); k += take; } return ls.filter(Boolean); }
   /* (cx, cy) : point du fil droit en cm ; le nom commence 5 pt à droite et au-dessus du fil droit */
   function lblBest(p, cx, cy) {
-    if (!p.lbl) return null; const words = lblWords(p);
-    const fits = (ls, s, side) => ls.every((l, i) => { const w = tw(l, s) / PT, y = (-7 - (ls.length - 1 - i) * (s + 1.5)) * TS, x0 = side > 0 ? cx + 5 / PT : cx - 5 / PT - w; return [-0.1, w / 2, w + 0.15].every(dx => [0, -s * 0.7 * TS].every(dy => inPolyF(p.poly, x0 + dx, cy + (y + dy) / PT))); });
+    if (!p.lbl) return null; if (LBL_AVOID && (p.fold || p.grainTop)) return null;   /* pièce au pli : la mention « Placer sur le pli » occupe le haut, le nom passe sous la pièce */
+    const words = lblWords(p);
+    const fits = (ls, s, side) => ls.every((l, i) => { const w = tw(l, s) / PT, y = (-7 - (ls.length - 1 - i) * (s + 1.5)) * TS, x0 = side > 0 ? cx + 5 / PT : cx - 5 / PT - w; return [-0.1, w / 2, w + 0.15].every(dx => [0, -s * 0.7 * TS].every(dy => inPolyF(p.poly, x0 + dx, cy + (y + dy) / PT))) && (!LBL_AVOID || !lblHitsInternal(p, x0 - 0.2, cy + (y - s * 0.8 * TS) / PT, x0 + w + 0.35, cy + (y + 0.3 * s * TS) / PT)); });
     for (const s of LBL_SIZES) for (const n of [1, 2, 3]) for (const side of [1, -1]) { const ls = lblSplit(words, n); if (fits(ls, s, side)) return { ls, s, side }; }
     return null;
   }
@@ -278,6 +287,7 @@
       const vg = vigModel(RC, pieces, PW / sc - 2 * MARGIN);
       if (vg.rows.length <= 6) { const L1 = layout(pieces, sc, vg.h); if (L1.pages.length === L.pages.length && L1.test.page === L.test.page && !(L1.test.host && !L.test.host)) { L = L1; VIG = vg; } }
     }
+    LBL_AVOID = !!opts.lblAvoid;
     const FRN = (opts.front || []).length;   /* note 97 : pages d'introduction fournies par la page (opts.front = [{c, w, h}]), placées avant les feuilles ; sans effet si absent */
     const END = !!opts.recapEnd, OFF = RC && !VIG && (!opts.proj || END) ? 1 : 0, OFFP = (END ? 0 : OFF) + FRN;   /* END : PDF 1 page, récapitulatif A4/Letter en page 2 */
     const objs = [];            // chaînes de contenu des pages
@@ -439,7 +449,7 @@
           if (best) best.ls.forEach((l, i) => text(l, best.side > 0 ? xa : gx - 5 - tw(l, best.s), gy - (7 + (best.ls.length - 1 - i) * (best.s + 1.5)) * TS, best.s));
           else if (tiledPc) { // pièce étroite découpée en pages : on cherche, le long de la pièce, un endroit où le nom tient à 10 pt, dans la page
             const words = lblWords(p), cyE = it.y0 + (gy - oy) / PT, cxE = it.x0 + (gx - ox) / PT; let hit = null;
-            const fitsAt = (ls, s, xs) => ls.every((l, i) => { const w = tw(l, s) / PT, y = (-7 - (ls.length - 1 - i) * (s + 1.5)) * TS; return [-0.1, w / 2, w + 0.15].every(dx => [0, -s * 0.7 * TS].every(dy => inPolyF(p.poly, xs + dx, cyE + (y + dy) / PT))); });
+            const fitsAt = (ls, s, xs) => ls.every((l, i) => { const w = tw(l, s) / PT, y = (-7 - (ls.length - 1 - i) * (s + 1.5)) * TS; return [-0.1, w / 2, w + 0.15].every(dx => [0, -s * 0.7 * TS].every(dy => inPolyF(p.poly, xs + dx, cyE + (y + dy) / PT))) && (!LBL_AVOID || !lblHitsInternal(p, xs - 0.2, cyE + (y - s * 0.8 * TS) / PT, xs + w + 0.35, cyE + (y + 0.3 * s * TS) / PT)); });
             outer3: for (const s of LBL_SIZES) for (const n of [1, 2, 3]) { const ls = lblSplit(words, n), wmax = Math.max(...ls.map(l => tw(l, s))); let cand = [];
               for (let xs = it.x0; xs <= it.x0 + it.pw / PT; xs += 0.25) { const gxx = ox + (xs - it.x0) * PT; if (gxx >= 6 && gxx + wmax <= T_.winW - 6 && fitsAt(ls, s, xs)) cand.push([Math.abs(xs - cxE), xs, ls, s]); }
               if (cand.length) { cand.sort((a, b) => a[0] - b[0]); hit = cand[0]; break outer3; } }

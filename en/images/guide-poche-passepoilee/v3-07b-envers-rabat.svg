@@ -8,10 +8,10 @@
     </g>
     <rect x="90" y="104" width="180" height="12" fill="none" stroke="#7d705f" stroke-dasharray="4 2"/>
     <rect x="90" y="80" width="180" height="24" fill="url(#G1)" stroke="#3b2f22"/>
-    <text x="180" y="96" text-anchor="middle" fill="#4a2a1e" font-size="11">marge du rabat</text>
-    <text x="180" y="150" text-anchor="middle" fill="#3b2f22">dessus de poche retourné</text>
-    <text x="180" y="30" text-anchor="middle" fill="#3b2f22">vu de l&#8217;envers : la marge du rabat ressort</text>
-    <text x="180" y="46" text-anchor="middle" fill="#3b2f22" font-size="12">par la fente, sur le dessus de poche retourné</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Poche fendue avec rabat – étape 7 : le rabat vu de l&#8217;envers</text>
+    <text x="180" y="96" text-anchor="middle" fill="#4a2a1e" font-size="11">flap seam allowance</text>
+    <text x="180" y="150" text-anchor="middle" fill="#3b2f22">turned front pocket bag</text>
+    <text x="180" y="30" text-anchor="middle" fill="#3b2f22">wrong side: the flap seam allowance comes out</text>
+    <text x="180" y="46" text-anchor="middle" fill="#3b2f22" font-size="12">through the slit, onto the turned front pocket bag</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Slit pocket with flap – step 7: the flap from the wrong side</text>
   </g>
 </svg>

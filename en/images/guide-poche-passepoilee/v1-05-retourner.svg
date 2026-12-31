@@ -7,10 +7,10 @@
     <rect x="90" y="92" width="180" height="36" fill="url(#G3)"/>
     <line x1="90" y1="93" x2="270" y2="93" stroke="#cdc0ad" stroke-width="2"/>
     <rect x="90" y="92" width="180" height="36" fill="none" stroke="#3b2f22" stroke-width="1"/>
-    <text x="180" y="44" text-anchor="middle" fill="#3b2f22">passer le passepoil, les triangles et la marge du haut</text>
-    <text x="180" y="60" text-anchor="middle" fill="#3b2f22">par l&#8217;ouverture, vers l&#8217;envers</text>
-    <text x="180" y="178" text-anchor="middle" fill="#3b2f22">le pli de la lèvre rejoint le bord du haut</text>
-    <text x="180" y="194" text-anchor="middle" fill="#3b2f22">et remplit l&#8217;ouverture ; repasser</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Un passepoil – étape 5 : retourner</text>
+    <text x="180" y="44" text-anchor="middle" fill="#3b2f22">push the welt, the triangles and the top seam allowance</text>
+    <text x="180" y="60" text-anchor="middle" fill="#3b2f22">through the opening, to the wrong side</text>
+    <text x="180" y="178" text-anchor="middle" fill="#3b2f22">the fold of the lip meets the top edge</text>
+    <text x="180" y="194" text-anchor="middle" fill="#3b2f22">and fills the opening; press</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Single welt – step 5: turn through</text>
   </g>
 </svg>

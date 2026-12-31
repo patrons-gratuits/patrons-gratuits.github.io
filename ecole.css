@@ -1,7 +1,7 @@
 /* note 97 : page « L'école des poches » / « Pocket sampler » */
 .ecole-fig{margin:1rem auto;text-align:center}.ecole-fig img{max-width:100%;height:auto;background:#fff;border-radius:8px}
 main .learn{margin:.2rem 0 .6rem}
-.ecole-dl{margin:1rem 0;max-width:30rem}.ecole-dl input[type=number],.ecole-dl input[type=text],.ecole-dl input:not([type]){max-width:9rem}.ecole-dl select{max-width:100%}
+
 .ecole-links{font-size:.95em}
 .ecole-tab{width:100%;border-collapse:collapse;margin:.6rem 0 1rem;font-size:.95em}
 .ecole-tab th,.ecole-tab td{padding:.45rem .55rem;border-bottom:1px solid #d5e0e2;text-align:left;vertical-align:top}
@@ -12,4 +12,46 @@ main .learn{margin:.2rem 0 .6rem}
  .ecole-tab thead{display:none}.ecole-tab,.ecole-tab tbody,.ecole-tab tr,.ecole-tab td,.ecole-tab th{display:block;width:auto}
  .ecole-tab tr{background:#fff;border:1px solid #d5e0e2;border-radius:10px;margin:0 0 8px;padding:6px 10px}
  .ecole-tab th,.ecole-tab td{border:0;padding:2px 0}.ecole-tab td:first-child{text-align:left;width:auto;color:#2f5f6a}.ecole-tab td:first-child::before{content:attr(data-l) " "}
+}
+
+/* note 98 */
+.ecole-intro::after{content:"";display:block;clear:both}
+.ecole-dessin{float:right;width:40%;max-width:430px;margin:.2rem 0 1rem 1.6rem;text-align:center}
+.ecole-dessin img{width:100%;height:auto;display:block;background:#fff;border-radius:8px}
+.ecole-dessin figcaption{font-size:.88rem;line-height:1.35;color:#4a5a63;margin-top:.35rem}
+.ecole-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ecole-print{display:grid;grid-template-columns:minmax(0,430px) auto;gap:1.6rem;align-items:end;margin:.8rem 0 0}
+.ecole-print + h2{margin-top:12px}
+.ecole-dl{margin:0;max-width:430px}
+body.th .ecole-dl .wz-dls,.ecole-dl .wz-dls{margin:0;padding:0;border-top:0}
+.ecole-dl .wz-dls>h3,.ecole-dl #seamwrap>h3{margin:.2rem 0 .5rem}
+.ecole-dl #seamwrap{margin-bottom:.6rem}
+.ecole-dl .ecole-seamnote{display:block;margin-top:.35rem;color:#5b6775;font-size:.85rem;line-height:1.35}
+.ecole-dl input[type=number],.ecole-dl input.uin{max-width:7rem}
+.ecole-dl .row{display:flex;align-items:center;gap:.5rem}
+.ecole-conseil{margin:.8rem 0 .4rem}
+.ecole-dl .avis-imp{margin-top:.6rem;padding-top:.6rem;border-top:1px solid #d5e0e2}
+.ecole-apercu{display:grid;grid-template-columns:repeat(2,170px);gap:.9rem 1rem;justify-content:start;align-self:end}
+.ecole-apercu figure{margin:0;text-align:center}
+.ecole-apercu img{width:100%;height:auto;display:block;border:1px solid #b9c3c8;background:#fff}
+.ecole-apercu figcaption{font-size:.8rem;line-height:1.25;color:#4a5a63;margin-top:.25rem}
+.ecole-apercu figure:nth-child(3){grid-column:1/-1;width:170px;justify-self:center}
+.ecole-pose{display:flex;gap:1.6rem;align-items:flex-start}
+.ecole-pose-t{flex:1 1 0;min-width:0}
+.ecole-tech{flex:0 0 40%;max-width:430px;margin:.3rem 0 0}
+.ecole-tech img{width:100%;height:auto;display:block;background:#fff;border:1px solid #d5e0e2;border-radius:6px}
+.ecole-pli .pl-four{display:none}
+@media(max-width:760px){
+ .ecole-dessin{float:none;width:60%;max-width:none;margin:.4rem auto 1rem}
+ .ecole-print{grid-template-columns:minmax(0,1fr)}
+ .ecole-apercu{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;justify-content:stretch;align-self:auto}
+ .ecole-apercu figure:nth-child(3){grid-column:auto;width:auto;justify-self:stretch}
+ .ecole-apercu figcaption{font-size:.7rem}
+ .ecole-pose{flex-direction:column}
+ .ecole-tech{flex:none;width:100%;max-width:520px;margin:.6rem auto 0}
+}
+@media(max-width:700px){
+ .ecole-pli .pl-big{display:none}
+ .ecole-pli .pl-four{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+ .ecole-pli .pl-four svg{width:100%;height:auto;display:block;background:#fff;border:1px solid #e1e8ea;border-radius:6px}
 }

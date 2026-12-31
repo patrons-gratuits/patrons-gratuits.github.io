@@ -11,11 +11,11 @@
     <line x1="62" y1="164" x2="298" y2="164" stroke="#cdc0ad" stroke-width="2"/>
     <line x1="62" y1="110.6" x2="298" y2="110.6" stroke="#3b2f22" stroke-width="1.2"/>
     <!-- repères -->
-    <text x="304" y="108" fill="#3b2f22" font-size="11">bords</text><text x="304" y="121" fill="#3b2f22" font-size="11">bruts</text>
-    <text x="306" y="168" fill="#3b2f22" font-size="11">pli</text>
+    <text x="304" y="108" fill="#3b2f22" font-size="11">raw</text><text x="304" y="121" fill="#3b2f22" font-size="11">edges</text>
+    <text x="306" y="168" fill="#3b2f22" font-size="11">fold</text>
     
-    <text x="180" y="44" text-anchor="middle" fill="#3b2f22">poser le passepoil plié sous la ligne de coupe,</text>
-    <text x="180" y="60" text-anchor="middle" fill="#3b2f22">bords bruts sur la ligne, pli vers le bas</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Un passepoil – étape 2 : poser le passepoil</text>
+    <text x="180" y="44" text-anchor="middle" fill="#3b2f22">place the folded welt below the cutting line,</text>
+    <text x="180" y="60" text-anchor="middle" fill="#3b2f22">raw edges on the line, fold downwards</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Single welt – step 2: place the welt</text>
   </g>
 </svg>

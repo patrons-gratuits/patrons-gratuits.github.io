@@ -9,8 +9,8 @@
     <line x1="108" y1="110" x2="252" y2="110" stroke="#4a4036" stroke-dasharray="6 4"/>
     <polyline points="90,104 108,110 90,116" fill="none" stroke="#4a4036" stroke-dasharray="2 2"/>
     <polyline points="270,104 252,110 270,116" fill="none" stroke="#4a4036" stroke-dasharray="2 2"/>
-    <text x="180" y="92" text-anchor="middle" fill="#444">cache posé sur le dessus de poche retourné</text>
-    <text x="180" y="134" text-anchor="middle" fill="#444">tracer le tour de la fenêtre,</text><text x="180" y="148" text-anchor="middle" fill="#444" font-size="12">la ligne de coupe et les Y</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Poche fendue avec rabat – étape 2 : tracer</text>
+    <text x="180" y="92" text-anchor="middle" fill="#444">template placed on the turned front pocket bag</text>
+    <text x="180" y="134" text-anchor="middle" fill="#444">trace around the window,</text><text x="180" y="148" text-anchor="middle" fill="#444" font-size="12">the cutting line and the Y cuts</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Slit pocket with flap – step 2: trace</text>
   </g>
 </svg>

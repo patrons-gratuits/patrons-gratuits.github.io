@@ -8,7 +8,9 @@
   var FR8 = ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'];
   var T = EN ? { lab: 'Units', cm: 'cm', inch: 'in' } : { lab: 'Unités', cm: 'cm', inch: 'pouces' };
 
+  var FIXED = document.documentElement.getAttribute('data-units'); if (FIXED !== 'cm' && FIXED !== 'in') FIXED = null;   /* note 98 : page à unité imposée (école des poches) : ni menu « Unités », ni mémorisation */
   function pref() {
+    if (FIXED) return FIXED;
     try { var v = localStorage.getItem(KEY); if (v === 'cm' || v === 'in') return v; } catch (e) {}
     var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
     return (EN && l === 'en-us') ? 'in' : 'cm';
@@ -183,6 +185,7 @@
     });
   }
   function selector(first) {
+    if (FIXED) return;
     if (first.tagName === 'TABLE') {
       var w = first.parentNode, pp = document.createElement('p'), idt = 'units' + Math.random().toString(36).slice(2, 7);
       pp.className = 'units-line'; pp.style.cssText = 'margin:.4em 0 .8em';
@@ -201,7 +204,7 @@
     p.querySelector('select').addEventListener('change', function () { setMode(this.value); });
   }
   function setMode(m) {
-    mode = m; try { localStorage.setItem(KEY, m); } catch (e) {}
+    mode = m; if (!FIXED) try { localStorage.setItem(KEY, m); } catch (e) {}
     applyMode(); document.dispatchEvent(new CustomEvent('unitschange', { detail: m }));
   }
   function init() {

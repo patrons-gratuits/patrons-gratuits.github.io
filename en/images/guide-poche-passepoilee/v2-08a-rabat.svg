@@ -10,10 +10,10 @@
     <path d="M87,92 H273 V160 Q273,174 259,174 H101 Q87,174 87,160 Z" fill="url(#G1)" stroke="#3b2f22"/>
     <path d="M93,94 V158 Q93,168 103,168 H257 Q267,168 267,158 V94" fill="none" stroke="#60574c" stroke-width="1" stroke-dasharray="3 2"/>
     <line x1="87" y1="92" x2="273" y2="92" stroke="#3b2f22" stroke-width="1.4"/>
-    <text x="180" y="138" text-anchor="middle" fill="#4a2a1e">rabat</text>
-    <text x="180" y="34" text-anchor="middle" fill="#3b2f22">glisser la marge du rabat dans l&#8217;ouverture,</text>
-    <text x="180" y="50" text-anchor="middle" fill="#3b2f22">sous le bord du haut (en grisé)</text>
-    <text x="180" y="198" text-anchor="middle" fill="#3b2f22">le rabat retombe sur l&#8217;ouverture ; centrer, épingler</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Un passepoil avec rabat – étape 8 : glisser le rabat (endroit)</text>
+    <text x="180" y="138" text-anchor="middle" fill="#4a2a1e">flap</text>
+    <text x="180" y="34" text-anchor="middle" fill="#3b2f22">slide the flap seam allowance into the opening,</text>
+    <text x="180" y="50" text-anchor="middle" fill="#3b2f22">under the top edge (shaded)</text>
+    <text x="180" y="198" text-anchor="middle" fill="#3b2f22">the flap falls over the opening; centre, pin</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Single welt with flap – step 8: slide in the flap (right side)</text>
   </g>
 </svg>

@@ -6,10 +6,10 @@
     <path d="M93,106 V170 Q93,180 103,180 H257 Q267,180 267,170 V106" fill="none" stroke="#60574c" stroke-width="1" stroke-dasharray="3 2"/>
     <line x1="87" y1="104" x2="273" y2="104" stroke="#3b2f22" stroke-width="1.4"/>
     <line x1="85" y1="98" x2="275" y2="98" stroke="#60574c" stroke-width="1.8" stroke-dasharray="4 2"/>
-    <text x="180" y="150" text-anchor="middle" fill="#4a2a1e">rabat</text>
-    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">rabat baissé, surpiquer le haut à 3–4 mm,</text>
-    <text x="180" y="56" text-anchor="middle" fill="#3b2f22">à travers la marge du rabat et les poches</text>
-    <text x="180" y="208" text-anchor="middle" fill="#3b2f22">rejoindre la surpiqûre des côtés ; retirer les épingles</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Poche fendue avec rabat – étape 8 : surpiquer le haut</text>
+    <text x="180" y="150" text-anchor="middle" fill="#4a2a1e">flap</text>
+    <text x="180" y="40" text-anchor="middle" fill="#3b2f22">flap down, topstitch the top at 3–4 mm,</text>
+    <text x="180" y="56" text-anchor="middle" fill="#3b2f22">through the flap seam allowance and the pocket bags</text>
+    <text x="180" y="208" text-anchor="middle" fill="#3b2f22">meet the side topstitching; remove the pins</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Slit pocket with flap – step 8: topstitch the top</text>
   </g>
 </svg>

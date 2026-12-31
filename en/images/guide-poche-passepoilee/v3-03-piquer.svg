@@ -4,10 +4,10 @@
     <path d="M60,58 H300 V220 H60 Z" fill="#efe3cf" stroke="#7d705f"/>
     <rect x="90" y="104" width="180" height="12" fill="none" stroke="#4a4036" stroke-width="2" stroke-dasharray="5 2"/>
     <line x1="108" y1="110" x2="252" y2="110" stroke="#7d705f" stroke-dasharray="6 4"/>
-    <text x="180" y="80" text-anchor="middle" fill="#3b2f22">piquer tout le tour du cadre,</text>
-    <text x="180" y="96" text-anchor="middle" fill="#3b2f22" font-size="12">en pivotant aiguille piquée aux coins</text>
-    <text x="180" y="140" text-anchor="middle" fill="#3b2f22" font-size="12">partir d&#8217;un grand côté, finir en chevauchant</text>
-    <text x="180" y="156" text-anchor="middle" fill="#3b2f22" font-size="12">quelques points ; petits points</text>
-    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Poche fendue avec rabat – étape 3 : piquer</text>
+    <text x="180" y="80" text-anchor="middle" fill="#3b2f22">stitch all around the frame,</text>
+    <text x="180" y="96" text-anchor="middle" fill="#3b2f22" font-size="12">pivoting with the needle down at the corners</text>
+    <text x="180" y="140" text-anchor="middle" fill="#3b2f22" font-size="12">start on a long side, finish by overlapping</text>
+    <text x="180" y="156" text-anchor="middle" fill="#3b2f22" font-size="12">a few stitches; short stitch length</text>
+    <text x="180" y="250" text-anchor="middle" fill="#333" font-weight="bold">Slit pocket with flap – step 3: stitch</text>
   </g>
 </svg>
