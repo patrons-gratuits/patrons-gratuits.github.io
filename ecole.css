@@ -16,7 +16,9 @@ main .learn{margin:.2rem 0 .6rem}
 
 /* note 98 */
 .ecole-intro::after{content:"";display:block;clear:both}
-.ecole-dessin{float:right;width:40%;max-width:430px;margin:.2rem 0 1rem 1.6rem;text-align:center}
+.ecole-dessin{float:right;width:40%;max-width:430px;margin:.2rem 0 0 1.6rem;text-align:center}
+.ecole-intro>ul{display:flow-root}
+.ecole-intro>ul:last-child{margin-bottom:0}
 .ecole-dessin img{width:100%;height:auto;display:block;background:#fff;border-radius:8px}
 .ecole-dessin figcaption{font-size:.88rem;line-height:1.35;color:#4a5a63;margin-top:.35rem}
 .ecole-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

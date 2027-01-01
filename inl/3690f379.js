@@ -62,7 +62,7 @@ function build(single){const r=draw();if(!r)return;
  const M=r.M,info=C.fields.map(q=>q[1].toLowerCase()+' '+dec(r2(val(q[0])))+(q[2]==='°'?'°':q[2]?' '+q[2]:'')).join(', ');
  const res=PatternPDF.build(r.ps,{title:single?C.pdf1:C.pdf,lines:[info],scale:sc,date:dt,single:single,recap:{title:C.title,params:[[C.rdim,info]],mode:'auto'}});window.PRINT.done(res,single);
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([res.bytes],{type:'application/pdf'}));a.download=single?C.file1:C.file;a.click()}
-function labels3(){document.querySelectorAll('.fld input[type=range]').forEach(r=>{const o=$('o_'+r.id.slice(2));if(o)o.textContent=dec(r.value)+(r.dataset.u||'')})}
+function labels3(){const I=window.UNITS&&UNITS.mode()==='in';document.querySelectorAll('.fld input[type=range]').forEach(r=>{const o=$('o_'+r.id.slice(2)),cm=/cm/.test(r.dataset.u||'');if(o)o.textContent=I&&cm?UNITS.fmtCm(r.value):dec(r.value)+(r.dataset.u||'');const h=$('h_'+r.id.slice(2));if(h&&cm){if(h.dataset.o===undefined)h.dataset.o=h.innerHTML;h.innerHTML=I?UNITS.conv(h.dataset.o):h.dataset.o}})}document.addEventListener('unitschange',labels3);
 function dim3d(b){document.querySelectorAll('.view3d .stage').forEach(e=>e.style.opacity=b?'.3':'')}
 let RV=false,LM=null;
 // note 83 : deux vues côte à côte (dessus +14°, dessous −14°), chapeau à échelle constante (tour de tête de référence 58 + aisance 2), cadre commun

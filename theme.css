@@ -293,3 +293,14 @@ body.th p.ecole-renvoi{font-size:.95rem;margin:.35rem 0 .6rem}body.th p.ecole-re
 .annonce-rubans>span{line-height:1.3}.annonce-rubans .t{font-family:Caladea,serif;font-size:1.12em;font-weight:700}
 .annonce-rubans .go{font-weight:700;white-space:nowrap}
 .nouv-rubans{margin:1rem 0 6px}.nouv-rubans+.annonce-rubans{margin-top:6px}
+
+/* note 102 : règle d'espacement unique pour tout le site
+   1. un seul écart au-dessus des titres de section (h2), défini ici une seule fois (38,4 px ; 14 px sur téléphone) ;
+      l'espace sous l'élément qui précède est ramené à 0 pour que l'écart visible soit toujours exactement celui-là ;
+   2. une image flottante n'impose jamais d'écart : le texte et les sections suivent à côté d'elle (pas de clear sur les titres) ;
+   3. un élément vide (message d'état, etc.) n'a ni hauteur ni marge tant qu'il n'affiche rien. */
+:root{--gap-sec:38.4px}
+@media(max-width:760px){:root{--gap-sec:14px}}
+body.th main h2:not(.card h2,.avis h2,details h2,figure h2,.wz-dls h2,h1+h2){margin-top:var(--gap-sec)}
+body.th main :is(p,ul,ol,figure,table,div,section,a):not(.card *,.avis *,details *):has(+h2:not(.card h2,h1+h2)){margin-bottom:0!important}
+:is(.err,.frac,.hint,.note,.cmsg,.wz-stdmsg,.pc-opts,.ql,figcaption,[role=status],[aria-live],#liste,#etatson,#texte,#titre,#etat,#msg,#cpanchor):empty{margin:0!important;padding:0!important;min-height:0!important;border:0!important}

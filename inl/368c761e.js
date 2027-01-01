@@ -1,4 +1,5 @@
 {
+const gc=()=>{try{window.goatcounter?.count?.({path:'machine-a-nerfs-partie',title:'Machine à nerfs : partie commencée',event:true})}catch{}};
 const $=i=>document.getElementById(i),jeu=$('jeu'),cv=$('scene'),c=cv.getContext('2d'),TAU=Math.PI*2;
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lire=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},ecrire=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -137,7 +138,7 @@ const fr=n=>n.toLocaleString('fr-FR'),ouvert=i=>i===0||etoiles[i-1]>0;let auClic
 const noms=[1,2].map(i=>{const x=$('nom'+i);x.value=lire('mn-nom'+i,'');x.oninput=()=>ecrire('mn-nom'+i,x.value);x.onblur=()=>setTimeout(taille,300);x.onkeydown=v=>{if(v.key==='Enter')i===1?$('nom2').focus():x.blur()};return()=>x.value.trim()||'Joueur '+i});
 function panneau(t,p,b,o={}){$('noms').hidden=!o.noms;$('gagne').innerHTML=o.et==null?'':svgE(o.et);$('titre').textContent=t;$('texte').textContent=p;$('partir').textContent=b;auClic=o.go||commencer;$('panneau').hidden=false}
 function remise(){e.score=0;combo=0;ko=0;nb=0;suite=0;dernier=0;palier=10000;membres[-1]=membres[1]=null;mots.length=parts.length=0;msg='';tMsg=0}
-function commencer(){document.activeElement?.blur?.();if(duel.type==='duel')duel.n??=noms.map(f=>f());remise();duel.reste=duel.duree;duel.phase='jeu';$('panneau').hidden=true}
+function commencer(){document.activeElement?.blur?.();gc();if(duel.type==='duel')duel.n??=noms.map(f=>f());remise();duel.reste=duel.duree;duel.phase='jeu';$('panneau').hidden=true}
 function menu(){
  let vu=false;$('niveaux').innerHTML=NIV.map((n,i)=>{const o=ouvert(i),x=o&&!etoiles[i]&&!vu;if(x)vu=true;return`<button id="n-${i}" ${o?'':'disabled'} class="${x?'suivant':''}">${i+1}. ${n.nom}${o?svgE(etoiles[i]):'<span class="et"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0110 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="11" width="16" height="11" rx="2" fill="currentColor"/></svg></span>'}</button>`}).join('');
  NIV.forEach((_,i)=>$('n-'+i).onclick=()=>{audio();niveau(i)});
@@ -145,7 +146,7 @@ function menu(){
 function niveau(i){
  const n=NIV[i];remise();duel={type:'aventure',niv:i,phase:'attente',duree:45,reste:45,et:0};e.coup=CLES[i];e.cible='ballon';th=.12;om=0;boutons();decor();$('pmenu').hidden=true;
  panneau('Niveau '+(i+1)+'\n'+n.nom,(etoiles[i]?'':'Nouveau\u00a0: '+n.neuf+'.\n')+'45 secondes, à partir du premier coup.\nPremière étoile à '+fr(n.but[0])+' points.','Frapper\u00a0!')}
-function libre(){duel=null;remise();boutons();decor();$('pmenu').hidden=$('panneau').hidden=true}
+function libre(){duel=null;gc();remise();boutons();decor();$('pmenu').hidden=$('panneau').hidden=true}
 function lancerDuel(){remise();duel={type:'duel',j:1,phase:'attente',s:[0,0],duree:30,reste:30};boutons();decor();$('pmenu').hidden=true;
  panneau('Duel','30 secondes chacun, à partir du premier coup. Le joueur 1 commence, puis laisse la place au joueur 2.','Frapper\u00a0!',{noms:true})}
 function finTour(){

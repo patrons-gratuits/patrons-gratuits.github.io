@@ -4,7 +4,7 @@ const val=n=>{const e=$('v_'+n);return e?parseFloat(e.value):NaN};
 function check(){const m={};C.fields.forEach(([n,,u,lo,hi])=>{const v=val(n);if(!(v>=lo-1e-9&&v<=hi+1e-9))m[n]=C.err_range.replace('%a',dec(lo)).replace('%b',dec(hi)).replace('%u',u?' '+u:'')});
  const s=val('seam');if(!(s>=0&&s<=3))m.seam=C.err_range.replace('%a','0').replace('%b','3').replace('%u',' cm');
  if(!m.M_TourTete&&!m.A_TourTete&&!m.P_Diametre){const rr=(val('M_TourTete')+val('A_TourTete'))/(2*Math.PI);if(val('P_Diametre')/2-rr<1.5)m.P_Diametre=C.err_diam.replace('%a',dec(r1(2*rr+3)))}
- if(!Object.keys(m).length){const g=geom(),hm=Math.ceil(hmin(g)*10)/10,hh=$('h_hmin');if(hh)hh.textContent=C.hmin_txt.replace('%a',dec(hm));
+ if(!Object.keys(m).length){const g=geom(),hm=Math.ceil(hmin(g)*10)/10,hh=$('h_hmin');if(hh)hh.textContent=(s=>window.UNITS&&UNITS.mode()==='in'?UNITS.conv(s):s)(C.hmin_txt.replace('%a',dec(hm)));
   if(g.H<hm-1e-9)m.P_Hauteur=C.err_hmin.replace('%a',dec(hm))}
  return m}
 /* Hauteur minimale : quand le côté est trop plat, la pièce dépliée se referme presque sur elle-même
@@ -79,7 +79,7 @@ function build(single){const d0=draw();if(!d0)return;let m=val('meas');if(Math.a
  const ps=d0.ps.map(p=>Object.assign({},p));
  const res=PatternPDF.build(ps,{redLabel:'Opening fold-under',title:single?C.pdf1:C.pdf,lines:[info],scale:sc,date:dt,single:single,recap:{title:C.title,params:[[C.rdim,info]],mode:'auto'}});window.PRINT.done(res,single);
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([res.bytes],{type:'application/pdf'}));a.download=single?C.file1:C.file;a.click()}
-function labels3(){document.querySelectorAll('.fld input[type=range]').forEach(r=>{const o=$('o_'+r.id.slice(2));if(o)o.textContent=dec(r.value)+(r.dataset.u||'')})}
+function labels3(){const I=window.UNITS&&UNITS.mode()==='in';document.querySelectorAll('.fld input[type=range]').forEach(r=>{const o=$('o_'+r.id.slice(2)),cm=/cm/.test(r.dataset.u||'');if(o)o.textContent=I&&cm?UNITS.fmtCm(r.value):dec(r.value)+(r.dataset.u||'');const h=$('h_'+r.id.slice(2));if(h&&cm){if(h.dataset.o===undefined)h.dataset.o=h.innerHTML;h.innerHTML=I?UNITS.conv(h.dataset.o):h.dataset.o}})}document.addEventListener('unitschange',labels3);
 function dim3d(b){document.querySelectorAll('.view3d .stage').forEach(e=>e.style.opacity=b?'.3':'')}
 const V3={az:0,el:-12,e0:-35,e1:50,nodrag:true};
 function h3d(){if(!window.Chapeau3D)return;const r=(val('M_TourTete')+val('A_TourTete'))/(2*Math.PI),R=val('P_Diametre')/2,H=val('P_Hauteur');

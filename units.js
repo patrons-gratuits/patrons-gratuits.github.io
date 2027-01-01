@@ -121,9 +121,16 @@
       if (o.dataset.o === undefined) o.dataset.o = o.textContent;
       o.textContent = mode === 'in' ? o.dataset.o.replace(/\((\d+(?:[.,]\d+)?) cm\)/, function (_, a) { return '(' + fmtCm(a) + ' in)'; }) : o.dataset.o;
     });
-    applyTables();
+    applyTables(); cotesNote();
     watchSvg(); document.querySelectorAll('main svg').forEach(fixSvg);
     if (!noRedraw && fields[0]) { fields[0].real.dispatchEvent(new Event('input', { bubbles: true })); }
+  }
+  /* note 101 : la note sous les dessins (« Dimensions in cm… ») suit l'unité choisie */
+  function cotesNote() {
+    document.querySelectorAll('main small').forEach(function (s) {
+      if (s.dataset.o === undefined) { if (!/^(Dimensions in cm|Cotes en cm)/.test(s.textContent)) return; s.dataset.o = s.textContent; }
+      s.textContent = mode === 'in' ? s.dataset.o.replace(/^Dimensions in cm/, 'Dimensions in inches').replace(/^Cotes en cm/, 'Cotes en pouces') : s.dataset.o;
+    });
   }
   var measOrig = null;
   function measTexts() {
@@ -216,7 +223,7 @@
     }
     list.forEach(function (i) { setup(i); });
     var mq = document.getElementById('v_meas'); if (mq && mq.type === 'number' && !document.querySelector('script[src*="poches.js"]') && mq.nextElementSibling && mq.nextElementSibling.classList.contains('u')) setup(mq, true);
-    selector(list[0]); watchErrors(); applyMode(true); setTimeout(measTexts, 0); setTimeout(measTexts, 400); setTimeout(measTexts, 1200);
+    selector(list[0]); watchErrors(); applyMode(true); if (mode === 'in' && document.querySelector('input[type=range][data-u]')) document.dispatchEvent(new CustomEvent('unitschange', { detail: mode })); setTimeout(measTexts, 0); setTimeout(measTexts, 400); setTimeout(measTexts, 1200);
     var tm = null;
     try {
       new MutationObserver(function () {
@@ -236,6 +243,7 @@
     fmtMm: function (mm) { return fmtMmIn(mm) + ' in'; },
     fmtCm: function (cm) { return fmtCm(cm) + ' in'; },
     aid: convAid,
+    conv: convertHint,
     fmt: fmtCm, parse: parseIn, set: setMode
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
