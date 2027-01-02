@@ -66,7 +66,7 @@
   }
   function place() {
     if (document.getElementById('avis-box')) return;
-    var ph0 = document.getElementById('avis-home'), sansBandeau = !!(ph0 && ph0.hasAttribute('data-sans-bandeau'));   /* note 101 : pages du jeu, encadré en bas sans le bandeau rubans */
+    var ph0 = document.getElementById('avis-home'), sansBandeau = !!((ph0 && ph0.hasAttribute('data-sans-bandeau')) || document.querySelector('main[data-sans-bandeau]'));   /* note 101 : pages du jeu, encadré en bas sans le bandeau rubans */
     place0();
     var bx = document.getElementById('avis-box');
     if (bx && !sansBandeau && !document.body.classList.contains('home') && !document.getElementById('rappel-rubans')) bx.parentNode.insertBefore(rubansBand(), bx);

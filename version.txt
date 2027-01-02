@@ -165,3 +165,6 @@ build 2026-12-31d notes 98 + 99 : école des poches (dessin au trait, bloc patro
 build 2026-12-31e note 100 : cadre des rubans sous « Vos réalisations sur le site » (À propos FR+EN), règles .annonce-rubans dans theme.css
 build 2027-01-01 note 101 : compteurs GoatCounter du jeu (chemin propre, partie, partage), cadre PapHat + avis sur les pages du jeu, béret/bob : curseurs, aides et note en pouces
 build 2027-01-01b note 102 : accueil (cadre PapHat pleine largeur, signature Eric), école des poches (Le matériel remonté), règle d'espacement unique dans theme.css (--gap-sec 38,4 px / 14 px, éléments vides sans hauteur)
+build 2027-01-01c note 103 : ruban de chapeau PapHat (patron + guide FR/EN, menu Chapeaux, tuile, lien depuis la page rubans)
+build 2027-01-02 note 104 : PapHat, page de style (FR/EN), onglet Style, nouvelle introduction de la page Créer, mesures sur une seule étape, guide Couture une étape par ligne (dessins + photos), marge 10 + 3 cm
+build 2027-01-02b note 105 : PapHat, page de style (paragraphes, galeries, agrandissement, encadré), encadrés rubans et catégories, menu « Un cadeau pour vous », accueil (carte Chapeaux, annonce PapHat), page Créer (intro, boutons Avec/Sans, pastille Tour du chapeau)

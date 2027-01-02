@@ -188,7 +188,7 @@
   var TRK = null;
   var HAT = !window.SAH_STYLE_UI && !!(C && C.model);   /* note 65 : chapeaux — mêmes repères nommés que les vêtements : ① Tour de tête › ② Le modèle › ③ Impression */
   if (window.SAH_STYLE_UI || HAT) {
-    top.innerHTML = '<ol class="wz-trk" aria-label="' + L.stpAria + '">' + (HAT ? L.stpH : L.stp).map(function (t, i) { return '<li class="wz-t' + (i + 1) + '"><span class="wz-pt">' + (i + 1) + '</span><span class="wz-tl">' + t + '</span></li>'; }).join('<li class="wz-sep" aria-hidden="true">›</li>') + '</ol>';
+    top.innerHTML = '<ol class="wz-trk" aria-label="' + L.stpAria + '">' + (HAT ? (C.stpH || L.stpH) : L.stp).map(function (t, i) { return '<li class="wz-t' + (i + 1) + '"><span class="wz-pt">' + (i + 1) + '</span><span class="wz-tl">' + t + '</span></li>'; }).join('<li class="wz-sep" aria-hidden="true">›</li>') + '</ol>';
     top.appendChild(document.createElement('div')).className = 'wz-prog'; top.lastChild.hidden = true; top.lastChild.innerHTML = '<div class="wz-bar"></div>';
     var cntX = document.createElement('p'); cntX.className = 'wz-count'; cntX.hidden = true; top.appendChild(cntX);
     TRK = top.querySelector('.wz-trk');

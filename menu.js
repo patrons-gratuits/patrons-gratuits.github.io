@@ -65,7 +65,7 @@
     'patron-saharienne': ['saharienne-homme', 'safari-jacket-men'], 'patron-saharienne-doublee': ['saharienne-homme-doublee', 'lined-safari-jacket-men'],
     'patron-saharienne-femme': ['saharienne-femme', 'safari-jacket-women'], 'patron-robe-saharienne': ['robe-saharienne', 'safari-dress'],
     'patron-robe-bea': ['robe-bea', 'bea-dress'], 'patron-bermuda-homme': ['bermuda-homme', 'bermuda-men'], 'patron-bermuda-femme': ['bermuda-femme', 'bermuda-women'],
-    'patron-bob': ['bob', 'bob-hat'], 'patron-beret': ['beret', 'beret'], 'patron-beret-basque': ['beret-basque', 'basque-beret'],
+    'patron-bob': ['bob', 'bob-hat'], 'patron-beret': ['beret', 'beret'], 'patron-beret-basque': ['beret-basque', 'basque-beret'], 'patron-ruban-paphat': ['ruban-paphat', 'paphat-hatband'],
     'patron-epaulette': ['epaulette', 'epaulette'], 'patron-patte-manche': ['patte-manche', 'sleeve-tab'], 'patron-poche': ['poche', 'pocket'],
     'patron-poche-passepoilee': ['poche-passepoilee', 'welt-pocket'], 'petites-pieces': ['petites-pieces', 'small-pieces'],
     'cartouchiere-simplifiee': ['cartouchiere-simplifiee', 'pen-and-glasses-holder-simplified'], 'cartouchiere-avec-poche': ['cartouchiere-avec-poche', 'pen-and-glasses-holder-with-pocket']
@@ -75,7 +75,7 @@
     'epaulette-pattern': 'patron-epaulette', 'sleeve-tab-pattern': 'patron-patte-manche', 'pocket-pattern': 'patron-poche', 'welt-pocket-pattern': 'patron-poche-passepoilee', 'small-parts': 'petites-pieces',
     'pen-and-glasses-holder-simplified': 'cartouchiere-simplifiee', 'pen-and-glasses-holder-with-pocket': 'cartouchiere-avec-poche' };
   var PAGE = { 'saharienne': 'patron-saharienne', 'saharienne-doublee': 'patron-saharienne-doublee', 'saharienne-femme': 'patron-saharienne-femme', 'robe-saharienne': 'patron-robe-saharienne',
-    'robe-bea': 'patron-robe-bea', 'bermuda-homme': 'patron-bermuda-homme', 'bermuda-femme': 'patron-bermuda-femme', 'bob': 'patron-bob', 'beret': 'patron-beret', 'beret-basque': 'patron-beret-basque',
+    'robe-bea': 'patron-robe-bea', 'bermuda-homme': 'patron-bermuda-homme', 'bermuda-femme': 'patron-bermuda-femme', 'bob': 'patron-bob', 'beret': 'patron-beret', 'beret-basque': 'patron-beret-basque', 'ruban-chapeau-paphat': 'patron-ruban-paphat', 'paphat-hatband': 'patron-ruban-paphat',
     'cartouchiere': 'cartouchiere-avec-poche' };
   function iso() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function person() { try { var n = window.ALIAS && window.ALIAS.name ? window.ALIAS.name() : ''; return slug(n); } catch (e) { return ''; } }

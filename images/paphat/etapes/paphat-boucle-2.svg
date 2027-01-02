@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 360 1110 130" width="1110" height="130">
+
+<polygon points="100,91 160,40 700,40 760,91 760,199 700,250 160,250 100,199" fill="#ffffff" stroke="#1a1a1a" stroke-width="4.8" stroke-linejoin="round"/>
+<line x1="100" y1="91.0" x2="760" y2="91.0" stroke="#1a1a1a" stroke-width="3.2" fill="none" stroke-dasharray="13 10"/><line x1="100" y1="199.0" x2="760" y2="199.0" stroke="#1a1a1a" stroke-width="3.2" fill="none" stroke-dasharray="13 10"/>
+<line x1="160" y1="40" x2="160" y2="250.0" stroke="#1a1a1a" stroke-width="3.2" fill="none" stroke-dasharray="13 10"/><line x1="700" y1="40" x2="700" y2="250.0" stroke="#1a1a1a" stroke-width="3.2" fill="none" stroke-dasharray="13 10"/>
+
+<rect x="160" y="370" width="540" height="108.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="4.8" stroke-linejoin="round"/>
+<line x1="209.0909090909091" y1="421.0" x2="650.9090909090909" y2="421.0" stroke="#1a1a1a" stroke-width="2.4"/><line x1="209.0909090909091" y1="427.0" x2="650.9090909090909" y2="427.0" stroke="#1a1a1a" stroke-width="2.4"/>
+<line x1="209.0909090909091" y1="421.0" x2="160" y2="370" stroke="#1a1a1a" stroke-width="2.4"/><line x1="209.0909090909091" y1="427.0" x2="160" y2="478.0" stroke="#1a1a1a" stroke-width="2.4"/>
+<line x1="650.9090909090909" y1="421.0" x2="700" y2="370" stroke="#1a1a1a" stroke-width="2.4"/><line x1="650.9090909090909" y1="427.0" x2="700" y2="478.0" stroke="#1a1a1a" stroke-width="2.4"/>
+
+<rect x="160" y="670" width="540" height="108.0" fill="#ffffff" stroke="#1a1a1a" stroke-width="4.8" stroke-linejoin="round"/>
+<line x1="160" y1="682" x2="700" y2="682" stroke="#1a1a1a" stroke-width="3.2" fill="none" stroke-dasharray="13 10"/><line x1="160" y1="766.0" x2="700" y2="766.0" stroke="#1a1a1a" stroke-width="3.2" fill="none" stroke-dasharray="13 10"/>
+</svg>

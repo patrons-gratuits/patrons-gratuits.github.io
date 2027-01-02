@@ -304,3 +304,26 @@ body.th p.ecole-renvoi{font-size:.95rem;margin:.35rem 0 .6rem}body.th p.ecole-re
 body.th main h2:not(.card h2,.avis h2,details h2,figure h2,.wz-dls h2,h1+h2){margin-top:var(--gap-sec)}
 body.th main :is(p,ul,ol,figure,table,div,section,a):not(.card *,.avis *,details *):has(+h2:not(.card h2,h1+h2)){margin-bottom:0!important}
 :is(.err,.frac,.hint,.note,.cmsg,.wz-stdmsg,.pc-opts,.ql,figcaption,[role=status],[aria-live],#liste,#etatson,#texte,#titre,#etat,#msg,#cpanchor):empty{margin:0!important;padding:0!important;min-height:0!important;border:0!important}
+
+/* note 104 : guide PapHat, une étape par ligne ; page de style */
+.gsteps{background:#fff;border-radius:10px;padding:6px 20px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin:0}
+.gstep{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.gstep:last-child{border-bottom:0}
+.gstep p{margin:0}
+.gstep .n{font-weight:700;color:#2f5867;margin-right:6px}
+.gstep img{width:100%;height:auto;display:block}
+.gstep img.photo{max-width:320px;margin:auto;border-radius:6px}
+.sgal{display:grid;gap:18px;margin:26px 0 34px}
+.sgal.sg3{grid-template-columns:repeat(3,1fr)}
+.sgal.sg2{grid-template-columns:repeat(4,1fr)}
+.sgal.sg2.deux{grid-template-columns:repeat(2,1fr);max-width:50%}
+.sgal.sone{grid-template-columns:minmax(0,360px);justify-content:center}
+.sgal img{width:100%;height:auto;display:block;border-radius:6px;cursor:zoom-in}
+.sgal.sone img{border-radius:0}
+@media(max-width:700px){.gstep{grid-template-columns:1fr;gap:8px}.sgal.sg2,.sgal.sg3{grid-template-columns:repeat(2,1fr)}.sgal.sg2.deux{max-width:none}}
+/* note 105 : encadré blanc à bord bleu foncé (pages de style, rubans, catégories) ; boutons Avec / Sans du nœud papillon */
+.encadre-style{background:#fff;border:2px solid #2f5867;border-radius:12px;padding:10px 16px;margin:18px 0}
+.encadre-style p{margin:.35em 0}
+#w_Noeud .seg{display:flex;gap:10px;margin-top:4px}
+#w_Noeud .seg button{flex:1;padding:10px 0;border-radius:8px;border:2px solid #3d6f81;background:#fff;color:#3d6f81;font-weight:600;cursor:pointer;font:inherit;font-weight:600}
+#w_Noeud .seg button[aria-pressed="true"]{background:#3d6f81;color:#fff}
